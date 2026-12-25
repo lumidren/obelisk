@@ -118,9 +118,11 @@ pub struct NetStats {
     pub xor: usize,
     pub not: usize,
     pub mux: usize,
-    /// and + or + xor + not + mux, counting only gates something depends on.
+    /// and + or + xor + not + mux, counting only gates an output depends on.
     pub logic: usize,
+    /// Flip-flops an output depends on.
     pub dff: usize,
+    /// Bits of the memories an output depends on.
     pub mem_bits: usize,
     /// Longest chain of logic gates between two state elements or ports.
     pub depth: usize,
@@ -485,36 +487,52 @@ impl Netlist {
         }
     }
 
-    /// Gates that some output, flip-flop or memory port depends on.
+    /// Gates that an output depends on, through any number of clock cycles.
+    ///
+    /// A flip-flop is live only if something live reads it; then its data
+    /// input is live too. A memory is live only if a live gate reads it; then
+    /// its address, enable and write ports are live. A register that nothing
+    /// observes, and the logic that only feeds it, are dead and not counted.
     pub fn live(&self) -> Vec<bool> {
         let mut live = vec![false; self.gates.len()];
+        let mut mem_live = vec![false; self.mems.len()];
         let mut stack: Vec<Lit> = Vec::new();
         for (_, bits) in &self.outputs {
             stack.extend(bits);
-        }
-        for f in &self.dffs {
-            stack.push(f.d);
-        }
-        for m in &self.mems {
-            for p in &m.rports {
-                stack.extend(&p.addr);
-                stack.extend(p.en);
-            }
-            for p in &m.wports {
-                stack.push(p.en);
-                stack.extend(&p.addr);
-                stack.extend(&p.data);
-            }
         }
         while let Some(g) = stack.pop() {
             if live[g as usize] {
                 continue;
             }
             live[g as usize] = true;
-            let (f, n) = self.gates[g as usize].fanin();
-            stack.extend(&f[..n]);
+            match self.gates[g as usize] {
+                Gate::Dff(idx) => stack.push(self.dffs[idx as usize].d),
+                Gate::MemRd { mem, port, .. } => {
+                    let m = &self.mems[mem as usize];
+                    let p = &m.rports[port as usize];
+                    stack.extend(&p.addr);
+                    stack.extend(p.en);
+                    if !mem_live[mem as usize] {
+                        mem_live[mem as usize] = true;
+                        for w in &m.wports {
+                            stack.push(w.en);
+                            stack.extend(&w.addr);
+                            stack.extend(&w.data);
+                        }
+                    }
+                }
+                other => {
+                    let (f, n) = other.fanin();
+                    stack.extend(&f[..n]);
+                }
+            }
         }
         live
+    }
+
+    /// Which memories are read by live logic.
+    fn live_mems(&self, live: &[bool]) -> Vec<bool> {
+        self.mems.iter().map(|m| m.rports.iter().any(|p| p.data.iter().any(|&g| live[g as usize]))).collect()
     }
 
     pub fn stats(&self) -> NetStats {
@@ -526,8 +544,14 @@ impl Netlist {
             not: 0,
             mux: 0,
             logic: 0,
-            dff: self.dffs.len(),
-            mem_bits: self.mems.iter().map(|m| m.depth as usize * m.w as usize).sum(),
+            dff: self.dffs.iter().filter(|f| live[f.q as usize]).count(),
+            mem_bits: self
+                .mems
+                .iter()
+                .zip(self.live_mems(&live))
+                .filter(|(_, l)| *l)
+                .map(|(m, _)| m.depth as usize * m.w as usize)
+                .sum(),
             depth: 0,
         };
         let mut level = vec![0usize; self.gates.len()];

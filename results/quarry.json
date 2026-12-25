@@ -11,7 +11,7 @@
   "fuzz_comparisons": 238513522,
   "fuzz_cycles_per_design": 48,
   "fuzz_designs": 3000,
-  "fuzz_gates": 1009827,
+  "fuzz_gates": 788182,
   "fuzz_mismatches": 0,
   "fuzz_nodes": 627468,
   "gate_mutants": 300,
