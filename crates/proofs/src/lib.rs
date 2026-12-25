@@ -264,6 +264,75 @@ fn c1_pmp_load<'a>(d: &'a Design, nl: &'a Netlist) -> Problem<'a> {
     .watching(&["priv_m", "m_valid", "m_result", "m_is_load", "mem.is_store", "mem.trap"])
 }
 
+/// C1 for fetch: decode marks an instruction as faulting whenever its
+/// address is outside ROM and RAM or PMP denies execute at the current privilege.
+fn c1_fetch<'a>(d: &'a Design, nl: &'a Netlist) -> Problem<'a> {
+    Problem::new("C1-fetch", d, nl, |u, t| {
+        let pc = u.sig("pc_d", t);
+        let m = u.bit("priv_m", t);
+        let ok = pmp_allows(u, &pc[2..32], 2, m, t);
+        let (in_rom, in_ram) = fetch_region(u, &pc);
+        let mapped = u.or(in_rom, in_ram);
+        let allowed = u.and(ok, mapped);
+        let exc = u.bit("decode.exc", t);
+        u.or(allowed, exc)
+    })
+    .watching(&["pc_d", "priv_m", "decode.exc", "pmpcfg0", "pmpaddr0"])
+}
+
+/// Is a fetch address inside ROM, inside RAM? (Sizes from the netlist.)
+fn fetch_region(u: &mut Unroll, pc: &[Lit]) -> (Lit, Lit) {
+    let rom_aw = u.nl.mems[u.mem_index("rom")].depth.trailing_zeros() as usize;
+    let ram_aw = u.nl.mems[u.mem_index("ram")].depth.trailing_zeros() as usize;
+    let in_rom = u.eq_const(&pc[rom_aw + 2..32], 0);
+    let in_ram = u.eq_const(&pc[ram_aw + 2..32], 0x8000_0000u64 >> (ram_aw + 2));
+    (in_rom, in_ram)
+}
+
+/// C2 for fetch: in user mode, decode marks an instruction as faulting
+/// unless the tag of the word it was fetched from is owned or shared. ROM
+/// carries the kernel tag.
+fn c2_fetch<'a>(d: &'a Design, nl: &'a Netlist) -> Problem<'a> {
+    Problem::new("C2-fetch", d, nl, |u, t| {
+        let pc = u.sig("pc_d", t);
+        let m = u.bit("priv_m", t);
+        let (_, in_ram) = fetch_region(u, &pc);
+        let word = u.sig("fetch.ram_q", t);
+        let kernel = u.constant(0, 4);
+        let tag = u.ite_bits(in_ram, &word[32..36], &kernel);
+        let own = owned(u, &tag, t);
+        let shared = u.eq_const(&tag, 15);
+        let ok = u.or_all(&[m, own, shared]);
+        let exc = u.bit("decode.exc", t);
+        u.or(ok, exc)
+    })
+    .watching(&["pc_d", "priv_m", "mtag", "decode.exc", "fetch.ram_q"])
+}
+
+/// A fault found in decode travels with its instruction and becomes a trap
+/// at the commit point: the three links of that chain.
+fn c2_carry<'a>(d: &'a Design, nl: &'a Netlist) -> Problem<'a> {
+    Problem::new("C2-carry", d, nl, |u, t| {
+        let stalled = u.bit("stall_ex", t - 1);
+        let d_exc = u.bit("decode.exc", t - 1);
+        let e_exc_before = u.bit("ex.exc_in", t - 1);
+        let e_exc = u.bit("ex.exc_in", t);
+        let m_exc = u.bit("mem.exc_in", t);
+        let m_valid = u.bit("m_valid", t);
+        let trap = u.bit("mem.trap", t);
+        // Decode to execute, when execute takes a new instruction.
+        let took = u.and(!stalled, d_exc);
+        let a = u.implies(took, e_exc);
+        // Execute to memory, every cycle.
+        let b = u.implies(e_exc_before, m_exc);
+        // A faulting instruction at the commit point traps.
+        let faulting = u.and(m_valid, m_exc);
+        let c = u.implies(faulting, trap);
+        u.and_all(&[a, b, c])
+    })
+    .from_frame(1)
+}
+
 /// A trapping instruction writes no register and no memory, and strobes no device.
 fn c2_trap_is_clean<'a>(d: &'a Design, nl: &'a Netlist) -> Problem<'a> {
     Problem::new("C2-trap", d, nl, |u, t| {
@@ -441,14 +510,38 @@ fn c5_locked<'a>(d: &'a Design, nl: &'a Netlist) -> Problem<'a> {
     .watching(&["wdt.lock", "wdt.enable", "wdt.period", "wdt.count"])
 }
 
+/// The cycle counter, which is also the timer, goes up by one every cycle.
+/// Found missing by the mutation campaign: a counter that ran backwards
+/// passed everything else.
+fn t_mcycle<'a>(d: &'a Design, nl: &'a Netlist) -> Problem<'a> {
+    Problem::new("T-mcycle", d, nl, |u, t| {
+        let c0 = u.sig("mcycle", t - 1);
+        let c1 = u.sig("mcycle", t);
+        // c0 + 1 == c1, as a ripple increment of c0.
+        let mut carry = u.t();
+        let mut ok = u.t();
+        for i in 0..64 {
+            let sum = u.xor(c0[i], carry);
+            let differs = u.xor(sum, c1[i]);
+            ok = u.and(ok, !differs);
+            carry = u.and(c0[i], carry);
+        }
+        ok
+    })
+    .from_frame(1)
+}
+
 /// Every property, in the order they are reported.
 pub fn all() -> Vec<Spec> {
     vec![
         Spec { id: "INV-control", claim: "lemma", text: "No pipeline stage holds an instruction marked as both load and store", max_k: 2, build: inv_control },
         Spec { id: "C1-store", claim: "C1", text: "The RAM write enable is high only if PMP grants write access to the address on the port", max_k: 1, build: c1_pmp_store },
         Spec { id: "C1-load", claim: "C1", text: "A load commits only if PMP grants read access to its address (uses INV-control)", max_k: 1, build: c1_pmp_load },
+        Spec { id: "C1-fetch", claim: "C1", text: "Decode marks an instruction as faulting unless its address is mapped and PMP grants execute", max_k: 0, build: c1_fetch },
         Spec { id: "C2-store", claim: "C2", text: "A RAM word changes only if the writer has machine privilege or owns the word", max_k: 2, build: c2_store },
         Spec { id: "C2-load", claim: "C2", text: "A load from RAM commits only if the tag rule allows the read (uses INV-control)", max_k: 2, build: c2_load },
+        Spec { id: "C2-fetch", claim: "C2", text: "In user mode, decode marks an instruction as faulting unless the tag of its word is owned or shared", max_k: 0, build: c2_fetch },
+        Spec { id: "C2-carry", claim: "C2", text: "A fault found in decode stays with its instruction and traps at the commit point", max_k: 0, build: c2_carry },
         Spec { id: "C2-device", claim: "C2", text: "A device read or write strobe is raised only if the tag rule allows it", max_k: 1, build: c2_device },
         Spec { id: "C2-trap", claim: "C2", text: "A trapping instruction writes no register or memory and strobes no device", max_k: 1, build: c2_trap_is_clean },
         Spec { id: "C3-tag", claim: "C3", text: "A tag changes only by a machine-privilege store with RETAG set, to the store tag", max_k: 2, build: c3_tag },
@@ -457,6 +550,7 @@ pub fn all() -> Vec<Spec> {
         Spec { id: "C4-sticky", claim: "C4", text: "Expiry and halt never clear; a locked safe word never changes", max_k: 0, build: c4_sticky },
         Spec { id: "C4-countdown", claim: "C4", text: "A running watchdog that is not kicked counts down by one per cycle and expires at zero", max_k: 0, build: c4_countdown },
         Spec { id: "C5-locked", claim: "C5", text: "Once locked: lock, enable and period never change; the count only falls or reloads the period", max_k: 0, build: c5_locked },
+        Spec { id: "T-mcycle", claim: "timer", text: "The cycle counter, which is the timer, increases by one every cycle", max_k: 0, build: t_mcycle },
         Spec { id: "C20-privilege", claim: "C20", text: "Privilege rises only by a trap, and a trap continues at the handler address in machine mode", max_k: 1, build: c20_privilege },
     ]
 }
