@@ -12,7 +12,7 @@ Last updated: 2026-12-25
 | 1 | Hardware language and simulator (`quarry`) | done, pushed |
 | 2 | Processor (`menhir`, `iss`) | done, pushed |
 | 3 | Proofs (`plumb`, `plumbcheck`) | done, pushed |
-| 4 | Compiler (`basalt`, `st`) | in progress: Basalt done, Structured Text next |
+| 4 | Compiler (`basalt`, `st`) | mostly done, pushed: Basalt and the Structured Text front end work; the generated-program comparison for Structured Text is missing |
 | 5 | Secure boot and kernel (`plinth`, `strata`) | not started |
 | 6 | Plant and safety tests (`cistern`) | not started |
 | 7 | Board (`OBELISK-1`) | not started |
@@ -57,16 +57,11 @@ Last updated: 2026-12-25
 
 Finish milestone 4:
 
-1. **Structured Text front end** in `crates/basalt/src/st.rs` (or a crate `st`): parse the subset in architecture section 12 and lower it to the Basalt syntax tree (`ast::Program`) with the ST source positions, so the same checker, generator and source map are used. Plan:
-   - `PROGRAM`/`VAR`/`END_VAR`: every variable becomes a Basalt global. `BOOL` -> `bool`; `INT`, `DINT`, `TIME` (milliseconds) -> `i32` (INT as 32-bit is a deviation to record); `REAL` -> `i32` in Q16.16 with multiply and divide helpers written in Basalt.
-   - Direct addresses: `%IX0.n`, `%IWn` read a global input image `__in`; `%QX0.n`, `%QWn` write a global output image `__out`. The runtime loop (milestone 5) copies devices to `__in` before a scan and `__out` to the OUT device after it.
-   - Statements: assignment, `IF/ELSIF/ELSE`, `CASE`, `FOR`, `WHILE`, function block calls.
-   - Function blocks `TON`, `TOF`, `R_TRIG`, `F_TRIG`, `SR`, `RS`, `CTU`: expand inline over per-instance globals, using a global scan period `__dt_ms`.
-   - The body becomes `fn scan()`.
-2. A Python reference interpreter for the same ST subset (`ref/st_ref.py`) and a generator, compared the same way as Basalt.
-3. Claim C9 to `tested` in README and architecture, with numbers from `results/basalt.json`; the layer 4 section of the README; decisions for milestone 4 (D-053 onward: one-pass typed tree, everything in the frame, constant-expression typing rule, casts type their operand alone, `trace` device address, INT as 32-bit).
-4. Add machine-mode intrinsics to Basalt when the kernel needs them (CSR access, raw memory, `mret`): planned as built-in functions allowed only with a compile option.
-5. Push.
+1. `ref/st_ref.py`: an independent Structured Text interpreter in Python with its own parser, and a generator of random Structured Text programs; compare with compiled code scan by scan (the same way `crates/basalt/tests/differential.rs` does for Basalt). Semantics to mirror are the header of `crates/basalt/src/st.rs`: INT is 32-bit, REAL is Q16.16 with truncating multiply and divide on magnitudes, timers advance by `__dt_ms` per scan, function block inputs are evaluated once in declaration order, FOR evaluates its limit once.
+2. Machine-mode intrinsics in Basalt for the kernel and boot ROM (CSR access, raw memory, `mret`, `ecall`), allowed only with a compile option.
+3. Then mark the `st` row in the README as fully built.
+
+What exists now in the Structured Text front end: `crates/basalt/src/st.rs` (`lower`), `basalt::compile_st(src, dt_ms, scans, opt)` with a test runtime that runs `scans` scans and traces `__out[0]` and `__out[1]` after each; tests in `crates/basalt/tests/st.rs`.
 
 Then milestone 5 (boot ROM with LMS verification and the kernel). Notes:
 
