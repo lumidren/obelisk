@@ -270,7 +270,9 @@ pub fn core(cfg: &Cfg, rom_image: &[u32]) -> (CoreIo, CoreIn) {
         let fetch_access = !(in_rom | in_ram)
             | !pmp_check(cfg, &pmpcfg, &pmpaddr, *pc_d, 2, *priv_m);
         let fetch_tag = if cfg.tags {
-            !*priv_m & !(ftag.eq(owner) | ftag.eq(15))
+            // Tags 0 (kernel) and 15 (shared) are never owned by a task.
+            let own = ftag.eq(owner) & ftag.any() & !ftag.eq(15);
+            !*priv_m & !(own | ftag.eq(15))
         } else {
             lit(0, 1)
         };
@@ -609,7 +611,8 @@ pub fn core(cfg: &Cfg, rom_image: &[u32]) -> (CoreIo, CoreIn) {
         let access_fault = (!region_ok | !pmp_ok).named("access_fault");
         let tag_ok = if cfg.tags {
             let tag = select(lit(0, 4), &[(a_ram, ram_tag), (a_mmio, devtag)]).named("tag");
-            (eff_m | tag.eq(owner) | (is_load & tag.eq(15))).named("tag_ok")
+            let own = (tag.eq(owner) & tag.any() & !tag.eq(15)).named("tag_own");
+            (eff_m | own | (is_load & tag.eq(15))).named("tag_ok")
         } else {
             lit(1, 1)
         };
