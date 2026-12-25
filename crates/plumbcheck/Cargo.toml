@@ -1,0 +1,10 @@
+[package]
+name = "plumbcheck"
+description = "A small, separate checker for LRAT unsatisfiability proofs. No dependencies; shares no code with the solver."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+# No dependencies, on purpose: this is the part that has to be trusted.
+[dependencies]
