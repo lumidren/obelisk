@@ -122,7 +122,8 @@ pub fn wdt(bus: &Bus) -> Wdt {
         let set_period = (bus.wr(0x04) & !*lock).named("set_period");
         let running = (*enable & !*expired).named("running");
         let timeout = (running & count.is_zero() & !kick).named("timeout");
-        count.when(running, *count - 1);
+        // The count stops at zero; it never wraps to a large value.
+        count.when(running & count.any(), *count - 1);
         count.when(set_period, bus.wdata);
         count.when(kick, *period);
         period.when(set_period, bus.wdata);
