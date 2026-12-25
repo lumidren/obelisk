@@ -21,6 +21,10 @@
 //! }
 //! ```
 //!
+//! [`st`] is a second front end: a subset of IEC 61131-3 Structured Text,
+//! lowered onto the same tree, so control programs share the checker, the
+//! code generator and the source map.
+//!
 //! [`compile`] runs the whole chain: parse ([`parse`]), type check
 //! ([`check`]), generate assembly ([`gen`]), assemble (`rvasm`). The result
 //! carries the assembly text and a source map from every instruction address
@@ -30,6 +34,7 @@ pub mod ast;
 pub mod check;
 pub mod gen;
 pub mod parse;
+pub mod st;
 
 use ast::{Pos, Type};
 
@@ -96,7 +101,28 @@ impl Compiled {
 /// HALT register.
 pub fn compile(src: &str, opt: &Options) -> Result<Compiled, String> {
     let ast = parse::parse(src)?;
-    let typed = check::check(&ast)?;
+    compile_program(&ast, opt)
+}
+
+/// Compile a Structured Text control program with a small test runtime:
+/// `main` runs `scans` scans and traces the first two words of the output
+/// image after each. The scan period seen by timers is `dt_ms`.
+///
+/// The source map of the result refers to lines of the Structured Text.
+pub fn compile_st(src: &str, dt_ms: u32, scans: u32, opt: &Options) -> Result<Compiled, String> {
+    let mut lowered = st::lower(src, dt_ms)?;
+    let runtime = format!(
+        "fn main() -> u32 {{ var n: u32 = 0; while n < {scans} {{ scan(); trace(__out[0]); trace(__out[1]); n = n + 1; }} return 0; }}"
+    );
+    let mut main = parse::parse(&runtime).expect("the test runtime parses");
+    st::strip_positions(&mut main.items);
+    lowered.program.items.extend(main.items);
+    compile_program(&lowered.program, opt)
+}
+
+/// Compile an already parsed program.
+pub fn compile_program(ast: &ast::Program, opt: &Options) -> Result<Compiled, String> {
+    let typed = check::check(ast)?;
     let Some(main) = typed.funcs.iter().find(|f| f.name == "main") else {
         return Err("the program has no 'main' function".into());
     };

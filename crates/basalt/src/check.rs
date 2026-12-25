@@ -558,6 +558,8 @@ fn const_eval(e: &Expr, ty: &Type, consts: &HashMap<String, Sym>) -> R<u32> {
                 _ => return err(e.pos, "this operator is not allowed in a constant".into()),
             }
         }
+        // A cast of a constant: the operand is evaluated as 32 bits, then narrowed.
+        ExprKind::Cast(x, to) => wrap(const_eval(x, &Type::U32, consts)?, to),
         _ => return err(e.pos, "not a constant expression".into()),
     };
     Ok(wrap(v, ty))
