@@ -6,7 +6,7 @@ An industrial controller (PLC) designed from the logic gates up.
 Its own RISC-V processor. Its own compiler. Its own secure boot, kernel, control language, circuit board, and a water plant to run.
 One repo. No vendor IP, no borrowed cores, no external crates.
 
-> **Status: milestone 1 of 8 is built.** The hardware language works. Everything above it is still **planned**.
+> **Status: milestones 1 and 2 of 8 are built.** The hardware language works and the processor runs. Everything above them is still **planned**.
 > This README describes the whole design. A row only changes when its tests pass and its evidence file exists.
 > Hero board render: **planned** (milestone 7). It will be a path-traced render, labelled as a render. No photos exist because no board exists.
 
@@ -44,8 +44,8 @@ Status: **planned** (milestone 8). The trace model is specified in [docs/archite
 | # | Layer | Name | What it is | Status |
 |---|-------|------|------------|--------|
 | 1 | Hardware language | `quarry` | Rust library for registers, memories, modules and typed signals. One design source, three outputs: fast cycle simulation, gate-level netlist simulation, Verilog. Emitted Verilog is read back by its own parser and compared. <!--n:quarry.fuzz_designs-->3000<!--/n--> random designs, <!--n:quarry.fuzz_comparisons-->238513522<!--/n--> signal comparisons, <!--n:quarry.fuzz_mismatches-->0<!--/n--> mismatches. | **built** |
-| 2 | Processor | `menhir` | RV32IM, pipelined, machine and user modes, traps, timer, PMP. Hardware memory tags: every word has an owner. | planned |
-| 2 | Reference model | `iss` | Separate instruction-level model written from the RISC-V specification. Runs in lockstep with the pipeline. | planned |
+| 2 | Processor | `menhir` | RV32IM, five-stage pipeline, machine and user modes, traps, timer, PMP. Hardware memory tags: every word has an owner. UART, RS-485, SPI, GPIO, watchdog, safe output block. <!--n:menhir.soc_gates-->13255<!--/n--> gates, <!--n:menhir.soc_flip_flops-->1604<!--/n--> flip-flops. | **built** |
+| 2 | Reference model | `iss` | Separate instruction-level model written from the RISC-V specification. Runs in lockstep with the pipeline: <!--n:menhir.lockstep_instructions-->10000635<!--/n--> instructions compared, <!--n:menhir.lockstep_mismatches-->0<!--/n--> mismatches. | **built** |
 | 3 | Proofs | `plumb` | Own SAT solver with proof certificates. Separate small checker. Bounded model checking and induction on the real netlist. | planned |
 | 4 | Compiler | `basalt` | Typed systems language, bounds checked, no undefined behaviour. Own compiler, assembler and linker to RV32IM. | planned |
 | 4 | Control language | `st` | A practical subset of IEC 61131-3 Structured Text on the same backend, with a full source map. | planned |
@@ -79,6 +79,15 @@ let d = build("counter", || {
 
 Try it: `cargo run --offline -p quarry -- list` and `cargo run --offline -p quarry -- emit uart_tx out/`.
 
+### Layer 2 in detail: `menhir` and `iss`
+
+- **One commit point.** Stores, device accesses, CSR writes, traps and interrupts all take effect in the memory stage, which never stalls. Every side effect happens exactly once. The checks that gate a write sit in the same stage as the write.
+- **Two implementations.** The pipeline is <!--n:menhir.soc_gates-->13255<!--/n--> gates of hardware description. The reference model is a few hundred lines of plain Rust written from the specification, sharing no code with it. They were compared instruction by instruction on <!--n:menhir.lockstep_programs-->3400<!--/n--> random programs: <!--n:menhir.lockstep_instructions-->10000635<!--/n--> instructions, <!--n:menhir.lockstep_traps-->486144<!--/n--> exceptions, <!--n:menhir.lockstep_interrupts-->82565<!--/n--> interrupts, <!--n:menhir.lockstep_user_instructions-->1281675<!--/n--> instructions in user mode, <!--n:menhir.lockstep_tag_faults-->327887<!--/n--> tag faults, <!--n:menhir.lockstep_access_faults-->50686<!--/n--> access faults. Mismatches: <!--n:menhir.lockstep_mismatches-->0<!--/n-->. The baseline build with protections compiled out was compared the same way on <!--n:menhir.lockstep_baseline_instructions-->402531<!--/n--> instructions.
+- **The comparison is checked for coverage.** The first random campaign agreed everywhere and never raised a tag fault on fetch. The test now fails unless every exception the processor can raise has been compared.
+- **Through all three back ends.** The whole SoC was run at gate level against the fast simulation (<!--n:menhir.soc_gate_sim_comparisons-->6490000<!--/n--> node comparisons while executing a user-mode program) and its <!--n:menhir.soc_verilog_lines-->4436<!--/n--> lines of Verilog were read back and simulated against the original (<!--n:menhir.soc_verilog_signals_compared-->2079<!--/n--> signals per cycle).
+- **Devices are tested at the pins** by models that only see wire levels: a serial receiver and transmitter, an SPI slave. The watchdog test measures the timeout to the exact cycle and checks that a locked watchdog cannot be switched off or slowed.
+- **Limits.** The random program generator, the pipeline and the model have one author. The official RISC-V compliance suite has not been run. No synthesis: clock speed is unknown. Deviations from the privileged specification are listed in [decisions.md](docs/decisions.md) under D-036.
+
 ---
 
 ## The signature feature: memory that knows its owner
@@ -89,7 +98,8 @@ A user-mode access to a word owned by someone else traps **before any state chan
 - Tags live in the four spare bits of 36-bit block RAM words. No extra memory blocks.
 - Only machine mode can change a tag. User mode cannot read, forge or copy one.
 - Peripherals follow the same rule. Each device slot has an owner tag.
-- Cost in gates and cycles: **planned**, measured by building the same design with tags switched off.
+- **Cost, measured** by building the same source with tags switched off: <!--n:menhir.tags_gates-->137<!--/n--> gates (<!--n:menhir.tags_gates_percent-->1.0<!--/n-->% of the untagged design), <!--n:menhir.tags_flip_flops-->13<!--/n--> flip-flops, <!--n:menhir.tags_memory_bits-->131072<!--/n--> memory bits, and <!--n:menhir.tags_extra_cycles-->0<!--/n--> extra clock cycles. The check sits in the same pipeline stage as the access, so no instruction waits for it.
+- `mstatus.MPRV` extends the rule to the kernel: when it copies data for a task, it can do so under that task's tag and cannot be tricked into touching a word the task does not own.
 
 The exact rules are in [docs/architecture.md](docs/architecture.md#7-tag-rules).
 
@@ -113,7 +123,7 @@ Strength is stated in one of five words and they are never mixed:
 | C3 | User mode cannot change any memory tag, the owner register or a device owner tag | proven | planned | planned (M3) |
 | C4 | After a watchdog timeout the outputs equal the safe state on the next clock edge and stay there until reset | proven | planned | planned (M3) |
 | C5 | Once locked, the watchdog cannot be stopped, slowed or reloaded with a longer period before reset | proven | planned | planned (M3) |
-| C6 | The pipeline executes RV32IM and the privileged subset exactly as the reference model does | tested | planned | planned (M2) |
+| C6 | The pipeline executes RV32IM and the privileged subset exactly as the reference model does | tested | tested(<!--n:menhir.lockstep_instructions-->10000635<!--/n-->) | [random.rs](crates/menhir/tests/random.rs), [directed.rs](crates/menhir/tests/directed.rs), [menhir.json](results/menhir.json) |
 | C7 | Fast simulation, gate netlist and re-parsed Verilog are the same design | tested | tested(<!--n:quarry.fuzz_designs-->3000<!--/n-->) | [backends.rs](crates/quarry/tests/backends.rs), [quarry.json](results/quarry.json) |
 | C8 | Every UNSAT result used in a proof is accepted by the separate certificate checker | own-check | planned | planned (M3) |
 | C9 | Compiled programs behave as the independent interpreter says; out-of-bounds access always traps | tested | planned | planned (M4) |
@@ -148,7 +158,7 @@ scripts/check.sh --fast   # the short version
 scripts/demo.sh           # open the live microscope (planned, milestone 8)
 ```
 
-Today `check.sh` verifies the documents (claim IDs, evidence links, number markers, wording rules) and builds and tests the hardware language.
+Today `check.sh` verifies the documents (claim IDs, evidence links, number markers, wording rules), tests the hardware language and compares the processor with its reference model. The full run takes several minutes; `--fast` takes seconds.
 It grows with every milestone.
 
 Requirements: Rust (stable, host target only), Python 3.12, bash. Nothing else. No RISC-V toolchain, no Yosys, no Verilator, no KiCad.
@@ -175,6 +185,10 @@ That is the point: the tools are in the repo.
 | [docs/decisions.md](docs/decisions.md) | Every design decision, with the reason |
 | [docs/PROGRESS.md](docs/PROGRESS.md) | Exact state: done, next, broken, commands |
 | `crates/quarry` | The hardware language: IR, fast simulator, gate netlist, Verilog out and back, waveforms |
+| `crates/menhir` | The processor and SoC: core, devices, pin models, lockstep and device tests |
+| `crates/iss` | The reference model, written from the specification |
+| `crates/rvasm` | The assembler |
+| `crates/testprogs` | Directed and random test programs |
 | `crates/kit` | Shared random numbers and JSON |
 | `crates/` | One crate per layer; the rest are planned |
 | `fw/` | Boot ROM, kernel and control programs in Basalt and Structured Text (planned) |
