@@ -3,6 +3,14 @@
 version = 4
 
 [[package]]
+name = "iss"
+version = "0.1.0"
+dependencies = [
+ "rvasm",
+ "testprogs",
+]
+
+[[package]]
 name = "kit"
 version = "0.1.0"
 
@@ -11,4 +19,15 @@ name = "quarry"
 version = "0.1.0"
 dependencies = [
  "kit",
+]
+
+[[package]]
+name = "rvasm"
+version = "0.1.0"
+
+[[package]]
+name = "testprogs"
+version = "0.1.0"
+dependencies = [
+ "rvasm",
 ]

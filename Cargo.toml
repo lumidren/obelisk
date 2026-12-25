@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/kit", "crates/quarry"]
+members = ["crates/kit", "crates/quarry", "crates/iss", "crates/rvasm", "crates/testprogs"]
 
 [workspace.package]
 version = "0.1.0"
