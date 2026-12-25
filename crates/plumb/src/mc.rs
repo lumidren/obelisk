@@ -39,6 +39,8 @@ pub struct Problem<'a> {
     pub first_frame: usize,
     /// Signals to report in a counterexample.
     pub watch: Vec<String>,
+    /// Conflict budget per solver call. Running out is an error, never a verdict.
+    pub budget: Option<u64>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -108,6 +110,7 @@ impl<'a> Problem<'a> {
             lemmas: Vec::new(),
             first_frame: 0,
             watch: Vec::new(),
+            budget: None,
         }
     }
 
@@ -123,6 +126,11 @@ impl<'a> Problem<'a> {
 
     pub fn lemma(mut self, f: impl Fn(&mut Unroll, usize) -> Lit + 'a) -> Self {
         self.lemmas.push(Box::new(f));
+        self
+    }
+
+    pub fn with_budget(mut self, conflicts: u64) -> Self {
+        self.budget = Some(conflicts);
         self
     }
 
@@ -155,6 +163,7 @@ impl<'a> Problem<'a> {
         let bad = (self.prop)(&mut u, t);
         u.assert(!bad);
         let mut s = u.solver();
+        s.conflict_budget = self.budget;
         match solve_checked(&mut s, checked)? {
             None => Ok(None),
             Some(model) => Ok(Some(trace(&mut u, &model, &self.watch, t, t))),
@@ -176,6 +185,7 @@ impl<'a> Problem<'a> {
         let bad = (self.prop)(&mut u, last);
         u.assert(!bad);
         let mut s = u.solver();
+        s.conflict_budget = self.budget;
         match solve_checked(&mut s, checked)? {
             None => Ok(None),
             Some(model) => Ok(Some(trace(&mut u, &model, &self.watch, last, last))),

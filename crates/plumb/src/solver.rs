@@ -74,6 +74,8 @@ pub enum Outcome {
     /// A satisfying assignment, one value per variable.
     Sat(Vec<bool>),
     Unsat,
+    /// The conflict budget ran out before an answer was found.
+    Unknown,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -119,6 +121,8 @@ pub struct Solver {
     /// can only be written once every input clause has its ID.
     early: Option<Vec<u64>>,
     seen: Vec<bool>,
+    /// Give up after this many conflicts. `None` means never.
+    pub conflict_budget: Option<u64>,
     pub stats: SolveStats,
 }
 
@@ -150,6 +154,7 @@ impl Solver {
             refuted: false,
             early: None,
             seen: vec![false; n],
+            conflict_budget: None,
             stats: SolveStats::default(),
         }
     }
@@ -632,6 +637,9 @@ impl Solver {
         loop {
             if let Some(conflict) = self.propagate() {
                 self.stats.conflicts += 1;
+                if self.conflict_budget.is_some_and(|b| self.stats.conflicts > b) {
+                    return Outcome::Unknown;
+                }
                 if self.trail_lim.is_empty() {
                     self.refute(conflict);
                     return Outcome::Unsat;

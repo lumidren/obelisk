@@ -102,6 +102,10 @@ fn larger_random_formulas() {
 fn trivial_cases() {
     // No clauses: satisfiable.
     assert!(matches!(Solver::new(3).solve(), Outcome::Sat(_)));
+    // A budget of zero conflicts gives up on anything that needs a conflict.
+    let mut s = pigeonhole(5);
+    s.conflict_budget = Some(0);
+    assert_eq!(s.solve(), Outcome::Unknown);
     // The empty clause.
     let mut s = Solver::new(1);
     s.add_clause(&[]);

@@ -36,6 +36,7 @@ pub fn solve_checked(s: &mut Solver, checked: &mut Checked) -> Result<Option<Vec
             checked.sat += 1;
             Ok(Some(model))
         }
+        Outcome::Unknown => Err(format!("no answer within the budget of {} conflicts", s.stats.conflicts - 1)),
         Outcome::Unsat => {
             let cnf = s.dimacs();
             let stats = plumbcheck::check_files(&cnf, s.proof())
