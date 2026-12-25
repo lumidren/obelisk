@@ -10,10 +10,22 @@
 //!
 //! Every signal keeps the source location of the line that created it, and
 //! [`wave::Wave`] records values with those locations attached.
+//!
+//! [`equiv`] holds the checks that the three outputs agree, and [`fuzz`]
+//! generates random designs to run those checks on.
 
 pub mod dsl;
+pub mod equiv;
+pub mod examples;
+pub mod fuzz;
+pub mod gate;
 pub mod ir;
 pub mod sim;
+pub mod verilog;
+pub mod vparse;
+pub mod wave;
 
+pub use gate::{GateSim, Netlist};
 pub use ir::{mask, sext64, Builder, Design, NodeId, Op, Sig, SrcLoc};
 pub use sim::{Sim, Snapshot};
+pub use wave::Wave;
