@@ -98,3 +98,44 @@ Some escaped mutants are equivalent to the original (an OR to XOR swap in a carr
 
 **D-031. The compiled-code simulator is deferred to milestone 2.**
 The fast simulator is an interpreter over a flat instruction list. A back end that generates Rust for the design would be faster, but its value can only be measured on the processor. It is planned as an optimisation there, behind the same interface.
+
+## Milestone 2
+
+**D-032. The memory stage is the single commit point.**
+Stores, device accesses, CSR writes, `mret`, exceptions and interrupts all take effect in the memory stage, and that stage never stalls. Every instruction is there for exactly one cycle, so every side effect happens exactly once and device strobes need no handshake.
+
+**D-033. Stores read, merge and write whole words.**
+A store reads its word (and tag) in execute like a load, merges its bytes in the memory stage and writes all 36 bits back. No byte enables are needed, the tag is in hand for the check, and a store costs nothing extra. One bypass register covers a load that follows a store to the same word.
+
+**D-034. Every CSR instruction and every FENCE restarts the pipeline.**
+A CSR write can change the privilege view, PMP or the owner tag under which younger instructions were already fetched and checked. Refetching after every CSR instruction makes that impossible by construction. It costs three cycles per CSR instruction. `FENCE` and `FENCE.I` use the same path, which gives the standard rule: after writing code, execute `FENCE.I` before running it.
+
+**D-035. `mstatus.MPRV` is implemented.**
+With it the kernel can touch task memory under the task's own PMP view and owner tag. A kernel that copies a message for a task cannot then be tricked into reading or writing a word that task does not own. This is the standard defence against confused-deputy bugs and it costs one flip-flop and a multiplexer. Rule T3 becomes: machine mode is not tag checked unless MPRV selects user privilege.
+
+**D-036. Small deviations from the privileged specification, all listed.**
+`mcycle` and `minstret` ignore writes. The user-level counters and `mcounteren` do not exist; reading them is an illegal instruction. `mstatus.TW` is hard-wired to 1: `WFI` is a no-op in machine mode and illegal in user mode. `pmpcfg` with W set and R clear is stored with W cleared. `mtval` holds the instruction word on an illegal instruction and zero on `ecall` and `ebreak`. None of these has been run against the official compliance suite, which stays pending.
+
+**D-037. SYSCTL cannot be given away.**
+Device slot 0 holds the owner tags of all the other slots. Its own tag is not stored: it is the constant 0. No sequence of writes can hand the tag table to a task.
+
+**D-038. A HALT latch in SYSCTL.**
+Writing it latches a 16-bit code and forces the safe state, like a watchdog timeout. The boot ROM uses it when no image verifies. Test programs use it to end a run. It is real hardware with a real purpose, not a simulation back door.
+
+**D-039. The watchdog has no warning interrupt.**
+The architecture first listed one. A warning that fires in the control task's slot would be exactly the kind of interference the kernel exists to prevent, and the kernel knows the time anyway. Architecture updated.
+
+**D-040. The serial ports have FIFOs as deep as a whole frame.**
+RS-485 gets 256 characters each way, the longest Modbus RTU frame. The comm task can send or collect a complete frame inside its own time slot, so the port needs no interrupt and cannot disturb the control task. The receiver also raises a flag when the line has been idle for a programmable number of bit times, which is how Modbus RTU marks the end of a frame.
+
+**D-041. The model is told three things it cannot know.**
+In lockstep the reference model takes device read values, the cycle counter and the arrival time of interrupts from the pipeline. For an interrupt it still checks, in its own state, that one is pending and enabled at that point and that none is being ignored. Everything else it computes itself.
+
+**D-042. Random programs are checked for coverage, not only for agreement.**
+The first random campaign agreed on every instruction and never once raised a tag fault on fetch, because all its code was tagged shared. The test now fails unless every exception cause the processor can raise was compared at least once, and unless a meaningful share of instructions ran in user mode.
+
+**D-043. The device models at the pins are independent of the devices.**
+The serial receiver, serial transmitter and SPI slave used by the tests see only wire levels per clock cycle. A UART that could only talk to itself would prove little.
+
+**D-044. Tags 0 and 15 are never owned.**
+Found while planning the proofs of C3. The first rule compared a word's tag with the owner register and nothing else. A kernel that entered user mode with the owner register still at 0 would have given that task the kernel's words and SYSCTL; at 15 it would have made shared words writable. The hardware now refuses to treat 0 or 15 as an owned tag. C3 then holds whatever the kernel writes into the owner register. Rule T6a.
