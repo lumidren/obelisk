@@ -80,17 +80,17 @@ Each interface is a data format with one writer. Formats are plain and versioned
 | Range | Size | Region | Notes |
 |-------|------|--------|-------|
 | `0x0000_0000` to `0x0000_FFFF` | 64 KiB reserved | Boot ROM | Read and execute. Tag is the constant 0 (kernel). Real size reported by the build |
-| `0x1000_0000` to `0x1000_00FF` | 256 B | SYSCTL | Reset cause, key switch, device owner tags, safe-state status |
-| `0x1000_0100` to `0x1000_01FF` | 256 B | UART0 | Console |
+| `0x1000_0000` to `0x1000_00FF` | 256 B | SYSCTL | Identification, status (safe state, key switch), device owner tags and their lock, HALT latch |
+| `0x1000_0100` to `0x1000_01FF` | 256 B | UART0 | Console, with transmit and receive FIFOs |
 | `0x1000_0200` to `0x1000_02FF` | 256 B | TIMER | 64-bit `mtime`, `mtimecmp` |
 | `0x1000_0300` to `0x1000_03FF` | 256 B | WDT | Watchdog, lockable |
 | `0x1000_0400` to `0x1000_04FF` | 256 B | GPIO | Digital inputs, status LEDs |
 | `0x1000_0500` to `0x1000_05FF` | 256 B | SPI0 | Flash and ADC, separate chip selects |
-| `0x1000_0600` to `0x1000_06FF` | 256 B | RS485 | UART with driver-enable control and frame-gap timer |
+| `0x1000_0600` to `0x1000_06FF` | 256 B | RS485 | UART with 256-character FIFOs, parity, driver enable and a frame-gap flag |
 | `0x1000_0700` to `0x1000_07FF` | 256 B | OUT | Safe output block |
 | `0x8000_0000` to `0x8001_FFFF` | 128 KiB | RAM | Tagged. Size is a build parameter and must fit the block RAM of the chosen FPGA module |
 
-Any other address raises an access fault. Device registers are 32 bits wide and word aligned. Register layouts are documented with each device as it is built.
+Any other address raises an access fault. Device registers are 32 bits wide and word aligned; a byte or half-word access to a device is an access fault. Register layouts are in the comments of `crates/menhir/src/periph.rs` and exercised by `crates/menhir/tests/devices.rs`.
 
 ### 4.2 Clock
 
@@ -111,7 +111,7 @@ The real frequency depends on synthesis, which is **pending**: it cannot be run 
 
 | Address | Name | Notes |
 |---------|------|-------|
-| `0x300` | `mstatus` | `MIE`, `MPIE`, `MPP` (only M and U are legal) |
+| `0x300` | `mstatus` | `MIE`, `MPIE`, `MPP` (only M and U are legal), `MPRV`; `TW` reads 1 |
 | `0x301` | `misa` | Read only: RV32IM plus the user-mode bit |
 | `0x304` | `mie` | `MTIE`, `MEIE` |
 | `0x305` | `mtvec` | Direct mode only |
@@ -122,12 +122,12 @@ The real frequency depends on synthesis, which is **pending**: it cannot be run 
 | `0x344` | `mip` | `MTIP`, `MEIP`, read only |
 | `0x3A0` | `pmpcfg0` | Four PMP entries |
 | `0x3B0` to `0x3B3` | `pmpaddr0..3` | |
-| `0xB00`, `0xB80` | `mcycle`, `mcycleh` | |
-| `0xB02`, `0xB82` | `minstret`, `minstreth` | |
+| `0xB00`, `0xB80` | `mcycle`, `mcycleh` | Writes are ignored |
+| `0xB02`, `0xB82` | `minstret`, `minstreth` | Writes are ignored |
 | `0xF11` to `0xF14` | vendor, arch, imp, hart IDs | Read as zero |
 | `0x7C0` | `mtag` | Custom. See [section 7](#7-tag-rules) |
 
-A CSR access from user mode, or to an unimplemented CSR, is an illegal instruction.
+A CSR access from user mode, or to an unimplemented CSR, is an illegal instruction. The deviations from the privileged specification are listed in decision D-036.
 
 ### 5.2 Traps
 
@@ -147,7 +147,7 @@ A CSR access from user mode, or to an unimplemented CSR, is an illegal instructi
 | 25 | **Tag fault on load** (custom) |
 | 26 | **Tag fault on store** (custom) |
 | interrupt 7 | Machine timer |
-| interrupt 11 | Machine external (UART0, RS485, SPI0, GPIO, WDT warning) |
+| interrupt 11 | Machine external (UART0 and RS485 receive, each off by default) |
 
 Traps are precise. When two faults apply to one access the order is: misaligned, then access fault, then tag fault.
 
@@ -163,6 +163,8 @@ Five stages: fetch, decode, execute, memory, write-back.
 - Multiply and divide run in a shared sequential unit and stall the pipeline while busy.
 - Stores write in the memory stage. The tag and PMP verdict for the same word is known in that stage, so the write enable is gated in the same cycle. This is what makes C1 and C2 provable as properties of one stage.
 - Traps are taken from the memory stage. Younger instructions are squashed before they can write anything.
+- The memory stage never stalls and is the only place anything commits. A CSR instruction or a `FENCE` commits there and then restarts the pipeline behind it.
+- Code that writes code must execute `FENCE.I` before running it.
 
 Cycle counts per instruction class are measured, not assumed, and published by the lockstep runner.
 
@@ -176,20 +178,21 @@ Cycle counts per instruction class are measured, not assumed, and published by t
 |------|-----------|
 | T1 | Every RAM word has a tag. ROM words have the constant tag 0. Each device slot has a tag held in SYSCTL |
 | T2 | Tag 0 is the kernel. Tags 1 to 14 are tasks. Tag 15 is shared read-only |
-| T3 | Machine mode is not tag checked |
-| T4 | User-mode load: allowed if `T(w) == O` or `T(w) == 15` |
-| T5 | User-mode store: allowed only if `T(w) == O` |
-| T6 | User-mode fetch: allowed if `T(w) == O` or `T(w) == 15` |
+| T3 | Machine mode is not tag checked, unless `mstatus.MPRV` selects user privilege for data accesses; then rules T4 and T5 apply to the kernel too |
+| T4 | User-mode load: allowed if `T(w) == O` and `T(w)` is a task tag (1 to 14), or if `T(w) == 15` |
+| T5 | User-mode store: allowed only if `T(w) == O` and `T(w)` is a task tag (1 to 14) |
+| T6 | User-mode fetch: as for a load |
+| T6a | Tags 0 and 15 are never owned: an owner register holding 0 or 15 grants user mode nothing beyond reading shared words |
 | T7 | A violation raises cause 24, 25 or 26 with the address in `mtval`. Nothing commits: no RAM write, no register write, no device side effect |
-| T8 | Tags change only by a machine-mode store while `mtag.RETAG` is set. The stored word gets tag `mtag.STAG`. A machine-mode store with `RETAG` clear keeps the tag |
-| T9 | User mode cannot read or write `mtag`, cannot write SYSCTL device tags, and has no instruction that reads a tag |
+| T8 | Tags change only by a store at machine privilege while `mtag.RETAG` is set. The stored word gets tag `mtag.STAG`. Any other store keeps the tag |
+| T9 | User mode cannot read or write `mtag`, cannot write SYSCTL device tags, and has no instruction that reads a tag. SYSCTL's own slot tag is the constant 0 |
 | T10 | Checks are per 32-bit word. A byte or half-word access is checked against the tag of the word that contains it |
 
 `mtag` layout: bits 3:0 `OWNER`, bits 7:4 `STAG`, bit 8 `RETAG`. Other bits read zero.
 
 Tags complement PMP. PMP gives each task coarse regions with read, write and execute permissions. Tags give per-word ownership that follows the data, at no cost in PMP entries.
 
-**Cost.** Gate cost is reported as the netlist difference between the tagged and untagged builds. Cycle cost is reported from the lockstep runs. Both are **planned** numbers.
+**Cost.** Measured as the netlist difference between the tagged and untagged builds: <!--n:menhir.tags_gates-->137<!--/n--> gates, <!--n:menhir.tags_flip_flops-->13<!--/n--> flip-flops, <!--n:menhir.tags_memory_bits-->131072<!--/n--> memory bits. Extra clock cycles: <!--n:menhir.tags_extra_cycles-->0<!--/n-->, checked by running the same programs on both builds.
 
 **Limits.** Tags are not capabilities. They stop a task touching words it does not own. They do not stop a task misusing words it does own. Sixteen tag values means at most fourteen isolated tasks.
 
@@ -204,8 +207,8 @@ Machine mode passes unless an entry is locked. User mode needs a matching entry.
 
 ## 9. Watchdog and safe output block
 
-- **WDT.** A down counter clocked by the system clock. Software reloads it with a key sequence. A lock bit freezes the period and the enable until reset. On reaching zero it sets `expired`, which is sticky until reset.
-- **OUT.** Holds the digital output word and a safe-state word. The pins show the output word while `expired` is clear, and the safe-state word from the next clock edge once it is set. The safe-state word is written once and locked.
+- **WDT.** A down counter clocked by the system clock. Software reloads it by writing a key value. A lock bit freezes the period and the enable until reset. On reaching zero it sets `expired`, which is sticky until reset. Every accepted reload toggles a heartbeat pin for the external hardware watchdog.
+- **OUT.** Holds the digital output word and a safe-state word. The pins show the output word while the system is healthy, and the safe-state word from the clock edge at which `expired` or the HALT latch is set. The safe-state word is written once and locked.
 - **On the board** an external hardware watchdog and a relay give a second, independent path to the safe state that does not depend on the FPGA at all.
 
 ---
@@ -335,7 +338,7 @@ Proofs abstract memory contents: words read from RAM are treated as free inputs.
 | C3 | User mode cannot change any memory tag, the owner register or a device owner tag | proven | planned | planned (M3) |
 | C4 | After a watchdog timeout the outputs equal the safe state on the next clock edge and stay there until reset | proven | planned | planned (M3) |
 | C5 | Once locked, the watchdog cannot be stopped, slowed or reloaded with a longer period before reset | proven | planned | planned (M3) |
-| C6 | The pipeline executes RV32IM and the privileged subset exactly as the reference model does | tested | planned | planned (M2) |
+| C6 | The pipeline executes RV32IM and the privileged subset exactly as the reference model does | tested | tested(<!--n:menhir.lockstep_instructions-->10000635<!--/n-->) | [random.rs](../crates/menhir/tests/random.rs), [directed.rs](../crates/menhir/tests/directed.rs), [menhir.json](../results/menhir.json) |
 | C7 | Fast simulation, gate netlist and re-parsed Verilog are the same design | tested | tested(<!--n:quarry.fuzz_designs-->3000<!--/n-->) | [backends.rs](../crates/quarry/tests/backends.rs), [quarry.json](../results/quarry.json) |
 | C8 | Every UNSAT result used in a proof is accepted by the separate certificate checker | own-check | planned | planned (M3) |
 | C9 | Compiled programs behave as the independent interpreter says; out-of-bounds access always traps | tested | planned | planned (M4) |
