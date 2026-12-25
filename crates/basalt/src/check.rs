@@ -5,8 +5,10 @@
 //! The rules, all of them:
 //!
 //! * No implicit conversions. Both sides of an operator have the same type;
-//!   an integer literal takes the type of the other side (`u32` if there is
-//!   none). `as` converts between integer types and from `bool` to integers.
+//!   an expression made only of integer literals (`5`, `-5`, `~0`, `1 << 3`)
+//!   takes the type of the other side, or of the place it is assigned to
+//!   (`u32` if there is none). `as` converts between integer types and from `bool` to integers;
+//!   its operand is typed without regard to the target.
 //! * Arithmetic wraps. `u8` arithmetic wraps at 8 bits.
 //! * `/` and `%` by zero trap. Every array index is checked and traps when
 //!   out of range. A shift uses the low five bits of its amount.
@@ -255,9 +257,8 @@ impl Checker {
                 }
                 let compare = matches!(op, Eq | Ne | Lt | Le | Gt | Ge);
                 let hint = if compare { None } else { want };
-                // A literal takes its type from the other side.
-                let l_lit = matches!(l.kind, ExprKind::Int(_));
-                let (a, b) = if l_lit && !matches!(r.kind, ExprKind::Int(_)) {
+                // A constant expression takes its type from the other side.
+                let (a, b) = if is_literal(l) && !is_literal(r) {
                     let b = self.expr(r, hint)?;
                     let a = self.expr(l, Some(&b.ty))?;
                     (a, b)
@@ -277,7 +278,8 @@ impl Checker {
                 mk(TE::Binary(*op, Box::new(a), Box::new(b)), ty)
             }
             ExprKind::Cast(inner, to) => {
-                let x = self.expr(inner, if to.is_int() { Some(to) } else { None })?;
+                // The operand is typed on its own: a literal under a cast is u32.
+                let x = self.expr(inner, None)?;
                 if !to.is_int() || !x.ty.is_scalar() {
                     return err(pos, format!("cannot cast {} to {}", x.ty.name(), to.name()));
                 }
@@ -483,6 +485,26 @@ impl Checker {
             }
         }
         Ok(())
+    }
+}
+
+/// Does this expression have no type of its own? True for integer literals,
+/// for operators applied to such expressions, and for a shift of one (a shift
+/// has the type of its left operand). It takes its type from its surroundings.
+fn is_literal(e: &Expr) -> bool {
+    match &e.kind {
+        ExprKind::Int(_) => true,
+        ExprKind::Unary(UnOp::Neg | UnOp::Not, x) => is_literal(x),
+        ExprKind::Binary(op, a, b) => {
+            use BinOp::*;
+            match op {
+                // A shift has the type of its left operand, whatever the amount is.
+                Shl | Shr => is_literal(a),
+                Add | Sub | Mul | Div | Rem | And | Or | Xor => is_literal(a) && is_literal(b),
+                _ => false,
+            }
+        }
+        _ => false,
     }
 }
 
