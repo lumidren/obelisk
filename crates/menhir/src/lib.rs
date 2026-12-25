@@ -10,6 +10,7 @@
 
 pub mod core;
 pub mod periph;
+pub mod pins;
 pub mod tb;
 
 use periph::Bus;
