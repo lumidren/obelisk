@@ -1,0 +1,12 @@
+[package]
+name = "plumb"
+description = "The OBELISK prover: a CDCL SAT solver that writes LRAT proofs, and bounded model checking and induction on gate netlists."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+quarry = { path = "../quarry" }
+kit = { path = "../kit" }
+plumbcheck = { path = "../plumbcheck" }
