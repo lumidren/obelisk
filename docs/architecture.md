@@ -43,8 +43,8 @@ Each interface is a data format with one writer. Formats are plain and versioned
 | Interface | Writer | Readers | Content |
 |-----------|--------|---------|---------|
 | Design IR | `quarry` | simulators, netlist builder, Verilog emitter | Typed word-level nodes, registers, memories, ports. Every node has a name, a module path and a source location (file, line, column) |
-| Gate netlist | `quarry` | gate simulator, `plumb`, microscope | AND, XOR, NOT, MUX, constant, flip-flop, memory port. Every gate links back to the IR node it came from |
-| Verilog | `quarry` | `quarry` parser (round trip), future synthesis | Synthesizable Verilog-2001 subset |
+| Gate netlist | `quarry` | gate simulator, `plumb`, microscope | AND, OR, XOR, NOT, MUX, constant, flip-flop, memory port. Every gate links back to the IR node it came from |
+| Verilog | `quarry` | `quarry` parser (round trip), future synthesis | Synthesizable Verilog-2001 subset, one flat module, one operator per `assign`, explicit widths |
 | Waveform | simulators | microscope, tests | Per cycle values for selected signals, with source locations |
 | Retire trace | `menhir` simulation and `iss` | lockstep comparer, microscope | Per retired instruction: cycle, pc, instruction word, register write, memory access, trap |
 | Image | `basalt` linker | boot ROM, simulators, signing tool | Header, code, data, entry point |
@@ -336,7 +336,7 @@ Proofs abstract memory contents: words read from RAM are treated as free inputs.
 | C4 | After a watchdog timeout the outputs equal the safe state on the next clock edge and stay there until reset | proven | planned | planned (M3) |
 | C5 | Once locked, the watchdog cannot be stopped, slowed or reloaded with a longer period before reset | proven | planned | planned (M3) |
 | C6 | The pipeline executes RV32IM and the privileged subset exactly as the reference model does | tested | planned | planned (M2) |
-| C7 | Fast simulation, gate netlist and re-parsed Verilog are the same design | tested | planned | planned (M1) |
+| C7 | Fast simulation, gate netlist and re-parsed Verilog are the same design | tested | tested(<!--n:quarry.fuzz_designs-->3000<!--/n-->) | [backends.rs](../crates/quarry/tests/backends.rs), [quarry.json](../results/quarry.json) |
 | C8 | Every UNSAT result used in a proof is accepted by the separate certificate checker | own-check | planned | planned (M3) |
 | C9 | Compiled programs behave as the independent interpreter says; out-of-bounds access always traps | tested | planned | planned (M4) |
 | C10 | The boot ROM runs only images with a valid LMS signature under the ROM public key | tested | planned | planned (M5) |
