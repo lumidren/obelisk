@@ -386,6 +386,19 @@ fn mprv_makes_the_kernel_obey_the_task_rules() {
 }
 
 #[test]
+fn kernel_and_shared_tags_are_never_owned() {
+    let r = run("tags_reserved");
+    assert_eq!(r.x("s0"), 0xAA, "rule T6a: owner 0 reads no kernel word");
+    assert_eq!(r.x("s1"), CAUSE_TAG_LOAD);
+    assert_eq!(r.x("s2"), CAUSE_TAG_STORE);
+    assert_eq!(r.x("s3"), 0x5555);
+    assert_eq!(r.x("s4"), CAUSE_TAG_STORE, "rule T6a: owner 15 writes no shared word");
+    assert_eq!(r.x("s5"), 0x5555);
+    assert_eq!(r.x("s9"), 3);
+    assert_eq!((r.ram(RAM), r.ram(RAM + 4)), (0x5555, 0x4444));
+}
+
+#[test]
 fn devices_follow_the_tag_rule() {
     let r = run("devtag");
     assert_eq!(r.x("s0"), 0x1000_0000, "slot 0 cannot be given away");

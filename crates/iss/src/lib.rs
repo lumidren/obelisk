@@ -258,9 +258,12 @@ impl Machine {
         if !self.cfg.tags || privilege == PRIV_M {
             return true;
         }
+        // Tags 0 (kernel) and 15 (shared) are never owned by a task, whatever
+        // the owner register holds.
+        let own = tag == self.owner() && tag != TAG_KERNEL && tag != TAG_SHARED;
         match acc {
-            Access::Store => tag == self.owner(),
-            Access::Load | Access::Fetch => tag == self.owner() || tag == TAG_SHARED,
+            Access::Store => own,
+            Access::Load | Access::Fetch => own || tag == TAG_SHARED,
         }
     }
 
