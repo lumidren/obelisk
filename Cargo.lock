@@ -15,6 +15,17 @@ name = "kit"
 version = "0.1.0"
 
 [[package]]
+name = "menhir"
+version = "0.1.0"
+dependencies = [
+ "iss",
+ "kit",
+ "quarry",
+ "rvasm",
+ "testprogs",
+]
+
+[[package]]
 name = "quarry"
 version = "0.1.0"
 dependencies = [
