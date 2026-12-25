@@ -522,9 +522,12 @@ pub fn core(cfg: &Cfg, rom_image: &[u32]) -> (CoreIo, CoreIn) {
         let _ = md_done;
 
         let link = pc + 4;
+        // A load or store always carries its address forward, whatever else
+        // the control bits say: the address that is checked in the memory
+        // stage is then by construction the address that was read here.
         let result = select(
             alu,
-            &[(misaligned, target), (is_jal | is_jalr, link), (is_muldiv, md_result)],
+            &[(is_load | is_store, sum), (misaligned, target), (is_jal | is_jalr, link), (is_muldiv, md_result)],
         )
         .named("result");
         let exc = (exc_in | misaligned).named("exc");
@@ -605,14 +608,16 @@ pub fn core(cfg: &Cfg, rom_image: &[u32]) -> (CoreIo, CoreIn) {
         let misaligned = (size.eq(1) & off.bit(0)) | (size.eq(2) & off.any());
         let word_access = size.eq(2);
         let region_ok = mux(is_store, a_ram | (a_mmio & word_access), a_ram | a_rom | (a_mmio & word_access));
-        let pmp_r = pmp_check(cfg, &pmpcfg, &pmpaddr, addr, 0, eff_m);
-        let pmp_w = pmp_check(cfg, &pmpcfg, &pmpaddr, addr, 1, eff_m);
+        let pmp_r = pmp_check(cfg, &pmpcfg, &pmpaddr, addr, 0, eff_m).named("pmp_r");
+        let pmp_w = pmp_check(cfg, &pmpcfg, &pmpaddr, addr, 1, eff_m).named("pmp_w");
         let pmp_ok = mux(is_store, pmp_w, pmp_r).named("pmp_ok");
         let access_fault = (!region_ok | !pmp_ok).named("access_fault");
         let tag_ok = if cfg.tags {
             let tag = select(lit(0, 4), &[(a_ram, ram_tag), (a_mmio, devtag)]).named("tag");
             let own = (tag.eq(owner) & tag.any() & !tag.eq(15)).named("tag_own");
-            (eff_m | own | (is_load & tag.eq(15))).named("tag_ok")
+            // The shared tag grants a read, never a write: a store is judged
+            // as a store even if the load bit were also set.
+            (eff_m | own | (is_load & !is_store & tag.eq(15))).named("tag_ok")
         } else {
             lit(1, 1)
         };
@@ -721,7 +726,12 @@ pub fn core(cfg: &Cfg, rom_image: &[u32]) -> (CoreIo, CoreIn) {
             &[(f3.bits(1, 0).eq(2), csr_rdata | csr_src), (f3.bits(1, 0).eq(3), csr_rdata & !csr_src)],
         )
         .named("csr_new");
-        let csr_we = (commit & is_csr & (f3.bits(1, 0).eq(1) | insn.bits(19, 15).any())).named("csr_we");
+        // Decode already refuses CSR instructions and mret in user mode. The
+        // privilege is checked again here, at the point of effect, so that
+        // nothing a pipeline register holds can change machine state from
+        // user mode.
+        let csr_we =
+            (commit & is_csr & *priv_m & (f3.bits(1, 0).eq(1) | insn.bits(19, 15).any())).named("csr_we");
         let wr = |n: u64| csr_we & csr.eq(n);
 
         // Trap entry values.
@@ -737,7 +747,7 @@ pub fn core(cfg: &Cfg, rom_image: &[u32]) -> (CoreIo, CoreIn) {
             ],
         )
         .named("tval");
-        let do_mret = (commit & is_mret).named("do_mret");
+        let do_mret = (commit & is_mret & *priv_m).named("do_mret");
 
         // mstatus
         let w300 = wr(0x300);
