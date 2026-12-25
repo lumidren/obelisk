@@ -1,0 +1,10 @@
+[package]
+name = "quarry"
+description = "Hardware description library: one design source, three outputs (fast simulation, gate netlist, Verilog)."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+kit = { path = "../kit" }
