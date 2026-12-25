@@ -1,0 +1,365 @@
+# OBELISK architecture
+
+This is the contract every layer is built against. It was written before any code.
+Where the implementation later differs, this file is changed in the same commit and the reason goes in [decisions.md](decisions.md).
+
+Status words used here: **planned** (not built), **built** (exists and its tests pass). At milestone 0 everything is planned.
+
+---
+
+## 1. Principles
+
+1. **One source per fact.** The hardware has one design source. The board has one design source. Numbers come from result files. Nothing is entered twice.
+2. **Every artifact carries its origin.** A signal knows the source line that created it. An instruction knows the control line it came from. A trace segment knows its net. The demo is a chain of these lookups.
+3. **Second implementations for critical tools.** The processor has an independent reference model. The compiler has an independent interpreter. The solver has an independent checker.
+4. **Strength is stated exactly.** proven, bounded(N), tested(n), measured, own-check. Defined in [section 17](#17-claims).
+5. **Protections are removable at build time, never at run time.** The baseline for comparison is a different build of the same source, not a switch an attacker could reach.
+6. **No dependencies.** Rust standard library only. Python standard library only. Plain JavaScript.
+
+---
+
+## 2. Layer stack
+
+| Layer | Name | Written in | Consumes | Produces |
+|-------|------|-----------|----------|----------|
+| Hardware language | `quarry` | Rust | Design description (Rust code) | Design IR, fast simulator, gate netlist, Verilog, waveforms |
+| Processor and SoC | `menhir` | Rust on `quarry` | Parameters (tags on/off, PMP on/off, sizes) | A `quarry` design |
+| Reference model | `iss` | Rust, no shared code with `menhir` | Memory image | Retire trace |
+| Proofs | `plumb`, `plumbcheck` | Rust | Gate netlist, property | Verdict, certificate, counterexample waveform |
+| Compiler | `basalt` (+ `st` front end) | Rust | Basalt or Structured Text source | Linked image, source map, listing |
+| Reference interpreter | `ref/` | Python | The same source text | Expected outputs |
+| Boot ROM | `plinth` | Basalt | Flash contents | Verified image in RAM, or halt |
+| Kernel | `strata` | Basalt, small assembly entry stubs | Task table | Scheduled, isolated tasks |
+| Plant | `cistern` | Rust | Pin and bus activity of the SoC | Sensor values, valve events |
+| Board | `OBELISK-1` | Python generators | One board design source | Schematic, layout, BOM, KiCad files, renders, pin map |
+| Microscope | `microscope` | Rust server, plain JavaScript | All of the above | The demo |
+
+---
+
+## 3. Interfaces between layers
+
+Each interface is a data format with one writer. Formats are plain and versioned.
+
+| Interface | Writer | Readers | Content |
+|-----------|--------|---------|---------|
+| Design IR | `quarry` | simulators, netlist builder, Verilog emitter | Typed word-level nodes, registers, memories, ports. Every node has a name, a module path and a source location (file, line, column) |
+| Gate netlist | `quarry` | gate simulator, `plumb`, microscope | AND, XOR, NOT, MUX, constant, flip-flop, memory port. Every gate links back to the IR node it came from |
+| Verilog | `quarry` | `quarry` parser (round trip), future synthesis | Synthesizable Verilog-2001 subset |
+| Waveform | simulators | microscope, tests | Per cycle values for selected signals, with source locations |
+| Retire trace | `menhir` simulation and `iss` | lockstep comparer, microscope | Per retired instruction: cycle, pc, instruction word, register write, memory access, trap |
+| Image | `basalt` linker | boot ROM, simulators, signing tool | Header, code, data, entry point |
+| Source map | `basalt` | microscope, tests | Instruction address to source file, line, column and statement kind |
+| Signed image | signing tool | boot ROM | Image header, payload hash, LMS signature |
+| Pin map | board generator | microscope, Verilog constraints | SoC port to FPGA pin to module pin to board net |
+| Layout | board generator | checker, renderer, microscope | Nets, pads, routed segments, vias, layers |
+| Result files | every test runner | `scripts/numbers.py` | JSON in `results/`, one file per runner |
+
+---
+
+## 4. The SoC
+
+```
+                +--------------------------------------------------+
+                |                     menhir                       |
+   clk, rst --> |  IF -> ID -> EX -> MEM -> WB      CSRs  PMP  TAG  |
+                +-----+----------------------+---------------------+
+                      | fetch port           | data port
+          +-----------+-----+      +---------+----------------------------+
+          | ROM 32 x N      |      | RAM 36 x N  (32 data + 4 tag bits)   |
+          +-----------------+      +--------------------------------------+
+                                             |
+     +--------+-------+-------+------+-------+------+--------+---------+
+     | SYSCTL | UART0 | TIMER | WDT  | GPIO  | SPI0 | RS485  | OUT     |
+     +--------+-------+-------+--+---+-------+------+--------+----+----+
+                                 | expired                         |
+                                 +---------> safe-state latch ---->+--> output pins
+```
+
+### 4.1 Memory map
+
+| Range | Size | Region | Notes |
+|-------|------|--------|-------|
+| `0x0000_0000` to `0x0000_FFFF` | 64 KiB reserved | Boot ROM | Read and execute. Tag is the constant 0 (kernel). Real size reported by the build |
+| `0x1000_0000` to `0x1000_00FF` | 256 B | SYSCTL | Reset cause, key switch, device owner tags, safe-state status |
+| `0x1000_0100` to `0x1000_01FF` | 256 B | UART0 | Console |
+| `0x1000_0200` to `0x1000_02FF` | 256 B | TIMER | 64-bit `mtime`, `mtimecmp` |
+| `0x1000_0300` to `0x1000_03FF` | 256 B | WDT | Watchdog, lockable |
+| `0x1000_0400` to `0x1000_04FF` | 256 B | GPIO | Digital inputs, status LEDs |
+| `0x1000_0500` to `0x1000_05FF` | 256 B | SPI0 | Flash and ADC, separate chip selects |
+| `0x1000_0600` to `0x1000_06FF` | 256 B | RS485 | UART with driver-enable control and frame-gap timer |
+| `0x1000_0700` to `0x1000_07FF` | 256 B | OUT | Safe output block |
+| `0x8000_0000` to `0x8001_FFFF` | 128 KiB | RAM | Tagged. Size is a build parameter and must fit the block RAM of the chosen FPGA module |
+
+Any other address raises an access fault. Device registers are 32 bits wide and word aligned. Register layouts are documented with each device as it is built.
+
+### 4.2 Clock
+
+One clock, one synchronous reset. `CLK_HZ` is a build parameter. Simulation uses 10 MHz as a placeholder.
+The real frequency depends on synthesis, which is **pending**: it cannot be run on this machine.
+
+---
+
+## 5. Instruction set
+
+- **RV32I** base integer set, all 32-bit encodings. `FENCE` executes as a no-op.
+- **M** extension: `MUL MULH MULHSU MULHU DIV DIVU REM REMU`, with the results the specification defines for division by zero and overflow.
+- **Zicsr**: `CSRRW CSRRS CSRRC CSRRWI CSRRSI CSRRCI`.
+- **Privileged**: `MRET`, `WFI`, `ECALL`, `EBREAK`. Machine and user modes. No supervisor mode.
+- Not implemented: compressed instructions, atomics, floating point, vectored interrupts, debug mode.
+
+### 5.1 CSRs
+
+| Address | Name | Notes |
+|---------|------|-------|
+| `0x300` | `mstatus` | `MIE`, `MPIE`, `MPP` (only M and U are legal) |
+| `0x301` | `misa` | Read only: RV32IM plus the user-mode bit |
+| `0x304` | `mie` | `MTIE`, `MEIE` |
+| `0x305` | `mtvec` | Direct mode only |
+| `0x340` | `mscratch` | |
+| `0x341` | `mepc` | |
+| `0x342` | `mcause` | |
+| `0x343` | `mtval` | Faulting address or instruction |
+| `0x344` | `mip` | `MTIP`, `MEIP`, read only |
+| `0x3A0` | `pmpcfg0` | Four PMP entries |
+| `0x3B0` to `0x3B3` | `pmpaddr0..3` | |
+| `0xB00`, `0xB80` | `mcycle`, `mcycleh` | |
+| `0xB02`, `0xB82` | `minstret`, `minstreth` | |
+| `0xF11` to `0xF14` | vendor, arch, imp, hart IDs | Read as zero |
+| `0x7C0` | `mtag` | Custom. See [section 7](#7-tag-rules) |
+
+A CSR access from user mode, or to an unimplemented CSR, is an illegal instruction.
+
+### 5.2 Traps
+
+| Cause | Meaning |
+|-------|---------|
+| 0 | Instruction address misaligned |
+| 1 | Instruction access fault (PMP or unmapped) |
+| 2 | Illegal instruction |
+| 3 | Breakpoint |
+| 4 | Load address misaligned |
+| 5 | Load access fault |
+| 6 | Store address misaligned |
+| 7 | Store access fault |
+| 8 | Environment call from user mode |
+| 11 | Environment call from machine mode |
+| 24 | **Tag fault on fetch** (custom) |
+| 25 | **Tag fault on load** (custom) |
+| 26 | **Tag fault on store** (custom) |
+| interrupt 7 | Machine timer |
+| interrupt 11 | Machine external (UART0, RS485, SPI0, GPIO, WDT warning) |
+
+Traps are precise. When two faults apply to one access the order is: misaligned, then access fault, then tag fault.
+
+---
+
+## 6. Pipeline
+
+Five stages: fetch, decode, execute, memory, write-back.
+
+- Memories are synchronous-read, as FPGA block RAM is. The fetch address is presented one cycle before decode. The data address is presented in execute and the word, with its tag, arrives in memory stage.
+- Full forwarding into execute. One stall cycle for load-use.
+- Branches and jumps resolve in execute. A taken branch costs two cycles.
+- Multiply and divide run in a shared sequential unit and stall the pipeline while busy.
+- Stores write in the memory stage. The tag and PMP verdict for the same word is known in that stage, so the write enable is gated in the same cycle. This is what makes C1 and C2 provable as properties of one stage.
+- Traps are taken from the memory stage. Younger instructions are squashed before they can write anything.
+
+Cycle counts per instruction class are measured, not assumed, and published by the lockstep runner.
+
+---
+
+## 7. Tag rules
+
+`T(w)` is the 4-bit tag of a word. `O` is the current owner, held in `mtag[3:0]`.
+
+| Rule | Statement |
+|------|-----------|
+| T1 | Every RAM word has a tag. ROM words have the constant tag 0. Each device slot has a tag held in SYSCTL |
+| T2 | Tag 0 is the kernel. Tags 1 to 14 are tasks. Tag 15 is shared read-only |
+| T3 | Machine mode is not tag checked |
+| T4 | User-mode load: allowed if `T(w) == O` or `T(w) == 15` |
+| T5 | User-mode store: allowed only if `T(w) == O` |
+| T6 | User-mode fetch: allowed if `T(w) == O` or `T(w) == 15` |
+| T7 | A violation raises cause 24, 25 or 26 with the address in `mtval`. Nothing commits: no RAM write, no register write, no device side effect |
+| T8 | Tags change only by a machine-mode store while `mtag.RETAG` is set. The stored word gets tag `mtag.STAG`. A machine-mode store with `RETAG` clear keeps the tag |
+| T9 | User mode cannot read or write `mtag`, cannot write SYSCTL device tags, and has no instruction that reads a tag |
+| T10 | Checks are per 32-bit word. A byte or half-word access is checked against the tag of the word that contains it |
+
+`mtag` layout: bits 3:0 `OWNER`, bits 7:4 `STAG`, bit 8 `RETAG`. Other bits read zero.
+
+Tags complement PMP. PMP gives each task coarse regions with read, write and execute permissions. Tags give per-word ownership that follows the data, at no cost in PMP entries.
+
+**Cost.** Gate cost is reported as the netlist difference between the tagged and untagged builds. Cycle cost is reported from the lockstep runs. Both are **planned** numbers.
+
+**Limits.** Tags are not capabilities. They stop a task touching words it does not own. They do not stop a task misusing words it does own. Sixteen tag values means at most fourteen isolated tasks.
+
+---
+
+## 8. PMP
+
+Four entries, following the RISC-V privileged specification: `OFF`, `TOR`, `NA4`, `NAPOT`, with `R`, `W`, `X` and lock bits.
+Machine mode passes unless an entry is locked. User mode needs a matching entry. Granularity is 4 bytes.
+
+---
+
+## 9. Watchdog and safe output block
+
+- **WDT.** A down counter clocked by the system clock. Software reloads it with a key sequence. A lock bit freezes the period and the enable until reset. On reaching zero it sets `expired`, which is sticky until reset.
+- **OUT.** Holds the digital output word and a safe-state word. The pins show the output word while `expired` is clear, and the safe-state word from the next clock edge once it is set. The safe-state word is written once and locked.
+- **On the board** an external hardware watchdog and a relay give a second, independent path to the safe state that does not depend on the FPGA at all.
+
+---
+
+## 10. Boot chain
+
+1. Reset enters the boot ROM in machine mode.
+2. The ROM reads two copies of the boot control block from SPI flash. Each has a sequence number and a checksum. The newest valid copy wins.
+3. The ROM picks slot A or B, reads the image header, checks the rollback counter, hashes the payload and verifies the LMS signature (RFC 8554, SHA-256) against the public key built into the ROM.
+4. On failure it tries the other slot. If both fail it halts with outputs in the safe state.
+5. On success it copies the payload to RAM, sets tags, locks what must be locked and jumps to the kernel.
+
+An update writes the inactive slot, then flips the boot control block with a two-copy write. Power loss at any single flash write leaves at least one valid block and one valid slot. That is tested by cutting power at every write of the update in simulation.
+
+**Limit.** The rollback counter lives in SPI flash. It resists the update channel. It does not resist someone with a flash programmer and physical access, which is out of scope.
+
+---
+
+## 11. Kernel
+
+- A separation kernel in machine mode. Tasks run in user mode, each with its own tag and PMP view.
+- A fixed major frame split into fixed slots, compiled into a table. The timer interrupt ends every slot whether or not the task is done.
+- Message passing through fixed-size mailboxes copied by the kernel. No shared writable memory. No dynamic memory. No task creation at run time.
+- Tasks: control (the Structured Text program), comm (Modbus RTU master), diagnostics.
+- The kernel services the watchdog only when the control task finished its scan inside its slot.
+- Control-loop jitter is published as the worst observed value in clock cycles. It is **measured**, never guaranteed.
+
+---
+
+## 12. Languages
+
+**Basalt.** Statically typed. Integers of fixed width, booleans, fixed-size arrays, structs, functions. Arithmetic wraps and that is defined. Every array index is bounds checked. Division by zero traps. Memory-mapped registers are declared, not cast from integers. No undefined behaviour means every program has exactly one meaning, and the reference interpreter implements that meaning independently.
+
+**Structured Text.** A subset of IEC 61131-3: `PROGRAM`, `VAR` blocks, `BOOL`, `INT`, `DINT`, `REAL` as fixed point, `IF`, `CASE`, `FOR`, `WHILE`, function blocks including `TON`, `TOF`, `R_TRIG`, `SR`, and direct I/O addresses. It compiles through the same middle and back end as Basalt.
+
+**Scan semantics.** Inputs are sampled at the start of a scan. The program writes an output image in its own memory. Outputs are committed once at the end of the scan.
+
+---
+
+## 13. Plant and fieldbus
+
+A small water treatment train: raw water intake, a dosing stage, a clear well, distribution.
+Tanks obey mass balance. Pumps follow a pump curve against head. Valves have travel time. Sensors have range, noise and lag.
+
+The controller reaches the plant two ways, as a real PLC does:
+
+- **Hard-wired I/O** on the board: digital outputs, digital inputs, 4-20 mA inputs through an SPI ADC.
+- **Modbus RTU** over RS-485 to remote I/O stations inside the plant simulation. The controller is the master. Frames travel bit by bit through the simulated UART pins.
+
+Plant time may be compressed relative to CPU time so that a tank fills while you watch. The factor is a declared parameter shown in the microscope.
+
+---
+
+## 14. Board requirements
+
+- DIN-rail format. 24 V DC input with reverse-polarity, over-voltage and over-current protection.
+- An FPGA module that is commercially available, plugs in or is castellated, and needs no fine-pitch routing. Minimum: logic for the SoC with margin, 36-bit-wide block RAM to hold tags, and enough 3.3 V I/O. Chosen in milestone 7 from the manufacturer datasheet.
+- Isolated digital inputs and outputs, 4-20 mA inputs, isolated RS-485.
+- Hardware watchdog and safe-state relay. Key switch for update mode. Status LEDs.
+- Every pinout is checked against the manufacturer datasheet and the source is recorded next to the part.
+
+---
+
+## 15. Trace model
+
+The demo follows one valve event down seven hops. Each hop is a lookup, and the table names the artifact it reads.
+
+| Hop | From | To | Looked up in |
+|-----|------|----|--------------|
+| 1 | Valve event in the plant | The pin or bus frame that commanded it | Plant event log |
+| 2 | Pin change | The register bit that drives the pin, and the cycle it changed | Waveform, pin map |
+| 3 | Register write | The instruction that wrote it | Retire trace |
+| 4 | That instruction's data | The earlier stores the value was computed from | Dataflow shadow (below) |
+| 5 | The originating store | The Structured Text line | Source map |
+| 6 | The instruction and cycle | Its path through the pipeline, and the flip-flop and fan-in cone that latched the bit | Waveform of a replayed window, gate netlist |
+| 7 | The pin | The module pin, the net and its copper segments | Pin map, layout |
+
+**Dataflow shadow.** Beside the simulator runs a recorder that is not part of the hardware. For each register it remembers which memory words its value was loaded or computed from. For each store it records an event: cycle, pc, address, value and those source events. Walking these events backwards from a device write leads to the control statement that produced the value.
+
+**Replay.** The live run keeps periodic checkpoints. The cycle-level and gate-level views of a past event are rebuilt by replaying from the nearest checkpoint with full tracing. The simulation is deterministic, and a test asserts that a replay reproduces the original retire trace exactly.
+
+---
+
+## 16. Threat model
+
+**Assets.** Correct control of the plant outputs. The ability to reach the safe state. The integrity of the firmware.
+
+**Attackers and faults in scope**
+
+| ID | Capability |
+|----|------------|
+| A1 | Sends arbitrary bytes on the RS-485 bus, including malformed, oversized and replayed Modbus frames |
+| A2 | Supplies update images, including modified images and genuine old images, without the signing key |
+| A3 | Runs arbitrary user-mode code inside a non-control task and tries to reach the control task or the kernel: writes outside its memory, never yields, crashes |
+| A4 | Environment: power loss at any moment, a sensor stuck or reporting false values, random single-bit flips in RAM and registers |
+
+**Out of scope**
+
+- Physical access: probing, a flash programmer, glitching, removing the module.
+- Side channels of every kind, including timing.
+- A stolen or leaked signing key. Only marked test keys exist here.
+- Trojans in the FPGA, its bitstream tools or the module.
+- Bugs in machine-mode code beyond what the tests reach. The kernel is trusted, small and tested. It is not proven.
+- Jamming the bus. It is detected as a communication loss. It cannot be prevented.
+- Functional-safety or security certification of any kind.
+
+**Self-verification risk.** The tools that check the design were written alongside the design. A shared misunderstanding could pass both. Independent reference models and published mutation scores reduce this. Only outside review removes it.
+
+---
+
+## 17. Claims
+
+Strength vocabulary:
+
+- **proven**: true in every reachable state for all time. Shown by induction on the gate netlist. The UNSAT results are accepted by the separate checker.
+- **bounded(N)**: true for the first N cycles from reset. Certificate checked.
+- **tested(n)**: held on n cases. Not a proof.
+- **measured**: an observed value. Not a guarantee.
+- **own-check**: checked only by a tool in this repo.
+
+Proofs abstract memory contents: words read from RAM are treated as free inputs. That is sound for the properties below, which constrain what the logic does with any value it reads.
+
+| ID | Claim | Target strength | Status | Evidence |
+|----|-------|-----------------|--------|----------|
+| C1 | User mode cannot write memory that PMP does not grant write access to | proven | planned | planned (M3) |
+| C2 | A tag-violating access never commits: no RAM write, no register write, no device side effect | proven | planned | planned (M3) |
+| C3 | User mode cannot change any memory tag, the owner register or a device owner tag | proven | planned | planned (M3) |
+| C4 | After a watchdog timeout the outputs equal the safe state on the next clock edge and stay there until reset | proven | planned | planned (M3) |
+| C5 | Once locked, the watchdog cannot be stopped, slowed or reloaded with a longer period before reset | proven | planned | planned (M3) |
+| C6 | The pipeline executes RV32IM and the privileged subset exactly as the reference model does | tested | planned | planned (M2) |
+| C7 | Fast simulation, gate netlist and re-parsed Verilog are the same design | tested | planned | planned (M1) |
+| C8 | Every UNSAT result used in a proof is accepted by the separate certificate checker | own-check | planned | planned (M3) |
+| C9 | Compiled programs behave as the independent interpreter says; out-of-bounds access always traps | tested | planned | planned (M4) |
+| C10 | The boot ROM runs only images with a valid LMS signature under the ROM public key | tested | planned | planned (M5) |
+| C11 | An image older than the stored rollback counter is rejected | tested | planned | planned (M5) |
+| C12 | An update interrupted by power loss at any flash write still boots a valid image | tested | planned | planned (M5) |
+| C13 | A task cannot read or write another task's memory or devices | tested | planned | planned (M5) |
+| C14 | A crashed or stuck non-control task does not delay the control task | measured | planned | planned (M5) |
+| C15 | Malformed Modbus RTU frames are rejected and never reach control logic | tested | planned | planned (M6) |
+| C16 | A stuck or implausible sensor drives the affected outputs to the safe state | tested | planned | planned (M6) |
+| C17 | Random bit flips: outcome distribution is published, including silent corruption | measured | planned | planned (M6) |
+| C18 | Every hop of the valve-to-copper trace is re-derived from recorded run data | tested | planned | planned (M8) |
+| C19 | The board is 100% routed and clean in the repo's own checker | own-check | planned | planned (M7) |
+
+This table and the one in the README are the same table. `scripts/check.sh` fails if they differ, or if a claim that is no longer `planned` lacks an evidence link to a file that exists.
+
+---
+
+## 18. Pending by design
+
+These cannot be done on the development machine and stay marked pending until someone does them elsewhere:
+
+- FPGA synthesis, place and route, timing and the real clock speed.
+- A manufactured, assembled and measured board.
+- KiCad ERC and DRC on the generated files.
+- The official RISC-V architectural compliance suite.
+- Any independent review.
