@@ -1,0 +1,9 @@
+/target/
+**/__pycache__/
+*.pyc
+/scratch/
+/results/tmp/
+*.vcd
+*.swp
+.DS_Store
+Thumbs.db
