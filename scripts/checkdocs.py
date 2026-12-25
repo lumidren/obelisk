@@ -115,15 +115,17 @@ def load_numbers():
 def check_numbers():
     """README numbers look like <!--n:file.key-->VALUE<!--/n--> and must match results/."""
     nums = load_numbers()
-    text = read("README.md")
-    found = re.findall(r"<!--n:([\w.\-]+)-->(.*?)<!--/n-->", text, flags=re.S)
-    for key, shown in found:
-        if key not in nums:
-            err(f"README.md: number '{key}' has no value in results/")
-        elif str(nums[key]) != shown.strip():
-            err(f"README.md: number '{key}' shows '{shown.strip()}' but results say "
-                f"'{nums[key]}' (run scripts/numbers.py)")
-    return len(found)
+    total = 0
+    for rel in ("README.md", "docs/architecture.md"):
+        found = re.findall(r"<!--n:([\w.\-]+)-->(.*?)<!--/n-->", read(rel), flags=re.S)
+        total += len(found)
+        for key, shown in found:
+            if key not in nums:
+                err(f"{rel}: number '{key}' has no value in results/")
+            elif str(nums[key]) != shown.strip():
+                err(f"{rel}: number '{key}' shows '{shown.strip()}' but results say "
+                    f"'{nums[key]}' (run scripts/numbers.py)")
+    return total
 
 
 def check_wording():

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Verify everything this machine can verify. No network, no installs.
-#   scripts/check.sh          full run
-#   scripts/check.sh --fast   short run (small test sizes)
+#   scripts/check.sh          full run: full test sizes, rewrites results/ and
+#                             the numbers in README.md and docs/architecture.md
+#   scripts/check.sh --fast   short run: small test sizes, changes no files
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -18,12 +19,24 @@ if command -v py >/dev/null 2>&1; then PY="py -3.12"; else PY="python3"; fi
 
 step() { printf '\n== %s\n' "$1"; }
 
+step "rust build and tests ($([ $FAST = 1 ] && echo fast || echo full))"
+LOG="$(mktemp)"
+if cargo test --offline -j 2 --workspace >"$LOG" 2>&1; then
+  awk '/^test result: ok/ { p += $4; i += $8 } END { printf "rust: ok (%d tests passed, %d ignored)\n", p, i }' "$LOG"
+  rm -f "$LOG"
+else
+  cat "$LOG"
+  rm -f "$LOG"
+  echo "FAIL rust tests"
+  exit 1
+fi
+
+if [ $FAST = 0 ]; then
+  step "numbers"
+  $PY scripts/numbers.py
+fi
+
 step "documents"
 $PY scripts/checkdocs.py
-
-if [ -f Cargo.toml ]; then
-  step "rust build and tests"
-  cargo test --offline -j 2 --workspace -q
-fi
 
 printf '\ncheck.sh: all passed (%s)\n' "$([ $FAST = 1 ] && echo fast || echo full)"
