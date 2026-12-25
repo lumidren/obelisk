@@ -6,8 +6,8 @@ An industrial controller (PLC) designed from the logic gates up.
 Its own RISC-V processor. Its own compiler. Its own secure boot, kernel, control language, circuit board, and a water plant to run.
 One repo. No vendor IP, no borrowed cores, no external crates.
 
-> **Status: milestone 0 of 8.** This README describes the whole design.
-> Every part that is not built yet is marked **planned**. A row only changes when its tests pass and its evidence file exists.
+> **Status: milestone 1 of 8 is built.** The hardware language works. Everything above it is still **planned**.
+> This README describes the whole design. A row only changes when its tests pass and its evidence file exists.
 > Hero board render: **planned** (milestone 7). It will be a path-traced render, labelled as a render. No photos exist because no board exists.
 
 ---
@@ -43,7 +43,7 @@ Status: **planned** (milestone 8). The trace model is specified in [docs/archite
 
 | # | Layer | Name | What it is | Status |
 |---|-------|------|------------|--------|
-| 1 | Hardware language | `quarry` | Rust library for registers, memories, modules and typed signals. One design source, three outputs: fast cycle simulation, gate-level netlist simulation, Verilog. Emitted Verilog is read back by its own parser and compared. | planned |
+| 1 | Hardware language | `quarry` | Rust library for registers, memories, modules and typed signals. One design source, three outputs: fast cycle simulation, gate-level netlist simulation, Verilog. Emitted Verilog is read back by its own parser and compared. <!--n:quarry.fuzz_designs-->3000<!--/n--> random designs, <!--n:quarry.fuzz_comparisons-->238513522<!--/n--> signal comparisons, <!--n:quarry.fuzz_mismatches-->0<!--/n--> mismatches. | **built** |
 | 2 | Processor | `menhir` | RV32IM, pipelined, machine and user modes, traps, timer, PMP. Hardware memory tags: every word has an owner. | planned |
 | 2 | Reference model | `iss` | Separate instruction-level model written from the RISC-V specification. Runs in lockstep with the pipeline. | planned |
 | 3 | Proofs | `plumb` | Own SAT solver with proof certificates. Separate small checker. Bounded model checking and induction on the real netlist. | planned |
@@ -56,6 +56,28 @@ Status: **planned** (milestone 8). The trace model is specified in [docs/archite
 | 8 | Microscope | `microscope` | Local web app. Plant, code, kernel timeline, pipeline, gates, board. One selected event across all views. | planned |
 
 Each row gets one real number when it is built. Numbers are written by `scripts/numbers.py` from files in `results/`. No number in this README is typed by hand.
+
+### Layer 1 in detail: `quarry`
+
+A design is ordinary Rust that runs once. Every operator records the source line that called it.
+
+```rust
+let d = build("counter", || {
+    let en = input("en", 1);
+    let count = reg("count", 8, 0);
+    count.when(en, *count + 1);
+    output("count", *count);
+});
+```
+
+- **Three outputs, no shared code below the IR.** The fast simulator evaluates words. The netlist is two-input gates, inverters, multiplexers and flip-flops: ripple adders, barrel shifters, borrow-chain comparators. The Verilog is one operator per `assign` with explicit widths.
+- **Sizes are real.** The example 32-bit ALU lowers to <!--n:quarry.alu_gates-->1134<!--/n--> gates with a logic depth of <!--n:quarry.alu_depth-->77<!--/n-->. "Gates" always means gates of this netlist, not FPGA LUTs.
+- **The round trip is checked.** The emitted Verilog is parsed back by a separate recursive-descent parser and simulated against the original. Every signal the file declares is compared in every cycle, not only the ports.
+- **Source lines survive every step.** Waveforms, gates and the re-parsed Verilog all point at the Rust line that created the signal.
+- **The checks have teeth.** <!--n:quarry.gate_mutants-->300<!--/n--> single-gate bugs were injected into the netlists: <!--n:quarry.gate_mutants_caught-->279<!--/n--> caught, <!--n:quarry.gate_mutants_escaped-->21<!--/n--> escaped. <!--n:quarry.verilog_mutants-->300<!--/n--> operator swaps were injected into the Verilog text: <!--n:quarry.verilog_mutants_caught-->291<!--/n--> caught, <!--n:quarry.verilog_mutants_escaped-->9<!--/n--> escaped. Some escapes are provably harmless (an OR swapped for an XOR in a carry chain whose inputs are never both 1). They are not yet separated from real misses. That needs the solver from milestone 3.
+- **Limit.** The Verilog has only ever been read by this repo's own parser. No external simulator or synthesis tool has seen it.
+
+Try it: `cargo run --offline -p quarry -- list` and `cargo run --offline -p quarry -- emit uart_tx out/`.
 
 ---
 
@@ -92,7 +114,7 @@ Strength is stated in one of five words and they are never mixed:
 | C4 | After a watchdog timeout the outputs equal the safe state on the next clock edge and stay there until reset | proven | planned | planned (M3) |
 | C5 | Once locked, the watchdog cannot be stopped, slowed or reloaded with a longer period before reset | proven | planned | planned (M3) |
 | C6 | The pipeline executes RV32IM and the privileged subset exactly as the reference model does | tested | planned | planned (M2) |
-| C7 | Fast simulation, gate netlist and re-parsed Verilog are the same design | tested | planned | planned (M1) |
+| C7 | Fast simulation, gate netlist and re-parsed Verilog are the same design | tested | tested(<!--n:quarry.fuzz_designs-->3000<!--/n-->) | [backends.rs](crates/quarry/tests/backends.rs), [quarry.json](results/quarry.json) |
 | C8 | Every UNSAT result used in a proof is accepted by the separate certificate checker | own-check | planned | planned (M3) |
 | C9 | Compiled programs behave as the independent interpreter says; out-of-bounds access always traps | tested | planned | planned (M4) |
 | C10 | The boot ROM runs only images with a valid LMS signature under the ROM public key | tested | planned | planned (M5) |
@@ -126,7 +148,7 @@ scripts/check.sh --fast   # the short version
 scripts/demo.sh           # open the live microscope (planned, milestone 8)
 ```
 
-Today `check.sh` verifies the documents: claim IDs, evidence links, number markers and wording rules.
+Today `check.sh` verifies the documents (claim IDs, evidence links, number markers, wording rules) and builds and tests the hardware language.
 It grows with every milestone.
 
 Requirements: Rust (stable, host target only), Python 3.12, bash. Nothing else. No RISC-V toolchain, no Yosys, no Verilator, no KiCad.
@@ -152,7 +174,9 @@ That is the point: the tools are in the repo.
 | [docs/architecture.md](docs/architecture.md) | Layers, interfaces, memory map, instruction set, tag rules, threat model, claims |
 | [docs/decisions.md](docs/decisions.md) | Every design decision, with the reason |
 | [docs/PROGRESS.md](docs/PROGRESS.md) | Exact state: done, next, broken, commands |
-| `crates/` | Rust workspace: one crate per layer (planned) |
+| `crates/quarry` | The hardware language: IR, fast simulator, gate netlist, Verilog out and back, waveforms |
+| `crates/kit` | Shared random numbers and JSON |
+| `crates/` | One crate per layer; the rest are planned |
 | `fw/` | Boot ROM, kernel and control programs in Basalt and Structured Text (planned) |
 | `board/` | Board design source and generators (planned) |
 | `web/` | Microscope front end, plain JavaScript (planned) |
