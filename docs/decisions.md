@@ -165,3 +165,26 @@ A mutant can make a property hard. The solver has a conflict budget; exceeding i
 
 **D-052. Claim C20 added.**
 "User mode gains machine privilege only through a trap, which continues at the handler address." It was cheap to state and prove, and it is the property an attacker would test first.
+
+## Milestone 4
+
+**D-053. The compiler is plain on purpose.**
+Every variable lives in the stack frame, expressions use seven temporaries as a stack, a call saves the live ones, nothing is optimised. The generated code is easy to relate to the source and the source map is exact. One SHA-256 block costs about 33 thousand instructions; that cost is accepted for now.
+
+**D-054. Arrays reach functions only as slices, and slices exist only as parameters.**
+A slice is a pointer and a length. Since it cannot be stored, returned or declared, it cannot outlive the array it views. Memory safety for array views comes from that restriction, not from an analysis.
+
+**D-055. Constant expressions take their type from context; casts do not pass a type down.**
+The first rule let only a bare literal adopt the other operand's type, so `(~2) != x` or `-5 < y` failed to type-check. Found by the generated-program comparison. Now any expression made only of literals and operators, and any shift of one, is untyped until its context types it. The operand of `as` is typed on its own.
+
+**D-056. `trace(x)` is a store to an unused SYSCTL address.**
+`0x1000_0014` has no register behind it. A store there does nothing in hardware and shows up on the retire port and in the model's device log. Test programs report values through it without a UART.
+
+**D-057. Structured Text is lowered onto the Basalt tree, not compiled separately.**
+One checker, one code generator, one source map. The Structured Text positions travel on the tree nodes, so an instruction maps straight to a line of the control program. Function blocks are expanded in place over per-instance globals.
+
+**D-058. `INT` is 32 bits and `REAL` is Q16.16 fixed point.**
+IEC `INT` is 16 bits; here `INT` and `DINT` are the same 32-bit type. There is no floating-point unit, so `REAL` is fixed point with 16 fractional bits, multiplied and divided by helper functions written in Basalt. Both are deviations and are listed as such.
+
+**D-059. The reference interpreter also generates the programs.**
+The generator lives next to the interpreter in Python. A program the compiler rejects is then a finding too: either the generator misreads the language rules or the rules are wrong. It was the rules once (D-055) and the generator once (a variable named `i32`).
