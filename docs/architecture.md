@@ -240,9 +240,9 @@ An update writes the inactive slot, then flips the boot control block with a two
 
 ## 12. Languages
 
-**Basalt.** Statically typed. Integers of fixed width, booleans, fixed-size arrays, structs, functions. Arithmetic wraps and that is defined. Every array index is bounds checked. Division by zero traps. Memory-mapped registers are declared, not cast from integers. No undefined behaviour means every program has exactly one meaning, and the reference interpreter implements that meaning independently.
+**Basalt.** Statically typed. Integers `u32`, `i32`, `u8`, booleans, fixed-size arrays, functions; arrays are passed as slices that exist only as parameters. Arithmetic wraps and that is defined. Every array index is bounds checked. Division by zero traps. Every variable starts at zero. Memory-mapped registers are declared, not cast from integers. No undefined behaviour means every program has exactly one meaning, and the reference interpreter implements that meaning independently. Structs are not implemented. The rules are the header of `crates/basalt/src/check.rs`.
 
-**Structured Text.** A subset of IEC 61131-3: `PROGRAM`, `VAR` blocks, `BOOL`, `INT`, `DINT`, `REAL` as fixed point, `IF`, `CASE`, `FOR`, `WHILE`, function blocks including `TON`, `TOF`, `R_TRIG`, `SR`, and direct I/O addresses. It compiles through the same middle and back end as Basalt.
+**Structured Text.** A subset of IEC 61131-3: `PROGRAM`, `VAR` blocks, `BOOL`, `INT` and `DINT` (both 32 bits), `TIME`, `REAL` as fixed point with 16 fractional bits, `IF`, `CASE`, `FOR`, `WHILE`, the function blocks `TON`, `TOF`, `R_TRIG`, `F_TRIG`, `SR`, `RS`, `CTU`, and direct I/O addresses. It is lowered onto the Basalt syntax tree and compiles through the same checker and back end.
 
 **Scan semantics.** Inputs are sampled at the start of a scan. The program writes an output image in its own memory. Outputs are committed once at the end of the scan.
 
@@ -341,7 +341,7 @@ Proofs abstract memories. RAM is modelled by one word at an arbitrary address, w
 | C6 | The pipeline executes RV32IM and the privileged subset exactly as the reference model does | tested | tested(<!--n:menhir.lockstep_instructions-->10000635<!--/n-->) | [random.rs](../crates/menhir/tests/random.rs), [directed.rs](../crates/menhir/tests/directed.rs), [menhir.json](../results/menhir.json) |
 | C7 | Fast simulation, gate netlist and re-parsed Verilog are the same design | tested | tested(<!--n:quarry.fuzz_designs-->3000<!--/n-->) | [backends.rs](../crates/quarry/tests/backends.rs), [quarry.json](../results/quarry.json) |
 | C8 | Every UNSAT result used in a proof is accepted by the separate certificate checker | own-check | own-check(<!--n:proofs.unsat_results_checked-->22<!--/n-->) | [properties](../crates/proofs/src/lib.rs), [prove.rs](../crates/proofs/tests/prove.rs), [proofs.json](../results/proofs.json) |
-| C9 | Compiled programs behave as the independent interpreter says; out-of-bounds access always traps | tested | planned | planned (M4) |
+| C9 | Compiled programs behave as the independent interpreter says; out-of-bounds access always traps | tested | tested(<!--n:basalt.diff_programs-->4000<!--/n-->) | [differential.rs](../crates/basalt/tests/differential.rs), [interpreter](../ref/basalt_ref.py), [basalt.json](../results/basalt.json) |
 | C10 | The boot ROM runs only images with a valid LMS signature under the ROM public key | tested | planned | planned (M5) |
 | C11 | An image older than the stored rollback counter is rejected | tested | planned | planned (M5) |
 | C12 | An update interrupted by power loss at any flash write still boots a valid image | tested | planned | planned (M5) |
