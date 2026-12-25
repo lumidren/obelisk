@@ -1,0 +1,181 @@
+//! `basalt`: the OBELISK systems language and its compiler.
+//!
+//! A small, statically typed language with no undefined behaviour: every
+//! program has exactly one meaning. Arithmetic wraps, every array index is
+//! checked, division by zero traps, every variable starts at zero, and a
+//! view of an array cannot outlive the array.
+//!
+//! ```text
+//! const N: u32 = 8;
+//! var table: [u32; 8];
+//!
+//! fn fill(t: &mut [u32]) {
+//!     var i: u32 = 0;
+//!     while i < len(t) { t[i] = i * i; i = i + 1; }
+//! }
+//!
+//! fn main() -> u32 {
+//!     fill(table);
+//!     trace(table[N - 1]);
+//!     return 0;
+//! }
+//! ```
+//!
+//! [`compile`] runs the whole chain: parse ([`parse`]), type check
+//! ([`check`]), generate assembly ([`gen`]), assemble (`rvasm`). The result
+//! carries the assembly text and a source map from every instruction address
+//! to the source line and column it was generated for.
+
+pub mod ast;
+pub mod check;
+pub mod gen;
+pub mod parse;
+
+use ast::{Pos, Type};
+
+#[derive(Clone, Copy, Debug)]
+pub struct Options {
+    /// Address the code is linked at.
+    pub base: u32,
+    /// Address of the first global in RAM.
+    pub data_base: u32,
+    /// Initial stack pointer.
+    pub stack_top: u32,
+    /// Emit array bounds checks. Switched off only for the baseline build.
+    pub bounds_checks: bool,
+}
+
+impl Default for Options {
+    fn default() -> Options {
+        Options { base: 0, data_base: 0x8000_0000, stack_top: 0x8002_0000, bounds_checks: true }
+    }
+}
+
+/// One entry of the source map.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct MapEntry {
+    pub addr: u32,
+    pub line: u32,
+    pub col: u32,
+}
+
+#[derive(Clone, Debug)]
+pub struct Global {
+    pub name: String,
+    pub addr: u32,
+    pub ty: Type,
+}
+
+pub struct Compiled {
+    /// The generated assembly.
+    pub asm: String,
+    /// The linked image: code, then the initial values of the globals.
+    pub program: rvasm::Program,
+    /// Source position of every instruction that came from a statement.
+    pub map: Vec<MapEntry>,
+    pub globals: Vec<Global>,
+    /// Number of instruction and data words.
+    pub words: usize,
+}
+
+impl Compiled {
+    /// Source line of the instruction at `addr`, if it came from a statement.
+    pub fn line_of(&self, addr: u32) -> Option<u32> {
+        self.map.binary_search_by_key(&addr, |m| m.addr).ok().map(|i| self.map[i].line)
+    }
+
+    pub fn global(&self, name: &str) -> Option<&Global> {
+        self.globals.iter().find(|g| g.name == name)
+    }
+}
+
+/// Compile a Basalt program to a bare-metal image.
+///
+/// The image starts with a small entry stub: set the stack pointer, copy the
+/// initial values of the globals to RAM, call `main`, write its result to the
+/// HALT register.
+pub fn compile(src: &str, opt: &Options) -> Result<Compiled, String> {
+    let ast = parse::parse(src)?;
+    let typed = check::check(&ast)?;
+    let Some(main) = typed.funcs.iter().find(|f| f.name == "main") else {
+        return Err("the program has no 'main' function".into());
+    };
+    if !main.params.is_empty() || !(main.ret == Type::U32 || main.ret == Type::Unit) {
+        return Err("'main' takes no parameters and returns u32 or nothing".into());
+    }
+
+    // Lay the globals out in RAM.
+    let mut globals = Vec::new();
+    let mut addr = opt.data_base;
+    for g in &typed.globals {
+        globals.push(Global { name: g.name.clone(), addr, ty: g.ty.clone() });
+        let bytes = if g.ty.is_scalar() { 4 } else { g.ty.size() };
+        addr += (bytes + 3) & !3;
+    }
+    let data_words = (addr - opt.data_base) / 4;
+
+    let mut g = gen::Gen::new(opt.bounds_checks);
+    let raw = |g: &mut gen::Gen, text: &str| {
+        g.asm.push_str(text);
+        g.asm.push('\n');
+        g.line_pos.push(Pos::default());
+    };
+    for gl in &globals {
+        raw(&mut g, &format!(".equ g_{}, {}", gl.name, gl.addr));
+    }
+    for line in [
+        "_start:".to_string(),
+        format!("    li sp, {}", opt.stack_top),
+        "    la a0, __data_load".to_string(),
+        format!("    li a1, {}", opt.data_base),
+        format!("    li a2, {data_words}"),
+        "    beqz a2, .Lstart_main".to_string(),
+        ".Lstart_copy:".to_string(),
+        "    lw a3, 0(a0)".to_string(),
+        "    sw a3, 0(a1)".to_string(),
+        "    addi a0, a0, 4".to_string(),
+        "    addi a1, a1, 4".to_string(),
+        "    addi a2, a2, -1".to_string(),
+        "    bnez a2, .Lstart_copy".to_string(),
+        ".Lstart_main:".to_string(),
+        "    call f_main".to_string(),
+        if main.ret == Type::Unit { "    li a0, 0".to_string() } else { "    nop".to_string() },
+        format!("    li t0, {}", gen::HALT_ADDR),
+        "    sw a0, 0(t0)".to_string(),
+        ".Lstart_spin:".to_string(),
+        "    j .Lstart_spin".to_string(),
+        // A failed run-time check: HALT with kind << 12 | line.
+        "__panic:".to_string(),
+        "    slli a0, a0, 12".to_string(),
+        "    or a0, a0, a1".to_string(),
+        format!("    li t0, {}", gen::HALT_ADDR),
+        "    sw a0, 0(t0)".to_string(),
+        ".Lpanic_spin:".to_string(),
+        "    j .Lpanic_spin".to_string(),
+    ] {
+        raw(&mut g, &line);
+    }
+    for f in &typed.funcs {
+        g.func(f);
+    }
+    raw(&mut g, "__data_load:");
+    // The data image: the same layout as the globals in RAM.
+    let mut image = gen::Gen::new(false);
+    image.globals(&typed.globals);
+    for line in image.asm.lines() {
+        // Labels of the image would clash with the .equ symbols: keep only the words.
+        if line.trim_start().starts_with(".word") {
+            raw(&mut g, line);
+        }
+    }
+
+    let program = rvasm::assemble(&g.asm, opt.base).map_err(|e| format!("internal error: generated assembly did not assemble: {e}"))?;
+    let mut map = Vec::new();
+    for (i, &asm_line) in program.lines.iter().enumerate() {
+        let pos = g.line_pos[asm_line as usize - 1];
+        if pos.line != 0 {
+            map.push(MapEntry { addr: opt.base + 4 * i as u32, line: pos.line, col: pos.col });
+        }
+    }
+    Ok(Compiled { words: program.words.len(), asm: g.asm, program, map, globals })
+}
