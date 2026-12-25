@@ -192,7 +192,7 @@ Cycle counts per instruction class are measured, not assumed, and published by t
 
 Tags complement PMP. PMP gives each task coarse regions with read, write and execute permissions. Tags give per-word ownership that follows the data, at no cost in PMP entries.
 
-**Cost.** Measured as the netlist difference between the tagged and untagged builds: <!--n:menhir.tags_gates-->137<!--/n--> gates, <!--n:menhir.tags_flip_flops-->13<!--/n--> flip-flops, <!--n:menhir.tags_memory_bits-->131072<!--/n--> memory bits. Extra clock cycles: <!--n:menhir.tags_extra_cycles-->0<!--/n-->, checked by running the same programs on both builds.
+**Cost.** Measured as the netlist difference between the tagged and untagged builds: <!--n:menhir.tags_gates-->138<!--/n--> gates, <!--n:menhir.tags_flip_flops-->13<!--/n--> flip-flops, <!--n:menhir.tags_memory_bits-->131072<!--/n--> memory bits. Extra clock cycles: <!--n:menhir.tags_extra_cycles-->0<!--/n-->, checked by running the same programs on both builds.
 
 **Limits.** Tags are not capabilities. They stop a task touching words it does not own. They do not stop a task misusing words it does own. Sixteen tag values means at most fourteen isolated tasks.
 
@@ -329,18 +329,18 @@ Strength vocabulary:
 - **measured**: an observed value. Not a guarantee.
 - **own-check**: checked only by a tool in this repo.
 
-Proofs abstract memory contents: words read from RAM are treated as free inputs. That is sound for the properties below, which constrain what the logic does with any value it reads.
+Proofs abstract memories. RAM is modelled by one word at an arbitrary address, whose contents follow the write ports exactly; every other read returns an unconstrained value. Both are over-approximations, so a proof on the abstraction is a proof on the design. The properties, restated from sections 7 and 8 at the interfaces of the design, are in `crates/proofs/src/lib.rs`. Each is proven by induction; most hold from any state at all.
 
 | ID | Claim | Target strength | Status | Evidence |
 |----|-------|-----------------|--------|----------|
-| C1 | User mode cannot write memory that PMP does not grant write access to | proven | planned | planned (M3) |
-| C2 | A tag-violating access never commits: no RAM write, no register write, no device side effect | proven | planned | planned (M3) |
-| C3 | User mode cannot change any memory tag, the owner register or a device owner tag | proven | planned | planned (M3) |
-| C4 | After a watchdog timeout the outputs equal the safe state on the next clock edge and stay there until reset | proven | planned | planned (M3) |
-| C5 | Once locked, the watchdog cannot be stopped, slowed or reloaded with a longer period before reset | proven | planned | planned (M3) |
+| C1 | User mode cannot write memory that PMP does not grant write access to | proven | proven | [properties](../crates/proofs/src/lib.rs), [prove.rs](../crates/proofs/tests/prove.rs), [proofs.json](../results/proofs.json) |
+| C2 | A tag-violating access never commits: no RAM write, no register write, no device side effect | proven | proven | [properties](../crates/proofs/src/lib.rs), [prove.rs](../crates/proofs/tests/prove.rs), [proofs.json](../results/proofs.json) |
+| C3 | User mode cannot change any memory tag, the owner register or a device owner tag | proven | proven | [properties](../crates/proofs/src/lib.rs), [prove.rs](../crates/proofs/tests/prove.rs), [proofs.json](../results/proofs.json) |
+| C4 | After a watchdog timeout the outputs equal the safe state on the next clock edge and stay there until reset | proven | proven | [properties](../crates/proofs/src/lib.rs), [prove.rs](../crates/proofs/tests/prove.rs), [proofs.json](../results/proofs.json) |
+| C5 | Once locked, the watchdog cannot be stopped, slowed or reloaded with a longer period before reset | proven | proven | [properties](../crates/proofs/src/lib.rs), [prove.rs](../crates/proofs/tests/prove.rs), [proofs.json](../results/proofs.json) |
 | C6 | The pipeline executes RV32IM and the privileged subset exactly as the reference model does | tested | tested(<!--n:menhir.lockstep_instructions-->10000635<!--/n-->) | [random.rs](../crates/menhir/tests/random.rs), [directed.rs](../crates/menhir/tests/directed.rs), [menhir.json](../results/menhir.json) |
 | C7 | Fast simulation, gate netlist and re-parsed Verilog are the same design | tested | tested(<!--n:quarry.fuzz_designs-->3000<!--/n-->) | [backends.rs](../crates/quarry/tests/backends.rs), [quarry.json](../results/quarry.json) |
-| C8 | Every UNSAT result used in a proof is accepted by the separate certificate checker | own-check | planned | planned (M3) |
+| C8 | Every UNSAT result used in a proof is accepted by the separate certificate checker | own-check | own-check(<!--n:proofs.unsat_results_checked-->22<!--/n-->) | [properties](../crates/proofs/src/lib.rs), [prove.rs](../crates/proofs/tests/prove.rs), [proofs.json](../results/proofs.json) |
 | C9 | Compiled programs behave as the independent interpreter says; out-of-bounds access always traps | tested | planned | planned (M4) |
 | C10 | The boot ROM runs only images with a valid LMS signature under the ROM public key | tested | planned | planned (M5) |
 | C11 | An image older than the stored rollback counter is rejected | tested | planned | planned (M5) |
@@ -352,6 +352,7 @@ Proofs abstract memory contents: words read from RAM are treated as free inputs.
 | C17 | Random bit flips: outcome distribution is published, including silent corruption | measured | planned | planned (M6) |
 | C18 | Every hop of the valve-to-copper trace is re-derived from recorded run data | tested | planned | planned (M8) |
 | C19 | The board is 100% routed and clean in the repo's own checker | own-check | planned | planned (M7) |
+| C20 | User mode gains machine privilege only through a trap, which continues at the handler address | proven | proven | [properties](../crates/proofs/src/lib.rs), [prove.rs](../crates/proofs/tests/prove.rs), [proofs.json](../results/proofs.json) |
 
 This table and the one in the README are the same table. `scripts/check.sh` fails if they differ, or if a claim that is no longer `planned` lacks an evidence link to a file that exists.
 
