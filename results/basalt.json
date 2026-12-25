@@ -1,0 +1,7 @@
+{
+  "diff_instructions": 1983335,
+  "diff_mismatches": 0,
+  "diff_programs": 4000,
+  "diff_traced_values": 24894,
+  "diff_trapping_programs": 755
+}
