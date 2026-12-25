@@ -63,3 +63,38 @@ The repository is private. A licence is a decision for the owner.
 
 **D-020. Documents are checked by a script from the first commit.**
 `scripts/check.sh` fails if the README and architecture claim tables differ, if a non-planned claim has no evidence file, if a README number marker has no backing result, or if a forbidden boast appears. The rule exists before there is anything to boast about.
+
+## Milestone 1
+
+**D-021. Signals are at most 64 bits wide.**
+Every value fits one machine word, which keeps both simulators simple and fast. The processor needs 32 bits, with 64 for the timer. Wider buses are built from several signals.
+
+**D-022. Widths are checked when the design is built, not by the Rust type system.**
+Const-generic widths cannot express concatenation or slicing on stable Rust. Instead every operator checks its operand widths as the description runs and panics with the source location of the offending line. There are no implicit extensions.
+
+**D-023. Source locations come from `#[track_caller]`.**
+Each operator in the description language records the file, line and column of its caller. No macros, no build step, and the location is the real line in the real file.
+
+**D-024. Module scopes, flat output.**
+Modules are scopes in the IR: a path on every node. The Verilog is one flat module with the path folded into each name. Synthesis tools flatten anyway, and a flat module keeps the round-trip parser small.
+
+**D-025. The gate set includes OR.**
+The architecture first listed AND, XOR, NOT and MUX. Building OR from AND and NOT triples the gate count of every OR and makes the netlist less readable in the microscope. OR is now a primitive. Architecture updated.
+
+**D-026. Verilog is emitted as one operator per assign with explicit widths.**
+Verilog's expression sizing and signedness rules are a known source of silent bugs. Emitting only expressions whose meaning does not depend on those rules makes the file's meaning unambiguous and lets the read-back parser reject anything else instead of guessing.
+
+**D-027. The read-back parser is strict.**
+It rejects width mismatches, mixed signed and unsigned comparisons and anything outside the subset. A lenient parser could agree with the emitter by accident.
+
+**D-028. Comparison stimulus is constrained-random, per run.**
+Uniform noise on every input was measurably weak: it cleared the example counter so often that eight of twelve injected gate bugs in it escaped. Each input now gets a behaviour for the whole run (uniform, held, mostly low, mostly high), drawn per lane and per seed.
+
+**D-029. Mutation scores are published raw.**
+Some escaped mutants are equivalent to the original (an OR to XOR swap in a carry chain). Separating equivalent mutants from real misses needs an equivalence prover, which is milestone 3. Until then the raw caught and escaped counts are shown and the README says they are raw.
+
+**D-030. Result files are written only by full runs.**
+`check.sh --fast` uses small test sizes and must not overwrite published numbers with smaller ones. Tests write `results/` only when `OBELISK_FAST` is not set. Wall-clock measurements will go in separate files so that a full run stays reproducible.
+
+**D-031. The compiled-code simulator is deferred to milestone 2.**
+The fast simulator is an interpreter over a flat instruction list. A back end that generates Rust for the design would be faster, but its value can only be measured on the processor. It is planned as an optimisation there, behind the same interface.
