@@ -1,0 +1,18 @@
+[package]
+name = "proofs"
+description = "The security properties of the OBELISK SoC, stated on its gate netlist and proven with plumb."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+quarry = { path = "../quarry" }
+menhir = { path = "../menhir" }
+plumb = { path = "../plumb" }
+kit = { path = "../kit" }
+
+[dev-dependencies]
+iss = { path = "../iss" }
+testprogs = { path = "../testprogs" }
+rvasm = { path = "../rvasm" }

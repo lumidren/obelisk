@@ -39,6 +39,19 @@ name = "plumbcheck"
 version = "0.1.0"
 
 [[package]]
+name = "proofs"
+version = "0.1.0"
+dependencies = [
+ "iss",
+ "kit",
+ "menhir",
+ "plumb",
+ "quarry",
+ "rvasm",
+ "testprogs",
+]
+
+[[package]]
 name = "quarry"
 version = "0.1.0"
 dependencies = [
