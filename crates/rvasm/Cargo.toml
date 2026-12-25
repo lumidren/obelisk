@@ -1,0 +1,9 @@
+[package]
+name = "rvasm"
+description = "RV32IM assembler for OBELISK: instruction encoders and a two-pass text assembler with a line map."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
