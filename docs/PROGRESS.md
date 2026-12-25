@@ -11,8 +11,8 @@ Last updated: 2026-12-25
 | 0 | README and architecture | done, pushed |
 | 1 | Hardware language and simulator (`quarry`) | done, pushed |
 | 2 | Processor (`menhir`, `iss`) | done, pushed |
-| 3 | Proofs (`plumb`, `plumbcheck`) | next |
-| 4 | Compiler (`basalt`, `st`) | not started |
+| 3 | Proofs (`plumb`, `plumbcheck`) | done, pushed |
+| 4 | Compiler (`basalt`, `st`) | next |
 | 5 | Secure boot and kernel (`plinth`, `strata`) | not started |
 | 6 | Plant and safety tests (`cistern`) | not started |
 | 7 | Board (`OBELISK-1`) | not started |
@@ -40,20 +40,29 @@ Last updated: 2026-12-25
   - Tests: `tests/directed.rs` (lockstep on the directed programs), `tests/random.rs` (10 million instruction campaign, coverage asserts, saved seeds in `tests/regress/seeds.txt`, baseline build), `tests/devices.rs` (watchdog and safe state to the cycle, UART, RS-485, SPI, GPIO), `tests/soc_backends.rs` (gate cost of tags and PMP, zero cycle cost, SoC at gate level, SoC Verilog round trip).
   - Claim C6 is `tested`. Numbers in `results/menhir.json`.
 
+- **M3.**
+  - `crates/plumbcheck`: LRAT checker, no dependencies.
+  - `crates/plumb`: `solver.rs` (CDCL, LRAT proof with hints, conflict budget), `unroll.rs` (netlist over time, cone of influence, memory abstractions `Free` and `Word`, structural sharing), `mc.rs` (`Problem`, `bmc`, `prove` by k-induction, `Verdict`), `lib.rs` (`solve_checked`: nothing counts unchecked).
+  - `crates/proofs`: `src/lib.rs` (the properties; `proofs::all()`), `tests/prove.rs` (proves them on the full-size SoC, writes `results/proofs.json`), `tests/mutation.rs` (mutation campaign through proofs and lockstep, writes `results/mutation.json` and `results/mutation_escaped.txt`).
+  - Hardware hardened as a result (D-044, D-048).
+  - Claims C1 to C5 and C20 are `proven`, C8 is `own-check`.
+
 ## Next
 
-Milestone 3, in this order:
+Milestone 4, in this order:
 
-1. `crates/plumb`: CDCL SAT solver (two watched literals, first-UIP learning, restarts, clause deletion) that writes a certificate: every learned clause with the IDs of the clauses it was resolved from (D-011).
-2. `crates/plumbcheck`: the checker. Tiny, no dependencies, replays unit propagation over the named clauses only.
-3. Tseitin encoding of a `quarry::gate::Netlist` transition relation; memories as free inputs at read ports (D-012); cone-of-influence reduction.
-4. Bounded model checking and k-induction. A counterexample is replayed on the gate simulator and saved as a waveform.
-5. Properties on the real SoC netlist. The memory stage was shaped for this (D-009, D-032): C1 (`mem.ram_we` implies PMP grants write at the effective privilege), C2 (`mem.ram_we`, `mem.mmio_we`, `mem.mmio_re` and `mem.rd_we` are low when the tag check fails), C3 (tag bits written and `mtag`/`devtag` change only at machine privilege), C4 (`wdt.expired` implies `out.pins == out.safe` and `expired` is stable), C5 (locked period and enable cannot change; no kick after expiry).
-   Signal names to use are the scoped names in `core.rs` and `periph.rs` (`mem.commit`, `mem.tag_ok`, `mem.pmp_ok`, `mem.eff_m`, `wdt.lock`, ...).
-6. Mutation campaign: inject bugs into the netlist (reuse the mutation idea in `quarry/tests/backends.rs`), run proofs and lockstep, publish caught and escaped. Also classify the escaped quarry mutants as equivalent or missed (D-029).
-7. State for each result exactly: proven, bounded(N) or tested.
+1. `crates/basalt`: lexer, parser, type checker for the systems language (fixed-width integers, bool, fixed arrays, structs, functions, `while`, `if`, declared memory-mapped registers; wrapping arithmetic; bounds checks that trap; no undefined behaviour).
+2. A small IR, then RV32IM code generation using `rvasm::enc`. Keep it simple: stack slots for locals, registers for expression temporaries. Correctness before speed.
+3. A linker step: sections at fixed addresses (ROM image, RAM image), entry stub, symbol table. `rvasm` already assembles and keeps a line map.
+4. Source map: instruction address to source file, line, column, statement kind.
+5. The Structured Text front end onto the same IR: `PROGRAM`, `VAR`, `BOOL`/`INT`/`DINT`/fixed-point `REAL`, `IF`, `CASE`, `FOR`, `WHILE`, `TON`, `TOF`, `R_TRIG`, `SR`, direct I/O addresses.
+6. `ref/`: reference interpreters in Python with their own parsers (D-013).
+7. A generator of random programs; compile, run on `iss` (fast), compare with the Python interpreter on thousands of programs. Run a sample on the pipeline too. Claim C9.
 
-Performance note for later milestones: the fast simulator runs the SoC at about 80 thousand cycles per second in lockstep on this laptop. That is enough for milestone 3. The live demo and long firmware runs will want the Rust-generating back end (D-031).
+Notes for whoever continues:
+
+- To run compiled code quickly use `iss::Machine` with an `Io` that implements a console and the HALT register. Standalone device models for the model do not exist yet; write them as needed (transaction level).
+- The fast simulator runs the SoC at about 80 thousand cycles per second. The live demo and boot-time signature checks will want the Rust-generating back end (D-031).
 
 ## Broken or blocked
 
@@ -61,7 +70,9 @@ Nothing.
 
 ## Known gaps, recorded honestly
 
-- Escaped mutants in the quarry teeth tests are not yet classified as equivalent or missed. Do it with the solver in M3 (D-029).
+- Escaped mutants (quarry back-end tests and the SoC mutation campaign) are not classified as equivalent or missed. It needs a miter of two netlists in `plumb`; not built yet (D-029).
+- Fetch consistency (the word decode sees is the word memory holds at that address) is tested, not proven. A proof needs the one-word abstraction on the fetch port plus the fact that tags do not change while user-mode instructions are in flight.
+- C4's time bound is a hand argument on top of the proven `C4-countdown`.
 - The emitted Verilog has never been read by an external tool.
 - The lockstep teeth check is shallow: it only shows that a model built without tags or PMP is caught. Real mutation testing of the pipeline is milestone 3.
 - Instruction fetch has no bypass from a store in flight: code that writes code must execute `FENCE.I` (D-034). The random programs never write to code.
@@ -80,6 +91,10 @@ py -3.12 scripts/checkdocs.py    # documents only
 py -3.12 scripts/numbers.py      # copy results/ values into the doc number markers
 cargo test --offline -j 2 -p quarry
 cargo test --offline -j 2 -p iss
+cargo test --offline -j 2 -p plumb -p plumbcheck
+cargo test --offline -j 2 -p proofs --test prove -- --nocapture            # the proofs, under a second
+OBELISK_ONLY=C2 cargo test --offline -j 2 -p proofs --test prove -- --nocapture   # a subset
+cargo test --offline -j 2 -p proofs --test mutation -- --nocapture         # mutation campaign, minutes
 cargo test --offline -j 2 -p menhir --test directed -- --nocapture
 OBELISK_FAST=1 cargo test --offline -j 2 -p menhir --test random -- --nocapture   # short campaign
 cargo test --offline -j 2 -p menhir --test random -- --nocapture                  # 10 million instructions, about 5 minutes
