@@ -1,0 +1,15 @@
+[package]
+name = "iss"
+description = "Instruction-level reference model of the OBELISK processor, written from the RISC-V specification. Shares no code with the pipeline."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+# Deliberately no dependencies, not even on other OBELISK crates: this is the
+# independent side of the lockstep comparison.
+[dependencies]
+
+[dev-dependencies]
+rvasm = { path = "../rvasm" }
+testprogs = { path = "../testprogs" }
