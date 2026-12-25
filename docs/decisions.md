@@ -1,0 +1,65 @@
+# Decisions
+
+Every choice made without asking, with the reason. Newest at the bottom. A decision is changed by adding a new entry that names the one it replaces.
+
+## Milestone 0
+
+**D-001. Zero external crates.**
+Rust standard library only, in every crate. The tagline is "no black boxes", and an offline machine with a fixed crate cache is a fragile base. SHA-256, the HTTP server, JSON writing and random number generation are written here.
+
+**D-002. One optimized build profile.**
+The dev and test profiles are set to `opt-level = 2`, no debug info, no incremental data. One profile keeps the `target` folder small and makes simulation-heavy tests fast. Builds always use `cargo --offline -j 2`.
+
+**D-003. Names.**
+`quarry` hardware language, `menhir` processor, `iss` reference model, `plumb` solver, `plumbcheck` checker, `basalt` systems language, `st` Structured Text front end, `plinth` boot ROM, `strata` kernel, `cistern` plant, `OBELISK-1` board, `microscope` web app. Stone-working names, none of them an existing hardware or RISC-V project in the same field as far as I know.
+
+**D-004. Tags are 4 bits per 32-bit word, stored in 36-bit block RAM words.**
+FPGA block RAM commonly offers 36-bit words (32 plus 4 spare). Using the spare bits makes the tag store free in memory blocks. It caps the design at fourteen tasks, which is far more than a small PLC needs. The FPGA module must offer 36-bit block RAM. That is a hard requirement for milestone 7.
+
+**D-005. Machine mode is not tag checked.**
+The kernel must copy messages between tasks and load images. Checking machine mode would need an escape hatch, and an escape hatch is the bug. The kernel is small and trusted instead, and that trust is listed as a limit.
+
+**D-006. Machine-mode stores keep tags unless `RETAG` is set.**
+The alternative (every machine-mode store retags to a store-tag register) turns a forgotten register write into silent ownership theft. Keep-by-default means the kernel has to ask to change ownership.
+
+**D-007. Devices follow the tag rule.**
+Each device slot has an owner tag in SYSCTL. A task reaches a device only if it owns it. This avoids spending PMP entries on device windows and gives one rule to prove instead of two.
+
+**D-008. Protections are removed at build time for the baseline, never at run time.**
+A run-time disable bit would be an attack surface inside the thing being measured. The baseline is the same source built with tags, PMP, safe state, signature check and bounds checks compiled out.
+
+**D-009. Store commit and its checks share the memory stage.**
+The pipeline is shaped so that the RAM write enable and the tag and PMP verdict for the same word exist in one stage. C1 and C2 then reduce to properties of one stage, which induction can reach. Performance was traded for provability.
+
+**D-010. Sequential multiply and divide.**
+One shared shift-and-add unit that stalls the pipeline. Small, simple to verify, no dependence on FPGA multiplier blocks. Control code is not multiply bound. The cycle cost is published.
+
+**D-011. Certificates carry resolution hints.**
+The solver writes each learned clause with the IDs of the clauses it was derived from. The checker then only has to replay unit propagation over the named clauses. That keeps the checker tiny, which is the property that matters, at the cost of a larger certificate and more bookkeeping in the solver.
+
+**D-012. Proofs treat RAM contents as free inputs.**
+Modelling 128 KiB of memory in SAT is not feasible here. The chosen properties constrain what the logic does with any value read, so free read data is a sound over-approximation. Properties that depend on memory contents are tested, not proven, and are labelled so.
+
+**D-013. Reference interpreters are in Python with their own parser.**
+A second implementation in the same language by the same hand shares habits. A different language with a separately written parser shares fewer. It is still the same author, and the README says so.
+
+**D-014. Outputs commit at end of scan, and the trace follows data, not just instructions.**
+PLC scan semantics mean the instruction that writes the output device is in the runtime epilogue, not in the control program. To reach the control line the demo needs to know where the stored value came from. A dataflow shadow beside the simulator records, for every store, which earlier stores its value was computed from. It observes the retire trace. It is not part of the hardware.
+
+**D-015. History by checkpoint and deterministic replay.**
+Recording every signal of every cycle is too much data. The live run keeps checkpoints. Cycle and gate views of a past event are rebuilt by replay from the nearest one. A test asserts replay reproduces the retire trace exactly.
+
+**D-016. LMS verification runs on the simulated processor.**
+The boot ROM is Basalt compiled for `menhir`, not a host-side shortcut. A host-side Rust implementation exists as well, for signing and as a cross-check. Both are run against the RFC 8554 test vectors.
+
+**D-017. The rollback counter is in SPI flash.**
+There is no one-time-programmable memory in a generic FPGA module. The counter therefore resists the update channel and not a flash programmer. Physical access is out of scope and this is listed as a limit.
+
+**D-018. The FPGA module is chosen in milestone 7, from its datasheet.**
+Fixing it now would mean trusting remembered specifications. Until then RAM size and clock frequency are build parameters with placeholders (128 KiB, 10 MHz).
+
+**D-019. No licence file yet.**
+The repository is private. A licence is a decision for the owner.
+
+**D-020. Documents are checked by a script from the first commit.**
+`scripts/check.sh` fails if the README and architecture claim tables differ, if a non-planned claim has no evidence file, if a README number marker has no backing result, or if a forbidden boast appears. The rule exists before there is anything to boast about.
