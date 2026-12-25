@@ -139,3 +139,29 @@ The serial receiver, serial transmitter and SPI slave used by the tests see only
 
 **D-044. Tags 0 and 15 are never owned.**
 Found while planning the proofs of C3. The first rule compared a word's tag with the owner register and nothing else. A kernel that entered user mode with the owner register still at 0 would have given that task the kernel's words and SYSCTL; at 15 it would have made shared words writable. The hardware now refuses to treat 0 or 15 as an owned tag. C3 then holds whatever the kernel writes into the owner register. Rule T6a.
+
+## Milestone 3
+
+**D-045. Proofs are standard LRAT, checked by a crate with no dependencies.**
+The certificate format first sketched in D-011 turned out to be exactly LRAT, so the standard text format is used. Any other LRAT checker can re-check the same files. `plumbcheck` has no dependencies and shares no code with the solver; the solver's answer is discarded unless the checker accepts the proof.
+
+**D-046. RAM is modelled by one word at an arbitrary address.**
+D-012 planned to treat every read as a free value. That cannot express "the tag of the word being overwritten". The one-word abstraction can: the address is a free constant, the word's contents follow the write ports exactly, and reads elsewhere stay free. A property proved about that word holds for every word.
+
+**D-047. Properties are stated at interfaces and restate the rules.**
+A property that says "the write enable implies the design's own `tag_ok` signal" proves only that an AND gate is an AND gate. The properties in `crates/proofs` recompute the tag rule and the PMP rule from the architecture document and compare them with what happens at the RAM write port, the bus strobes, the privilege registers and the pins.
+
+**D-048. Harden the hardware instead of only proving states unreachable.**
+The first induction attempts failed from states with inconsistent pipeline control bits. The usual answer is to prove an invariant that excludes those states. Where it cost a gate or two, the design was changed instead so that the property holds from any state: CSR writes and `mret` re-check the privilege at the commit point, a store is judged as a store even if the load bit is also set, a memory instruction always carries its address forward. The protections then also hold after a bit flip in a pipeline control register. Only one invariant lemma remains (`INV-control`), and it is proven on its own before it is used.
+
+**D-049. The comparator in a property is the netlist's comparator.**
+Proving that two differently built 30-bit comparators agree took the solver minutes and produced a proof of more than half a gigabyte. The formula builder now shares identical structure, and the unsigned comparison used in properties is written as the same borrow chain the netlist lowering builds. What a property restates independently is the rule, not the meaning of "less than". The PMP proofs dropped from minutes to milliseconds.
+
+**D-050. Mutants are made in the hardware description, not the netlist.**
+One node of the design IR is changed. The mutant can then go through both nets: lowered to gates for the proofs, and simulated for lockstep.
+
+**D-051. A solver call that runs out of budget is an error, never a verdict.**
+A mutant can make a property hard. The solver has a conflict budget; exceeding it means "not proven", which for a mutant counts as caught and for the real design fails the test.
+
+**D-052. Claim C20 added.**
+"User mode gains machine privilege only through a trap, which continues at the handler address." It was cheap to state and prove, and it is the property an attacker would test first.
