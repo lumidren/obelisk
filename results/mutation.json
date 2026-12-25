@@ -1,0 +1,12 @@
+{
+  "core_caught": 68,
+  "core_caught_by_lockstep": 56,
+  "core_caught_by_proofs": 30,
+  "core_escaped": 12,
+  "core_mutants": 80,
+  "security_caught": 72,
+  "security_caught_by_lockstep": 50,
+  "security_caught_by_proofs": 45,
+  "security_escaped": 8,
+  "security_mutants": 80
+}
