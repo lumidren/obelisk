@@ -74,7 +74,7 @@ let d = build("counter", || {
 - **Sizes are real.** The example 32-bit ALU lowers to <!--n:quarry.alu_gates-->1134<!--/n--> gates with a logic depth of <!--n:quarry.alu_depth-->77<!--/n-->. "Gates" always means gates of this netlist, not FPGA LUTs.
 - **The round trip is checked.** The emitted Verilog is parsed back by a separate recursive-descent parser and simulated against the original. Every signal the file declares is compared in every cycle, not only the ports.
 - **Source lines survive every step.** Waveforms, gates and the re-parsed Verilog all point at the Rust line that created the signal.
-- **The checks have teeth.** <!--n:quarry.gate_mutants-->300<!--/n--> single-gate bugs were injected into the netlists: <!--n:quarry.gate_mutants_caught-->279<!--/n--> caught, <!--n:quarry.gate_mutants_escaped-->21<!--/n--> escaped. <!--n:quarry.verilog_mutants-->300<!--/n--> operator swaps were injected into the Verilog text: <!--n:quarry.verilog_mutants_caught-->291<!--/n--> caught, <!--n:quarry.verilog_mutants_escaped-->9<!--/n--> escaped. Some escapes are provably harmless (an OR swapped for an XOR in a carry chain whose inputs are never both 1). They are not yet separated from real misses. That needs the solver from milestone 3.
+- **The checks have teeth.** <!--n:quarry.gate_mutants-->300<!--/n--> single-gate bugs were injected into the netlists: <!--n:quarry.gate_mutants_caught-->279<!--/n--> caught, <!--n:quarry.gate_mutants_escaped-->21<!--/n--> escaped. <!--n:quarry.verilog_mutants-->300<!--/n--> operator swaps were injected into the Verilog text: <!--n:quarry.verilog_mutants_caught-->291<!--/n--> caught, <!--n:quarry.verilog_mutants_escaped-->9<!--/n--> escaped. Some escapes are provably harmless (an OR swapped for an XOR in a carry chain whose inputs are never both 1). They are not yet separated from real misses: that needs an equivalence check of two netlists, which the prover does not do yet.
 - **Limit.** The Verilog has only ever been read by this repo's own parser. No external simulator or synthesis tool has seen it.
 
 Try it: `cargo run --offline -p quarry -- list` and `cargo run --offline -p quarry -- emit uart_tx out/`.
@@ -226,7 +226,7 @@ scripts/check.sh --fast   # the short version
 scripts/demo.sh           # open the live microscope (planned, milestone 8)
 ```
 
-Today `check.sh` verifies the documents (claim IDs, evidence links, number markers, wording rules), tests the hardware language and compares the processor with its reference model. The full run takes several minutes; `--fast` takes seconds.
+Today `check.sh` verifies the documents (claim IDs, evidence links, number markers, wording rules), tests the hardware language, compares the processor with its reference model over ten million instructions, proves the security properties, runs the mutation campaign and compares the compiler with its reference interpreter. The full run takes about ten minutes; `--fast` takes well under a minute.
 It grows with every milestone.
 
 Requirements: Rust (stable, host target only), Python 3.12, bash. Nothing else. No RISC-V toolchain, no Yosys, no Verilator, no KiCad.
