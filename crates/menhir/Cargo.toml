@@ -1,0 +1,16 @@
+[package]
+name = "menhir"
+description = "The OBELISK processor and SoC: pipelined RV32IM with machine and user modes, PMP and hardware memory tags, described in quarry."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+quarry = { path = "../quarry" }
+kit = { path = "../kit" }
+
+[dev-dependencies]
+iss = { path = "../iss" }
+rvasm = { path = "../rvasm" }
+testprogs = { path = "../testprogs" }
