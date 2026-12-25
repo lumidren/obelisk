@@ -25,6 +25,7 @@
 use crate::solver::{Lit, Solver};
 use quarry::gate::{Gate, Netlist};
 use quarry::Design;
+use std::collections::HashMap;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Init {
@@ -56,6 +57,13 @@ pub struct Unroll<'a> {
     /// `words[mem][t]`: contents of the tracked word at frame `t`.
     words: Vec<Vec<Vec<Lit>>>,
     tru: Lit,
+    // Structural sharing: one variable per distinct AND, XOR or select of
+    // the same operands, whether it comes from the design or from a property.
+    and_cache: HashMap<(Lit, Lit), Lit>,
+    xor_cache: HashMap<(Lit, Lit), Lit>,
+    ite_cache: HashMap<(Lit, Lit, Lit), Lit>,
+    /// For a variable defined as an XOR: its two (positive) operands.
+    xor_def: HashMap<u32, (Lit, Lit)>,
 }
 
 impl<'a> Unroll<'a> {
@@ -72,6 +80,10 @@ impl<'a> Unroll<'a> {
             star: vec![Vec::new(); nl.mems.len()],
             words: vec![Vec::new(); nl.mems.len()],
             tru: Lit(0),
+            and_cache: HashMap::new(),
+            xor_cache: HashMap::new(),
+            ite_cache: HashMap::new(),
+            xor_def: HashMap::new(),
         };
         u.tru = u.fresh();
         u.clauses.push(vec![u.tru]);
@@ -127,10 +139,15 @@ impl<'a> Unroll<'a> {
         if b == self.tru {
             return a;
         }
+        let key = if a < b { (a, b) } else { (b, a) };
+        if let Some(&z) = self.and_cache.get(&key) {
+            return z;
+        }
         let z = self.fresh();
         self.clauses.push(vec![!z, a]);
         self.clauses.push(vec![!z, b]);
         self.clauses.push(vec![z, !a, !b]);
+        self.and_cache.insert(key, z);
         z
     }
 
@@ -143,39 +160,76 @@ impl<'a> Unroll<'a> {
     }
 
     pub fn xor(&mut self, a: Lit, b: Lit) -> Lit {
-        if a == self.f() {
-            return b;
+        // Work on the positive literals; the signs only flip the result.
+        let flip = a.is_neg() != b.is_neg();
+        let (pa, pb) = (Lit::pos(a.var()), Lit::pos(b.var()));
+        let fix = |l: Lit| if flip { !l } else { l };
+        if pa == pb {
+            return fix(self.f());
         }
-        if b == self.f() {
-            return a;
+        // The constant true is variable 0, positive.
+        if pa == self.tru {
+            return fix(!pb);
         }
-        if a == self.tru {
-            return !b;
+        if pb == self.tru {
+            return fix(!pa);
         }
-        if b == self.tru {
-            return !a;
+        // x ^ (x ^ y) = y
+        for (x, other) in [(pa, pb), (pb, pa)] {
+            if let Some(&(p, q)) = self.xor_def.get(&other.var()) {
+                if p == x {
+                    return fix(q);
+                }
+                if q == x {
+                    return fix(p);
+                }
+            }
         }
-        if a == b {
-            return self.f();
-        }
-        if a == !b {
-            return self.tru;
+        let key = if pa < pb { (pa, pb) } else { (pb, pa) };
+        if let Some(&z) = self.xor_cache.get(&key) {
+            return fix(z);
         }
         let z = self.fresh();
-        self.clauses.push(vec![!z, a, b]);
-        self.clauses.push(vec![!z, !a, !b]);
-        self.clauses.push(vec![z, !a, b]);
-        self.clauses.push(vec![z, a, !b]);
-        z
+        self.clauses.push(vec![!z, pa, pb]);
+        self.clauses.push(vec![!z, !pa, !pb]);
+        self.clauses.push(vec![z, !pa, pb]);
+        self.clauses.push(vec![z, pa, !pb]);
+        self.xor_cache.insert(key, z);
+        self.xor_def.insert(z.var(), key);
+        fix(z)
     }
 
     /// `s ? a : b`
     pub fn ite(&mut self, s: Lit, a: Lit, b: Lit) -> Lit {
+        if s.is_neg() {
+            return self.ite(!s, b, a);
+        }
         if s == self.tru || a == b {
             return a;
         }
-        if s == self.f() {
-            return b;
+        if a == self.tru && b == self.f() {
+            return s;
+        }
+        if a == self.f() && b == self.tru {
+            return !s;
+        }
+        if a == !b {
+            return self.xor(s, b);
+        }
+        if b == self.f() {
+            return self.and(s, a);
+        }
+        if a == self.tru {
+            return self.or(s, b);
+        }
+        if a == self.f() {
+            return self.and(!s, b);
+        }
+        if b == self.tru {
+            return self.or(!s, a);
+        }
+        if let Some(&z) = self.ite_cache.get(&(s, a, b)) {
+            return z;
         }
         let z = self.fresh();
         self.clauses.push(vec![!s, !a, z]);
@@ -185,6 +239,7 @@ impl<'a> Unroll<'a> {
         // Redundant, but they let propagation see through the select.
         self.clauses.push(vec![!a, !b, z]);
         self.clauses.push(vec![a, b, !z]);
+        self.ite_cache.insert((s, a, b), z);
         z
     }
 
