@@ -45,6 +45,9 @@ pub struct Lockstep {
     pub retired: u64,
     pub traps: u64,
     pub interrupts: u64,
+    /// Coverage: exceptions by cause, and instructions retired in user mode.
+    pub cause_hist: [u64; 32],
+    pub user_instructions: u64,
     /// The last few records, for the failure report.
     history: Vec<String>,
 }
@@ -63,13 +66,46 @@ impl Lockstep {
         let soc = Soc::new(cfg, rom);
         let mut model = Machine::new(model_config(cfg));
         model.load_rom(rom);
-        Lockstep { soc, model, retired: 0, traps: 0, interrupts: 0, history: Vec::new() }
+        Lockstep {
+            soc,
+            model,
+            retired: 0,
+            traps: 0,
+            interrupts: 0,
+            cause_hist: [0; 32],
+            user_instructions: 0,
+            history: Vec::new(),
+        }
+    }
+
+    /// A harness whose model is configured differently from the pipeline.
+    /// Used only to show that a disagreement is detected.
+    pub fn with_model(cfg: &Cfg, model_cfg: Config, rom: &[u32]) -> Lockstep {
+        let mut ls = Lockstep::new(cfg, rom);
+        ls.model = Machine::new(model_cfg);
+        ls.model.load_rom(rom);
+        ls
+    }
+
+    /// Return both machines to power-on with the same ROM, for the next program.
+    pub fn reset(&mut self) {
+        self.soc.sim.reset();
+        self.soc.sim.set("uart0_rx", 1);
+        self.soc.sim.set("rs485_rx", 1);
+        let rom = self.model.rom.clone();
+        self.model = Machine::new(self.model.cfg);
+        self.model.rom = rom;
+        self.retired = 0;
+        self.traps = 0;
+        self.interrupts = 0;
+        self.history.clear();
     }
 
     /// Preload RAM in both machines.
     pub fn load_ram(&mut self, addr: u32, words: &[u32], tag: u8) {
         self.model.load_ram(addr, words, tag);
         let base = ((addr - 0x8000_0000) / 4) as usize;
+        let tag = if self.soc.cfg.tags { tag } else { 0 };
         let data: Vec<u64> = words.iter().map(|&w| w as u64 | (tag as u64) << 32).collect();
         self.soc.sim.mem_load(self.soc.ram, base, &data);
     }
@@ -144,6 +180,7 @@ impl Lockstep {
                     return Err(self.fail(rt, format!("trap: model cause {} tval {:#x}", t.cause, t.tval)));
                 }
                 self.traps += 1;
+                self.cause_hist[(t.cause & 31) as usize] += 1;
             }
             (m, _) => return Err(self.fail(rt, format!("trap: model {m:?}"))),
         }
@@ -159,6 +196,9 @@ impl Lockstep {
         }
         if r.trap.is_none() {
             self.retired += 1;
+            if !rt.priv_m {
+                self.user_instructions += 1;
+            }
         }
         Ok(())
     }
