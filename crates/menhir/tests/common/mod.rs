@@ -78,6 +78,30 @@ impl Lockstep {
         }
     }
 
+    /// A harness around an already built (possibly altered) design.
+    pub fn from_design(cfg: &Cfg, design: std::sync::Arc<quarry::Design>) -> Lockstep {
+        let soc = Soc::from_design(cfg, design);
+        let model = Machine::new(model_config(cfg));
+        Lockstep {
+            soc,
+            model,
+            retired: 0,
+            traps: 0,
+            interrupts: 0,
+            cause_hist: [0; 32],
+            user_instructions: 0,
+            history: Vec::new(),
+        }
+    }
+
+    /// Replace the ROM contents of both machines and return to power-on.
+    pub fn set_rom(&mut self, words: &[u32]) {
+        let mut rom = vec![0u32; self.model.cfg.rom_words];
+        rom[..words.len()].copy_from_slice(words);
+        self.model.rom = rom;
+        self.reset();
+    }
+
     /// A harness whose model is configured differently from the pipeline.
     /// Used only to show that a disagreement is detected.
     pub fn with_model(cfg: &Cfg, model_cfg: Config, rom: &[u32]) -> Lockstep {
@@ -93,6 +117,9 @@ impl Lockstep {
         self.soc.sim.set("uart0_rx", 1);
         self.soc.sim.set("rs485_rx", 1);
         let rom = self.model.rom.clone();
+        // The simulated ROM follows the model's, so one built design can run many programs.
+        let image: Vec<u64> = rom.iter().map(|&w| w as u64).collect();
+        self.soc.sim.mem_load(self.soc.rom, 0, &image);
         self.model = Machine::new(self.model.cfg);
         self.model.rom = rom;
         self.retired = 0;
