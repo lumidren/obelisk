@@ -6,7 +6,7 @@ An industrial controller (PLC) designed from the logic gates up.
 Its own RISC-V processor. Its own compiler. Its own secure boot, kernel, control language, circuit board, and a water plant to run.
 One repo. No vendor IP, no borrowed cores, no external crates.
 
-> **Status: milestones 1 and 2 of 8 are built.** The hardware language works and the processor runs. Everything above them is still **planned**.
+> **Status: milestones 1 to 3 of 8 are built.** The hardware language works, the processor runs, and its protection rules are proven on the gate netlist. Everything above them is still **planned**.
 > This README describes the whole design. A row only changes when its tests pass and its evidence file exists.
 > Hero board render: **planned** (milestone 7). It will be a path-traced render, labelled as a render. No photos exist because no board exists.
 
@@ -44,9 +44,9 @@ Status: **planned** (milestone 8). The trace model is specified in [docs/archite
 | # | Layer | Name | What it is | Status |
 |---|-------|------|------------|--------|
 | 1 | Hardware language | `quarry` | Rust library for registers, memories, modules and typed signals. One design source, three outputs: fast cycle simulation, gate-level netlist simulation, Verilog. Emitted Verilog is read back by its own parser and compared. <!--n:quarry.fuzz_designs-->3000<!--/n--> random designs, <!--n:quarry.fuzz_comparisons-->238513522<!--/n--> signal comparisons, <!--n:quarry.fuzz_mismatches-->0<!--/n--> mismatches. | **built** |
-| 2 | Processor | `menhir` | RV32IM, five-stage pipeline, machine and user modes, traps, timer, PMP. Hardware memory tags: every word has an owner. UART, RS-485, SPI, GPIO, watchdog, safe output block. <!--n:menhir.soc_gates-->13255<!--/n--> gates, <!--n:menhir.soc_flip_flops-->1604<!--/n--> flip-flops. | **built** |
+| 2 | Processor | `menhir` | RV32IM, five-stage pipeline, machine and user modes, traps, timer, PMP. Hardware memory tags: every word has an owner. UART, RS-485, SPI, GPIO, watchdog, safe output block. <!--n:menhir.soc_gates-->13291<!--/n--> gates, <!--n:menhir.soc_flip_flops-->1604<!--/n--> flip-flops. | **built** |
 | 2 | Reference model | `iss` | Separate instruction-level model written from the RISC-V specification. Runs in lockstep with the pipeline: <!--n:menhir.lockstep_instructions-->10000635<!--/n--> instructions compared, <!--n:menhir.lockstep_mismatches-->0<!--/n--> mismatches. | **built** |
-| 3 | Proofs | `plumb` | Own SAT solver with proof certificates. Separate small checker. Bounded model checking and induction on the real netlist. | planned |
+| 3 | Proofs | `plumb` | Own SAT solver that writes LRAT proofs. Separate small checker. Bounded model checking and induction on the real netlist. <!--n:proofs.properties_proven-->18<!--/n--> properties proven for all time, <!--n:proofs.unsat_results_checked-->22<!--/n--> proofs checked. | **built** |
 | 4 | Compiler | `basalt` | Typed systems language, bounds checked, no undefined behaviour. Own compiler, assembler and linker to RV32IM. | planned |
 | 4 | Control language | `st` | A practical subset of IEC 61131-3 Structured Text on the same backend, with a full source map. | planned |
 | 5 | Secure boot | `plinth` | Boot ROM. LMS hash-based signatures (RFC 8554). Anti-rollback. A/B updates that survive power loss at any write. | planned |
@@ -82,11 +82,59 @@ Try it: `cargo run --offline -p quarry -- list` and `cargo run --offline -p quar
 ### Layer 2 in detail: `menhir` and `iss`
 
 - **One commit point.** Stores, device accesses, CSR writes, traps and interrupts all take effect in the memory stage, which never stalls. Every side effect happens exactly once. The checks that gate a write sit in the same stage as the write.
-- **Two implementations.** The pipeline is <!--n:menhir.soc_gates-->13255<!--/n--> gates of hardware description. The reference model is a few hundred lines of plain Rust written from the specification, sharing no code with it. They were compared instruction by instruction on <!--n:menhir.lockstep_programs-->3400<!--/n--> random programs: <!--n:menhir.lockstep_instructions-->10000635<!--/n--> instructions, <!--n:menhir.lockstep_traps-->486144<!--/n--> exceptions, <!--n:menhir.lockstep_interrupts-->82565<!--/n--> interrupts, <!--n:menhir.lockstep_user_instructions-->1281675<!--/n--> instructions in user mode, <!--n:menhir.lockstep_tag_faults-->327887<!--/n--> tag faults, <!--n:menhir.lockstep_access_faults-->50686<!--/n--> access faults. Mismatches: <!--n:menhir.lockstep_mismatches-->0<!--/n-->. The baseline build with protections compiled out was compared the same way on <!--n:menhir.lockstep_baseline_instructions-->402531<!--/n--> instructions.
+- **Two implementations.** The pipeline is <!--n:menhir.soc_gates-->13291<!--/n--> gates of hardware description. The reference model is a few hundred lines of plain Rust written from the specification, sharing no code with it. They were compared instruction by instruction on <!--n:menhir.lockstep_programs-->3400<!--/n--> random programs: <!--n:menhir.lockstep_instructions-->10000635<!--/n--> instructions, <!--n:menhir.lockstep_traps-->486144<!--/n--> exceptions, <!--n:menhir.lockstep_interrupts-->82565<!--/n--> interrupts, <!--n:menhir.lockstep_user_instructions-->1281675<!--/n--> instructions in user mode, <!--n:menhir.lockstep_tag_faults-->327887<!--/n--> tag faults, <!--n:menhir.lockstep_access_faults-->50686<!--/n--> access faults. Mismatches: <!--n:menhir.lockstep_mismatches-->0<!--/n-->. The baseline build with protections compiled out was compared the same way on <!--n:menhir.lockstep_baseline_instructions-->402531<!--/n--> instructions.
 - **The comparison is checked for coverage.** The first random campaign agreed everywhere and never raised a tag fault on fetch. The test now fails unless every exception the processor can raise has been compared.
-- **Through all three back ends.** The whole SoC was run at gate level against the fast simulation (<!--n:menhir.soc_gate_sim_comparisons-->6490000<!--/n--> node comparisons while executing a user-mode program) and its <!--n:menhir.soc_verilog_lines-->4436<!--/n--> lines of Verilog were read back and simulated against the original (<!--n:menhir.soc_verilog_signals_compared-->2079<!--/n--> signals per cycle).
+- **Through all three back ends.** The whole SoC was run at gate level against the fast simulation (<!--n:menhir.soc_gate_sim_comparisons-->6510000<!--/n--> node comparisons while executing a user-mode program) and its <!--n:menhir.soc_verilog_lines-->4452<!--/n--> lines of Verilog were read back and simulated against the original (<!--n:menhir.soc_verilog_signals_compared-->2087<!--/n--> signals per cycle).
 - **Devices are tested at the pins** by models that only see wire levels: a serial receiver and transmitter, an SPI slave. The watchdog test measures the timeout to the exact cycle and checks that a locked watchdog cannot be switched off or slowed.
 - **Limits.** The random program generator, the pipeline and the model have one author. The official RISC-V compliance suite has not been run. No synthesis: clock speed is unknown. Deviations from the privileged specification are listed in [decisions.md](docs/decisions.md) under D-036.
+
+### Layer 3 in detail: `plumb`, `plumbcheck`, `proofs`
+
+- **A solver that must show its work.** `plumb` is a CDCL SAT solver. Every time it says "unsatisfiable" it writes an LRAT proof: each derived clause with the IDs of the clauses it follows from. `plumbcheck` is a separate crate with no dependencies that replays those steps by unit propagation and nothing else. An UNSAT answer does not count until the checker accepts it. The checker caught a real solver bug on its first day (mis-numbered proof steps).
+- **Proofs are on the real netlist**, at full size: <!--n:proofs.properties_proven-->18<!--/n--> of <!--n:proofs.properties-->18<!--/n--> properties proven, <!--n:proofs.unsat_results_checked-->22<!--/n--> UNSAT results, every one with a checked proof (<!--n:proofs.proof_lemmas-->5482<!--/n--> derived clauses).
+- **The rules are stated twice.** The tag rule and the PMP rule are written out again in `crates/proofs`, from the architecture document, at the interfaces: the RAM as a store of words, the registers that define privilege, the bus strobes, the pins. A property never just repeats the design's own "allowed" signal.
+- **All of RAM at once.** Memory is modelled by one word `W` at an arbitrary address. Whatever is proven about `W` holds for every word.
+- **Proving changed the hardware.** The first run failed on states where pipeline control bits were inconsistent (a register marked both load and store, a CSR write in the pipeline while in user mode). Such states are unreachable. The design was hardened anyway so that the protections hold from **any** state: privilege is re-checked at the commit point, a store is always judged as a store, and the address that is checked is by construction the address that is written. Thinking about C3 also showed that an owner register left at 0 would have handed a task the kernel's words; tags 0 and 15 can now never be owned.
+
+| Property | Statement | Result |
+|----------|-----------|--------|
+| `C1-store` | The RAM write enable is high only if PMP grants write access to the address on the port | <!--n:proofs.C1_store_verdict-->proven (induction depth 0)<!--/n--> |
+| `C1-load` | A load commits only if PMP grants read access to its address | <!--n:proofs.C1_load_verdict-->proven (induction depth 0)<!--/n--> |
+| `C1-fetch` | Decode marks an instruction as faulting unless its address is mapped and PMP grants execute | <!--n:proofs.C1_fetch_verdict-->proven (induction depth 0)<!--/n--> |
+| `C2-store` | A RAM word changes only if the writer has machine privilege or owns the word | <!--n:proofs.C2_store_verdict-->proven (induction depth 1)<!--/n--> |
+| `C2-load` | A load from RAM commits only if the tag rule allows the read | <!--n:proofs.C2_load_verdict-->proven (induction depth 1)<!--/n--> |
+| `C2-fetch` | In user mode, decode marks an instruction as faulting unless the tag of its word is owned or shared | <!--n:proofs.C2_fetch_verdict-->proven (induction depth 0)<!--/n--> |
+| `C2-carry` | A fault found in decode stays with its instruction and traps at the commit point | <!--n:proofs.C2_carry_verdict-->proven (induction depth 0)<!--/n--> |
+| `C2-device` | A device read or write strobe is raised only if the tag rule allows it | <!--n:proofs.C2_device_verdict-->proven (induction depth 0)<!--/n--> |
+| `C2-trap` | A trapping instruction writes no register or memory and strobes no device | <!--n:proofs.C2_trap_verdict-->proven (induction depth 0)<!--/n--> |
+| `C3-tag` | A tag changes only by a machine-privilege store with RETAG set, and then to the store tag | <!--n:proofs.C3_tag_verdict-->proven (induction depth 1)<!--/n--> |
+| `C3-registers` | The owner register, PMP registers, device tags and trap vector change only in machine mode | <!--n:proofs.C3_registers_verdict-->proven (induction depth 0)<!--/n--> |
+| `C4-pins` | While the watchdog is expired or the system halted, the output pins equal the safe word | <!--n:proofs.C4_pins_verdict-->proven (induction depth 0)<!--/n--> |
+| `C4-sticky` | Expiry and halt never clear; a locked safe word never changes | <!--n:proofs.C4_sticky_verdict-->proven (induction depth 0)<!--/n--> |
+| `C4-countdown` | A running watchdog that is not kicked counts down by one per cycle and expires at zero | <!--n:proofs.C4_countdown_verdict-->proven (induction depth 0)<!--/n--> |
+| `C5-locked` | Once locked: lock, enable and period never change; the count only falls or reloads the period | <!--n:proofs.C5_locked_verdict-->proven (induction depth 0)<!--/n--> |
+| `C20-privilege` | Privilege rises only by a trap, and a trap continues at the handler address in machine mode | <!--n:proofs.C20_privilege_verdict-->proven (induction depth 0)<!--/n--> |
+| `T-mcycle` | The cycle counter, which is also the timer, increases by one every cycle | <!--n:proofs.T_mcycle_verdict-->proven (induction depth 0)<!--/n--> |
+| `INV-control` | Lemma: no pipeline stage holds an instruction marked as both load and store | <!--n:proofs.INV_control_verdict-->proven (induction depth 1)<!--/n--> |
+
+"Proven" means: holds in every state reachable from reset, for all time, by induction. Most of these hold from any state at all (depth 0).
+
+**Teeth.** Bugs were injected into the design one node at a time and each mutant was put through the proofs and through lockstep.
+
+| Where the bug was injected | Mutants | Caught by proofs | Caught by lockstep | Caught by either | Escaped |
+|----------------------------|---------|------------------|--------------------|------------------|---------|
+| Logic that decides what may commit | <!--n:mutation.security_mutants-->80<!--/n--> | <!--n:mutation.security_caught_by_proofs-->45<!--/n--> | <!--n:mutation.security_caught_by_lockstep-->50<!--/n--> | <!--n:mutation.security_caught-->72<!--/n--> | <!--n:mutation.security_escaped-->8<!--/n--> |
+| Anywhere in the core | <!--n:mutation.core_mutants-->80<!--/n--> | <!--n:mutation.core_caught_by_proofs-->30<!--/n--> | <!--n:mutation.core_caught_by_lockstep-->56<!--/n--> | <!--n:mutation.core_caught-->68<!--/n--> | <!--n:mutation.core_escaped-->12<!--/n--> |
+
+Every escaped mutant is listed in [results/mutation_escaped.txt](results/mutation_escaped.txt). Some are not bugs (an OR of two conditions that are never both true, changed to XOR). Some are real and outside both nets (a device read-back value, which lockstep takes from the pipeline by design). They are not yet separated.
+
+**What the proofs do not cover.**
+
+- The translation from netlist and property to formula is trusted. The mutation score is the evidence for it.
+- The fetch path is proven in links: decode faults a forbidden instruction, and the fault travels to the commit point. That the word decode sees is the word memory holds at that address is tested (<!--n:menhir.lockstep_tag_faults-->327887<!--/n--> tag faults in lockstep), not proven.
+- C4's time bound (a watchdog that is not kicked expires within its period plus two cycles) follows from `C4-countdown` by a short hand argument, not by the prover.
+- Nothing is proven about the kernel, the compiler or the boot ROM. Those claims are tested.
+- The proofs are LRAT, a standard format. No external checker has been run on them, because none exists on this machine.
 
 ---
 
@@ -98,7 +146,7 @@ A user-mode access to a word owned by someone else traps **before any state chan
 - Tags live in the four spare bits of 36-bit block RAM words. No extra memory blocks.
 - Only machine mode can change a tag. User mode cannot read, forge or copy one.
 - Peripherals follow the same rule. Each device slot has an owner tag.
-- **Cost, measured** by building the same source with tags switched off: <!--n:menhir.tags_gates-->137<!--/n--> gates (<!--n:menhir.tags_gates_percent-->1.0<!--/n-->% of the untagged design), <!--n:menhir.tags_flip_flops-->13<!--/n--> flip-flops, <!--n:menhir.tags_memory_bits-->131072<!--/n--> memory bits, and <!--n:menhir.tags_extra_cycles-->0<!--/n--> extra clock cycles. The check sits in the same pipeline stage as the access, so no instruction waits for it.
+- **Cost, measured** by building the same source with tags switched off: <!--n:menhir.tags_gates-->138<!--/n--> gates (<!--n:menhir.tags_gates_percent-->1.0<!--/n-->% of the untagged design), <!--n:menhir.tags_flip_flops-->13<!--/n--> flip-flops, <!--n:menhir.tags_memory_bits-->131072<!--/n--> memory bits, and <!--n:menhir.tags_extra_cycles-->0<!--/n--> extra clock cycles. The check sits in the same pipeline stage as the access, so no instruction waits for it.
 - `mstatus.MPRV` extends the rule to the kernel: when it copies data for a task, it can do so under that task's tag and cannot be tricked into touching a word the task does not own.
 
 The exact rules are in [docs/architecture.md](docs/architecture.md#7-tag-rules).
@@ -118,14 +166,14 @@ Strength is stated in one of five words and they are never mixed:
 
 | ID | Claim | Target strength | Status | Evidence |
 |----|-------|-----------------|--------|----------|
-| C1 | User mode cannot write memory that PMP does not grant write access to | proven | planned | planned (M3) |
-| C2 | A tag-violating access never commits: no RAM write, no register write, no device side effect | proven | planned | planned (M3) |
-| C3 | User mode cannot change any memory tag, the owner register or a device owner tag | proven | planned | planned (M3) |
-| C4 | After a watchdog timeout the outputs equal the safe state on the next clock edge and stay there until reset | proven | planned | planned (M3) |
-| C5 | Once locked, the watchdog cannot be stopped, slowed or reloaded with a longer period before reset | proven | planned | planned (M3) |
+| C1 | User mode cannot write memory that PMP does not grant write access to | proven | proven | [properties](crates/proofs/src/lib.rs), [prove.rs](crates/proofs/tests/prove.rs), [proofs.json](results/proofs.json) |
+| C2 | A tag-violating access never commits: no RAM write, no register write, no device side effect | proven | proven | [properties](crates/proofs/src/lib.rs), [prove.rs](crates/proofs/tests/prove.rs), [proofs.json](results/proofs.json) |
+| C3 | User mode cannot change any memory tag, the owner register or a device owner tag | proven | proven | [properties](crates/proofs/src/lib.rs), [prove.rs](crates/proofs/tests/prove.rs), [proofs.json](results/proofs.json) |
+| C4 | After a watchdog timeout the outputs equal the safe state on the next clock edge and stay there until reset | proven | proven | [properties](crates/proofs/src/lib.rs), [prove.rs](crates/proofs/tests/prove.rs), [proofs.json](results/proofs.json) |
+| C5 | Once locked, the watchdog cannot be stopped, slowed or reloaded with a longer period before reset | proven | proven | [properties](crates/proofs/src/lib.rs), [prove.rs](crates/proofs/tests/prove.rs), [proofs.json](results/proofs.json) |
 | C6 | The pipeline executes RV32IM and the privileged subset exactly as the reference model does | tested | tested(<!--n:menhir.lockstep_instructions-->10000635<!--/n-->) | [random.rs](crates/menhir/tests/random.rs), [directed.rs](crates/menhir/tests/directed.rs), [menhir.json](results/menhir.json) |
 | C7 | Fast simulation, gate netlist and re-parsed Verilog are the same design | tested | tested(<!--n:quarry.fuzz_designs-->3000<!--/n-->) | [backends.rs](crates/quarry/tests/backends.rs), [quarry.json](results/quarry.json) |
-| C8 | Every UNSAT result used in a proof is accepted by the separate certificate checker | own-check | planned | planned (M3) |
+| C8 | Every UNSAT result used in a proof is accepted by the separate certificate checker | own-check | own-check(<!--n:proofs.unsat_results_checked-->22<!--/n-->) | [properties](crates/proofs/src/lib.rs), [prove.rs](crates/proofs/tests/prove.rs), [proofs.json](results/proofs.json) |
 | C9 | Compiled programs behave as the independent interpreter says; out-of-bounds access always traps | tested | planned | planned (M4) |
 | C10 | The boot ROM runs only images with a valid LMS signature under the ROM public key | tested | planned | planned (M5) |
 | C11 | An image older than the stored rollback counter is rejected | tested | planned | planned (M5) |
@@ -137,8 +185,9 @@ Strength is stated in one of five words and they are never mixed:
 | C17 | Random bit flips: outcome distribution is published, including silent corruption | measured | planned | planned (M6) |
 | C18 | Every hop of the valve-to-copper trace is re-derived from recorded run data | tested | planned | planned (M8) |
 | C19 | The board is 100% routed and clean in the repo's own checker | own-check | planned | planned (M7) |
+| C20 | User mode gains machine privilege only through a trap, which continues at the handler address | proven | proven | [properties](crates/proofs/src/lib.rs), [prove.rs](crates/proofs/tests/prove.rs), [proofs.json](results/proofs.json) |
 
-Proofs get teeth-checked: deliberate bugs are injected into the design and the score of caught versus escaped is published. Status: **planned** (milestone 3).
+Proofs are teeth-checked: deliberate bugs are injected into the design and the score of caught versus escaped is published in the layer 3 section above.
 
 ---
 
@@ -187,6 +236,9 @@ That is the point: the tools are in the repo.
 | `crates/quarry` | The hardware language: IR, fast simulator, gate netlist, Verilog out and back, waveforms |
 | `crates/menhir` | The processor and SoC: core, devices, pin models, lockstep and device tests |
 | `crates/iss` | The reference model, written from the specification |
+| `crates/plumb` | SAT solver with LRAT proofs, netlist unrolling, bounded model checking and induction |
+| `crates/plumbcheck` | The proof checker. Small, separate, no dependencies |
+| `crates/proofs` | The security properties and the mutation campaign |
 | `crates/rvasm` | The assembler |
 | `crates/testprogs` | Directed and random test programs |
 | `crates/kit` | Shared random numbers and JSON |
