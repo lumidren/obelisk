@@ -15,6 +15,8 @@
 //!   interrupts and resumes. An `ecall` from user mode with `a7 == 93` halts
 //!   with the code in `a0`.
 
+pub mod random;
+
 use rvasm::Program;
 
 pub const HALT_ADDR: u32 = 0x1000_0010;
@@ -695,6 +697,40 @@ good:
     li   a0, 19
     j    halt
 ",
+        ),
+        prog(
+            "tags_reserved",
+            &format!(
+                "
+main:
+{OPEN_PMP}
+    li   t0, RAM
+    li   t1, 0x1F0          # one shared word
+    csrw mtag, t1
+    li   t2, 0x5555
+    sw   t2, 0(t0)
+    csrw mtag, zero         # owner register 0; the next word keeps the kernel tag
+    li   t2, 0x4444
+    sw   t2, 4(t0)
+    li   t1, 0x20000        # MPRV on, MPP = user
+    csrs mstatus, t1
+    li   s0, 0xAA
+    lw   s0, 4(t0)          # owner 0 does not make kernel words readable: 25
+    mv   s1, s10
+    sw   t2, 4(t0)          # nor writable: 26
+    mv   s2, s10
+    lw   s3, 0(t0)          # shared words stay readable
+    li   t1, 0x00F
+    csrw mtag, t1           # owner register 15
+    sw   t2, 0(t0)          # owner 15 does not make shared words writable: 26
+    mv   s4, s10
+    lw   s5, 0(t0)
+    li   t1, 0x20000
+    csrc mstatus, t1
+    li   a0, 20
+    j    halt
+"
+            ),
         ),
     ]
 }
