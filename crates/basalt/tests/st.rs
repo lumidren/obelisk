@@ -309,3 +309,29 @@ fn source_map_reaches_structured_text_lines() {
     let last = TANK.lines().count() as u32;
     assert!(p.c.map.iter().all(|m| m.line >= 1 && m.line <= last));
 }
+
+/// Dividing a REAL by zero happens inside a helper function. The halt code
+/// still names the line of the control program.
+#[test]
+fn a_real_division_by_zero_names_its_line() {
+    let src = "PROGRAM p
+VAR
+    a AT %IW1 : REAL;
+    b : REAL := 1.5;
+END_VAR
+    IF b > 9.0 THEN
+        b := 0.0;
+    ELSIF b / a > 1.0 THEN
+        b := 1.0;
+    END_IF;
+END_PROGRAM
+";
+    let mut p = Plc::new(src, 10, 5);
+    p.set(1, 65536);
+    assert_eq!(p.scan(), (0, 0));
+    p.set(1, 0);
+    while p.io.halted.is_none() {
+        p.m.step(&mut p.io);
+    }
+    assert_eq!(p.io.halted, Some(2 << 12 | 8), "kind 2 (division), line 8");
+}

@@ -250,6 +250,8 @@ struct Lower {
     vars: HashMap<String, Var>,
     items: Vec<Item>,
     temp: u32,
+    /// Line of the statement being lowered, for a trap inside a helper.
+    line: u32,
 }
 
 fn ex(kind: ExprKind, pos: Pos) -> Expr {
@@ -506,8 +508,13 @@ impl Lower {
                 "*" | "/" => match at {
                     StType::Int => (bin(if op == "*" { BinOp::Mul } else { BinOp::Div }, a, b, pos), at),
                     StType::Real => {
-                        let f = if op == "*" { "__fmul" } else { "__fdiv" };
-                        (ex(ExprKind::Call(f.into(), vec![a, b]), pos), at)
+                        let call = if op == "*" {
+                            ExprKind::Call("__fmul".into(), vec![a, b])
+                        } else {
+                            // The helper has no source position: tell it the line to blame.
+                            ExprKind::Call("__fdiv".into(), vec![a, b, int(self.line as i64, pos)])
+                        };
+                        (ex(call, pos), at)
                     }
                     _ => return bad(),
                 },
@@ -642,6 +649,7 @@ impl Lower {
 
     fn stmt(&mut self, out: &mut Vec<Stmt>) -> R<()> {
         let pos = self.pos();
+        self.line = pos.line;
         if self.eat(";") {
             return Ok(());
         }
@@ -654,6 +662,7 @@ impl Lower {
             loop {
                 let p = self.pos();
                 if self.eat_kw("elsif") {
+                    self.line = p.line;
                     let c = self.typed(StType::Bool)?;
                     self.need_kw("then")?;
                     let b = self.block(&["elsif", "else", "end_if"])?;
@@ -960,7 +969,8 @@ fn __fmul(a: i32, b: i32) -> i32 {
     if neg { r = 0 - r; }
     return r as i32;
 }
-fn __fdiv(a: i32, b: i32) -> i32 {
+fn __fdiv(a: i32, b: i32, line: u32) -> i32 {
+    if b == 0 { halt((2 << 12) | line); }
     var neg: bool = (a < 0) != (b < 0);
     var x: u32 = a as u32;
     if a < 0 { x = 0 - x; }
@@ -1046,7 +1056,7 @@ pub struct Lowered {
 /// global per variable, and a function `scan()` holding the body.
 pub fn lower(src: &str, dt_ms: u32) -> Result<Lowered, String> {
     let toks = lex(src)?;
-    let mut l = Lower { toks, i: 0, vars: HashMap::new(), items: Vec::new(), temp: 0 };
+    let mut l = Lower { toks, i: 0, vars: HashMap::new(), items: Vec::new(), temp: 0, line: 0 };
     let zero = Pos::default();
     l.global("__in", Type::Array(Box::new(Type::U32), IMAGE_WORDS), vec![], zero);
     l.global("__out", Type::Array(Box::new(Type::U32), IMAGE_WORDS), vec![], zero);
