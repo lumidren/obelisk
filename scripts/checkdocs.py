@@ -13,6 +13,8 @@ import pathlib
 import re
 import sys
 
+import tables
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STRENGTHS = ("proven", "bounded", "tested", "measured", "own-check")
 STATUSES = ("planned", "built") + STRENGTHS
@@ -116,6 +118,10 @@ def check_numbers():
     """README numbers look like <!--n:file.key-->VALUE<!--/n--> and must match results/."""
     nums = load_numbers()
     total = 0
+    for name, shown in tables.PATTERN.findall(read("README.md")):
+        total += 1
+        if tables.render(name, nums) != shown:
+            err(f"README.md: table '{name}' is stale (run scripts/numbers.py)")
     for rel in ("README.md", "docs/architecture.md"):
         found = re.findall(r"<!--n:([\w.\-]+)-->(.*?)<!--/n-->", read(rel), flags=re.S)
         total += len(found)

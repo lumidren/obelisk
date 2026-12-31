@@ -247,5 +247,7 @@
         "worst_chlorine_mg_per_l": "0.64"
       }
     }
-  }
+  },
+  "missed": 4,
+  "tested": 19
 }

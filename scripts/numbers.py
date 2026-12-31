@@ -12,6 +12,8 @@ import pathlib
 import re
 import sys
 
+import tables
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ("README.md", "docs/architecture.md")
 
@@ -35,6 +37,7 @@ def main():
         doc = ROOT / rel
         text = doc.read_text(encoding="utf-8")
         new = re.sub(r"<!--n:([\w.\-]+)-->(.*?)<!--/n-->", sub, text, flags=re.S)
+        new = tables.PATTERN.sub(lambda m: f"<!--t:{m[1]}-->\n{tables.render(m[1], nums)}<!--/t-->", new)
         if new != text:
             doc.write_text(new, encoding="utf-8", newline="\n")
             changed.append(rel)
