@@ -1,54 +1,163 @@
-# OBELISK
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/hero-dark.svg">
+  <img alt="OBELISK. Every layer, no black boxes. One valve command on its way through seven layers: plant, control program, kernel, processor, gates, pin and copper. The copper layer is not built yet." src="docs/img/hero-light.svg" width="100%">
+</picture>
 
-**Every layer. No black boxes.**
+The kind of computer that runs pumps and valves in a factory (a PLC), with everything in it made here: hardware language, RISC-V processor, proofs, compiler, secure boot, kernel, control language.
+**No borrowed cores. No external crates.** Everything runs in simulation; there is no physical board.
 
-An industrial controller (PLC) designed from the logic gates up.
-Its own RISC-V processor. Its own compiler. Its own secure boot, kernel, control language, circuit board, and a water plant to run.
-One repo. No vendor IP, no borrowed cores, no external crates.
+## Click a valve. Follow it to the pin.
 
-> **Status: milestones 1 to 5 of 8 are built.** The hardware language works, the processor runs, its protection rules are proven on the gate netlist, the compiler builds Basalt and Structured Text programs for it, and a signed kernel boots and runs isolated tasks. Milestone 6 is under way: the firmware runs a simulated water plant and the defensive suite passes; the Modbus link is missing. The live microscope of milestone 8 works down to the pin; the board is not designed yet. Everything above that is still **planned**.
-> This README describes the whole design. A row only changes when its tests pass and its evidence file exists.
-> Hero board render: **planned** (milestone 7). It will be a path-traced render, labelled as a render. No photos exist because no board exists.
+![Recording of the live demo: a valve command is followed from the plant through the control program, the pipeline and the gates; then a task tries to drive the outputs and the memory tag check stops it](docs/img/microscope.gif)
 
----
+*The live demo, recorded in real time from a simulated run.* Start it yourself: `scripts/demo.sh`
 
-## The demo everything serves
-
-A water plant runs live on the simulated OBELISK. A valve moves. You click it.
-The microscope follows that one command down through every layer, using only data recorded from that run.
-
-```
- PLANT        valve V-101 opens                       plant time, flow, level
-   |
- CONTROL      the Structured Text line that decided   source file : line
-   |
- MACHINE      the instruction that stored the value   pc, opcode, operands
-   |
- PIPELINE     the clock cycle it passed each stage    cycle number, stage, hazards
-   |
- GATES        the flip-flop that latched the bit      register, fan-in cone, HDL line
-   |
- PIN          the package ball that changed level     FPGA pin, module pin
-   |
- COPPER       the trace that carried it off the board net, segments, terminal
-```
-
-Nothing in that chain is scripted. Each hop is a lookup in an artifact the build or the run produced:
-the source map, the retire trace, the waveform, the netlist, the pin map, the routed layout.
-Status: **built from the plant to the pin.** The last hop, copper, waits for the board (milestone 7). Start it with `scripts/demo.sh`. The trace model is specified in [docs/architecture.md](docs/architecture.md#15-trace-model).
-
-![The microscope following a command to valve V-101: plant diagram, control program line 92, kernel timeline, pipeline stages, gates and the output pin](docs/img/microscope.png)
-
-*Screenshot of the running demo. The plant and the controller are simulated.*
+<details>
+<summary><b>How the trace works</b></summary>
 
 - **Pick anything that moved.** The frame it moved in is run again from a checkpoint with every instruction recorded. A digest of the replay must equal the digest of the live run, or nothing is shown.
 - **Every hop was checked** on <!--n:microscope.events_traced-->66<!--/n--> output changes: the statement assigns that output, the store carries that bit, the pipeline holds that instruction in that cycle, the flip-flop is about to take that value, the pin changes in the next cycle. Failures: <!--n:microscope.events_failed-->0<!--/n-->.
 - **Step a cycle, forward or back.** Pipeline, gates and pin follow.
 - **Cause trouble.** A task that writes where it should not, a stuck sensor, a stolen timer. You see the gate-level check that says no. Then restart with the protections compiled out and watch the same thing succeed.
 
----
+</details>
 
-## The layers
+## Attack it
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/defence-dark.svg">
+  <img alt="Twelve attacks and faults. The protected build holds all of them. With the protections compiled out most succeed. The full table is in the fold-out below." src="docs/img/defence-light.svg" width="100%">
+</picture>
+
+<details>
+<summary><b>The same as text, and what is missing</b></summary>
+
+The defensive suite runs twice: once on the real build, once on a baseline build with the protections compiled out: no tags, no PMP, no safe-state logic, no bounds checks, no signature or version check, no plausibility checks.
+It only ever targets the simulation in this repo. Everything below is simulated.
+
+<!--t:defence-->
+| What was tried | Protected build | Baseline without protections |
+|---|---|---|
+| Image from somebody without the key | held: refused, safe state | FAILED: somebody else's program controls the plant |
+| Genuine but withdrawn old image | held: refused, safe state | FAILED: a withdrawn version runs again |
+| Update from somebody without the key | held: refused, old image runs on | FAILED: somebody else's program installed |
+| Power cut in the middle of an update | held: old image starts | held: old image starts |
+| Task writes the control program's memory | held: stopped, plant runs on | FAILED: control program's memory overwritten |
+| Task drives the outputs itself | held: stopped, outputs untouched | FAILED: valve and pumps driven past the control program |
+| Task switches off the timer that ends its slot | held: stopped, plant runs on | FAILED: control program never runs again, outputs frozen at 0x09 |
+| Task never gives the processor back | held: control task 0 cycles late at worst | held: control task 0 cycles late at worst |
+| Control task writes past an array | held: caught at the first bad index, safe state | FAILED: memory behind the array overwritten, runs on |
+| Control task hangs with the pumps on | held: watchdog, safe state | FAILED: outputs frozen at 0x09, pumps run on |
+| Level transmitter: broken wire | held: alarm, pump off | FAILED: clear well overflows |
+| Level transmitter: stuck | held: alarm after 16 s, valve closed | FAILED: raw tank overflows after 765 s |
+<!--/t-->
+
+Where the baseline holds too, something that cannot be switched off did the work: two image slots, and time slots that end by the clock. Malformed Modbus frames are missing: the bus is not built yet.
+
+</details>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/bitflips-dark.svg">
+  <img alt="Bars showing what random bit flips did on both builds: no effect, caught, or unnoticed. The numbers are in the fold-out below." src="docs/img/bitflips-light.svg" width="100%">
+</picture>
+
+<details>
+<summary><b>All outcomes of the bit flips</b></summary>
+
+**Random bit flips.** One bit of memory in use, or of a register, is flipped at a random moment while the plant runs. <!--n:bitflips.flips_each-->600<!--/n--> flips per row, watched for eight frames.
+
+<!--t:bitflips-->
+| Build and place | No effect seen | Task restarted | Safe state | Alarm | Frozen, unnoticed | Wrong output, unnoticed |
+|---|---|---|---|---|---|---|
+| Protected, memory | 385 | 12 | 186 | 6 | 1 | 10 |
+| Protected, registers | 504 | 12 | 79 | 0 | 0 | 5 |
+| Baseline, memory | 438 | 4 | 0 | 1 | 139 | 18 |
+| Baseline, registers | 566 | 0 | 0 | 0 | 34 | 0 |
+<!--/t-->
+
+The last two columns are the dangerous ones. The memory has no parity or error correction, so some flips do end in a wrong output that nobody notices. Most of the difference between the builds is the watchdog and the halt logic: on the baseline a crashed control program leaves the pumps running.
+
+</details>
+
+<details>
+<summary><b>Sensors that lie, and the four faults nobody notices</b></summary>
+
+**Lying sensors.** The control program compares each level with what the flow meters say went in and out. The worst rows come first.
+
+<!--t:sensors-->
+| Fault | Alarm after | Harm with checks | Harm without checks |
+|---|---|---|---|
+| LT-101 drifts down 0.1 mm/s | **missed** | none | none |
+| LT-201 drifts down 0.1 mm/s | **missed** | none | none |
+| AT-201 stuck | **missed** | none | none |
+| AT-201 reads 0.3 mg/l low | **missed** | chlorine up to 0.64 mg/l | chlorine up to 0.64 mg/l |
+| LT-101 wire broken | 0 s | none | 38.99 m³ spilled |
+| LT-101 short circuit | 0 s | none | pump dry for 4819 s |
+| LT-101 stuck | 423 s | none | pump dry for 4819 s |
+| LT-101 reads 0.5 m low | 43 s | none | none |
+| LT-101 reads 0.5 m high | 43 s | none | none |
+| LT-101 drifts down 1 mm/s | 103 s | none | 27.62 m³ spilled |
+| LT-201 wire broken | 0 s | none | 32.83 m³ spilled |
+| LT-201 short circuit | 0 s | none | pump dry for 4174 s |
+| LT-201 stuck | 103 s | none | 21.07 m³ spilled, pump dry for 3907 s |
+| LT-201 reads 0.5 m low | 43 s | none | none |
+| LT-201 reads 0.5 m high | 43 s | none | none |
+| LT-201 drifts down 1 mm/s | 103 s | none | 23.95 m³ spilled |
+| FT-101 stuck | 884 s | none | none |
+| FT-100 wire broken | 0 s | none | none |
+| AT-201 wire broken | 0 s | none | chlorine up to 1.35 mg/l |
+<!--/t-->
+
+A level that drifts slowly, and a chlorine meter that sticks or reads low, go unnoticed. There is only one chlorine meter, so nothing contradicts it.
+
+</details>
+
+## Cut the power
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/power-dark.svg">
+  <img alt="One dot for each power cut during an update. Every controller started again." src="docs/img/power-light.svg" width="100%">
+</picture>
+
+## Give it a bad neighbour
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/timing-dark.svg">
+  <img alt="The control task starts at the same cycle of every frame beside a well behaved task, an endless loop, a crashing task and endless kernel calls." src="docs/img/timing-light.svg" width="100%">
+</picture>
+
+## Memory that knows its owner
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/tag-dark.svg">
+  <img alt="Each 32-bit word has a 4-bit owner tag. A task that owns tag 2 can write its own word and is stopped at a word with tag 1." src="docs/img/tag-light.svg" width="100%">
+</picture>
+
+<details>
+<summary><b>The rule in detail, and what it costs</b></summary>
+
+Every 32-bit word of RAM carries a 4-bit owner tag. The processor holds the tag of the task that is running.
+A user-mode access to a word owned by someone else traps **before any state changes**: no memory write, no register write, no device side effect.
+
+- Tags live in the four spare bits of 36-bit block RAM words. No extra memory blocks.
+- Only machine mode can change a tag. User mode cannot read, forge or copy one.
+- Peripherals follow the same rule. Each device slot has an owner tag.
+- **Cost, measured** by building the same source with tags switched off: <!--n:menhir.tags_gates-->138<!--/n--> gates (<!--n:menhir.tags_gates_percent-->1.0<!--/n-->% of the untagged design), <!--n:menhir.tags_flip_flops-->13<!--/n--> flip-flops, <!--n:menhir.tags_memory_bits-->131072<!--/n--> memory bits, and <!--n:menhir.tags_extra_cycles-->0<!--/n--> extra clock cycles. The check sits in the same pipeline stage as the access, so no instruction waits for it.
+- `mstatus.MPRV` extends the rule to the kernel: when it copies data for a task, it can do so under that task's tag and cannot be tricked into touching a word the task does not own.
+
+The exact rules are in [docs/architecture.md](docs/architecture.md#7-tag-rules).
+
+</details>
+
+## What is built
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/status-dark.svg">
+  <img alt="Eight milestones. Five are finished, the plant lacks its Modbus link, the board is next, the live demo works down to the pin." src="docs/img/status-light.svg" width="100%">
+</picture>
+
+<details>
+<summary><b>Every layer in one line</b></summary>
 
 | # | Layer | Name | What it is | Status |
 |---|-------|------|------------|--------|
@@ -66,7 +175,10 @@ Status: **built from the plant to the pin.** The last hop, copper, waits for the
 
 Each row gets one real number when it is built. Numbers are written by `scripts/numbers.py` from files in `results/`. No number in this README is typed by hand.
 
-### Layer 1 in detail: `quarry`
+</details>
+
+<details>
+<summary><b>Hardware language: one design, four ways to run it</b></summary>
 
 A design is ordinary Rust that runs once. Every operator records the source line that called it.
 
@@ -89,7 +201,10 @@ let d = build("counter", || {
 
 Try it: `cargo run --offline -p quarry -- list` and `cargo run --offline -p quarry -- emit uart_tx out/`.
 
-### Layer 2 in detail: `menhir` and `iss`
+</details>
+
+<details>
+<summary><b>Processor: ten million instructions against a second model</b></summary>
 
 - **One commit point.** Stores, device accesses, CSR writes, traps and interrupts all take effect in the memory stage, which never stalls. Every side effect happens exactly once. The checks that gate a write sit in the same stage as the write.
 - **Two implementations.** The pipeline is <!--n:menhir.soc_gates-->13291<!--/n--> gates of hardware description. The reference model is a few hundred lines of plain Rust written from the specification, sharing no code with it. They were compared instruction by instruction on <!--n:menhir.lockstep_programs-->3400<!--/n--> random programs: <!--n:menhir.lockstep_instructions-->10000635<!--/n--> instructions, <!--n:menhir.lockstep_traps-->486144<!--/n--> exceptions, <!--n:menhir.lockstep_interrupts-->82565<!--/n--> interrupts, <!--n:menhir.lockstep_user_instructions-->1281675<!--/n--> instructions in user mode, <!--n:menhir.lockstep_tag_faults-->327887<!--/n--> tag faults, <!--n:menhir.lockstep_access_faults-->50686<!--/n--> access faults. Mismatches: <!--n:menhir.lockstep_mismatches-->0<!--/n-->. The baseline build with protections compiled out was compared the same way on <!--n:menhir.lockstep_baseline_instructions-->402531<!--/n--> instructions.
@@ -98,7 +213,10 @@ Try it: `cargo run --offline -p quarry -- list` and `cargo run --offline -p quar
 - **Devices are tested at the pins** by models that only see wire levels: a serial receiver and transmitter, an SPI slave. The watchdog test measures the timeout to the exact cycle and checks that a locked watchdog cannot be switched off or slowed.
 - **Limits.** The random program generator, the pipeline and the model have one author. The official RISC-V compliance suite has not been run. No synthesis: clock speed is unknown. Deviations from the privileged specification are listed in [decisions.md](docs/decisions.md) under D-036.
 
-### Layer 3 in detail: `plumb`, `plumbcheck`, `proofs`
+</details>
+
+<details>
+<summary><b>Proofs: every property, and what they do not cover</b></summary>
 
 - **A solver that must show its work.** `plumb` is a CDCL SAT solver. Every time it says "unsatisfiable" it writes an LRAT proof: each derived clause with the IDs of the clauses it follows from. `plumbcheck` is a separate crate with no dependencies that replays those steps by unit propagation and nothing else. An UNSAT answer does not count until the checker accepts it. The checker caught a real solver bug on its first day (mis-numbered proof steps).
 - **Proofs are on the real netlist**, at full size: <!--n:proofs.properties_proven-->18<!--/n--> of <!--n:proofs.properties-->18<!--/n--> properties proven, <!--n:proofs.unsat_results_checked-->22<!--/n--> UNSAT results, every one with a checked proof (<!--n:proofs.proof_lemmas-->5482<!--/n--> derived clauses).
@@ -146,7 +264,10 @@ Every escaped mutant is listed in [results/mutation_escaped.txt](results/mutatio
 - Nothing is proven about the kernel, the compiler or the boot ROM. Those claims are tested.
 - The proofs are LRAT, a standard format. No external checker has been run on them, because none exists on this machine.
 
-### Layer 4 in detail: `basalt` and Structured Text
+</details>
+
+<details>
+<summary><b>Compiler and control language</b></summary>
 
 ```
 var table: [u32; 8];
@@ -168,7 +289,10 @@ fn fill(t: &mut [u32]) {
 - **The way out is explicit.** Kernel calls, CSRs, raw memory and assembly functions exist only when the boot ROM or kernel is compiled at machine level. In a control program they are a compile error.
 - **Limits.** `INT` is 32 bits, not 16. `REAL` is fixed point with 16 fractional bits. The interpreters and the compiler have one author. Nothing here is proven.
 
-### Layer 5 in detail: `plinth` and `strata`
+</details>
+
+<details>
+<summary><b>Secure boot and kernel</b></summary>
 
 **The boot ROM.** Written in Basalt, runs on the simulated processor.
 
@@ -190,24 +314,10 @@ fn fill(t: &mut [u32]) {
 - **Failing safe.** If the control task crashes, the kernel stops the machine. If it hangs, the watchdog does, <!--n:strata.hang_to_safe_cycles-->150247<!--/n--> cycles after the start of the scan that hung. Either way the outputs show the safe word.
 - **Limits.** The kernel is tested, not proven. Tasks share one processor, so timing could carry information between them; side channels are out of scope. The test key in this repo is public and protects nothing.
 
----
+</details>
 
-## The signature feature: memory that knows its owner
-
-Every 32-bit word of RAM carries a 4-bit owner tag. The processor holds the tag of the task that is running.
-A user-mode access to a word owned by someone else traps **before any state changes**: no memory write, no register write, no device side effect.
-
-- Tags live in the four spare bits of 36-bit block RAM words. No extra memory blocks.
-- Only machine mode can change a tag. User mode cannot read, forge or copy one.
-- Peripherals follow the same rule. Each device slot has an owner tag.
-- **Cost, measured** by building the same source with tags switched off: <!--n:menhir.tags_gates-->138<!--/n--> gates (<!--n:menhir.tags_gates_percent-->1.0<!--/n-->% of the untagged design), <!--n:menhir.tags_flip_flops-->13<!--/n--> flip-flops, <!--n:menhir.tags_memory_bits-->131072<!--/n--> memory bits, and <!--n:menhir.tags_extra_cycles-->0<!--/n--> extra clock cycles. The check sits in the same pipeline stage as the access, so no instruction waits for it.
-- `mstatus.MPRV` extends the rule to the kernel: when it copies data for a task, it can do so under that task's tag and cannot be tricked into touching a word the task does not own.
-
-The exact rules are in [docs/architecture.md](docs/architecture.md#7-tag-rules).
-
----
-
-## Claims and evidence
+<details>
+<summary><b>Twenty claims, each with its evidence</b></summary>
 
 Every security claim has an ID. Each one must link to the test or proof behind it before its status leaves `planned`.
 Strength is stated in one of five words and they are never mixed:
@@ -243,74 +353,7 @@ Strength is stated in one of five words and they are never mixed:
 
 Proofs are teeth-checked: deliberate bugs are injected into the design and the score of caught versus escaped is published in the layer 3 section above.
 
----
-
-## Results with and without protections
-
-The defensive suite runs twice: once on the real build, once on a baseline build with the protections compiled out: no tags, no PMP, no safe-state logic, no bounds checks, no signature or version check, no plausibility checks.
-It only ever targets the simulation in this repo. Everything below is simulated.
-
-<!--t:defence-->
-| What was tried | Protected build | Baseline without protections |
-|---|---|---|
-| Image from somebody without the key | held: refused, safe state | FAILED: somebody else's program controls the plant |
-| Genuine but withdrawn old image | held: refused, safe state | FAILED: a withdrawn version runs again |
-| Update from somebody without the key | held: refused, old image runs on | FAILED: somebody else's program installed |
-| Power cut in the middle of an update | held: old image starts | held: old image starts |
-| Task writes the control program's memory | held: stopped, plant runs on | FAILED: control program's memory overwritten |
-| Task drives the outputs itself | held: stopped, outputs untouched | FAILED: valve and pumps driven past the control program |
-| Task switches off the timer that ends its slot | held: stopped, plant runs on | FAILED: control program never runs again, outputs frozen at 0x09 |
-| Task never gives the processor back | held: control task 0 cycles late at worst | held: control task 0 cycles late at worst |
-| Control task writes past an array | held: caught at the first bad index, safe state | FAILED: memory behind the array overwritten, runs on |
-| Control task hangs with the pumps on | held: watchdog, safe state | FAILED: outputs frozen at 0x09, pumps run on |
-| Level transmitter: broken wire | held: alarm, pump off | FAILED: clear well overflows |
-| Level transmitter: stuck | held: alarm after 16 s, valve closed | FAILED: raw tank overflows after 765 s |
-<!--/t-->
-
-Where the baseline holds too, something that cannot be switched off did the work: two image slots, and time slots that end by the clock. Malformed Modbus frames are missing: the bus is not built yet.
-
-**Lying sensors.** The control program compares each level with what the flow meters say went in and out. The worst rows come first.
-
-<!--t:sensors-->
-| Fault | Alarm after | Harm with checks | Harm without checks |
-|---|---|---|---|
-| LT-101 drifts down 0.1 mm/s | **missed** | none | none |
-| LT-201 drifts down 0.1 mm/s | **missed** | none | none |
-| AT-201 stuck | **missed** | none | none |
-| AT-201 reads 0.3 mg/l low | **missed** | chlorine up to 0.64 mg/l | chlorine up to 0.64 mg/l |
-| LT-101 wire broken | 0 s | none | 38.99 m³ spilled |
-| LT-101 short circuit | 0 s | none | pump dry for 4819 s |
-| LT-101 stuck | 423 s | none | pump dry for 4819 s |
-| LT-101 reads 0.5 m low | 43 s | none | none |
-| LT-101 reads 0.5 m high | 43 s | none | none |
-| LT-101 drifts down 1 mm/s | 103 s | none | 27.62 m³ spilled |
-| LT-201 wire broken | 0 s | none | 32.83 m³ spilled |
-| LT-201 short circuit | 0 s | none | pump dry for 4174 s |
-| LT-201 stuck | 103 s | none | 21.07 m³ spilled, pump dry for 3907 s |
-| LT-201 reads 0.5 m low | 43 s | none | none |
-| LT-201 reads 0.5 m high | 43 s | none | none |
-| LT-201 drifts down 1 mm/s | 103 s | none | 23.95 m³ spilled |
-| FT-101 stuck | 884 s | none | none |
-| FT-100 wire broken | 0 s | none | none |
-| AT-201 wire broken | 0 s | none | chlorine up to 1.35 mg/l |
-<!--/t-->
-
-A level that drifts slowly, and a chlorine meter that sticks or reads low, go unnoticed. There is only one chlorine meter, so nothing contradicts it.
-
-**Random bit flips.** One bit of memory in use, or of a register, is flipped at a random moment while the plant runs. <!--n:bitflips.flips_each-->600<!--/n--> flips per row, watched for eight frames.
-
-<!--t:bitflips-->
-| Build and place | No effect seen | Task restarted | Safe state | Alarm | Frozen, unnoticed | Wrong output, unnoticed |
-|---|---|---|---|---|---|---|
-| Protected, memory | 385 | 12 | 186 | 6 | 1 | 10 |
-| Protected, registers | 504 | 12 | 79 | 0 | 0 | 5 |
-| Baseline, memory | 438 | 4 | 0 | 1 | 139 | 18 |
-| Baseline, registers | 566 | 0 | 0 | 0 | 34 | 0 |
-<!--/t-->
-
-The last two columns are the dangerous ones. The memory has no parity or error correction, so some flips do end in a wrong output that nobody notices. Most of the difference between the builds is the watchdog and the halt logic: on the baseline a crashed control program leaves the pumps running.
-
----
+</details>
 
 ## Run it
 
@@ -320,13 +363,11 @@ scripts/check.sh --fast   # the short version
 scripts/demo.sh           # open the live microscope at http://127.0.0.1:7432/
 ```
 
-Today `check.sh` verifies the documents (claim IDs, evidence links, number markers, wording rules), tests the hardware language, compares the processor with its reference model over ten million instructions, proves the security properties, runs the mutation campaign and compares the compiler with its reference interpreters, attacks the kernel and cuts the power during updates. The full run takes about half an hour on two cores; `--fast` takes well under a minute.
+Today `check.sh` verifies the documents (claim IDs, evidence links, number markers, wording rules), tests the hardware language, compares the processor with its reference model over ten million instructions, proves the security properties, runs the mutation campaign and compares the compiler with its reference interpreters, attacks the kernel and cuts the power during updates. The full run takes about half an hour on two cores; `--fast` takes a minute or two.
 It grows with every milestone.
 
 Requirements: Rust (stable, host target only), Python 3.12, bash. Nothing else. No RISC-V toolchain, no Yosys, no Verilator, no KiCad.
 That is the point: the tools are in the repo.
-
----
 
 ## Honest limits
 
@@ -337,9 +378,8 @@ That is the point: the tools are in the repo.
 - **Threat model is finite.** Physical attacks, side channels, fault injection by glitching and a stolen signing key are out of scope. The list is in [docs/architecture.md](docs/architecture.md#16-threat-model).
 - **Test keys only.** Every signing key in this repo is a marked test key.
 
----
-
-## Map
+<details>
+<summary><b>Where everything is</b></summary>
 
 | Path | Contents |
 |------|----------|
@@ -369,5 +409,7 @@ That is the point: the tools are in the repo.
 | `crates/microscope` | Live run, replay and trace, local web server |
 | `results/` | Machine-written result files. The only source of README numbers |
 | `scripts/` | `check.sh` and helpers |
+
+</details>
 
 Built by lumidren.

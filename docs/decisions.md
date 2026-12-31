@@ -263,3 +263,6 @@ Each output statement reads the whole output word, changes one bit and writes it
 
 **D-082. The server is for this computer only.**
 It listens on the loopback address, refuses other host names, and takes commands only with a header that a foreign page cannot send without permission. The page loads nothing from elsewhere.
+
+**D-083. The README is pictures first, text in fold-outs.**
+`scripts/figures.py` draws the figures from `results/` and the milestone table, in a light and a dark version, and the document check fails if one is stale. The only picture that is not drawn from files is the recording of the live demo, `docs/img/microscope.gif`; it was captured from the running page with a browser.

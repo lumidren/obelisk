@@ -71,7 +71,7 @@ Last updated: 2026-12-31
   - Not noticed by the control program, and to be published as such: a level drifting by 0.1 mm/s, a stuck chlorine meter, a chlorine meter that reads 0.3 mg/l low.
   - `crates/firmware/src/product.rs`: the plant firmware (`fw/water.st` in `fw/control.bas`, diagnostics in `fw/diag.bas`) and its baseline. `boot::rom_without_checks` is the baseline ROM.
   - `crates/rig/src/works.rs`: controller plus plant. Tests: `works.rs` (whole stack), `defence.rs` (12 cases, both builds), `bitflips.rs`.
-  - `scripts/tables.py` renders the README tables from `results/`.
+  - `scripts/tables.py` renders the README tables from `results/`, `scripts/figures.py` the figures.
 
 - **M8, without the board.**
   - `crates/microscope`: `machine.rs` (address to program, line, variable), `live.rs` (run, events, a checkpoint per frame, troubles), `trace.rs` (replay, dataflow, pipeline, gate cone), `server.rs`. Page in `web/`, compiled in. `tests/trace.rs` checks every hop.
