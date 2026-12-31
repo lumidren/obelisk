@@ -34,6 +34,7 @@ fi
 if [ $FAST = 0 ]; then
   step "numbers"
   $PY scripts/numbers.py
+  $PY scripts/figures.py
 fi
 
 step "documents"

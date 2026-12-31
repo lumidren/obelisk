@@ -13,6 +13,7 @@ import pathlib
 import re
 import sys
 
+import figures
 import tables
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -89,7 +90,7 @@ def check_links():
     n = 0
     for md in list(ROOT.glob("*.md")) + list((ROOT / "docs").rglob("*.md")):
         text = md.read_text(encoding="utf-8")
-        for target in re.findall(r"\]\(([^)\s]+)\)", text):
+        for target in re.findall(r"\]\(([^)\s]+)\)", text) + re.findall(r"(?:src|srcset|href)=\"([^\"]+)\"", text):
             if re.match(r"^[a-z]+://", target) or target.startswith("#"):
                 continue
             path = target.split("#")[0]
@@ -122,6 +123,8 @@ def check_numbers():
         total += 1
         if tables.render(name, nums) != shown:
             err(f"README.md: table '{name}' is stale (run scripts/numbers.py)")
+    for name in figures.stale(nums):
+        err(f"{name} is stale (run scripts/figures.py)")
     for rel in ("README.md", "docs/architecture.md"):
         found = re.findall(r"<!--n:([\w.\-]+)-->(.*?)<!--/n-->", read(rel), flags=re.S)
         total += len(found)
