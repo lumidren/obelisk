@@ -193,6 +193,8 @@ impl Gen {
             }
             TE::Binary(op, l, r) => self.binary(*op, l, r, &e.ty, d),
             TE::Call(name, args) => self.call(name, args, d, e.ty != Type::Unit),
+            TE::AddrOf(base) => self.base(base, t, "a0"),
+            TE::Special(which, args) => self.special(*which, args, d),
             TE::Trace(x) | TE::Halt(x) => {
                 self.expr(x, d);
                 let addr = if matches!(e.kind, TE::Trace(_)) { TRACE_ADDR } else { HALT_ADDR };
@@ -204,6 +206,35 @@ impl Gen {
                     self.emit(&format!("j {spin}"));
                 }
             }
+        }
+    }
+
+    /// One of the functions that stand for particular instructions.
+    fn special(&mut self, which: Special, args: &[TExpr], d: usize) {
+        assert!(d + args.len() <= TEMPS.len(), "{}:{}: expression too deeply nested", self.cur.line, self.cur.col);
+        for (i, a) in args.iter().enumerate() {
+            self.expr(a, d + i);
+        }
+        let t = TEMPS[d];
+        let u = TEMPS[(d + 1).min(TEMPS.len() - 1)];
+        match which {
+            Special::Ecall => {
+                self.emit(&format!("mv a7, {t}"));
+                for i in 0..3 {
+                    self.emit(&format!("mv a{i}, {}", TEMPS[d + 1 + i]));
+                }
+                self.emit("ecall");
+                self.emit(&format!("mv {t}, a0"));
+            }
+            Special::CsrRead(n) => self.emit(&format!("csrr {t}, {n}")),
+            Special::CsrWrite(n) => self.emit(&format!("csrw {n}, {t}")),
+            Special::Load32 => self.emit(&format!("lw {t}, 0({t})")),
+            Special::Load8 => self.emit(&format!("lbu {t}, 0({t})")),
+            Special::Store32 => self.emit(&format!("sw {u}, 0({t})")),
+            Special::Store8 => self.emit(&format!("sb {u}, 0({t})")),
+            Special::FenceI => self.emit("fence.i"),
+            Special::Wfi => self.emit("wfi"),
+            Special::Jump => self.emit(&format!("jr {t}")),
         }
     }
 

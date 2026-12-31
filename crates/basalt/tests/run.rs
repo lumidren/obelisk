@@ -1,6 +1,6 @@
 //! Compile Basalt programs and run them on the reference model.
 
-use basalt::{compile, Options};
+use basalt::{compile, Level, Options};
 use iss::{Config, Io, Machine};
 
 #[derive(Default)]
@@ -376,4 +376,68 @@ fn sha256_of_abc() {
     );
     assert_eq!(h, 0);
     println!("one SHA-256 block: {n} instructions");
+}
+
+/// The functions that reach the machine: values go where the instruction
+/// says, live temporaries survive, and `extern fn` calls assembly.
+#[test]
+fn machine_level_functions() {
+    let opt = Options {
+        level: Level::Machine,
+        asm: "f_twice:\n    add a0, a0, a0\n    ret\nf_handler:\n    la a0, trap\n    ret\n\
+              trap:\n    csrr a3, mepc\n    addi a3, a3, 4\n    csrw mepc, a3\n    add a0, a0, a1\n    add a0, a0, a2\n    add a0, a0, a7\n    mret\n",
+        ..Options::default()
+    };
+    let src = "
+const MSCRATCH: u32 = 0x340;
+const RAM: u32 = 0x80001000;
+var bytes: [u8; 8] = [1, 2, 3, 4];
+extern fn twice(x: u32) -> u32;
+extern fn handler() -> u32;
+fn main() -> u32 {
+    csr_write(MSCRATCH, 0x1234);
+    trace(1 + csr_read(MSCRATCH));
+    store32(RAM, 0xA1B2C3D4);
+    store8(RAM + 1, 0x77);
+    trace(load32(RAM));
+    trace(load8(RAM + 3) + 5 * load8(RAM + 1));
+    trace(load32(addr_of(bytes)));
+    trace(3 + twice(4 + twice(5)));
+    csr_write(0x305, handler());
+    trace(1000 * ecall(7, 10, 200, 3000));
+    fence_i();
+    wfi();
+    jump(handler() + 0);
+    return 1;
+}";
+    let c = compile(src, &opt).unwrap();
+    let mut m = Machine::new(Config::default());
+    m.load_rom(&c.program.words);
+    let mut io = Console::default();
+    let mut n = 0;
+    while m.pc != c.program.addr("trap") || io.trace.len() < 6 {
+        n += 1;
+        assert!(n < 10_000 && io.halted.is_none());
+        m.step(&mut io);
+    }
+    assert_eq!(io.trace, vec![0x1235, 0xA1B2_77D4, 0xA1 + 5 * 0x77, 0x0403_0201, 31, 3_217_000]);
+}
+
+#[test]
+fn machine_level_is_refused_below_it() {
+    let at = |level, body: &str| compile(body, &Options { level, ..Options::default() }).map(|_| ());
+    let body = |s: &str| format!("fn main() {{ {s} }}");
+    for s in ["store32(0, 0);", "trace(load8(0));", "csr_write(0x300, 0);", "jump(0);", "wfi();", "fence_i();", "trace(csr_read(0x300));"] {
+        assert!(at(Level::Machine, &body(s)).is_ok(), "{s}");
+        for level in [Level::Plain, Level::Task] {
+            assert!(at(level, &body(s)).unwrap_err().contains("not available at this level"), "{s}");
+        }
+    }
+    assert!(at(Level::Task, &body("trace(ecall(1, 2, 3, 4));")).is_ok());
+    assert!(at(Level::Plain, &body("trace(ecall(1, 2, 3, 4));")).unwrap_err().contains("not available"));
+    assert!(at(Level::Task, "extern fn f(); fn main() { f(); }").unwrap_err().contains("not available"));
+    // The names stay free for ordinary functions where they mean nothing.
+    assert!(at(Level::Plain, "fn wfi() { } fn main() { wfi(); }").is_ok());
+    assert!(at(Level::Machine, "fn wfi() { } fn main() { wfi(); }").unwrap_err().contains("already defined"));
+    assert!(at(Level::Machine, &body("var n: u32 = 1; trace(csr_read(n));")).unwrap_err().contains("not a constant"));
 }

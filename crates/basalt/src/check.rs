@@ -16,6 +16,18 @@
 //! * Arrays are passed to functions as slices (`&[T]`, `&mut [T]`). A slice
 //!   exists only as a parameter, so it cannot outlive the array it views.
 //! * A function with a return type must return on every path.
+//!
+//! Raw memory, CSRs and kernel calls are outside those rules. The functions
+//! that reach them exist only at a [`Level`] chosen when compiling:
+//!
+//! | Function | Level | Meaning |
+//! |---|---|---|
+//! | `ecall(n, a, b, c) -> u32` | task | environment call: `n` in a7, arguments in a0 to a2, result from a0 |
+//! | `addr_of(array) -> u32` | task | address of an array or slice, as a number |
+//! | `csr_read(N) -> u32`, `csr_write(N, v)` | machine | CSR number `N`, a constant |
+//! | `load32(a)`, `load8(a)`, `store32(a, v)`, `store8(a, v)` | machine | memory at an address |
+//! | `fence_i()`, `wfi()`, `jump(a)` | machine | the instructions; `jump` does not return |
+//! | `extern fn f(...);` | machine | a function written in assembly, label `f_f` |
 
 use crate::ast::*;
 use std::collections::HashMap;
@@ -53,7 +65,50 @@ pub enum TE {
     Trace(Box<TExpr>),
     /// `halt(code)`: stop the machine.
     Halt(Box<TExpr>),
+    AddrOf(Base),
+    Special(Special, Vec<TExpr>),
 }
+
+/// How much of the machine a program may reach.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub enum Level {
+    /// The safe language only.
+    Plain,
+    /// Adds kernel calls.
+    Task,
+    /// Adds CSRs, raw memory and assembly functions. For the boot ROM and the kernel.
+    Machine,
+}
+
+/// The functions that compile to particular instructions.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Special {
+    Ecall,
+    CsrRead(u32),
+    CsrWrite(u32),
+    Load32,
+    Load8,
+    Store32,
+    Store8,
+    FenceI,
+    Wfi,
+    Jump,
+}
+
+/// Name, level, number of arguments, whether it returns a u32.
+const SPECIALS: &[(&str, Level, usize, bool)] = &[
+    ("addr_of", Level::Task, 1, true),
+    ("ecall", Level::Task, 4, true),
+    ("csr_read", Level::Machine, 1, true),
+    ("csr_write", Level::Machine, 2, false),
+    ("load32", Level::Machine, 1, true),
+    ("load8", Level::Machine, 1, true),
+    ("store32", Level::Machine, 2, false),
+    ("store8", Level::Machine, 2, false),
+    ("fence_i", Level::Machine, 0, false),
+    ("wfi", Level::Machine, 0, false),
+    ("jump", Level::Machine, 1, false),
+];
 
 #[derive(Clone, Debug)]
 pub enum TArg {
@@ -139,6 +194,7 @@ struct Checker {
     max_off: u32,
     ret: Type,
     loops: u32,
+    level: Level,
 }
 
 type R<T> = Result<T, String>;
@@ -315,6 +371,17 @@ impl Checker {
             }
             _ => {}
         }
+        if let Some(&(_, level, argc, value)) = SPECIALS.iter().find(|s| s.0 == name) {
+            if self.level >= level {
+                if args.len() != argc {
+                    return err(pos, format!("{name} takes {argc} argument(s)"));
+                }
+                return self.special(name, args, value, pos);
+            }
+            if !self.funcs.contains_key(name) {
+                return err(pos, format!("'{name}' is not available at this level"));
+            }
+        }
         let Some(sig) = self.funcs.get(name) else {
             return err(pos, format!("unknown function '{name}'"));
         };
@@ -360,6 +427,46 @@ impl Checker {
             }
         }
         mk(TE::Call(name.to_string(), out), ret)
+    }
+
+    fn special(&mut self, name: &str, args: &[Expr], value: bool, pos: Pos) -> R<TExpr> {
+        let ty = if value { Type::U32 } else { Type::Unit };
+        if name == "addr_of" {
+            let (b, _, _) = self.base_of(&args[0])?;
+            return Ok(TExpr { kind: TE::AddrOf(b), ty, pos });
+        }
+        let mut args = args;
+        let which = match name {
+            "csr_read" | "csr_write" => {
+                let n = const_eval(&args[0], &Type::U32, &self.globals)?;
+                if n > 0xFFF {
+                    return err(pos, format!("{n:#x} is not a CSR number"));
+                }
+                args = &args[1..];
+                if name == "csr_read" {
+                    Special::CsrRead(n)
+                } else {
+                    Special::CsrWrite(n)
+                }
+            }
+            "ecall" => Special::Ecall,
+            "load32" => Special::Load32,
+            "load8" => Special::Load8,
+            "store32" => Special::Store32,
+            "store8" => Special::Store8,
+            "fence_i" => Special::FenceI,
+            "wfi" => Special::Wfi,
+            _ => Special::Jump,
+        };
+        let mut out = Vec::new();
+        for a in args {
+            let x = self.expr(a, Some(&Type::U32))?;
+            if x.ty != Type::U32 {
+                return err(a.pos, format!("{name} takes u32 values, got {}", x.ty.name()));
+            }
+            out.push(x);
+        }
+        Ok(TExpr { kind: TE::Special(which, out), ty, pos })
     }
 
     fn block(&mut self, stmts: &[Stmt]) -> R<Vec<TStmt>> {
@@ -513,7 +620,7 @@ fn returns(body: &[TStmt]) -> bool {
     match body.last().map(|s| &s.kind) {
         Some(TS::Return(_)) => true,
         Some(TS::If(_, t, e)) => returns(t) && returns(e),
-        Some(TS::Expr(TExpr { kind: TE::Halt(_), .. })) => true,
+        Some(TS::Expr(TExpr { kind: TE::Halt(_) | TE::Special(Special::Jump, _), .. })) => true,
         Some(TS::While(TExpr { kind: TE::Const(1), .. }, body)) => !has_break(body),
         _ => false,
     }
@@ -566,7 +673,7 @@ fn const_eval(e: &Expr, ty: &Type, consts: &HashMap<String, Sym>) -> R<u32> {
 }
 
 /// Check a program and return its typed form.
-pub fn check(p: &Program) -> R<TProgram> {
+pub fn check(p: &Program, level: Level) -> R<TProgram> {
     let mut c = Checker {
         globals: HashMap::new(),
         funcs: HashMap::new(),
@@ -575,10 +682,12 @@ pub fn check(p: &Program) -> R<TProgram> {
         max_off: 0,
         ret: Type::Unit,
         loops: 0,
+        level,
     };
     let mut out = TProgram::default();
     let dup = |name: &str, pos: Pos, c: &Checker| -> R<()> {
-        if c.globals.contains_key(name) || c.funcs.contains_key(name) || ["trace", "halt", "len"].contains(&name) {
+        let special = SPECIALS.iter().any(|s| s.0 == name && c.level >= s.1);
+        if c.globals.contains_key(name) || c.funcs.contains_key(name) || special || ["trace", "halt", "len"].contains(&name) {
             err(pos, format!("'{name}' is already defined"))
         } else {
             Ok(())
@@ -620,15 +729,18 @@ pub fn check(p: &Program) -> R<TProgram> {
                 c.globals.insert(name.clone(), Sym::Global { ty: ty.clone() });
                 out.globals.push(TGlobal { name: name.clone(), ty: ty.clone(), init: values });
             }
-            Item::Func(f) => {
-                dup(&f.name, f.pos, &c)?;
-                if f.params.len() > 8 || f.params.iter().map(|p| if matches!(p.ty, Type::Slice(..)) { 2 } else { 1 }).sum::<usize>() > 8 {
-                    return err(f.pos, "a function takes at most eight argument words".into());
+            Item::Func(Func { name, params, ret, pos, .. }) | Item::Extern { name, params, ret, pos } => {
+                if matches!(item, Item::Extern { .. }) && level < Level::Machine {
+                    return err(*pos, "'extern fn' is not available at this level".into());
                 }
-                if !(f.ret.is_scalar() || f.ret == Type::Unit) {
-                    return err(f.pos, "a function returns a scalar or nothing".into());
+                dup(name, *pos, &c)?;
+                if params.iter().map(|p| if matches!(p.ty, Type::Slice(..)) { 2 } else { 1 }).sum::<usize>() > 8 {
+                    return err(*pos, "a function takes at most eight argument words".into());
                 }
-                c.funcs.insert(f.name.clone(), Sig { params: f.params.iter().map(|p| p.ty.clone()).collect(), ret: f.ret.clone() });
+                if !(ret.is_scalar() || *ret == Type::Unit) {
+                    return err(*pos, "a function returns a scalar or nothing".into());
+                }
+                c.funcs.insert(name.clone(), Sig { params: params.iter().map(|p| p.ty.clone()).collect(), ret: ret.clone() });
             }
         }
     }

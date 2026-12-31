@@ -241,7 +241,11 @@ impl Parser {
                 let addr = self.expr()?;
                 self.expect(";")?;
                 items.push(Item::Reg { name, addr, pos });
-            } else if self.eat_kw("fn") {
+            } else if self.is_kw("fn") || self.is_kw("extern") {
+                let external = self.eat_kw("extern");
+                if !self.eat_kw("fn") {
+                    return self.err("expected 'fn' after 'extern'");
+                }
                 let name = self.ident()?;
                 self.expect("(")?;
                 let mut params = Vec::new();
@@ -256,6 +260,11 @@ impl Parser {
                 }
                 self.expect(")")?;
                 let ret = if self.eat("->") { self.ty()? } else { Type::Unit };
+                if external {
+                    self.expect(";")?;
+                    items.push(Item::Extern { name, params, ret, pos });
+                    continue;
+                }
                 let body = self.block()?;
                 items.push(Item::Func(Func { name, params, ret, body, pos }));
             } else {

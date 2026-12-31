@@ -37,6 +37,7 @@ pub mod parse;
 pub mod st;
 
 use ast::{Pos, Type};
+pub use check::Level;
 
 #[derive(Clone, Copy, Debug)]
 pub struct Options {
@@ -48,11 +49,15 @@ pub struct Options {
     pub stack_top: u32,
     /// Emit array bounds checks. Switched off only for the baseline build.
     pub bounds_checks: bool,
+    /// Whether kernel calls, CSRs and raw memory can be reached.
+    pub level: Level,
+    /// Assembly added after the compiled functions: the bodies of `extern fn`s.
+    pub asm: &'static str,
 }
 
 impl Default for Options {
     fn default() -> Options {
-        Options { base: 0, data_base: 0x8000_0000, stack_top: 0x8002_0000, bounds_checks: true }
+        Options { base: 0, data_base: 0x8000_0000, stack_top: 0x8002_0000, bounds_checks: true, level: Level::Plain, asm: "" }
     }
 }
 
@@ -122,7 +127,7 @@ pub fn compile_st(src: &str, dt_ms: u32, scans: u32, opt: &Options) -> Result<Co
 
 /// Compile an already parsed program.
 pub fn compile_program(ast: &ast::Program, opt: &Options) -> Result<Compiled, String> {
-    let typed = check::check(ast)?;
+    let typed = check::check(ast, opt.level)?;
     let Some(main) = typed.funcs.iter().find(|f| f.name == "main") else {
         return Err("the program has no 'main' function".into());
     };
@@ -183,6 +188,9 @@ pub fn compile_program(ast: &ast::Program, opt: &Options) -> Result<Compiled, St
     }
     for f in &typed.funcs {
         g.func(f);
+    }
+    for line in opt.asm.lines() {
+        raw(&mut g, line);
     }
     raw(&mut g, "__data_load:");
     // The data image: the same layout as the globals in RAM.

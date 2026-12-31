@@ -153,6 +153,8 @@ pub enum Item {
     /// `reg NAME: u32 @ address;` a memory-mapped device register.
     Reg { name: String, addr: Expr, pos: Pos },
     Func(Func),
+    /// `extern fn name(...) -> T;` a function written in assembly.
+    Extern { name: String, params: Vec<Param>, ret: Type, pos: Pos },
 }
 
 #[derive(Clone, Debug, PartialEq, Default)]
