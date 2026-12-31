@@ -2,7 +2,7 @@
 
 Exact state of the build. Read this first in every session. Update it in the same commit as the work.
 
-Last updated: 2026-12-25
+Last updated: 2026-12-31
 
 ## Milestones
 
@@ -12,7 +12,7 @@ Last updated: 2026-12-25
 | 1 | Hardware language and simulator (`quarry`) | done, pushed |
 | 2 | Processor (`menhir`, `iss`) | done, pushed |
 | 3 | Proofs (`plumb`, `plumbcheck`) | done, pushed |
-| 4 | Compiler (`basalt`, `st`) | mostly done, pushed: Basalt and the Structured Text front end work; the generated-program comparison for Structured Text is missing |
+| 4 | Compiler (`basalt`, `st`) | done, pushed |
 | 5 | Secure boot and kernel (`plinth`, `strata`) | not started |
 | 6 | Plant and safety tests (`cistern`) | not started |
 | 7 | Board (`OBELISK-1`) | not started |
@@ -47,28 +47,49 @@ Last updated: 2026-12-25
   - Hardware hardened as a result (D-044, D-048).
   - Claims C1 to C5 and C20 are `proven`, C8 is `own-check`.
 
-- **M4, first half (pushed).**
+- **M4.**
   - `crates/basalt`: `parse.rs` (lexer, parser), `ast.rs`, `check.rs` (type checker to a typed tree), `gen.rs` (RV32IM assembly, bounds and divide checks, source positions per line), `lib.rs` (`compile`: entry stub, globals laid out in RAM with a data image copied at start, source map `addr -> line, col`).
-  - `ref/basalt_ref.py`: the independent interpreter (own tokenizer and parser) and the random program generator. `py -3.12 ref/basalt_ref.py run FILE`, `... gen SEED COUNT OUT`.
+  - `ref/basalt_ref.py`: the independent interpreter (own tokenizer and parser) and the random program generator. `python3 ref/basalt_ref.py run FILE`, `... gen SEED COUNT OUT`.
   - Tests: `crates/basalt/tests/run.rs` (semantics on the reference model, SHA-256 of "abc" against FIPS 180-4, compile errors, source map), `tests/differential.rs` (4000 generated programs against the Python interpreter, plus a teeth check). Numbers in `results/basalt.json`.
   - Language rules are the doc comment at the top of `check.rs`. `trace(x)` writes to device address `0x1000_0014`; `halt(code)` and a failed run-time check write the HALT register (`kind << 12 | line`).
 
+  - `crates/basalt/src/st.rs`: Structured Text front end (`lower`), `basalt::compile_st(src, dt_ms, scans, opt)` with a test runtime that traces `__out[0]` and `__out[1]` after each scan.
+  - `ref/st_ref.py`: independent Structured Text interpreter and generator. `crates/basalt/tests/st_differential.rs` compares the whole state after every scan and checks that wrong translations are noticed. Numbers in `results/st.json`.
+  - `Options.level` (`Plain`, `Task`, `Machine`) unlocks `ecall`, CSRs, raw memory and `extern fn`; `Options.asm` holds the assembly bodies. Table in the header of `check.rs`.
+
 ## Next
 
-Finish milestone 4:
+### Milestone 5: secure boot and kernel
 
-1. `ref/st_ref.py`: an independent Structured Text interpreter in Python with its own parser, and a generator of random Structured Text programs; compare with compiled code scan by scan (the same way `crates/basalt/tests/differential.rs` does for Basalt). Semantics to mirror are the header of `crates/basalt/src/st.rs`: INT is 32-bit, REAL is Q16.16 with truncating multiply and divide on magnitudes, timers advance by `__dt_ms` per scan, function block inputs are evaluated once in declaration order, FOR evaluates its limit once.
-2. Machine-mode intrinsics in Basalt for the kernel and boot ROM (CSR access, raw memory, `mret`, `ecall`), allowed only with a compile option.
-3. Then mark the `st` row in the README as fully built.
+- `fw/plinth.bas`: boot ROM. Reads images from SPI flash, checks the header, the rollback counter, the hash and an LMS signature (RFC 8554), falls back to the other slot, halts in the safe state if both fail.
+- `crates/lms`: host-side signing and verifying. Both implementations run the test vectors of the RFC, transcribed from the RFC itself. Only marked test keys in the repo.
+- A/B update with a two-copy boot control block. Test: cut the power at every flash write.
+- `fw/strata.bas`: separation kernel. Fixed slots, tags and PMP per task, mailboxes, no dynamic memory. A crashed or stuck task must not delay the control task.
+- Measure the worst control-loop jitter in clock cycles. Label it measured.
 
-What exists now in the Structured Text front end: `crates/basalt/src/st.rs` (`lower`), `basalt::compile_st(src, dt_ms, scans, opt)` with a test runtime that runs `scans` scans and traces `__out[0]` and `__out[1]` after each; tests in `crates/basalt/tests/st.rs`.
+### Milestone 6: plant and safety tests
 
-Then milestone 5 (boot ROM with LMS verification and the kernel). Notes:
+- `crates/cistern`: water treatment plant (tanks, pumps, valves, dosing, sensors), controlled by Structured Text on the simulated processor over real Modbus RTU frames.
+- Defensive suite against the simulation only: tampered and old images, power loss in an update, malformed frames, a task writing outside its memory, a task hogging the processor, stuck and lying sensors, random bit flips.
+- The same suite on the baseline build with protections compiled out. Publish both tables, failures included.
 
-- RFC 8554 test vectors must be read from the RFC itself (rfc-editor.org) with the in-app browser and transcribed into a test file; do not write them from memory.
-- One SHA-256 block costs about 33 thousand instructions in compiled Basalt today. LMS with W=4 needs a few hundred hashes per signature. Run boot tests on `iss`; replay a sample on the pipeline.
-- To run compiled code quickly use `iss::Machine` with an `Io` that implements the console and the HALT register (see `crates/basalt/tests/run.rs`).
-- The fast simulator runs the SoC at about 80 thousand cycles per second. The live demo and long firmware runs will want the Rust-generating back end (D-031).
+### Milestone 7: board
+
+- DIN-rail controller around a plug-in or castellated FPGA module, picked from its datasheet (needs 36-bit block RAM).
+- 24 V input with protection, isolated digital I/O, 4-20 mA inputs, isolated RS-485, hardware watchdog and safe-state relay, key switch, LEDs.
+- Schematic, layout, BOM and KiCad files from one source. Fully routed and clean in the repo's checker. Path-traced renders: front, back, hero, close-ups, exploded.
+
+### Milestone 8: microscope
+
+- Local Rust server, plain JavaScript, no external requests. Click a valve event and follow it from plant to copper, every step from recorded data.
+- Views: plant, control code, kernel timeline, pipeline, gates, board, one selection shared by all. Pause, step a cycle, step back, switch on any milestone 6 test.
+- Needs the faster simulator back end (D-031).
+
+### Notes for the next step
+
+- RFC 8554 vectors come from the RFC text, never from memory.
+- One SHA-256 block costs about 33 thousand instructions in compiled Basalt; LMS with W=4 needs several hundred. Run boot tests on `iss`, replay a sample on the pipeline.
+- The fast simulator runs the SoC at about 80 thousand cycles per second.
 
 ## Broken or blocked
 
@@ -93,13 +114,14 @@ FPGA synthesis and clock speed, a physical board, KiCad ERC/DRC, the official RI
 ```
 scripts/check.sh                 # everything, full sizes, rewrites results/ and doc numbers
 scripts/check.sh --fast          # short, changes no files
-py -3.12 scripts/checkdocs.py    # documents only
-py -3.12 scripts/numbers.py      # copy results/ values into the doc number markers
+python3 scripts/checkdocs.py    # documents only
+python3 scripts/numbers.py      # copy results/ values into the doc number markers
 cargo test --offline -j 2 -p quarry
 cargo test --offline -j 2 -p iss
 cargo test --offline -j 2 -p plumb -p plumbcheck
 cargo test --offline -j 2 -p basalt -- --nocapture                        # compiler tests and the 4000-program differential run
-py -3.12 ref/basalt_ref.py gen 1 5 target/five.jsonl                       # five random Basalt programs with expected behaviour
+python3 ref/basalt_ref.py gen 1 5 target/five.jsonl                       # five random Basalt programs with expected behaviour
+python3 ref/st_ref.py gen 1 5 target/five_st.jsonl                         # five random Structured Text programs
 cargo test --offline -j 2 -p proofs --test prove -- --nocapture            # the proofs, under a second
 OBELISK_ONLY=C2 cargo test --offline -j 2 -p proofs --test prove -- --nocapture   # a subset
 cargo test --offline -j 2 -p proofs --test mutation -- --nocapture         # mutation campaign, minutes
@@ -110,8 +132,8 @@ cargo run --offline -j 2 -p quarry -- list
 cargo run --offline -j 2 -p quarry -- emit uart_tx target/emit_demo
 ```
 
-Rust builds always use `cargo --offline -j 2`.
+Rust builds always use `cargo --offline -j 2`. On Windows use `py -3.12` for `python3`.
 
 ## Machine rules (short form)
 
-No installs. No Docker. One heavy job at a time, under 2 GB RAM. Commit as lumidren, small commits, no trailers. Push after each milestone.
+No installs. No Docker. One heavy job at a time, under 2 GB RAM. Small commits. Push after each step that passes.

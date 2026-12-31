@@ -188,3 +188,9 @@ IEC `INT` is 16 bits; here `INT` and `DINT` are the same 32-bit type. There is n
 
 **D-059. The reference interpreter also generates the programs.**
 The generator lives next to the interpreter in Python. A program the compiler rejects is then a finding too: either the generator misreads the language rules or the rules are wrong. It was the rules once (D-055) and the generator once (a variable named `i32`).
+
+**D-060. The Structured Text interpreter runs the program tree and never sees Basalt.**
+The compiler lowers Structured Text to Basalt. An interpreter that did the same would share every misreading. `ref/st_ref.py` evaluates statements and function blocks directly, and the comparison covers the whole state after each scan, not only the outputs, so a wrong value is found in the scan that made it.
+
+**D-061. Machine access is a compile level, not a keyword.**
+Raw memory and CSRs could have been an `unsafe` block. A level given to the compiler is simpler to audit: the build script of an image says what it may do, and no source file can raise its own level. Assembly enters only through `extern fn`, because saving and restoring a task's registers cannot be written in the language.

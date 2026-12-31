@@ -6,7 +6,7 @@ An industrial controller (PLC) designed from the logic gates up.
 Its own RISC-V processor. Its own compiler. Its own secure boot, kernel, control language, circuit board, and a water plant to run.
 One repo. No vendor IP, no borrowed cores, no external crates.
 
-> **Status: milestones 1 to 3 of 8 are built, and most of milestone 4.** The hardware language works, the processor runs, its protection rules are proven on the gate netlist, and the compiler builds Basalt and Structured Text programs for it. Everything above that is still **planned**.
+> **Status: milestones 1 to 4 of 8 are built.** The hardware language works, the processor runs, its protection rules are proven on the gate netlist, and the compiler builds Basalt and Structured Text programs for it. Everything above that is still **planned**.
 > This README describes the whole design. A row only changes when its tests pass and its evidence file exists.
 > Hero board render: **planned** (milestone 7). It will be a path-traced render, labelled as a render. No photos exist because no board exists.
 
@@ -48,7 +48,7 @@ Status: **planned** (milestone 8). The trace model is specified in [docs/archite
 | 2 | Reference model | `iss` | Separate instruction-level model written from the RISC-V specification. Runs in lockstep with the pipeline: <!--n:menhir.lockstep_instructions-->10000635<!--/n--> instructions compared, <!--n:menhir.lockstep_mismatches-->0<!--/n--> mismatches. | **built** |
 | 3 | Proofs | `plumb` | Own SAT solver that writes LRAT proofs. Separate small checker. Bounded model checking and induction on the real netlist. <!--n:proofs.properties_proven-->18<!--/n--> properties proven for all time, <!--n:proofs.unsat_results_checked-->22<!--/n--> proofs checked. | **built** |
 | 4 | Compiler | `basalt` | Typed systems language, bounds checked, no undefined behaviour. Own compiler and assembler to RV32IM. <!--n:basalt.diff_programs-->4000<!--/n--> generated programs agree with an independent interpreter. | **built** |
-| 4 | Control language | `st` | A practical subset of IEC 61131-3 Structured Text on the same back end, with a full source map. Directed tests only so far. | **built**, comparison planned |
+| 4 | Control language | `st` | A practical subset of IEC 61131-3 Structured Text on the same back end, with a full source map. <!--n:st.diff_programs-->4000<!--/n--> generated control programs match an independent interpreter after every scan. | **built** |
 | 5 | Secure boot | `plinth` | Boot ROM. LMS hash-based signatures (RFC 8554). Anti-rollback. A/B updates that survive power loss at any write. | planned |
 | 5 | Kernel | `strata` | Separation kernel. Fixed time slots, isolated tasks, message passing, no dynamic memory. | planned |
 | 6 | Plant | `cistern` | Water treatment simulation: tanks, pumps, valves, dosing, sensors. Driven over real Modbus RTU frames. Defensive test suite. | planned |
@@ -153,7 +153,10 @@ fn fill(t: &mut [u32]) {
 - **The comparison improved the language.** It first failed on `(~2) != x`: only a bare literal took its type from the other operand, not a constant expression. The rule was fixed in the compiler and restated in the interpreter.
 - **A real workload.** SHA-256 of "abc", written in Basalt, compiled and run, gives the digest in FIPS 180-4.
 - **Structured Text** is a second front end onto the same tree: `PROGRAM`, `VAR`, `BOOL`, `INT`, `DINT`, `TIME`, fixed-point `REAL`, `IF`, `CASE`, `FOR`, `WHILE`, direct addresses `%IX`, `%IW`, `%QX`, `%QW`, and the function blocks `TON`, `TOF`, `R_TRIG`, `F_TRIG`, `SR`, `RS`, `CTU`. A tank controller is tested scan by scan, and a store to the output image is traced back to the Structured Text line that made it. That is the first link of the valve-to-copper chain.
-- **Limits.** The Structured Text front end is tested by directed programs only; the generated-program comparison exists for Basalt, not yet for Structured Text. `INT` is 32 bits, not 16. `REAL` is fixed point with 16 fractional bits. The interpreter and the compiler have one author. Nothing here is proven.
+- **Structured Text has its own second implementation.** `ref/st_ref.py` runs the control program's tree directly, without going through Basalt. <!--n:st.diff_programs-->4000<!--/n--> generated programs ran for <!--n:st.diff_scans-->36408<!--/n--> scans with random inputs. After every scan the outputs, every variable and every function block field were compared: <!--n:st.diff_values-->821015<!--/n--> values, <!--n:st.diff_mismatches-->0<!--/n--> mismatches. <!--n:st.diff_trapping_programs-->1115<!--/n--> programs divide by zero, and both sides stop at the same scan and the same source line.
+- **It found a bug on its first run.** A `REAL` division by zero stopped the program but blamed line 0, because the check sits in a helper function. It now names the line of the control program.
+- **The way out is explicit.** Kernel calls, CSRs, raw memory and assembly functions exist only when the boot ROM or kernel is compiled at machine level. In a control program they are a compile error.
+- **Limits.** `INT` is 32 bits, not 16. `REAL` is fixed point with 16 fractional bits. The interpreters and the compiler have one author. Nothing here is proven.
 
 ---
 
@@ -193,7 +196,7 @@ Strength is stated in one of five words and they are never mixed:
 | C6 | The pipeline executes RV32IM and the privileged subset exactly as the reference model does | tested | tested(<!--n:menhir.lockstep_instructions-->10000635<!--/n-->) | [random.rs](crates/menhir/tests/random.rs), [directed.rs](crates/menhir/tests/directed.rs), [menhir.json](results/menhir.json) |
 | C7 | Fast simulation, gate netlist and re-parsed Verilog are the same design | tested | tested(<!--n:quarry.fuzz_designs-->3000<!--/n-->) | [backends.rs](crates/quarry/tests/backends.rs), [quarry.json](results/quarry.json) |
 | C8 | Every UNSAT result used in a proof is accepted by the separate certificate checker | own-check | own-check(<!--n:proofs.unsat_results_checked-->22<!--/n-->) | [properties](crates/proofs/src/lib.rs), [prove.rs](crates/proofs/tests/prove.rs), [proofs.json](results/proofs.json) |
-| C9 | Compiled programs behave as the independent interpreter says; out-of-bounds access always traps | tested | tested(<!--n:basalt.diff_programs-->4000<!--/n-->) | [differential.rs](crates/basalt/tests/differential.rs), [interpreter](ref/basalt_ref.py), [basalt.json](results/basalt.json) |
+| C9 | Compiled programs behave as the independent interpreter says; out-of-bounds access always traps | tested | tested(<!--n:basalt.diff_programs-->4000<!--/n--> Basalt, <!--n:st.diff_programs-->4000<!--/n--> Structured Text) | [differential.rs](crates/basalt/tests/differential.rs), [interpreter](ref/basalt_ref.py), [basalt.json](results/basalt.json), [st_differential.rs](crates/basalt/tests/st_differential.rs), [ST interpreter](ref/st_ref.py), [st.json](results/st.json) |
 | C10 | The boot ROM runs only images with a valid LMS signature under the ROM public key | tested | planned | planned (M5) |
 | C11 | An image older than the stored rollback counter is rejected | tested | planned | planned (M5) |
 | C12 | An update interrupted by power loss at any flash write still boots a valid image | tested | planned | planned (M5) |
@@ -261,7 +264,7 @@ That is the point: the tools are in the repo.
 | `crates/rvasm` | The assembler |
 | `crates/testprogs` | Directed and random test programs |
 | `crates/basalt` | The compiler: Basalt and the Structured Text front end |
-| `ref/` | The independent Basalt interpreter and program generator, in Python |
+| `ref/` | The independent Basalt and Structured Text interpreters and program generators, in Python |
 | `crates/kit` | Shared random numbers and JSON |
 | `crates/` | One crate per layer; the rest are planned |
 | `fw/` | Boot ROM, kernel and control programs in Basalt and Structured Text (planned) |
