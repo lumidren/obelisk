@@ -12,6 +12,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "cistern"
+version = "0.1.0"
+dependencies = [
+ "basalt",
+ "iss",
+ "kit",
+]
+
+[[package]]
 name = "firmware"
 version = "0.1.0"
 dependencies = [
