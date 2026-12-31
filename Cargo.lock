@@ -72,6 +72,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "microscope"
+version = "0.1.0"
+dependencies = [
+ "basalt",
+ "cistern",
+ "firmware",
+ "kit",
+ "menhir",
+ "quarry",
+ "rig",
+ "rvasm",
+]
+
+[[package]]
 name = "plumb"
 version = "0.1.0"
 dependencies = [

@@ -1,0 +1,151 @@
+//! Claim C18: every hop is derived again from the recorded run and checked
+//! against something that was found another way.
+
+use kit::Json;
+use microscope::live::{Live, Trouble, What};
+use microscope::machine::{Machine, OUTPUTS};
+use microscope::trace::Lab;
+use std::sync::Arc;
+
+const WATER: &str = include_str!("../../../fw/water.st");
+
+/// A plant that has been running for a while.
+fn running(protected: bool, frames: u64) -> (Live, Lab) {
+    let machine = Arc::new(Machine::new(protected));
+    let mut live = Live::new(machine.clone(), 5);
+    while !live.booted {
+        live.run(1_000_000);
+    }
+    live.run(frames * 100_000);
+    (live, Lab::new(machine))
+}
+
+/// The line of water.st that assigns an output, found in the text.
+fn assigning_lines(name: &str) -> Vec<u64> {
+    WATER.lines().enumerate().filter(|(_, l)| l.trim_start().starts_with(&format!("{name} :="))).map(|(i, _)| i as u64 + 1).collect()
+}
+
+#[test]
+fn every_output_change_is_followed_to_its_statement() {
+    let (mut live, mut lab) = running(true, 1);
+    // Close to the marks, so that pumps and valve soon have to move.
+    live.works.plant.clear.level = 1.41;
+    live.demand(0.9);
+    let mut hops = 0;
+    let mut kinds = std::collections::BTreeMap::new();
+    let mut last = 0;
+    let mut events = Vec::new();
+    for _ in 0..kit::sized(36, 2) {
+        live.run(50 * 100_000);
+        let seen = last;
+        for e in live.events.clone().into_iter().filter(|e| e.id > seen) {
+            if live.frames.back().is_some_and(|f| !f.complete && f.index == e.frame) {
+                break; // its frame is still running
+            }
+            last = e.id;
+            if let Some(f) = live.frame_at(e.cycle) {
+                events.push((e, f.clone()));
+            }
+        }
+    }
+    for (e, frame) in events {
+        let What::Output { bit, on } = e.what else { continue };
+        // The dosing pump strokes all the time; some of that is enough.
+        if kinds.get(OUTPUTS[bit as usize].2).is_some_and(|&n| n >= 60) {
+            continue;
+        }
+        let t = lab.trace(&frame, &e).unwrap_or_else(|x| panic!("event {} ({:?}): {x}", e.id, e.what));
+        let get = |k: &str| t.get(k).unwrap_or_else(|| panic!("no {k}")).clone();
+        // The statement assigns this very output, and only its line can.
+        let (_, _, var) = OUTPUTS[bit as usize];
+        let line = get("line").as_i64().unwrap() as u64;
+        assert!(assigning_lines(var).contains(&line), "{var} traced to line {line}");
+        // The value the statement stored has the new level in this bit, and
+        // so has the value that went to the device.
+        for k in ["origin", "device"] {
+            assert_eq!(get(k).get("value").unwrap().as_i64().unwrap() >> bit & 1, on as i64, "{k}");
+        }
+        let (origin, device) = (get("origin").get("cycle").unwrap().as_i64().unwrap() as u64, get("device").get("cycle").unwrap().as_i64().unwrap() as u64);
+        assert!(origin < device && device + 1 == e.cycle);
+        // The pipeline shows the store in the memory stage in that cycle, and
+        // the pins change in the next one.
+        let p = lab.pipeline(&frame, device, 4, 2);
+        let columns = p.get("columns").unwrap().as_arr().unwrap();
+        let at = |c: u64| columns.iter().find(|x| x.get("cycle").unwrap().as_i64() == Some(c as i64)).unwrap();
+        assert_eq!(at(device).get("stages").unwrap().as_arr().unwrap()[3].get("pc").unwrap(), get("device").get("pc").unwrap());
+        let level = |c: u64| at(c).get("out").unwrap().as_i64().unwrap() >> bit & 1;
+        assert_eq!((level(device), level(device + 1)), (!on as i64, on as i64));
+        // Earlier the same instruction was in execute, decode and fetch.
+        for (stage, back) in [(2usize, 1u64), (1, 2)] {
+            assert_eq!(at(device - back).get("stages").unwrap().as_arr().unwrap()[stage].get("pc").unwrap(), get("device").get("pc").unwrap());
+        }
+        // At gate level the flip-flop is about to take the new level.
+        let g = lab.gates(&frame, device, &e.what).unwrap();
+        let root = &g.get("gates").unwrap().as_arr().unwrap()[0];
+        assert_eq!(root.get("value").unwrap().as_bool(), Some(on), "input of the flip-flop");
+        hops += 1;
+        *kinds.entry(var).or_insert(0) += 1;
+    }
+    println!("{hops} output changes followed: {kinds:?}");
+    assert!(hops > 10);
+    if !kit::fast_mode() {
+        assert!(kinds.len() >= 3, "{kinds:?}");
+        kit::write_results("microscope", &[("events_traced", Json::from(hops as u64)), ("events_failed", Json::from(0u64))]);
+    }
+}
+
+/// A replay that differs from the run is refused, not shown.
+#[test]
+fn a_wrong_replay_is_refused() {
+    let (live, mut lab) = running(true, 5);
+    let mut frame = live.frames.iter().rev().find(|f| f.complete).unwrap().clone();
+    assert!(lab.replay(&frame).is_ok());
+    frame.digest ^= 1;
+    assert!(lab.replay(&frame).is_err());
+}
+
+#[test]
+fn trouble_shows_the_layer_that_stops_it() {
+    for (trouble, cause) in [(Trouble::WriteMemory, 7), (Trouble::DriveOutputs, 26), (Trouble::StopTimer, 26)] {
+        let (mut live, mut lab) = running(true, 5);
+        live.cause(trouble);
+        live.run(400_000);
+        let e = live.events.iter().find(|e| matches!(e.what, What::Fault { .. })).unwrap_or_else(|| panic!("{trouble:?}: no fault")).clone();
+        let What::Fault { cause: seen, .. } = e.what else { unreachable!() };
+        assert_eq!(seen, cause, "{trouble:?}");
+        assert!(!live.halted);
+        let frame = live.frame_at(e.cycle).unwrap().clone();
+        lab.trace(&frame, &e).unwrap();
+        // The check in the gates says no in the cycle of the fault.
+        let g = lab.gates(&frame, e.cycle, &e.what).unwrap();
+        assert_eq!(g.get("gates").unwrap().as_arr().unwrap()[0].get("value").unwrap().as_bool(), Some(false), "{trouble:?}");
+        // Back to normal: no more faults.
+        live.cause(Trouble::None);
+        live.run(300_000);
+        let faults = live.kernel("faults", 1);
+        live.run(300_000);
+        assert_eq!(live.kernel("faults", 1), faults, "{trouble:?} ends");
+        if kit::fast_mode() {
+            break;
+        }
+    }
+    // Without protections the same trouble goes through.
+    let (mut live, _) = running(false, 5);
+    live.cause(Trouble::StopTimer);
+    live.run(400_000);
+    let frames = live.kernel("frames", 0);
+    live.run(500_000);
+    assert_eq!(live.kernel("frames", 0), frames, "the kernel never gets the processor back");
+    // And an output that the wrong task wrote is traced to that task.
+    let (mut live, mut lab) = running(false, 5);
+    live.cause(Trouble::DriveOutputs);
+    live.run(400_000);
+    let kinds: Vec<String> = live
+        .events
+        .clone()
+        .iter()
+        .filter(|e| matches!(e.what, What::Output { .. }))
+        .filter_map(|e| live.frame_at(e.cycle).cloned().map(|f| lab.trace(&f, e).unwrap().get("kind").unwrap().as_str().unwrap().to_string()))
+        .collect();
+    assert!(kinds.iter().any(|k| k == "intruder"), "{kinds:?}");
+}

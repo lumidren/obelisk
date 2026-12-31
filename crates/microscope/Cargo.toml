@@ -1,0 +1,17 @@
+[package]
+name = "microscope"
+description = "The live demo: a water plant on the simulated controller, and any valve command followed down to the gates."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+kit = { path = "../kit" }
+quarry = { path = "../quarry" }
+menhir = { path = "../menhir" }
+basalt = { path = "../basalt" }
+rvasm = { path = "../rvasm" }
+firmware = { path = "../firmware" }
+cistern = { path = "../cistern" }
+rig = { path = "../rig" }

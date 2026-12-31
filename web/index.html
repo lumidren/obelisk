@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBELISK microscope</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>OBELISK <span>microscope</span></h1>
+  <dl class="readouts">
+    <div><dt>Plant time</dt><dd id="r-time">–</dd></div>
+    <div><dt>Clock cycle</dt><dd id="r-cycle">–</dd></div>
+    <div><dt>Simulating</dt><dd id="r-speed">–</dd></div>
+    <div><dt>Controller</dt><dd id="r-health">–</dd></div>
+  </dl>
+  <div class="transport">
+    <button id="pause" type="button">Pause</button>
+    <button id="back" type="button" aria-label="One cycle back">◂ cycle</button>
+    <button id="forward" type="button" aria-label="One cycle forward">cycle ▸</button>
+  </div>
+</header>
+
+<p id="notice" role="status" hidden></p>
+
+<main>
+  <nav id="rail" aria-label="Layers"></nav>
+
+  <section id="plant" data-layer="Plant">
+    <h2>Plant <small id="plant-note">simulated, ten times faster than the controller's clock</small></h2>
+    <div class="surface">
+      <div class="scheme" id="scheme"></div>
+      <aside>
+        <h3>What just moved</h3>
+        <ol id="tape" tabindex="0" aria-label="Events, newest first"></ol>
+        <label class="check"><input type="checkbox" id="strokes"> show dosing strokes</label>
+      </aside>
+    </div>
+    <div class="desk">
+      <fieldset id="troubles"><legend>Cause trouble</legend></fieldset>
+      <div class="knobs">
+        <label for="demand">Town demand <output id="demand-out">40%</output></label>
+        <input type="range" id="demand" min="0" max="100" value="40">
+        <div class="row">
+          <button id="reset" type="button">Operator reset</button>
+          <button id="restart" type="button">Restart, protected</button>
+          <button id="baseline" type="button">Restart, protections off</button>
+        </div>
+        <p id="verdict"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="control" data-layer="Control program">
+    <h2>Control program <small id="control-note"></small></h2>
+    <div class="split">
+      <pre id="source" tabindex="0" aria-label="Structured Text source"></pre>
+      <div id="variables"></div>
+    </div>
+  </section>
+
+  <section id="kernel" data-layer="Kernel">
+    <h2>Kernel <small id="kernel-note"></small></h2>
+    <div class="wide" id="timeline"></div>
+  </section>
+
+  <section id="pipeline" data-layer="Pipeline">
+    <h2>Pipeline <small id="pipeline-note"></small></h2>
+    <div class="wide" id="stages" tabindex="0"></div>
+  </section>
+
+  <section id="gates" data-layer="Gates">
+    <h2>Gates <small id="gates-note"></small></h2>
+    <div class="wide" id="cone" tabindex="0"></div>
+    <p id="gate-info" class="hint">Point at a gate to see the line of hardware description it comes from.</p>
+  </section>
+
+  <section id="pin" data-layer="Pin">
+    <h2>Pin <small id="pin-note"></small></h2>
+    <div class="wide" id="wave"></div>
+  </section>
+
+  <section id="copper" data-layer="Copper">
+    <h2>Copper <small>not built yet</small></h2>
+    <p>The circuit board is the next milestone. Until it exists the trail ends at the pin: there is no net or trace to show.</p>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
