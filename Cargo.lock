@@ -46,6 +46,10 @@ name = "kit"
 version = "0.1.0"
 
 [[package]]
+name = "lms"
+version = "0.1.0"
+
+[[package]]
 name = "menhir"
 version = "0.1.0"
 dependencies = [
