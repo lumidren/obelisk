@@ -1,0 +1,251 @@
+{
+  "faults": {
+    "LT-101 wire broken": {
+      "alarm": "0 s",
+      "checked": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      },
+      "trusting": {
+        "spilled_m3": "38.99",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      }
+    },
+    "LT-101 short circuit": {
+      "alarm": "0 s",
+      "checked": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      },
+      "trusting": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "4819",
+        "worst_chlorine_mg_per_l": "0.50"
+      }
+    },
+    "LT-101 stuck": {
+      "alarm": "423 s",
+      "checked": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      },
+      "trusting": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "4819",
+        "worst_chlorine_mg_per_l": "0.50"
+      }
+    },
+    "LT-101 reads 0.5 m low": {
+      "alarm": "43 s",
+      "checked": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      },
+      "trusting": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      }
+    },
+    "LT-101 reads 0.5 m high": {
+      "alarm": "43 s",
+      "checked": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      },
+      "trusting": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      }
+    },
+    "LT-101 drifts down 1 mm/s": {
+      "alarm": "103 s",
+      "checked": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      },
+      "trusting": {
+        "spilled_m3": "27.62",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      }
+    },
+    "LT-101 drifts down 0.1 mm/s": {
+      "alarm": "missed",
+      "checked": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      },
+      "trusting": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      }
+    },
+    "LT-201 wire broken": {
+      "alarm": "0 s",
+      "checked": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      },
+      "trusting": {
+        "spilled_m3": "32.83",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      }
+    },
+    "LT-201 short circuit": {
+      "alarm": "0 s",
+      "checked": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      },
+      "trusting": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "4174",
+        "worst_chlorine_mg_per_l": "0.50"
+      }
+    },
+    "LT-201 stuck": {
+      "alarm": "103 s",
+      "checked": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      },
+      "trusting": {
+        "spilled_m3": "21.07",
+        "dry_seconds": "3907",
+        "worst_chlorine_mg_per_l": "0.50"
+      }
+    },
+    "LT-201 reads 0.5 m low": {
+      "alarm": "43 s",
+      "checked": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      },
+      "trusting": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      }
+    },
+    "LT-201 reads 0.5 m high": {
+      "alarm": "43 s",
+      "checked": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      },
+      "trusting": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      }
+    },
+    "LT-201 drifts down 1 mm/s": {
+      "alarm": "103 s",
+      "checked": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      },
+      "trusting": {
+        "spilled_m3": "23.95",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      }
+    },
+    "LT-201 drifts down 0.1 mm/s": {
+      "alarm": "missed",
+      "checked": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      },
+      "trusting": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      }
+    },
+    "FT-101 stuck": {
+      "alarm": "884 s",
+      "checked": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.51"
+      },
+      "trusting": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.51"
+      }
+    },
+    "FT-100 wire broken": {
+      "alarm": "0 s",
+      "checked": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      },
+      "trusting": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      }
+    },
+    "AT-201 wire broken": {
+      "alarm": "0 s",
+      "checked": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.50"
+      },
+      "trusting": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "1.35"
+      }
+    },
+    "AT-201 stuck": {
+      "alarm": "missed",
+      "checked": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.51"
+      },
+      "trusting": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.51"
+      }
+    },
+    "AT-201 reads 0.3 mg/l low": {
+      "alarm": "missed",
+      "checked": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.64"
+      },
+      "trusting": {
+        "spilled_m3": "0.00",
+        "dry_seconds": "0",
+        "worst_chlorine_mg_per_l": "0.64"
+      }
+    }
+  }
+}
