@@ -14,7 +14,7 @@ Last updated: 2026-12-31
 | 3 | Proofs (`plumb`, `plumbcheck`) | done, pushed |
 | 4 | Compiler (`basalt`, `st`) | done, pushed |
 | 5 | Secure boot and kernel (`plinth`, `strata`) | done, pushed |
-| 6 | Plant and safety tests (`cistern`) | started: plant physics and the control program work in a closed loop; field bus and defensive suite missing |
+| 6 | Plant and safety tests (`cistern`) | done except the Modbus RTU link (claim C15), which waits for the specification |
 | 7 | Board (`OBELISK-1`) | not started |
 | 8 | Microscope | not started |
 
@@ -65,19 +65,19 @@ Last updated: 2026-12-31
   - `crates/menhir/src/flash.rs`: flash chip with power cuts, by byte or on wires. `crates/rig`: SoC plus flash plus console on the pins.
   - Claims C10 to C14.
 
-- **M6, first part.**
+- **M6, without Modbus.**
   - `crates/cistern`: plant physics with water and chlorine balances, transmitters with faults. `tests/plant.rs`.
   - `fw/water.st`: the control program. `crates/cistern/tests/control.rs` runs it on the reference model, connected directly to the plant, and measures 19 sensor faults with and without its plausibility checks (`results/sensors.json`).
   - Not noticed by the control program, and to be published as such: a level drifting by 0.1 mm/s, a stuck chlorine meter, a chlorine meter that reads 0.3 mg/l low.
+  - `crates/firmware/src/product.rs`: the plant firmware (`fw/water.st` in `fw/control.bas`, diagnostics in `fw/diag.bas`) and its baseline. `boot::rom_without_checks` is the baseline ROM.
+  - `crates/rig/src/works.rs`: controller plus plant. Tests: `works.rs` (whole stack), `defence.rs` (12 cases, both builds), `bitflips.rs`.
+  - `scripts/tables.py` renders the README tables from `results/`.
 
 ## Next
 
-### Milestone 6: plant and safety tests
+### Milestone 6: what is missing
 
-- Run `fw/water.st` as the control task under the kernel, with hard-wired signals on GPIO and the SPI ADC, and the rest over Modbus RTU through the RS-485 pins (comm task as master, stations in the plant).
-- Claim C16 stays planned until it holds through the whole stack.
-- Defensive suite against the simulation only: tampered and old images, power loss in an update, malformed frames, a task writing outside its memory, a task hogging the processor, stuck and lying sensors, random bit flips.
-- The same suite on the baseline build with protections compiled out. Publish both tables, failures included.
+- Modbus RTU over the RS-485 pins: a comm task as master, stations in the plant, malformed frames in the defensive suite, claim C15.
 
 ### Milestone 7: board
 
@@ -135,7 +135,7 @@ OBELISK_ONLY=C2 cargo test --offline -j 2 -p proofs --test prove -- --nocapture 
 cargo test --offline -j 2 -p proofs --test mutation -- --nocapture         # mutation campaign, minutes
 cargo test --offline -j 2 -p firmware --test kernel -- --nocapture         # the kernel beside hostile tasks
 cargo test --offline -j 2 -p firmware --test boot -- --nocapture           # boot ROM; about two minutes on four cores
-cargo test --offline -j 2 -p rig -- --nocapture                            # the whole chain on the pipeline
+cargo test --offline -j 2 -p rig -- --nocapture                            # whole chain, plant, defensive suite, bit flips; about seven minutes
 cargo test --offline -j 2 -p menhir --test directed -- --nocapture
 OBELISK_FAST=1 cargo test --offline -j 2 -p menhir --test random -- --nocapture   # short campaign
 cargo test --offline -j 2 -p menhir --test random -- --nocapture                  # 10 million instructions, about 5 minutes

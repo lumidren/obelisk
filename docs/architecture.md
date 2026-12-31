@@ -257,12 +257,14 @@ An update happens inside the ROM, only with the key switch on, over the console.
 A small water treatment train: raw water intake, a dosing stage, a clear well, distribution.
 Tanks obey mass balance. Pumps follow a pump curve against head. Valves have travel time. Sensors have range, noise and lag.
 
-The controller reaches the plant two ways, as a real PLC does:
+The controller is meant to reach the plant two ways, as a real PLC does. The first is built, the second is planned:
 
 - **Hard-wired I/O** on the board: digital outputs, digital inputs, 4-20 mA inputs through an SPI ADC.
 - **Modbus RTU** over RS-485 to remote I/O stations inside the plant simulation. The controller is the master. Frames travel bit by bit through the simulated UART pins.
 
-Plant time may be compressed relative to CPU time so that a tank fills while you watch. The factor is a declared parameter shown in the microscope.
+Plant time is compressed ten to one: the control program counts 100 ms per 10 ms frame, so that a tank fills while you watch. The factor is `SCAN_MS` against `FRAME` in `crates/firmware/src/product.rs`.
+
+The analog converter is modelled as an MCP3208 on SPI, 22 mA at full scale. Transmitters send 4-20 mA; less than 3.6 or more than 21 mA counts as a broken wire or a short circuit.
 
 ---
 
@@ -352,8 +354,8 @@ Proofs abstract memories. RAM is modelled by one word at an arbitrary address, w
 | C13 | A task cannot read or write another task's memory or devices | tested | tested(<!--n:strata.single_step_attacks-->23<!--/n--> directed attacks, <!--n:strata.random_guests-->400<!--/n--> random guests) | [kernel.rs](../crates/firmware/tests/kernel.rs), [strata.bas](../fw/strata.bas), [strata.json](../results/strata.json) |
 | C14 | A crashed or stuck non-control task does not delay the control task | measured | measured(<!--n:strata.jitter_worst_cycles-->0<!--/n--> cycles worst jitter over <!--n:strata.jitter_starts_measured-->1067<!--/n--> starts) | [kernel.rs](../crates/firmware/tests/kernel.rs), [strata.bas](../fw/strata.bas), [strata.json](../results/strata.json) |
 | C15 | Malformed Modbus RTU frames are rejected and never reach control logic | tested | planned | planned (M6) |
-| C16 | A stuck or implausible sensor drives the affected outputs to the safe state | tested | planned | planned (M6) |
-| C17 | Random bit flips: outcome distribution is published, including silent corruption | measured | planned | planned (M6) |
+| C16 | A level transmitter that breaks, sticks or jumps stops the pumps and valves that depend on it | tested | tested(<!--n:sensors.tested-->19<!--/n--> sensor faults, <!--n:sensors.missed-->4<!--/n--> missed: slow drift and chlorine meter) | [control.rs](../crates/cistern/tests/control.rs), [defence.rs](../crates/rig/tests/defence.rs), [sensors.json](../results/sensors.json) |
+| C17 | Random bit flips: outcome distribution is published, including silent corruption | measured | measured(<!--n:bitflips.flips_each-->600<!--/n--> flips each in memory and registers, both builds) | [bitflips.rs](../crates/rig/tests/bitflips.rs), [bitflips.json](../results/bitflips.json) |
 | C18 | Every hop of the valve-to-copper trace is re-derived from recorded run data | tested | planned | planned (M8) |
 | C19 | The board is 100% routed and clean in the repo's own checker | own-check | planned | planned (M7) |
 | C20 | User mode gains machine privilege only through a trap, which continues at the handler address | proven | proven | [properties](../crates/proofs/src/lib.rs), [prove.rs](../crates/proofs/tests/prove.rs), [proofs.json](../results/proofs.json) |

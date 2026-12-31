@@ -231,3 +231,18 @@ A wire break is easy to see. A stuck transmitter is not: the value looks fine. O
 
 **D-072. A distrusted level stays distrusted until an operator resets it.**
 A transmitter that sticks and comes back is still a transmitter that sticks. Restarting pumps on its word would be guessing.
+
+**D-073. The plant is wired directly first; Modbus waits for its specification.**
+The rule here is that protocol details are checked against the original document. modbus.org refuses automated downloads. All seven transmitters fit on the converter and all actuators on the outputs, so the control loop does not need the bus to be tested.
+
+**D-074. The converter is modelled as an MCP3208.**
+Eight channels, 12 bits, three bytes per reading. The protocol is taken from the Linux driver `mcp320x.c` (6.12). The datasheet is checked with the board.
+
+**D-075. The dosing pump works in strokes.**
+There is no analog output. A full stroke per scan or none, spread so that the average is the wanted rate, is how solenoid dosing pumps are driven anyway.
+
+**D-076. The baseline removes everything that can be compiled out, and nothing else.**
+It keeps the fixed slots and the two image slots, because those are the structure of the system and not a check. Two attacks therefore fail on the baseline as well, and the table says so.
+
+**D-077. A frozen output is not "no effect".**
+The first bit-flip count compared outputs only. A crashed control program leaves them at their last value, which looks like nothing happened. The count now also asks whether the control program is still scanning.

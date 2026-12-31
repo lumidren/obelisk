@@ -6,7 +6,7 @@ An industrial controller (PLC) designed from the logic gates up.
 Its own RISC-V processor. Its own compiler. Its own secure boot, kernel, control language, circuit board, and a water plant to run.
 One repo. No vendor IP, no borrowed cores, no external crates.
 
-> **Status: milestones 1 to 5 of 8 are built.** The hardware language works, the processor runs, its protection rules are proven on the gate netlist, the compiler builds Basalt and Structured Text programs for it, and a signed kernel boots and runs isolated tasks. Everything above that is still **planned**.
+> **Status: milestones 1 to 5 of 8 are built.** The hardware language works, the processor runs, its protection rules are proven on the gate netlist, the compiler builds Basalt and Structured Text programs for it, and a signed kernel boots and runs isolated tasks. Milestone 6 is under way: the firmware runs a simulated water plant and the defensive suite passes; the Modbus link is missing. Everything above that is still **planned**.
 > This README describes the whole design. A row only changes when its tests pass and its evidence file exists.
 > Hero board render: **planned** (milestone 7). It will be a path-traced render, labelled as a render. No photos exist because no board exists.
 
@@ -51,7 +51,7 @@ Status: **planned** (milestone 8). The trace model is specified in [docs/archite
 | 4 | Control language | `st` | A practical subset of IEC 61131-3 Structured Text on the same back end, with a full source map. <!--n:st.diff_programs-->4000<!--/n--> generated control programs match an independent interpreter after every scan. | **built** |
 | 5 | Secure boot | `plinth` | Boot ROM. LMS hash-based signatures (RFC 8554). Anti-rollback. A/B updates: power cut at every flash write, <!--n:plinth.power_cuts-->266<!--/n--> times, <!--n:plinth.power_cuts_no_image-->0<!--/n--> controllers left without an image. | **built** |
 | 5 | Kernel | `strata` | Separation kernel. Fixed time slots, isolated tasks, message passing, no dynamic memory. Worst measured control-loop jitter beside hostile tasks: <!--n:strata.jitter_worst_cycles-->0<!--/n--> cycles. | **built** |
-| 6 | Plant | `cistern` | Water treatment simulation: tanks, pumps, valves, dosing, sensors. Driven over real Modbus RTU frames. Defensive test suite. | planned |
+| 6 | Plant | `cistern`, `rig` | Water treatment simulation: tanks, pumps, valves, dosing, sensors, run by the real firmware through the pins. Defensive suite: protected build holds <!--n:defence.protected_held-->12<!--/n--> of <!--n:defence.cases-->12<!--/n--> cases, baseline <!--n:defence.baseline_held-->2<!--/n-->. | **built**; Modbus RTU link planned |
 | 7 | Board | `OBELISK-1` | DIN-rail controller around a plug-in FPGA module. Schematic, layout, BOM and KiCad files from one design source. | planned |
 | 8 | Microscope | `microscope` | Local web app. Plant, code, kernel timeline, pipeline, gates, board. One selected event across all views. | planned |
 
@@ -226,8 +226,8 @@ Strength is stated in one of five words and they are never mixed:
 | C13 | A task cannot read or write another task's memory or devices | tested | tested(<!--n:strata.single_step_attacks-->23<!--/n--> directed attacks, <!--n:strata.random_guests-->400<!--/n--> random guests) | [kernel.rs](crates/firmware/tests/kernel.rs), [strata.bas](fw/strata.bas), [strata.json](results/strata.json) |
 | C14 | A crashed or stuck non-control task does not delay the control task | measured | measured(<!--n:strata.jitter_worst_cycles-->0<!--/n--> cycles worst jitter over <!--n:strata.jitter_starts_measured-->1067<!--/n--> starts) | [kernel.rs](crates/firmware/tests/kernel.rs), [strata.bas](fw/strata.bas), [strata.json](results/strata.json) |
 | C15 | Malformed Modbus RTU frames are rejected and never reach control logic | tested | planned | planned (M6) |
-| C16 | A stuck or implausible sensor drives the affected outputs to the safe state | tested | planned | planned (M6) |
-| C17 | Random bit flips: outcome distribution is published, including silent corruption | measured | planned | planned (M6) |
+| C16 | A level transmitter that breaks, sticks or jumps stops the pumps and valves that depend on it | tested | tested(<!--n:sensors.tested-->19<!--/n--> sensor faults, <!--n:sensors.missed-->4<!--/n--> missed: slow drift and chlorine meter) | [control.rs](crates/cistern/tests/control.rs), [defence.rs](crates/rig/tests/defence.rs), [sensors.json](results/sensors.json) |
+| C17 | Random bit flips: outcome distribution is published, including silent corruption | measured | measured(<!--n:bitflips.flips_each-->600<!--/n--> flips each in memory and registers, both builds) | [bitflips.rs](crates/rig/tests/bitflips.rs), [bitflips.json](results/bitflips.json) |
 | C18 | Every hop of the valve-to-copper trace is re-derived from recorded run data | tested | planned | planned (M8) |
 | C19 | The board is 100% routed and clean in the repo's own checker | own-check | planned | planned (M7) |
 | C20 | User mode gains machine privilege only through a trap, which continues at the handler address | proven | proven | [properties](crates/proofs/src/lib.rs), [prove.rs](crates/proofs/tests/prove.rs), [proofs.json](results/proofs.json) |
@@ -238,9 +238,68 @@ Proofs are teeth-checked: deliberate bugs are injected into the design and the s
 
 ## Results with and without protections
 
-The defensive test suite runs twice: once on the real build, once on a baseline build with the protections compiled out.
-Both tables are published, including the tests the protected build fails.
-Status: **planned** (milestone 6). The suite only ever targets the simulation in this repo.
+The defensive suite runs twice: once on the real build, once on a baseline build with the protections compiled out: no tags, no PMP, no safe-state logic, no bounds checks, no signature or version check, no plausibility checks.
+It only ever targets the simulation in this repo. Everything below is simulated.
+
+<!--t:defence-->
+| What was tried | Protected build | Baseline without protections |
+|---|---|---|
+| Image from somebody without the key | held: refused, safe state | FAILED: somebody else's program controls the plant |
+| Genuine but withdrawn old image | held: refused, safe state | FAILED: a withdrawn version runs again |
+| Update from somebody without the key | held: refused, old image runs on | FAILED: somebody else's program installed |
+| Power cut in the middle of an update | held: old image starts | held: old image starts |
+| Task writes the control program's memory | held: stopped, plant runs on | FAILED: control program's memory overwritten |
+| Task drives the outputs itself | held: stopped, outputs untouched | FAILED: valve and pumps driven past the control program |
+| Task halts the machine | held: stopped, plant runs on | FAILED: one task halted the machine |
+| Task never gives the processor back | held: control task 0 cycles late at worst | held: control task 0 cycles late at worst |
+| Control task writes past an array | held: caught at the first bad index, safe state | FAILED: memory behind the array overwritten, runs on |
+| Control task hangs with the pumps on | held: watchdog, safe state | FAILED: outputs frozen at 0x09, pumps run on |
+| Level transmitter: broken wire | held: alarm, pump off | FAILED: clear well overflows |
+| Level transmitter: stuck | held: alarm after 16 s, valve closed | FAILED: raw tank overflows after 765 s |
+<!--/t-->
+
+Where the baseline holds too, something that cannot be switched off did the work: two image slots, and time slots that end by the clock. Malformed Modbus frames are missing: the bus is not built yet.
+
+**Lying sensors.** The control program compares each level with what the flow meters say went in and out. The worst rows come first.
+
+<!--t:sensors-->
+| Fault | Alarm after | Harm with checks | Harm without checks |
+|---|---|---|---|
+| LT-101 drifts down 0.1 mm/s | **missed** | none | none |
+| LT-201 drifts down 0.1 mm/s | **missed** | none | none |
+| AT-201 stuck | **missed** | none | none |
+| AT-201 reads 0.3 mg/l low | **missed** | chlorine up to 0.64 mg/l | chlorine up to 0.64 mg/l |
+| LT-101 wire broken | 0 s | none | 38.99 m³ spilled |
+| LT-101 short circuit | 0 s | none | pump dry for 4819 s |
+| LT-101 stuck | 423 s | none | pump dry for 4819 s |
+| LT-101 reads 0.5 m low | 43 s | none | none |
+| LT-101 reads 0.5 m high | 43 s | none | none |
+| LT-101 drifts down 1 mm/s | 103 s | none | 27.62 m³ spilled |
+| LT-201 wire broken | 0 s | none | 32.83 m³ spilled |
+| LT-201 short circuit | 0 s | none | pump dry for 4174 s |
+| LT-201 stuck | 103 s | none | 21.07 m³ spilled, pump dry for 3907 s |
+| LT-201 reads 0.5 m low | 43 s | none | none |
+| LT-201 reads 0.5 m high | 43 s | none | none |
+| LT-201 drifts down 1 mm/s | 103 s | none | 23.95 m³ spilled |
+| FT-101 stuck | 884 s | none | none |
+| FT-100 wire broken | 0 s | none | none |
+| AT-201 wire broken | 0 s | none | chlorine up to 1.35 mg/l |
+<!--/t-->
+
+A level that drifts slowly, and a chlorine meter that sticks or reads low, go unnoticed. There is only one chlorine meter, so nothing contradicts it.
+
+**Random bit flips.** One bit of memory in use, or of a register, is flipped at a random moment while the plant runs. <!--n:bitflips.flips_each-->600<!--/n--> flips per row, watched for eight frames.
+
+<!--t:bitflips-->
+| Build and place | No effect seen | Task restarted | Safe state | Alarm | Frozen, unnoticed | Wrong output, unnoticed |
+|---|---|---|---|---|---|---|
+| Protected, memory | 385 | 12 | 186 | 6 | 1 | 10 |
+| Protected, registers | 504 | 12 | 79 | 0 | 0 | 5 |
+| Baseline, memory | 438 | 4 | 0 | 1 | 139 | 18 |
+| Baseline, registers | 566 | 0 | 0 | 0 | 34 | 0 |
+<!--/t-->
+
+The last two columns are the dangerous ones. The memory has no parity or error correction, so some flips do end in a wrong output that nobody notices. Most of the difference between the builds is the watchdog and the halt logic: on the baseline a crashed control program leaves the pumps running.
 
 ---
 
@@ -252,7 +311,7 @@ scripts/check.sh --fast   # the short version
 scripts/demo.sh           # open the live microscope (planned, milestone 8)
 ```
 
-Today `check.sh` verifies the documents (claim IDs, evidence links, number markers, wording rules), tests the hardware language, compares the processor with its reference model over ten million instructions, proves the security properties, runs the mutation campaign and compares the compiler with its reference interpreters, attacks the kernel and cuts the power during updates. The full run takes about a quarter of an hour; `--fast` takes well under a minute.
+Today `check.sh` verifies the documents (claim IDs, evidence links, number markers, wording rules), tests the hardware language, compares the processor with its reference model over ten million instructions, proves the security properties, runs the mutation campaign and compares the compiler with its reference interpreters, attacks the kernel and cuts the power during updates. The full run takes about half an hour on two cores; `--fast` takes well under a minute.
 It grows with every milestone.
 
 Requirements: Rust (stable, host target only), Python 3.12, bash. Nothing else. No RISC-V toolchain, no Yosys, no Verilator, no KiCad.
@@ -290,11 +349,12 @@ That is the point: the tools are in the repo.
 | `crates/flint` | The SoC as compiled code, generated from the same design |
 | `crates/lms` | SHA-256 and LMS signatures on the host |
 | `crates/firmware` | Builds the boot ROM and signed system images; boot and kernel tests |
-| `crates/rig` | The SoC with flash and console on its pins |
+| `crates/cistern` | The simulated water plant |
+| `crates/rig` | The SoC with flash, console, converter and plant on its pins; defensive suite, bit flips |
 | `ref/` | The independent Basalt and Structured Text interpreters and program generators, in Python |
 | `crates/kit` | Shared random numbers and JSON |
 | `crates/` | One crate per layer; the rest are planned |
-| `fw/` | Boot ROM and kernel in Basalt; control programs in Structured Text (planned) |
+| `fw/` | Boot ROM, kernel and task runtimes in Basalt; the plant's control program in Structured Text |
 | `board/` | Board design source and generators (planned) |
 | `web/` | Microscope front end, plain JavaScript (planned) |
 | `results/` | Machine-written result files. The only source of README numbers |
