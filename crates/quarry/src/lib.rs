@@ -20,6 +20,7 @@ pub mod examples;
 pub mod fuzz;
 pub mod gate;
 pub mod ir;
+pub mod native;
 pub mod sim;
 pub mod verilog;
 pub mod vparse;

@@ -10,6 +10,7 @@
 //! latch, memory writes land.
 
 use crate::ir::*;
+use crate::native::{fingerprint, Native};
 use std::sync::Arc;
 
 #[derive(Clone, Copy, Debug)]
@@ -87,6 +88,9 @@ pub struct Sim {
     tmp: Vec<u64>,
     dirty: bool,
     cycle: u64,
+    native: Option<Native>,
+    /// Output values of the last cycle run by the compiled code.
+    outs: Vec<u64>,
 }
 
 impl Sim {
@@ -160,6 +164,8 @@ impl Sim {
             tmp,
             dirty: true,
             cycle: 0,
+            native: None,
+            outs: vec![0; d.outputs.len()],
             d,
         };
         s.reset();
@@ -286,7 +292,10 @@ impl Sim {
 
     /// Value of a node during the current cycle.
     pub fn peek(&mut self, id: NodeId) -> u64 {
-        self.eval();
+        // Registers, inputs and constants are there without evaluating.
+        if !matches!(self.d.nodes[id as usize].op, Op::RegQ(_) | Op::Input(_) | Op::Const(_)) {
+            self.eval();
+        }
         self.vals[id as usize]
     }
 
@@ -340,6 +349,33 @@ impl Sim {
         }
         self.cycle += 1;
         self.dirty = true;
+    }
+
+    /// Use compiled code for [`Sim::fast_tick`]. Panics if it was generated
+    /// from a different design.
+    pub fn attach(&mut self, n: Native) {
+        assert_eq!(n.fingerprint, fingerprint(&self.d), "the compiled code belongs to another design");
+        self.native = Some(n);
+    }
+
+    pub fn has_native(&self) -> bool {
+        self.native.is_some()
+    }
+
+    /// Take one clock edge with the compiled code. Returns the value every
+    /// output had during the cycle that just ended, in the order of
+    /// `Design::outputs`. The state is the same as after [`Sim::tick`].
+    pub fn fast_tick(&mut self) -> &[u64] {
+        let n = self.native.expect("no compiled code attached");
+        (n.step)(&mut self.vals, &mut self.mems, &mut self.outs);
+        self.cycle += 1;
+        self.dirty = true;
+        &self.outs
+    }
+
+    /// What the last [`Sim::fast_tick`] returned.
+    pub fn last_outputs(&self) -> &[u64] {
+        &self.outs
     }
 
     /// Take `n` clock edges with the inputs held.

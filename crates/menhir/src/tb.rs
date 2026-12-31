@@ -2,7 +2,7 @@
 //! the retire port as one record per committed or trapped instruction.
 
 use crate::Cfg;
-use quarry::{Design, NodeId, Sim};
+use quarry::{Design, Sim};
 use std::sync::Arc;
 
 /// What the instruction in the commit stage did this cycle.
@@ -31,30 +31,68 @@ pub struct Rt {
     pub mip: u32,
 }
 
+/// Positions in `Design::outputs`.
 struct Ports {
-    valid: NodeId,
-    trap: NodeId,
-    irq: NodeId,
-    cause: NodeId,
-    tval: NodeId,
-    pc: NodeId,
-    insn: NodeId,
-    priv_m: NodeId,
-    rd_we: NodeId,
-    rd: NodeId,
-    rd_data: NodeId,
-    ram_we: NodeId,
-    ram_addr: NodeId,
-    ram_data: NodeId,
-    mmio_we: NodeId,
-    mmio_re: NodeId,
-    addr: NodeId,
-    wdata: NodeId,
-    mip: NodeId,
-    is_csr: NodeId,
-    csr: NodeId,
-    halted: NodeId,
-    halt_code: NodeId,
+    valid: usize,
+    trap: usize,
+    irq: usize,
+    cause: usize,
+    tval: usize,
+    pc: usize,
+    insn: usize,
+    priv_m: usize,
+    rd_we: usize,
+    rd: usize,
+    rd_data: usize,
+    ram_we: usize,
+    ram_addr: usize,
+    ram_data: usize,
+    mmio_we: usize,
+    mmio_re: usize,
+    addr: usize,
+    wdata: usize,
+    mip: usize,
+    is_csr: usize,
+    csr: usize,
+    halted: usize,
+    halt_code: usize,
+}
+
+impl Ports {
+    /// The retire record in a set of output values, if an instruction is there.
+    #[inline]
+    fn record(&self, cycle: u64, g: impl Fn(usize) -> u64) -> Option<Rt> {
+        if g(self.valid) == 0 {
+            return None;
+        }
+        let trap = g(self.trap) != 0;
+        let addr = g(self.addr) as u32;
+        let rd_data = g(self.rd_data) as u32;
+        let ram_word = g(self.ram_data);
+        Some(Rt {
+            cycle,
+            pc: g(self.pc) as u32,
+            insn: g(self.insn) as u32,
+            priv_m: g(self.priv_m) != 0,
+            trap,
+            irq: g(self.irq) != 0,
+            cause: g(self.cause) as u32,
+            tval: g(self.tval) as u32,
+            rd: (g(self.rd_we) != 0).then(|| (g(self.rd) as u8, rd_data)),
+            ram_write: (g(self.ram_we) != 0).then(|| {
+                (
+                    0x8000_0000 + 4 * g(self.ram_addr) as u32,
+                    ram_word as u32,
+                    (ram_word >> 32) as u8 & 0xF,
+                )
+            }),
+            mmio_write: (g(self.mmio_we) != 0).then(|| (addr, g(self.wdata) as u32)),
+            mmio_read: (g(self.mmio_re) != 0).then_some((addr, rd_data)),
+            rd_data,
+            csr: (g(self.is_csr) != 0).then(|| g(self.csr) as u32),
+            mip: g(self.mip) as u32,
+        })
+    }
 }
 
 pub struct Soc {
@@ -74,7 +112,7 @@ impl Soc {
 
     pub fn from_design(cfg: &Cfg, design: Arc<Design>) -> Soc {
         let o = |name: &str| {
-            design.output(name).unwrap_or_else(|| panic!("the SoC has no output '{name}'")).id()
+            design.outputs.iter().position(|p| p.name == name).unwrap_or_else(|| panic!("the SoC has no output '{name}'"))
         };
         let p = Ports {
             valid: o("rt_valid"),
@@ -120,50 +158,35 @@ impl Soc {
     /// instruction. Does not advance the clock.
     pub fn retire(&mut self) -> Option<Rt> {
         let cycle = self.sim.cycle();
+        let outputs = &self.design.outputs;
         let v = self.sim.values();
-        let g = |id: NodeId| v[id as usize];
-        if g(self.p.valid) == 0 {
-            return None;
-        }
-        let trap = g(self.p.trap) != 0;
-        let addr = g(self.p.addr) as u32;
-        let rd_data = g(self.p.rd_data) as u32;
-        let ram_word = g(self.p.ram_data);
-        Some(Rt {
-            cycle,
-            pc: g(self.p.pc) as u32,
-            insn: g(self.p.insn) as u32,
-            priv_m: g(self.p.priv_m) != 0,
-            trap,
-            irq: g(self.p.irq) != 0,
-            cause: g(self.p.cause) as u32,
-            tval: g(self.p.tval) as u32,
-            rd: (g(self.p.rd_we) != 0).then(|| (g(self.p.rd) as u8, rd_data)),
-            ram_write: (g(self.p.ram_we) != 0).then(|| {
-                (
-                    0x8000_0000 + 4 * g(self.p.ram_addr) as u32,
-                    ram_word as u32,
-                    (ram_word >> 32) as u8 & 0xF,
-                )
-            }),
-            mmio_write: (g(self.p.mmio_we) != 0).then(|| (addr, g(self.p.wdata) as u32)),
-            mmio_read: (g(self.p.mmio_re) != 0).then_some((addr, rd_data)),
-            rd_data,
-            csr: (g(self.p.is_csr) != 0).then(|| g(self.p.csr) as u32),
-            mip: g(self.p.mip) as u32,
-        })
+        self.p.record(cycle, |i| v[outputs[i].node as usize])
     }
 
-    /// Sample the retire port, then take one clock edge.
+    /// Sample the retire port, then take one clock edge. Uses the compiled
+    /// code when it is attached.
     pub fn step(&mut self) -> Option<Rt> {
+        if self.sim.has_native() {
+            let cycle = self.sim.cycle();
+            let v = self.sim.fast_tick();
+            return self.p.record(cycle, |i| v[i]);
+        }
         let r = self.retire();
         self.sim.tick();
         r
     }
 
+    /// Value an output had during the last cycle run by `step` on compiled
+    /// code. `port` is its position in `Design::outputs`.
+    pub fn last_out(&self, port: usize) -> u64 {
+        self.sim.last_outputs()[port]
+    }
+
     /// The halt code, once the program has written the HALT register.
     pub fn halted(&mut self) -> Option<u32> {
-        (self.sim.peek(self.p.halted) != 0).then(|| self.sim.peek(self.p.halt_code) as u32)
+        let node = |p: usize| self.design.outputs[p].node;
+        let (halted, code) = (node(self.p.halted), node(self.p.halt_code));
+        (self.sim.peek(halted) != 0).then(|| self.sim.peek(code) as u32)
     }
 
     /// Run until HALT is written or `max_cycles` pass. Returns the code.
