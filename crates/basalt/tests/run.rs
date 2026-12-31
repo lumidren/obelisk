@@ -385,7 +385,8 @@ fn machine_level_functions() {
     let opt = Options {
         level: Level::Machine,
         asm: "f_twice:\n    add a0, a0, a0\n    ret\nf_handler:\n    la a0, trap\n    ret\n\
-              trap:\n    csrr a3, mepc\n    addi a3, a3, 4\n    csrw mepc, a3\n    add a0, a0, a1\n    add a0, a0, a2\n    add a0, a0, a7\n    mret\n",
+              trap:\n    csrr a3, mepc\n    addi a3, a3, 4\n    csrw mepc, a3\n    add a0, a0, a1\n    add a0, a0, a2\n    add a0, a0, a7\n    mret\n"
+            .into(),
         ..Options::default()
     };
     let src = "

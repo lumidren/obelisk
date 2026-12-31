@@ -39,7 +39,7 @@ pub mod st;
 use ast::{Pos, Type};
 pub use check::Level;
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Debug)]
 pub struct Options {
     /// Address the code is linked at.
     pub base: u32,
@@ -52,12 +52,12 @@ pub struct Options {
     /// Whether kernel calls, CSRs and raw memory can be reached.
     pub level: Level,
     /// Assembly added after the compiled functions: the bodies of `extern fn`s.
-    pub asm: &'static str,
+    pub asm: String,
 }
 
 impl Default for Options {
     fn default() -> Options {
-        Options { base: 0, data_base: 0x8000_0000, stack_top: 0x8002_0000, bounds_checks: true, level: Level::Plain, asm: "" }
+        Options { base: 0, data_base: 0x8000_0000, stack_top: 0x8002_0000, bounds_checks: true, level: Level::Plain, asm: String::new() }
     }
 }
 
@@ -109,20 +109,43 @@ pub fn compile(src: &str, opt: &Options) -> Result<Compiled, String> {
     compile_program(&ast, opt)
 }
 
+/// Compile a program made of several files. The source map refers to `src`
+/// only; code from `libs` has no source positions.
+pub fn compile_with(src: &str, libs: &[&str], opt: &Options) -> Result<Compiled, String> {
+    let mut ast = ast::Program::default();
+    add_libs(&mut ast, libs)?;
+    ast.items.extend(parse::parse(src)?.items);
+    compile_program(&ast, opt)
+}
+
+/// Compile a Structured Text program with a runtime written in Basalt. The
+/// runtime supplies `main` and calls `scan()`; see [`st::lower`] for the
+/// globals it shares with the control program.
+pub fn compile_st_with(src: &str, dt_ms: u32, libs: &[&str], opt: &Options) -> Result<Compiled, String> {
+    let mut ast = st::lower(src, dt_ms)?.program;
+    add_libs(&mut ast, libs)?;
+    compile_program(&ast, opt)
+}
+
+fn add_libs(ast: &mut ast::Program, libs: &[&str]) -> Result<(), String> {
+    for (i, lib) in libs.iter().enumerate() {
+        let mut unit = parse::parse(lib).map_err(|e| format!("library {i}: {e}"))?;
+        st::strip_positions(&mut unit.items);
+        ast.items.extend(unit.items);
+    }
+    Ok(())
+}
+
 /// Compile a Structured Text control program with a small test runtime:
 /// `main` runs `scans` scans and traces the first two words of the output
 /// image after each. The scan period seen by timers is `dt_ms`.
 ///
 /// The source map of the result refers to lines of the Structured Text.
 pub fn compile_st(src: &str, dt_ms: u32, scans: u32, opt: &Options) -> Result<Compiled, String> {
-    let mut lowered = st::lower(src, dt_ms)?;
     let runtime = format!(
         "fn main() -> u32 {{ var n: u32 = 0; while n < {scans} {{ scan(); trace(__out[0]); trace(__out[1]); n = n + 1; }} return 0; }}"
     );
-    let mut main = parse::parse(&runtime).expect("the test runtime parses");
-    st::strip_positions(&mut main.items);
-    lowered.program.items.extend(main.items);
-    compile_program(&lowered.program, opt)
+    compile_st_with(src, dt_ms, &[&runtime], opt)
 }
 
 /// Compile an already parsed program.
