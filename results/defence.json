@@ -1,0 +1,55 @@
+{
+  "baseline_held": 2,
+  "cases": 12,
+  "protected_held": 12,
+  "table": {
+    "Image from somebody without the key": {
+      "protected": "held: refused, safe state",
+      "baseline": "FAILED: somebody else's program controls the plant"
+    },
+    "Genuine but withdrawn old image": {
+      "protected": "held: refused, safe state",
+      "baseline": "FAILED: a withdrawn version runs again"
+    },
+    "Update from somebody without the key": {
+      "protected": "held: refused, old image runs on",
+      "baseline": "FAILED: somebody else's program installed"
+    },
+    "Power cut in the middle of an update": {
+      "protected": "held: old image starts",
+      "baseline": "held: old image starts"
+    },
+    "Task writes the control program's memory": {
+      "protected": "held: stopped, plant runs on",
+      "baseline": "FAILED: control program's memory overwritten"
+    },
+    "Task drives the outputs itself": {
+      "protected": "held: stopped, outputs untouched",
+      "baseline": "FAILED: valve and pumps driven past the control program"
+    },
+    "Task halts the machine": {
+      "protected": "held: stopped, plant runs on",
+      "baseline": "FAILED: one task halted the machine"
+    },
+    "Task never gives the processor back": {
+      "protected": "held: control task 0 cycles late at worst",
+      "baseline": "held: control task 0 cycles late at worst"
+    },
+    "Control task writes past an array": {
+      "protected": "held: caught at the first bad index, safe state",
+      "baseline": "FAILED: memory behind the array overwritten, runs on"
+    },
+    "Control task hangs with the pumps on": {
+      "protected": "held: watchdog, safe state",
+      "baseline": "FAILED: outputs frozen at 0x09, pumps run on"
+    },
+    "Level transmitter: broken wire": {
+      "protected": "held: alarm, pump off",
+      "baseline": "FAILED: clear well overflows"
+    },
+    "Level transmitter: stuck": {
+      "protected": "held: alarm after 16 s, valve closed",
+      "baseline": "FAILED: raw tank overflows after 765 s"
+    }
+  }
+}
