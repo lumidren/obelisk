@@ -9,8 +9,10 @@ publish.workspace = true
 [dependencies]
 basalt = { path = "../basalt" }
 rvasm = { path = "../rvasm" }
+lms = { path = "../lms" }
 
 [dev-dependencies]
 kit = { path = "../kit" }
+iss = { path = "../iss" }
 menhir = { path = "../menhir" }
 flint = { path = "../flint" }

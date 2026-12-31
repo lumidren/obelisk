@@ -1,0 +1,15 @@
+[package]
+name = "rig"
+description = "The controller on the bench: the SoC with its flash, console and field bus attached to the pins."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+menhir = { path = "../menhir" }
+flint = { path = "../flint" }
+firmware = { path = "../firmware" }
+
+[dev-dependencies]
+kit = { path = "../kit" }

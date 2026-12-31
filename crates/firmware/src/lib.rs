@@ -5,6 +5,8 @@
 //! [`build`] checks it, compiles every part and returns the RAM image that
 //! the boot ROM will load, together with the source maps.
 
+pub mod boot;
+
 use basalt::{compile_st_with, compile_with, Compiled, Level, Options};
 use std::fmt::Write;
 
@@ -81,6 +83,8 @@ pub struct System {
 pub struct Image {
     /// RAM contents from `RAM_BASE`.
     pub words: Vec<u32>,
+    /// The parts of it that hold something: (address, words).
+    pub segments: Vec<(u32, Vec<u32>)>,
     pub entry: u32,
     pub kernel: Compiled,
     pub tasks: Vec<Compiled>,
@@ -194,6 +198,7 @@ pub fn build(s: &System) -> Result<Image, String> {
     check(s)?;
     let last = s.tasks.iter().map(|t| t.base + t.code_size).max().unwrap();
     let mut words = vec![0u32; ((last - RAM_BASE) / 4) as usize];
+    let mut segments = Vec::new();
     let mut place = |name: &str, c: &Compiled, base: u32, room: u32, data_room: u32| -> Result<(), String> {
         let bytes = 4 * c.program.words.len() as u32;
         if bytes > room {
@@ -206,6 +211,7 @@ pub fn build(s: &System) -> Result<Image, String> {
         }
         let at = ((base - RAM_BASE) / 4) as usize;
         words[at..at + c.program.words.len()].copy_from_slice(&c.program.words);
+        segments.push((base, c.program.words.clone()));
         Ok(())
     };
 
@@ -250,5 +256,5 @@ pub fn build(s: &System) -> Result<Image, String> {
         place(t.name, &c, t.base, t.code_size, t.data_size)?;
         tasks.push(c);
     }
-    Ok(Image { words, entry: RAM_BASE, kernel, tasks })
+    Ok(Image { words, segments, entry: RAM_BASE, kernel, tasks })
 }

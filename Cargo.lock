@@ -17,7 +17,9 @@ version = "0.1.0"
 dependencies = [
  "basalt",
  "flint",
+ "iss",
  "kit",
+ "lms",
  "menhir",
  "rvasm",
 ]
@@ -91,6 +93,16 @@ name = "quarry"
 version = "0.1.0"
 dependencies = [
  "kit",
+]
+
+[[package]]
+name = "rig"
+version = "0.1.0"
+dependencies = [
+ "firmware",
+ "flint",
+ "kit",
+ "menhir",
 ]
 
 [[package]]
