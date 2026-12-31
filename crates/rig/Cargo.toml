@@ -11,9 +11,9 @@ menhir = { path = "../menhir" }
 flint = { path = "../flint" }
 firmware = { path = "../firmware" }
 cistern = { path = "../cistern" }
+quarry = { path = "../quarry" }
 
 [dev-dependencies]
-quarry = { path = "../quarry" }
 lms = { path = "../lms" }
 rvasm = { path = "../rvasm" }
 kit = { path = "../kit" }

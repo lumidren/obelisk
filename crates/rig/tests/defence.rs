@@ -86,10 +86,18 @@ fn guest_drives_outputs(protected: bool) -> Verdict {
     (!moved, if moved { "valve and pumps driven past the control program".into() } else { "stopped, outputs untouched".into() })
 }
 
-fn guest_halts_controller(protected: bool) -> Verdict {
-    let (mut w, _) = beside(protected, "li t0, 0x10000010\n sw zero, 0(t0)\ntop: j top");
-    let halted = w.rig.soc.halted().is_some();
-    (!halted, if halted { "one task halted the machine".into() } else { "stopped, plant runs on".into() })
+fn guest_stops_the_timer(protected: bool) -> Verdict {
+    // The timer is what ends a slot. Move its next alarm to the end of time
+    // and keep the processor.
+    let (mut w, _) = beside(protected, "li t0, 0x10000208\n li t1, -1\n sw t1, 4(t0)\n sw t1, 0(t0)\ntop: j top");
+    let end = w.rig.cycle() + 10 * FRAME as u64;
+    let mut scans = 0;
+    while w.rig.cycle() < end {
+        if let Some(rt) = w.step() {
+            scans += matches!(rt.mmio_write, Some((0x1000_0700, _))) as u32;
+        }
+    }
+    (scans >= 9, if scans >= 9 { "stopped, plant runs on".into() } else { format!("control program never runs again, outputs frozen at {:#04x}", w.rig.outputs()) })
 }
 
 fn guest_hogs_processor(protected: bool) -> Verdict {
@@ -270,7 +278,7 @@ fn defensive_suite() {
         ("Power cut in the middle of an update", Box::new(|p| power_cut_in_update(k, p))),
         ("Task writes the control program's memory", Box::new(guest_writes_control_memory)),
         ("Task drives the outputs itself", Box::new(guest_drives_outputs)),
-        ("Task halts the machine", Box::new(guest_halts_controller)),
+        ("Task switches off the timer that ends its slot", Box::new(guest_stops_the_timer)),
         ("Task never gives the processor back", Box::new(guest_hogs_processor)),
         ("Control task writes past an array", Box::new(control_reads_past_an_array)),
         ("Control task hangs with the pumps on", Box::new(control_hangs)),
@@ -300,7 +308,7 @@ fn defensive_suite() {
     let mark = |v: &Verdict| format!("{}: {}", if v.0 { "held" } else { "FAILED" }, v.1);
     for (i, (name, _)) in cases.iter().enumerate() {
         let (with, without) = (&results[2 * i], &results[2 * i + 1]);
-        println!("{name:<42} {:<52} | {}", mark(with), mark(without));
+        println!("{name:<46} {:<52} | {}", mark(with), mark(without));
         held[0] += with.0 as u64;
         held[1] += without.0 as u64;
         rows.push((name.to_string(), Json::Obj(vec![("protected".into(), Json::from(mark(with))), ("baseline".into(), Json::from(mark(without)))])));

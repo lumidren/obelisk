@@ -2,7 +2,7 @@
 //! loop currents on the analog converter, buttons on the digital inputs,
 //! valve and pumps on the digital outputs.
 
-use crate::Rig;
+use crate::{Rig, Saved};
 use cistern::{Commands, Plant};
 use firmware::product::{FRAME, SCAN_MS};
 use menhir::tb::Rt;
@@ -17,6 +17,17 @@ pub struct Works {
     /// What the outputs told the plant last.
     pub commands: Commands,
     pub alarm: bool,
+    next: u64,
+}
+
+/// A moment of the whole run.
+#[derive(Clone)]
+pub struct Moment {
+    pub rig: Saved,
+    pub plant: Plant,
+    buttons: u32,
+    commands: Commands,
+    alarm: bool,
     next: u64,
 }
 
@@ -50,6 +61,16 @@ impl Works {
             self.rig.contacts(self.buttons);
         }
         self.rig.step()
+    }
+
+    pub fn save(&self) -> Moment {
+        Moment { rig: self.rig.save(), plant: self.plant.clone(), buttons: self.buttons, commands: self.commands, alarm: self.alarm, next: self.next }
+    }
+
+    pub fn restore(&mut self, m: &Moment) {
+        self.rig.restore(&m.rig);
+        self.plant = m.plant.clone();
+        (self.buttons, self.commands, self.alarm, self.next) = (m.buttons, m.commands, m.alarm, m.next);
     }
 
     /// The cycle at which the plant advances next; part of the state of a run.

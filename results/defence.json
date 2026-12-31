@@ -27,9 +27,9 @@
       "protected": "held: stopped, outputs untouched",
       "baseline": "FAILED: valve and pumps driven past the control program"
     },
-    "Task halts the machine": {
+    "Task switches off the timer that ends its slot": {
       "protected": "held: stopped, plant runs on",
-      "baseline": "FAILED: one task halted the machine"
+      "baseline": "FAILED: control program never runs again, outputs frozen at 0x09"
     },
     "Task never gives the processor back": {
       "protected": "held: control task 0 cycles late at worst",

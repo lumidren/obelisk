@@ -12,6 +12,7 @@ use menhir::flash::Flash;
 use menhir::pins::{LineRx, LineTx, Parity};
 use menhir::tb::{Rt, Soc};
 use menhir::Cfg;
+use quarry::Snapshot;
 
 /// Clock cycles per bit on the console: 115200 baud at 10 MHz, as the UART
 /// comes out of reset.
@@ -39,7 +40,17 @@ pub struct Rig {
     pins: Pins,
     from_soc: LineRx,
     to_soc: LineTx,
-    heard: usize,
+}
+
+/// Everything about a [`Rig`] that a later cycle can depend on, except the
+/// flash: it must be idle, and its contents must not change afterwards.
+#[derive(Clone)]
+pub struct Saved {
+    pub sim: Snapshot,
+    adc: Adc,
+    host: Host,
+    from_soc: LineRx,
+    to_soc: LineTx,
 }
 
 impl Rig {
@@ -68,8 +79,25 @@ impl Rig {
             pins,
             from_soc: LineRx::new(CONSOLE_BIT, Parity::None),
             to_soc: LineTx::new(CONSOLE_BIT, Parity::None),
-            heard: 0,
         }
+    }
+
+    pub fn save(&self) -> Saved {
+        Saved {
+            sim: self.soc.sim.snapshot(),
+            adc: self.adc.clone(),
+            host: self.host.clone(),
+            from_soc: self.from_soc.clone(),
+            to_soc: self.to_soc.clone(),
+        }
+    }
+
+    pub fn restore(&mut self, s: &Saved) {
+        self.soc.sim.restore(&s.sim);
+        self.adc = s.adc.clone();
+        self.host = s.host.clone();
+        self.from_soc = s.from_soc.clone();
+        self.to_soc = s.to_soc.clone();
     }
 
     /// The key switch that allows updates.
@@ -105,9 +133,8 @@ impl Rig {
         // Both chips leave the line alone while they are not selected.
         self.soc.sim.set_input(self.pins.miso, (miso && analog) as u64);
         self.from_soc.sample(tx != 0);
-        while self.heard < self.from_soc.chars.len() {
-            self.host.hear(self.from_soc.chars[self.heard].byte);
-            self.heard += 1;
+        for c in self.from_soc.chars.drain(..) {
+            self.host.hear(c.byte);
         }
         if self.to_soc.idle() {
             if let Some(c) = self.host.say() {

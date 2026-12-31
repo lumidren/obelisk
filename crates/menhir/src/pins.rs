@@ -23,6 +23,7 @@ pub struct RxChar {
 }
 
 /// Watches a serial line and decodes characters from it.
+#[derive(Clone, Debug)]
 pub struct LineRx {
     bit_cycles: u32,
     parity: Parity,
@@ -96,6 +97,7 @@ impl LineRx {
 }
 
 /// Drives a serial line with queued characters.
+#[derive(Clone, Debug)]
 pub struct LineTx {
     bit_cycles: u32,
     parity: Parity,
