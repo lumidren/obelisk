@@ -98,7 +98,7 @@ fn compiled_code_refuses_another_design() {
 fn speed() {
     let rom = random::stub_rom();
     let p = random::generate(7, 600);
-    let mut rate = |mut s: Soc, n: u64| {
+    let rate = |mut s: Soc, n: u64| {
         load(&mut s.sim, s.ram, &p);
         let t = std::time::Instant::now();
         for _ in 0..n {

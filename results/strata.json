@@ -1,0 +1,16 @@
+{
+  "deputy_calls_refused": 18,
+  "frame_cycles": 100000,
+  "hang_to_safe_cycles": 150247,
+  "jitter_guests": 11,
+  "jitter_starts_measured": 1067,
+  "jitter_worst_cycles": 0,
+  "least_slack_cycles": 3093,
+  "margin_cycles": 4000,
+  "random_guest_escapes": 0,
+  "random_guest_faults": 2000,
+  "random_guest_instructions": 121500,
+  "random_guest_worst_jitter": 0,
+  "random_guests": 400,
+  "single_step_attacks": 23
+}

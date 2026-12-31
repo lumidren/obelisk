@@ -12,6 +12,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "firmware"
+version = "0.1.0"
+dependencies = [
+ "basalt",
+ "flint",
+ "kit",
+ "menhir",
+ "rvasm",
+]
+
+[[package]]
 name = "flint"
 version = "0.1.0"
 dependencies = [

@@ -1,0 +1,16 @@
+[package]
+name = "firmware"
+description = "Builds the images that run on OBELISK: kernel, tasks, and the tables that tie them together."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+basalt = { path = "../basalt" }
+rvasm = { path = "../rvasm" }
+
+[dev-dependencies]
+kit = { path = "../kit" }
+menhir = { path = "../menhir" }
+flint = { path = "../flint" }
