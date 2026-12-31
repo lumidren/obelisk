@@ -17,6 +17,7 @@
 //! The result keeps a line map: for every emitted word, the source line it
 //! came from. That map is the first link of the source-to-instruction chain.
 
+pub mod dis;
 pub mod enc;
 
 use std::collections::HashMap;
