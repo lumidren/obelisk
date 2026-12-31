@@ -16,7 +16,7 @@ Last updated: 2026-12-31
 | 5 | Secure boot and kernel (`plinth`, `strata`) | done, pushed |
 | 6 | Plant and safety tests (`cistern`) | done except the Modbus RTU link (claim C15), which waits for the specification |
 | 7 | Board (`OBELISK-1`) | not started |
-| 8 | Microscope | not started |
+| 8 | Microscope | built from the plant to the pin; the copper hop waits for milestone 7 |
 
 ## Done
 
@@ -73,6 +73,11 @@ Last updated: 2026-12-31
   - `crates/rig/src/works.rs`: controller plus plant. Tests: `works.rs` (whole stack), `defence.rs` (12 cases, both builds), `bitflips.rs`.
   - `scripts/tables.py` renders the README tables from `results/`.
 
+- **M8, without the board.**
+  - `crates/microscope`: `machine.rs` (address to program, line, variable), `live.rs` (run, events, a checkpoint per frame, troubles), `trace.rs` (replay, dataflow, pipeline, gate cone), `server.rs`. Page in `web/`, compiled in. `tests/trace.rs` checks every hop.
+  - `crates/rvasm/src/dis.rs`: disassembler.
+  - Looked at in Chromium at 1440 and 390 pixels: no console errors.
+
 ## Next
 
 ### Milestone 6: what is missing
@@ -85,11 +90,9 @@ Last updated: 2026-12-31
 - 24 V input with protection, isolated digital I/O, 4-20 mA inputs, isolated RS-485, hardware watchdog and safe-state relay, key switch, LEDs.
 - Schematic, layout, BOM and KiCad files from one source. Fully routed and clean in the repo's checker. Path-traced renders: front, back, hero, close-ups, exploded.
 
-### Milestone 8: microscope
+### Milestone 8: what is missing
 
-- Local Rust server, plain JavaScript, no external requests. Click a valve event and follow it from plant to copper, every step from recorded data.
-- Views: plant, control code, kernel timeline, pipeline, gates, board, one selection shared by all. Pause, step a cycle, step back, switch on any milestone 6 test.
-- Needs the faster simulator back end (D-031).
+- The copper hop: net, module pin and segments of the selected output, from the board's layout. Claim C18 stays planned until then.
 
 ### Notes for the next step
 
@@ -136,6 +139,8 @@ cargo test --offline -j 2 -p proofs --test mutation -- --nocapture         # mut
 cargo test --offline -j 2 -p firmware --test kernel -- --nocapture         # the kernel beside hostile tasks
 cargo test --offline -j 2 -p firmware --test boot -- --nocapture           # boot ROM; about two minutes on four cores
 cargo test --offline -j 2 -p rig -- --nocapture                            # whole chain, plant, defensive suite, bit flips; about seven minutes
+cargo test --offline -j 2 -p microscope -- --nocapture                     # every hop of the trace
+scripts/demo.sh                                                            # the live demo
 cargo test --offline -j 2 -p menhir --test directed -- --nocapture
 OBELISK_FAST=1 cargo test --offline -j 2 -p menhir --test random -- --nocapture   # short campaign
 cargo test --offline -j 2 -p menhir --test random -- --nocapture                  # 10 million instructions, about 5 minutes

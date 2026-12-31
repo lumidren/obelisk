@@ -246,3 +246,20 @@ It keeps the fixed slots and the two image slots, because those are the structur
 
 **D-077. A frozen output is not "no effect".**
 The first bit-flip count compared outputs only. A crashed control program leaves them at their last value, which looks like nothing happened. The count now also asks whether the control program is still scanning.
+
+**D-078. "Task halts the machine" was taken out of the defensive suite.**
+On the baseline the safe-state logic is compiled out, so writing the halt register sets a flag and stops nothing. The table called that a failure of the baseline, which was wrong. The case was replaced by one with a real effect: a task that switches off the timer which ends its slot.
+
+## Milestone 8
+
+**D-079. The microscope is built before the board.**
+The datasheets for the board cannot be reached from the build environment yet. Six of the seven hops do not need it. The seventh is shown as missing.
+
+**D-080. A checkpoint per frame, and a second machine to replay on.**
+Recording everything live would slow the run down many times. A checkpoint costs about 400 kB, and a frame replays in about 30 milliseconds. The live run hashes what it retires; a replay with another hash is an error, not a picture.
+
+**D-081. A bit is followed through the output image by its value.**
+Each output statement reads the whole output word, changes one bit and writes it back. Walking back along these writes, the statement that decided a bit is the one where the bit changes. That is read from the recorded values, not guessed from the program text.
+
+**D-082. The server is for this computer only.**
+It listens on the loopback address, refuses other host names, and takes commands only with a header that a foreign page cannot send without permission. The page loads nothing from elsewhere.

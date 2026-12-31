@@ -6,7 +6,7 @@ An industrial controller (PLC) designed from the logic gates up.
 Its own RISC-V processor. Its own compiler. Its own secure boot, kernel, control language, circuit board, and a water plant to run.
 One repo. No vendor IP, no borrowed cores, no external crates.
 
-> **Status: milestones 1 to 5 of 8 are built.** The hardware language works, the processor runs, its protection rules are proven on the gate netlist, the compiler builds Basalt and Structured Text programs for it, and a signed kernel boots and runs isolated tasks. Milestone 6 is under way: the firmware runs a simulated water plant and the defensive suite passes; the Modbus link is missing. Everything above that is still **planned**.
+> **Status: milestones 1 to 5 of 8 are built.** The hardware language works, the processor runs, its protection rules are proven on the gate netlist, the compiler builds Basalt and Structured Text programs for it, and a signed kernel boots and runs isolated tasks. Milestone 6 is under way: the firmware runs a simulated water plant and the defensive suite passes; the Modbus link is missing. The live microscope of milestone 8 works down to the pin; the board is not designed yet. Everything above that is still **planned**.
 > This README describes the whole design. A row only changes when its tests pass and its evidence file exists.
 > Hero board render: **planned** (milestone 7). It will be a path-traced render, labelled as a render. No photos exist because no board exists.
 
@@ -35,7 +35,16 @@ The microscope follows that one command down through every layer, using only dat
 
 Nothing in that chain is scripted. Each hop is a lookup in an artifact the build or the run produced:
 the source map, the retire trace, the waveform, the netlist, the pin map, the routed layout.
-Status: **planned** (milestone 8). The trace model is specified in [docs/architecture.md](docs/architecture.md#15-trace-model).
+Status: **built from the plant to the pin.** The last hop, copper, waits for the board (milestone 7). Start it with `scripts/demo.sh`. The trace model is specified in [docs/architecture.md](docs/architecture.md#15-trace-model).
+
+![The microscope following a command to valve V-101: plant diagram, control program line 92, kernel timeline, pipeline stages, gates and the output pin](docs/img/microscope.png)
+
+*Screenshot of the running demo. The plant and the controller are simulated.*
+
+- **Pick anything that moved.** The frame it moved in is run again from a checkpoint with every instruction recorded. A digest of the replay must equal the digest of the live run, or nothing is shown.
+- **Every hop was checked** on <!--n:microscope.events_traced-->66<!--/n--> output changes: the statement assigns that output, the store carries that bit, the pipeline holds that instruction in that cycle, the flip-flop is about to take that value, the pin changes in the next cycle. Failures: <!--n:microscope.events_failed-->0<!--/n-->.
+- **Step a cycle, forward or back.** Pipeline, gates and pin follow.
+- **Cause trouble.** A task that writes where it should not, a stuck sensor, a stolen timer. You see the gate-level check that says no. Then restart with the protections compiled out and watch the same thing succeed.
 
 ---
 
@@ -53,7 +62,7 @@ Status: **planned** (milestone 8). The trace model is specified in [docs/archite
 | 5 | Kernel | `strata` | Separation kernel. Fixed time slots, isolated tasks, message passing, no dynamic memory. Worst measured control-loop jitter beside hostile tasks: <!--n:strata.jitter_worst_cycles-->0<!--/n--> cycles. | **built** |
 | 6 | Plant | `cistern`, `rig` | Water treatment simulation: tanks, pumps, valves, dosing, sensors, run by the real firmware through the pins. Defensive suite: protected build holds <!--n:defence.protected_held-->12<!--/n--> of <!--n:defence.cases-->12<!--/n--> cases, baseline <!--n:defence.baseline_held-->2<!--/n-->. | **built**; Modbus RTU link planned |
 | 7 | Board | `OBELISK-1` | DIN-rail controller around a plug-in FPGA module. Schematic, layout, BOM and KiCad files from one design source. | planned |
-| 8 | Microscope | `microscope` | Local web app. Plant, code, kernel timeline, pipeline, gates, board. One selected event across all views. | planned |
+| 8 | Microscope | `microscope` | Local web app from a Rust server, plain JavaScript. Plant, code, kernel timeline, pipeline, gates, pin. One selected event across all views. | **built** to the pin; board view planned |
 
 Each row gets one real number when it is built. Numbers are written by `scripts/numbers.py` from files in `results/`. No number in this README is typed by hand.
 
@@ -250,7 +259,7 @@ It only ever targets the simulation in this repo. Everything below is simulated.
 | Power cut in the middle of an update | held: old image starts | held: old image starts |
 | Task writes the control program's memory | held: stopped, plant runs on | FAILED: control program's memory overwritten |
 | Task drives the outputs itself | held: stopped, outputs untouched | FAILED: valve and pumps driven past the control program |
-| Task halts the machine | held: stopped, plant runs on | FAILED: one task halted the machine |
+| Task switches off the timer that ends its slot | held: stopped, plant runs on | FAILED: control program never runs again, outputs frozen at 0x09 |
 | Task never gives the processor back | held: control task 0 cycles late at worst | held: control task 0 cycles late at worst |
 | Control task writes past an array | held: caught at the first bad index, safe state | FAILED: memory behind the array overwritten, runs on |
 | Control task hangs with the pumps on | held: watchdog, safe state | FAILED: outputs frozen at 0x09, pumps run on |
@@ -308,7 +317,7 @@ The last two columns are the dangerous ones. The memory has no parity or error c
 ```
 scripts/check.sh          # verify everything this machine can verify
 scripts/check.sh --fast   # the short version
-scripts/demo.sh           # open the live microscope (planned, milestone 8)
+scripts/demo.sh           # open the live microscope at http://127.0.0.1:7432/
 ```
 
 Today `check.sh` verifies the documents (claim IDs, evidence links, number markers, wording rules), tests the hardware language, compares the processor with its reference model over ten million instructions, proves the security properties, runs the mutation campaign and compares the compiler with its reference interpreters, attacks the kernel and cuts the power during updates. The full run takes about half an hour on two cores; `--fast` takes well under a minute.
@@ -356,7 +365,8 @@ That is the point: the tools are in the repo.
 | `crates/` | One crate per layer; the rest are planned |
 | `fw/` | Boot ROM, kernel and task runtimes in Basalt; the plant's control program in Structured Text |
 | `board/` | Board design source and generators (planned) |
-| `web/` | Microscope front end, plain JavaScript (planned) |
+| `web/` | Microscope front end, plain JavaScript |
+| `crates/microscope` | Live run, replay and trace, local web server |
 | `results/` | Machine-written result files. The only source of README numbers |
 | `scripts/` | `check.sh` and helpers |
 
