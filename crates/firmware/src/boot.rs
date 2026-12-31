@@ -30,11 +30,20 @@ pub fn test_signer(name: &str) -> Signer {
 
 /// Compile the boot ROM with this public key built in.
 pub fn rom(public_key: &[u8]) -> Result<Compiled, String> {
+    build_rom(public_key, true)
+}
+
+/// The comparison build: neither signature nor version is looked at.
+pub fn rom_without_checks(public_key: &[u8]) -> Result<Compiled, String> {
+    build_rom(public_key, false)
+}
+
+fn build_rom(public_key: &[u8], checked: bool) -> Result<Compiled, String> {
     let words: Vec<String> = public_key.chunks_exact(4).map(|c| u32::from_be_bytes(c.try_into().unwrap()).to_string()).collect();
     if words.len() != 14 || words[0] != LMS_TYPE.to_string() || words[1] != OTS_TYPE.to_string() {
         return Err("the ROM takes an LMS_SHA256_M32_H10, LMOTS_SHA256_N32_W4 public key".into());
     }
-    let key = format!("var KEY_I: [u32; 4] = [{}];\nvar KEY_ROOT: [u32; 8] = [{}];\n", words[2..6].join(", "), words[6..].join(", "));
+    let key = format!("var KEY_I: [u32; 4] = [{}];\nvar KEY_ROOT: [u32; 8] = [{}];\nconst CHECKED: bool = {checked};\n", words[2..6].join(", "), words[6..].join(", "));
     compile_with(
         ROM_BAS,
         &[SHA_BAS, &key],

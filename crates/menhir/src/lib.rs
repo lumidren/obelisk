@@ -8,6 +8,7 @@
 //! comparison is this source built with them switched off; nothing can switch
 //! them at run time (decision D-008).
 
+pub mod adc;
 pub mod core;
 pub mod flash;
 pub mod periph;

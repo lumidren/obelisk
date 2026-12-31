@@ -24,13 +24,14 @@ VAR
     p201     AT %QX0.2 : BOOL;
     p301     AT %QX0.3 : BOOL;
     alarm    AT %QX0.4 : BOOL;
-    rate     AT %QW1 : INT;      (* dosing, thousandths *)
+    rate     AT %QW1 : INT;      (* dosing, thousandths, for display *)
     trouble  AT %QW2 : INT;      (* 1 raw level, 2 clear level, 4 flow meters, 8 chlorine *)
 
     raw, clear : REAL;           (* metres *)
     q_in, q_tr, q_out : REAL;    (* litres per second *)
     cl : REAL;                   (* milligrams per litre *)
     dose : REAL;
+    owed : INT;                  (* thousandths of a dosing pulse not given yet *)
 
     fill, transfer, running : BOOL;
     raw_bad, clear_bad, flow_bad, cl_bad : BOOL;
@@ -100,8 +101,12 @@ END_VAR
     IF NOT cl_bad THEN dose := dose + q_tr * (0.5 - cl); END_IF;
     IF dose < 0.0 THEN dose := 0.0; END_IF;
     IF dose > 10.0 THEN dose := 10.0; END_IF;
-    p201 := p101 AND q_tr > 0.5 AND NOT cl_bad;
-    IF p201 THEN rate := REAL_TO_INT(dose * 100.0); ELSE rate := 0; END_IF;
+    IF p101 AND q_tr > 0.5 AND NOT cl_bad THEN rate := REAL_TO_INT(dose * 100.0); ELSE rate := 0; END_IF;
+    (* The dosing pump gives one full stroke per scan or none. Strokes are
+       spread so that their average is the rate. *)
+    owed := owed + rate;
+    p201 := owed >= 1000;
+    IF p201 THEN owed := owed - 1000; END_IF;
 
     (* The town gets water as long as there is some we can vouch for. *)
     p301 := running AND clear > 0.4 AND NOT clear_bad;

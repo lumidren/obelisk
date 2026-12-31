@@ -85,11 +85,11 @@ impl Loop {
         }
         let out = &self.m.ram[self.output..self.output + 3];
         self.cmd = Commands {
+            p201_rate: 1000,
             v101_open: out[0] & 1 != 0,
             p101_run: out[0] & 2 != 0,
             p201_run: out[0] & 4 != 0,
             p301_run: out[0] & 8 != 0,
-            p201_rate: out[1] as i32,
         };
         self.alarm = out[0] & 16 != 0;
         self.trouble = out[2];
@@ -232,6 +232,7 @@ fn lying_sensors() {
         out.push((name.to_string(), Json::Obj(vec![("alarm".into(), Json::from(alarm)), ("checked".into(), harm(with)), ("trusting".into(), harm(without))])));
     }
     if !kit::fast_mode() {
-        kit::write_results("sensors", &[("faults", Json::Obj(out))]);
+        let missed = out.iter().filter(|(_, r)| r.get("alarm").and_then(Json::as_str) == Some("missed")).count();
+        kit::write_results("sensors", &[("tested", Json::from(out.len())), ("missed", Json::from(missed)), ("faults", Json::Obj(out))]);
     }
 }

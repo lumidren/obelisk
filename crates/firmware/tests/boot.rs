@@ -177,7 +177,7 @@ fn the_rom_verifier_accepts_the_rfc_signature() {
     // Drive the ROM's `verified` with a message that is not an image: replace
     // main, and hash the message instead of a header and a payload.
     let words = |b: &[u8]| b.chunks_exact(4).map(|c| u32::from_be_bytes(c.try_into().unwrap()).to_string()).collect::<Vec<_>>().join(", ");
-    let key = format!("var KEY_I: [u32; 4] = [{}];\nvar KEY_ROOT: [u32; 8] = [{}];", words(&public[8..24]), words(&public[24..]));
+    let key = format!("var KEY_I: [u32; 4] = [{}];\nvar KEY_ROOT: [u32; 8] = [{}];\nconst CHECKED: bool = true;", words(&public[8..24]), words(&public[24..]));
     let src = ROM_BAS[..ROM_BAS.find("fn main()").unwrap()].to_string();
     let (from, to) = (src.find("    i = 0;\n    while i < 16 { sha_word(swap(header[i]))").unwrap(), src.find("    sha_end();\n    // The digits").unwrap());
     let src = format!(

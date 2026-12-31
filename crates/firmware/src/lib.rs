@@ -6,6 +6,7 @@
 //! the boot ROM will load, together with the source maps.
 
 pub mod boot;
+pub mod product;
 
 use basalt::{compile_st_with, compile_with, Compiled, Level, Options};
 use std::fmt::Write;

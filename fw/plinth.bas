@@ -10,7 +10,8 @@
 // LMOTS_SHA256_N32_W4. The names in `verified` follow algorithms 4b and 6a.
 //
 // The generated constants KEY_I (four words) and KEY_ROOT (eight words) are
-// the public key. The image is copied to RAM first and checked there: what
+// the public key. CHECKED is false only in the comparison build, which takes
+// any image. The image is copied to RAM first and checked there: what
 // was verified is what runs.
 //
 // Flash:   0x000000  boot control block, copy 0
@@ -317,7 +318,7 @@ fn load(slot: u32, floor: u32) -> u32 {
     while i < 627 { sig[i] = swap(read_le()); i = i + 1; }
     SPI_CS = 0;
     if !header_fits() { return BAD_HEADER; }
-    if header[1] < floor { return TOO_OLD; }
+    if CHECKED && header[1] < floor { return TOO_OLD; }
     flash_command(READ, at + PAYLOAD_AT);
     var s: u32 = 0;
     while s < header[4] {
@@ -327,7 +328,7 @@ fn load(slot: u32, floor: u32) -> u32 {
         s = s + 1;
     }
     SPI_CS = 0;
-    if !verified() { return BAD_SIGNATURE; }
+    if CHECKED && !verified() { return BAD_SIGNATURE; }
     return FINE;
 }
 
