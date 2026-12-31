@@ -9,6 +9,7 @@
 //! them at run time (decision D-008).
 
 pub mod core;
+pub mod flash;
 pub mod periph;
 pub mod pins;
 pub mod tb;
