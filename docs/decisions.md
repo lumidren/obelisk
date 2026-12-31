@@ -223,3 +223,11 @@ Control loops want the newest value. A queue needs a full or empty case, and som
 
 **D-070. SPI flash commands come from the Linux kernel's header for now.**
 Read 03, program 02, erase 20, write enable 06, status 05: `include/linux/mtd/spi-nor.h`, Linux 6.12. The datasheet of the actual chip is checked when the board is designed.
+
+## Milestone 6
+
+**D-071. The control program checks its level transmitters against the flow meters.**
+A wire break is easy to see. A stuck transmitter is not: the value looks fine. Over each minute the level must change by what went in minus what went out, within 5 cm. The limit is a compromise with meter noise, so a slow drift passes. That gap is measured and published.
+
+**D-072. A distrusted level stays distrusted until an operator resets it.**
+A transmitter that sticks and comes back is still a transmitter that sticks. Restarting pumps on its word would be guessing.
