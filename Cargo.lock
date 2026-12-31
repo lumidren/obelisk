@@ -12,6 +12,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "flint"
+version = "0.1.0"
+dependencies = [
+ "kit",
+ "menhir",
+ "quarry",
+ "rvasm",
+ "testprogs",
+]
+
+[[package]]
 name = "iss"
 version = "0.1.0"
 dependencies = [
