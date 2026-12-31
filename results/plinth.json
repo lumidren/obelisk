@@ -1,5 +1,6 @@
 {
   "changed_images_refused": 405,
+  "old_images_refused": 5,
   "power_cuts": 266,
   "power_cuts_new_image": 8,
   "power_cuts_no_image": 0,

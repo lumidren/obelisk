@@ -194,3 +194,32 @@ The compiler lowers Structured Text to Basalt. An interpreter that did the same 
 
 **D-061. Machine access is a compile level, not a keyword.**
 Raw memory and CSRs could have been an `unsafe` block. A level given to the compiler is simpler to audit: the build script of an image says what it may do, and no source file can raise its own level. Assembly enters only through `extern fn`, because saving and restoring a task's registers cannot be written in the language.
+
+## Milestone 5
+
+**D-062. The faster simulator is Rust source made in a build script (carries out D-031).**
+`crates/flint/build.rs` builds the design and writes it out as one straight-line function; Cargo compiles it. No extra tool and no second design source. It is attached to the ordinary simulator, so a run can change between fast and fully visible at any cycle. A fingerprint of the design's structure makes it refuse any other design. It is about twenty times faster.
+
+**D-063. LMS with height 10 and W=4.**
+1024 signatures per key is plenty for firmware releases. W=4 needs about 600 hashes to verify against about 4400 for W=8, and the signature is 2508 bytes, which flash can afford. A single tree, no hierarchy: HSS adds nothing here.
+
+**D-064. RFC numbers are copied by a script.**
+`crates/lms/tests/extract.py` pulls the test cases out of the RFC text and records the hash of the file it read. The errata page of the RFC could not be opened from the build machine. All vectors verify, and test case 2 is reproduced from its private keys.
+
+**D-065. Updates run in the boot ROM, not in a task.**
+The first plan had an update task that owned the flash. A task that can write the flash can also write an old control block, which defeats the version floor. In the ROM there is nothing to attack: a task never sees the flash. The cost is that the plant stands still during an update, which it should.
+
+**D-066. The version floor is a signed field of the image, separate from the version.**
+Raising the floor to every new version would forbid falling back to the previous image when the new one is damaged. The vendor decides per release how far the floor moves.
+
+**D-067. The slot that does not verify is the one an update overwrites.**
+Normally that is the inactive slot. If the active image is damaged and the controller runs from the other slot, writing the "inactive" slot would destroy the last image that works.
+
+**D-068. The kernel waits for the exact cycle of a slot start.**
+A polling loop is as coarse as its own length, which showed up as 17 cycles of jitter. The last 48 cycles are spent in a computed jump into a row of `nop`s. The margin at the end of each slot hides everything that varies before that point.
+
+**D-069. Mailboxes keep only the last message.**
+Control loops want the newest value. A queue needs a full or empty case, and somebody would have to wait. The receiver gets the message number and can ask how old it is.
+
+**D-070. SPI flash commands come from the Linux kernel's header for now.**
+Read 03, program 02, erase 20, write enable 06, status 05: `include/linux/mtd/spi-nor.h`, Linux 6.12. The datasheet of the actual chip is checked when the board is designed.

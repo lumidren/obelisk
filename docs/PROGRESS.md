@@ -13,7 +13,7 @@ Last updated: 2026-12-31
 | 2 | Processor (`menhir`, `iss`) | done, pushed |
 | 3 | Proofs (`plumb`, `plumbcheck`) | done, pushed |
 | 4 | Compiler (`basalt`, `st`) | done, pushed |
-| 5 | Secure boot and kernel (`plinth`, `strata`) | not started |
+| 5 | Secure boot and kernel (`plinth`, `strata`) | done, pushed |
 | 6 | Plant and safety tests (`cistern`) | not started |
 | 7 | Board (`OBELISK-1`) | not started |
 | 8 | Microscope | not started |
@@ -57,15 +57,15 @@ Last updated: 2026-12-31
   - `ref/st_ref.py`: independent Structured Text interpreter and generator. `crates/basalt/tests/st_differential.rs` compares the whole state after every scan and checks that wrong translations are noticed. Numbers in `results/st.json`.
   - `Options.level` (`Plain`, `Task`, `Machine`) unlocks `ecall`, CSRs, raw memory and `extern fn`; `Options.asm` holds the assembly bodies. Table in the header of `check.rs`.
 
+- **M5.**
+  - `crates/flint`: compiled simulator. `flint::soc(&cfg, rom)` returns the usual `Soc`; use `step()` and `last_out(port)`. Only the default configuration and its baseline.
+  - `fw/plinth.bas` (boot ROM, formats in its header), `fw/sha256.bas`, `fw/strata.bas` and `fw/strata.s` (kernel), `fw/task.bas` (kernel calls for tasks).
+  - `crates/lms`: host signer and verifier, RFC vectors in `tests/rfc8554.txt`.
+  - `crates/firmware`: `System` describes tasks, slots, devices and channels; `build` makes the image; `boot.rs` makes the ROM, signs images, lays out flash and plays the host in an update. Tests: `kernel.rs`, `boot.rs`.
+  - `crates/menhir/src/flash.rs`: flash chip with power cuts, by byte or on wires. `crates/rig`: SoC plus flash plus console on the pins.
+  - Claims C10 to C14.
+
 ## Next
-
-### Milestone 5: secure boot and kernel
-
-- `fw/plinth.bas`: boot ROM. Reads images from SPI flash, checks the header, the rollback counter, the hash and an LMS signature (RFC 8554), falls back to the other slot, halts in the safe state if both fail.
-- `crates/lms`: host-side signing and verifying. Both implementations run the test vectors of the RFC, transcribed from the RFC itself. Only marked test keys in the repo.
-- A/B update with a two-copy boot control block. Test: cut the power at every flash write.
-- `fw/strata.bas`: separation kernel. Fixed slots, tags and PMP per task, mailboxes, no dynamic memory. A crashed or stuck task must not delay the control task.
-- Measure the worst control-loop jitter in clock cycles. Label it measured.
 
 ### Milestone 6: plant and safety tests
 
@@ -87,9 +87,9 @@ Last updated: 2026-12-31
 
 ### Notes for the next step
 
-- RFC 8554 vectors come from the RFC text, never from memory.
-- One SHA-256 block costs about 33 thousand instructions in compiled Basalt; LMS with W=4 needs several hundred. Run boot tests on `iss`, replay a sample on the pipeline.
-- The fast simulator runs the SoC at about 80 thousand cycles per second.
+- Time scale: the compiled simulator does roughly 3 million cycles per second, so 10 MHz plant time runs at about a third of real time.
+- The baseline build needs a ROM without the signature check as well as `tags: false, pmp: false, bounds_checks: false`.
+- Protocol details for Modbus RTU must be checked against the specification (modbus.org).
 
 ## Broken or blocked
 
@@ -125,6 +125,9 @@ python3 ref/st_ref.py gen 1 5 target/five_st.jsonl                         # fiv
 cargo test --offline -j 2 -p proofs --test prove -- --nocapture            # the proofs, under a second
 OBELISK_ONLY=C2 cargo test --offline -j 2 -p proofs --test prove -- --nocapture   # a subset
 cargo test --offline -j 2 -p proofs --test mutation -- --nocapture         # mutation campaign, minutes
+cargo test --offline -j 2 -p firmware --test kernel -- --nocapture         # the kernel beside hostile tasks
+cargo test --offline -j 2 -p firmware --test boot -- --nocapture           # boot ROM; about two minutes on four cores
+cargo test --offline -j 2 -p rig -- --nocapture                            # the whole chain on the pipeline
 cargo test --offline -j 2 -p menhir --test directed -- --nocapture
 OBELISK_FAST=1 cargo test --offline -j 2 -p menhir --test random -- --nocapture   # short campaign
 cargo test --offline -j 2 -p menhir --test random -- --nocapture                  # 10 million instructions, about 5 minutes

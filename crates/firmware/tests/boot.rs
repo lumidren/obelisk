@@ -331,6 +331,7 @@ fn an_old_image_is_refused() {
     let mut f = b.flash;
     f.mem[SLOT_AT[1] + PAYLOAD_AT] ^= 1;
     assert_eq!(power_on(f, None).outcome, Outcome::Halts(0x5023), "slot 0 too old, slot 1 damaged");
+    record(&[("old_images_refused", Json::from(5u64))]);
     // Without raising it, the old image is still there as a fallback.
     let mut f = power_on(factory(7, 0), Some(&signed(8, 7))).flash;
     f.mem[SLOT_AT[1] + PAYLOAD_AT] ^= 1;

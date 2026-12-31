@@ -6,7 +6,7 @@ An industrial controller (PLC) designed from the logic gates up.
 Its own RISC-V processor. Its own compiler. Its own secure boot, kernel, control language, circuit board, and a water plant to run.
 One repo. No vendor IP, no borrowed cores, no external crates.
 
-> **Status: milestones 1 to 4 of 8 are built.** The hardware language works, the processor runs, its protection rules are proven on the gate netlist, and the compiler builds Basalt and Structured Text programs for it. Everything above that is still **planned**.
+> **Status: milestones 1 to 5 of 8 are built.** The hardware language works, the processor runs, its protection rules are proven on the gate netlist, the compiler builds Basalt and Structured Text programs for it, and a signed kernel boots and runs isolated tasks. Everything above that is still **planned**.
 > This README describes the whole design. A row only changes when its tests pass and its evidence file exists.
 > Hero board render: **planned** (milestone 7). It will be a path-traced render, labelled as a render. No photos exist because no board exists.
 
@@ -43,14 +43,14 @@ Status: **planned** (milestone 8). The trace model is specified in [docs/archite
 
 | # | Layer | Name | What it is | Status |
 |---|-------|------|------------|--------|
-| 1 | Hardware language | `quarry` | Rust library for registers, memories, modules and typed signals. One design source, three outputs: fast cycle simulation, gate-level netlist simulation, Verilog. Emitted Verilog is read back by its own parser and compared. <!--n:quarry.fuzz_designs-->3000<!--/n--> random designs, <!--n:quarry.fuzz_comparisons-->238513522<!--/n--> signal comparisons, <!--n:quarry.fuzz_mismatches-->0<!--/n--> mismatches. | **built** |
+| 1 | Hardware language | `quarry`, `flint` | Rust library for registers, memories, modules and typed signals. One design source, three outputs: fast cycle simulation, gate-level netlist simulation, Verilog. Emitted Verilog is read back by its own parser and compared. <!--n:quarry.fuzz_designs-->3000<!--/n--> random designs, <!--n:quarry.fuzz_comparisons-->238513522<!--/n--> signal comparisons, <!--n:quarry.fuzz_mismatches-->0<!--/n--> mismatches. | **built** |
 | 2 | Processor | `menhir` | RV32IM, five-stage pipeline, machine and user modes, traps, timer, PMP. Hardware memory tags: every word has an owner. UART, RS-485, SPI, GPIO, watchdog, safe output block. <!--n:menhir.soc_gates-->13291<!--/n--> gates, <!--n:menhir.soc_flip_flops-->1604<!--/n--> flip-flops. | **built** |
 | 2 | Reference model | `iss` | Separate instruction-level model written from the RISC-V specification. Runs in lockstep with the pipeline: <!--n:menhir.lockstep_instructions-->10000635<!--/n--> instructions compared, <!--n:menhir.lockstep_mismatches-->0<!--/n--> mismatches. | **built** |
 | 3 | Proofs | `plumb` | Own SAT solver that writes LRAT proofs. Separate small checker. Bounded model checking and induction on the real netlist. <!--n:proofs.properties_proven-->18<!--/n--> properties proven for all time, <!--n:proofs.unsat_results_checked-->22<!--/n--> proofs checked. | **built** |
 | 4 | Compiler | `basalt` | Typed systems language, bounds checked, no undefined behaviour. Own compiler and assembler to RV32IM. <!--n:basalt.diff_programs-->4000<!--/n--> generated programs agree with an independent interpreter. | **built** |
 | 4 | Control language | `st` | A practical subset of IEC 61131-3 Structured Text on the same back end, with a full source map. <!--n:st.diff_programs-->4000<!--/n--> generated control programs match an independent interpreter after every scan. | **built** |
-| 5 | Secure boot | `plinth` | Boot ROM. LMS hash-based signatures (RFC 8554). Anti-rollback. A/B updates that survive power loss at any write. | planned |
-| 5 | Kernel | `strata` | Separation kernel. Fixed time slots, isolated tasks, message passing, no dynamic memory. | planned |
+| 5 | Secure boot | `plinth` | Boot ROM. LMS hash-based signatures (RFC 8554). Anti-rollback. A/B updates: power cut at every flash write, <!--n:plinth.power_cuts-->266<!--/n--> times, <!--n:plinth.power_cuts_no_image-->0<!--/n--> controllers left without an image. | **built** |
+| 5 | Kernel | `strata` | Separation kernel. Fixed time slots, isolated tasks, message passing, no dynamic memory. Worst measured control-loop jitter beside hostile tasks: <!--n:strata.jitter_worst_cycles-->0<!--/n--> cycles. | **built** |
 | 6 | Plant | `cistern` | Water treatment simulation: tanks, pumps, valves, dosing, sensors. Driven over real Modbus RTU frames. Defensive test suite. | planned |
 | 7 | Board | `OBELISK-1` | DIN-rail controller around a plug-in FPGA module. Schematic, layout, BOM and KiCad files from one design source. | planned |
 | 8 | Microscope | `microscope` | Local web app. Plant, code, kernel timeline, pipeline, gates, board. One selected event across all views. | planned |
@@ -75,6 +75,7 @@ let d = build("counter", || {
 - **The round trip is checked.** The emitted Verilog is parsed back by a separate recursive-descent parser and simulated against the original. Every signal the file declares is compared in every cycle, not only the ports.
 - **Source lines survive every step.** Waveforms, gates and the re-parsed Verilog all point at the Rust line that created the signal.
 - **The checks have teeth.** <!--n:quarry.gate_mutants-->300<!--/n--> single-gate bugs were injected into the netlists: <!--n:quarry.gate_mutants_caught-->279<!--/n--> caught, <!--n:quarry.gate_mutants_escaped-->21<!--/n--> escaped. <!--n:quarry.verilog_mutants-->300<!--/n--> operator swaps were injected into the Verilog text: <!--n:quarry.verilog_mutants_caught-->291<!--/n--> caught, <!--n:quarry.verilog_mutants_escaped-->9<!--/n--> escaped. Some escapes are provably harmless (an OR swapped for an XOR in a carry chain whose inputs are never both 1). They are not yet separated from real misses: that needs an equivalence check of two netlists, which the prover does not do yet.
+- **A fourth reading for speed.** `flint` turns the same design into Rust source at build time and compiles it. The whole SoC then runs at about <!--n:speed.compiled_cycles_per_second-->3700000<!--/n--> clock cycles per second, against <!--n:speed.interpreted_cycles_per_second-->180000<!--/n--> interpreted. Both were compared on <!--n:flint.outputs_compared-->44550000<!--/n--> output values: <!--n:flint.mismatches-->0<!--/n--> mismatches. The speed depends on the machine.
 - **Limit.** The Verilog has only ever been read by this repo's own parser. No external simulator or synthesis tool has seen it.
 
 Try it: `cargo run --offline -p quarry -- list` and `cargo run --offline -p quarry -- emit uart_tx out/`.
@@ -158,6 +159,28 @@ fn fill(t: &mut [u32]) {
 - **The way out is explicit.** Kernel calls, CSRs, raw memory and assembly functions exist only when the boot ROM or kernel is compiled at machine level. In a control program they are a compile error.
 - **Limits.** `INT` is 32 bits, not 16. `REAL` is fixed point with 16 fractional bits. The interpreters and the compiler have one author. Nothing here is proven.
 
+### Layer 5 in detail: `plinth` and `strata`
+
+**The boot ROM.** Written in Basalt, runs on the simulated processor.
+
+- **Hash-based signatures.** LMS (RFC 8554) with SHA-256, 1024 signatures per key. No number theory to break, and the verifier is only a hash function. The ROM's verifier accepts the signature from the RFC's own test case 2. The host-side signer reproduces that test case bit for bit from its private keys.
+- **What was checked is what runs.** The image is copied to RAM, verified there, and started from there.
+- **Tampering is noticed.** <!--n:plinth.changed_images_refused-->405<!--/n--> images with one flipped bit in header, signature or payload: all refused.
+- **No way back.** A signed version floor only moves up. A genuine old image is refused, at boot and as an update.
+- **Power may fail.** The power was cut at every flash write of an update: before it, after it, and in the middle with part of the bytes written. <!--n:plinth.power_cuts-->266<!--/n--> cuts. <!--n:plinth.power_cuts_old_image-->258<!--/n--> controllers started the old image, <!--n:plinth.power_cuts_new_image-->8<!--/n--> the new one, <!--n:plinth.power_cuts_no_image-->0<!--/n--> none.
+- **Only the ROM writes the flash.** Updates need the key switch and run inside the ROM. No task has a path to the flash.
+- **Two bugs found on the way, one in review and one by the power-cut test.** An update could have overwritten the only image that still worked. And a reset during an erase left the flash busy, so the next erase was ignored. Both are fixed and have a test.
+- **Boot time:** <!--n:rig.boot_cycles-->12740492<!--/n--> cycles for a <!--n:rig.image_bytes-->11476<!--/n--> byte image, most of it hashing.
+
+**The kernel.** A fixed frame of <!--n:strata.frame_cycles-->100000<!--/n--> cycles, cut into fixed slots. The timer ends every slot. The tables are generated at build time; nothing is created at run time.
+
+- **Zero jitter, measured.** The kernel takes over <!--n:strata.margin_cycles-->4000<!--/n--> cycles before a slot ends, does its work, then waits for the exact cycle with a computed jump into a row of `nop`s. Beside <!--n:strata.jitter_guests-->11<!--/n--> kinds of bad neighbour (endless loops, endless kernel calls, crashes in every frame) the control task started on the same cycle of every frame: worst jitter <!--n:strata.jitter_worst_cycles-->0<!--/n--> cycles over <!--n:strata.jitter_starts_measured-->1067<!--/n--> starts. The kernel was ready at least <!--n:strata.least_slack_cycles-->3093<!--/n--> cycles early. This is measured, not guaranteed.
+- **Isolation, attacked.** <!--n:strata.single_step_attacks-->23<!--/n--> single-step attacks (read the control task, write the outputs, serve the watchdog, retag memory) each end in the expected fault. <!--n:strata.random_guests-->400<!--/n--> tasks made of random machine code caused <!--n:strata.random_guest_faults-->2000<!--/n--> faults and reached <!--n:strata.random_guest_escapes-->0<!--/n--> words outside their own memory.
+- **Not a confused deputy.** The kernel copies messages with the task's own rights (`mstatus.MPRV`). <!--n:strata.deputy_calls_refused-->18<!--/n--> kernel calls with somebody else's address, a wrong length or a wrong channel: all refused.
+- **Two locks.** With PMP compiled out, tags alone stop the attack. With tags compiled out, PMP does. With both out, the attack works, and a test shows that too.
+- **Failing safe.** If the control task crashes, the kernel stops the machine. If it hangs, the watchdog does, <!--n:strata.hang_to_safe_cycles-->150247<!--/n--> cycles after the start of the scan that hung. Either way the outputs show the safe word.
+- **Limits.** The kernel is tested, not proven. Tasks share one processor, so timing could carry information between them; side channels are out of scope. The test key in this repo is public and protects nothing.
+
 ---
 
 ## The signature feature: memory that knows its owner
@@ -197,11 +220,11 @@ Strength is stated in one of five words and they are never mixed:
 | C7 | Fast simulation, gate netlist and re-parsed Verilog are the same design | tested | tested(<!--n:quarry.fuzz_designs-->3000<!--/n-->) | [backends.rs](crates/quarry/tests/backends.rs), [quarry.json](results/quarry.json) |
 | C8 | Every UNSAT result used in a proof is accepted by the separate certificate checker | own-check | own-check(<!--n:proofs.unsat_results_checked-->22<!--/n-->) | [properties](crates/proofs/src/lib.rs), [prove.rs](crates/proofs/tests/prove.rs), [proofs.json](results/proofs.json) |
 | C9 | Compiled programs behave as the independent interpreter says; out-of-bounds access always traps | tested | tested(<!--n:basalt.diff_programs-->4000<!--/n--> Basalt, <!--n:st.diff_programs-->4000<!--/n--> Structured Text) | [differential.rs](crates/basalt/tests/differential.rs), [interpreter](ref/basalt_ref.py), [basalt.json](results/basalt.json), [st_differential.rs](crates/basalt/tests/st_differential.rs), [ST interpreter](ref/st_ref.py), [st.json](results/st.json) |
-| C10 | The boot ROM runs only images with a valid LMS signature under the ROM public key | tested | planned | planned (M5) |
-| C11 | An image older than the stored rollback counter is rejected | tested | planned | planned (M5) |
-| C12 | An update interrupted by power loss at any flash write still boots a valid image | tested | planned | planned (M5) |
-| C13 | A task cannot read or write another task's memory or devices | tested | planned | planned (M5) |
-| C14 | A crashed or stuck non-control task does not delay the control task | measured | planned | planned (M5) |
+| C10 | The boot ROM runs only images with a valid LMS signature under the ROM public key | tested | tested(<!--n:plinth.changed_images_refused-->405<!--/n--> changed images) | [boot.rs](crates/firmware/tests/boot.rs), [plinth.bas](fw/plinth.bas), [plinth.json](results/plinth.json) |
+| C11 | An image older than the stored version floor is rejected | tested | tested(<!--n:plinth.old_images_refused-->5<!--/n-->) | [boot.rs](crates/firmware/tests/boot.rs), [plinth.bas](fw/plinth.bas), [plinth.json](results/plinth.json) |
+| C12 | An update interrupted by power loss at any flash write still boots a valid image | tested | tested(<!--n:plinth.power_cuts-->266<!--/n--> power cuts) | [boot.rs](crates/firmware/tests/boot.rs), [plinth.bas](fw/plinth.bas), [plinth.json](results/plinth.json) |
+| C13 | A task cannot read or write another task's memory or devices | tested | tested(<!--n:strata.single_step_attacks-->23<!--/n--> directed attacks, <!--n:strata.random_guests-->400<!--/n--> random guests) | [kernel.rs](crates/firmware/tests/kernel.rs), [strata.bas](fw/strata.bas), [strata.json](results/strata.json) |
+| C14 | A crashed or stuck non-control task does not delay the control task | measured | measured(<!--n:strata.jitter_worst_cycles-->0<!--/n--> cycles worst jitter over <!--n:strata.jitter_starts_measured-->1067<!--/n--> starts) | [kernel.rs](crates/firmware/tests/kernel.rs), [strata.bas](fw/strata.bas), [strata.json](results/strata.json) |
 | C15 | Malformed Modbus RTU frames are rejected and never reach control logic | tested | planned | planned (M6) |
 | C16 | A stuck or implausible sensor drives the affected outputs to the safe state | tested | planned | planned (M6) |
 | C17 | Random bit flips: outcome distribution is published, including silent corruption | measured | planned | planned (M6) |
@@ -229,7 +252,7 @@ scripts/check.sh --fast   # the short version
 scripts/demo.sh           # open the live microscope (planned, milestone 8)
 ```
 
-Today `check.sh` verifies the documents (claim IDs, evidence links, number markers, wording rules), tests the hardware language, compares the processor with its reference model over ten million instructions, proves the security properties, runs the mutation campaign and compares the compiler with its reference interpreter. The full run takes about ten minutes; `--fast` takes well under a minute.
+Today `check.sh` verifies the documents (claim IDs, evidence links, number markers, wording rules), tests the hardware language, compares the processor with its reference model over ten million instructions, proves the security properties, runs the mutation campaign and compares the compiler with its reference interpreters, attacks the kernel and cuts the power during updates. The full run takes about a quarter of an hour; `--fast` takes well under a minute.
 It grows with every milestone.
 
 Requirements: Rust (stable, host target only), Python 3.12, bash. Nothing else. No RISC-V toolchain, no Yosys, no Verilator, no KiCad.
@@ -264,10 +287,14 @@ That is the point: the tools are in the repo.
 | `crates/rvasm` | The assembler |
 | `crates/testprogs` | Directed and random test programs |
 | `crates/basalt` | The compiler: Basalt and the Structured Text front end |
+| `crates/flint` | The SoC as compiled code, generated from the same design |
+| `crates/lms` | SHA-256 and LMS signatures on the host |
+| `crates/firmware` | Builds the boot ROM and signed system images; boot and kernel tests |
+| `crates/rig` | The SoC with flash and console on its pins |
 | `ref/` | The independent Basalt and Structured Text interpreters and program generators, in Python |
 | `crates/kit` | Shared random numbers and JSON |
 | `crates/` | One crate per layer; the rest are planned |
-| `fw/` | Boot ROM, kernel and control programs in Basalt and Structured Text (planned) |
+| `fw/` | Boot ROM and kernel in Basalt; control programs in Structured Text (planned) |
 | `board/` | Board design source and generators (planned) |
 | `web/` | Microscope front end, plain JavaScript (planned) |
 | `results/` | Machine-written result files. The only source of README numbers |

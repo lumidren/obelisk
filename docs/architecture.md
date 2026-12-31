@@ -22,7 +22,8 @@ Status words used here: **planned** (not built), **built** (exists and its tests
 
 | Layer | Name | Written in | Consumes | Produces |
 |-------|------|-----------|----------|----------|
-| Hardware language | `quarry` | Rust | Design description (Rust code) | Design IR, fast simulator, gate netlist, Verilog, waveforms |
+| Hardware language | `quarry` | Rust | Design description (Rust code) | Design IR, fast simulator, gate netlist, Verilog, waveforms, Rust source of the design |
+| Compiled simulator | `flint` | Rust, generated | The `menhir` design | The SoC as native code |
 | Processor and SoC | `menhir` | Rust on `quarry` | Parameters (tags on/off, PMP on/off, sizes) | A `quarry` design |
 | Reference model | `iss` | Rust, no shared code with `menhir` | Memory image | Retire trace |
 | Proofs | `plumb`, `plumbcheck` | Rust | Gate netlist, property | Verdict, certificate, counterexample waveform |
@@ -217,13 +218,13 @@ Machine mode passes unless an entry is locked. User mode needs a matching entry.
 
 1. Reset enters the boot ROM in machine mode.
 2. The ROM reads two copies of the boot control block from SPI flash. Each has a sequence number and a checksum. The newest valid copy wins.
-3. The ROM picks slot A or B, reads the image header, checks the rollback counter, hashes the payload and verifies the LMS signature (RFC 8554, SHA-256) against the public key built into the ROM.
-4. On failure it tries the other slot. If both fail it halts with outputs in the safe state.
-5. On success it copies the payload to RAM, sets tags, locks what must be locked and jumps to the kernel.
+3. The ROM picks the active slot, reads the image header, checks its version against the floor in the control block, copies the payload to RAM and verifies the LMS signature (RFC 8554, SHA-256) over header and payload there, against the public key built into the ROM.
+4. On failure it tries the other slot. If both fail it halts with outputs in the safe state. The halt code names the reason for each slot.
+5. On success it jumps to the kernel, which sets the tags and locks what must be locked.
 
-An update writes the inactive slot, then flips the boot control block with a two-copy write. Power loss at any single flash write leaves at least one valid block and one valid slot. That is tested by cutting power at every write of the update in simulation.
+An update happens inside the ROM, only with the key switch on, over the console. No task can write the flash. The ROM writes the slot that is not in use (or the active one if that is damaged), verifies it from flash, then replaces the older copy of the boot control block. The new image must be newer than the active one. Its signed header may raise the version floor; nothing lowers it. Power loss at any single flash write leaves at least one valid block and one valid slot. That is tested by cutting power at every write of the update in simulation.
 
-**Limit.** The rollback counter lives in SPI flash. It resists the update channel. It does not resist someone with a flash programmer and physical access, which is out of scope.
+**Limit.** The version floor lives in SPI flash. It resists the update channel. It does not resist someone with a flash programmer and physical access, which is out of scope.
 
 ---
 
@@ -233,6 +234,9 @@ An update writes the inactive slot, then flips the boot control block with a two
 - A fixed major frame split into fixed slots, compiled into a table. The timer interrupt ends every slot whether or not the task is done.
 - Message passing through fixed-size mailboxes copied by the kernel. No shared writable memory. No dynamic memory. No task creation at run time.
 - Tasks: control (the Structured Text program), comm (Modbus RTU master), diagnostics.
+- The kernel takes over a fixed margin before each slot ends. It then waits for the exact start cycle of the next slot, so the varying length of its own work does not show.
+- A crashed task starts again from its entry point in its next slot. A crashed control task stops the machine in the safe state.
+- Kernel calls: yield, send, receive, info. A message replaces the one before it; nobody waits for anybody.
 - The kernel services the watchdog only when the control task finished its scan inside its slot.
 - Control-loop jitter is published as the worst observed value in clock cycles. It is **measured**, never guaranteed.
 
@@ -342,11 +346,11 @@ Proofs abstract memories. RAM is modelled by one word at an arbitrary address, w
 | C7 | Fast simulation, gate netlist and re-parsed Verilog are the same design | tested | tested(<!--n:quarry.fuzz_designs-->3000<!--/n-->) | [backends.rs](../crates/quarry/tests/backends.rs), [quarry.json](../results/quarry.json) |
 | C8 | Every UNSAT result used in a proof is accepted by the separate certificate checker | own-check | own-check(<!--n:proofs.unsat_results_checked-->22<!--/n-->) | [properties](../crates/proofs/src/lib.rs), [prove.rs](../crates/proofs/tests/prove.rs), [proofs.json](../results/proofs.json) |
 | C9 | Compiled programs behave as the independent interpreter says; out-of-bounds access always traps | tested | tested(<!--n:basalt.diff_programs-->4000<!--/n--> Basalt, <!--n:st.diff_programs-->4000<!--/n--> Structured Text) | [differential.rs](../crates/basalt/tests/differential.rs), [interpreter](../ref/basalt_ref.py), [basalt.json](../results/basalt.json), [st_differential.rs](../crates/basalt/tests/st_differential.rs), [ST interpreter](../ref/st_ref.py), [st.json](../results/st.json) |
-| C10 | The boot ROM runs only images with a valid LMS signature under the ROM public key | tested | planned | planned (M5) |
-| C11 | An image older than the stored rollback counter is rejected | tested | planned | planned (M5) |
-| C12 | An update interrupted by power loss at any flash write still boots a valid image | tested | planned | planned (M5) |
-| C13 | A task cannot read or write another task's memory or devices | tested | planned | planned (M5) |
-| C14 | A crashed or stuck non-control task does not delay the control task | measured | planned | planned (M5) |
+| C10 | The boot ROM runs only images with a valid LMS signature under the ROM public key | tested | tested(<!--n:plinth.changed_images_refused-->405<!--/n--> changed images) | [boot.rs](../crates/firmware/tests/boot.rs), [plinth.bas](../fw/plinth.bas), [plinth.json](../results/plinth.json) |
+| C11 | An image older than the stored version floor is rejected | tested | tested(<!--n:plinth.old_images_refused-->5<!--/n-->) | [boot.rs](../crates/firmware/tests/boot.rs), [plinth.bas](../fw/plinth.bas), [plinth.json](../results/plinth.json) |
+| C12 | An update interrupted by power loss at any flash write still boots a valid image | tested | tested(<!--n:plinth.power_cuts-->266<!--/n--> power cuts) | [boot.rs](../crates/firmware/tests/boot.rs), [plinth.bas](../fw/plinth.bas), [plinth.json](../results/plinth.json) |
+| C13 | A task cannot read or write another task's memory or devices | tested | tested(<!--n:strata.single_step_attacks-->23<!--/n--> directed attacks, <!--n:strata.random_guests-->400<!--/n--> random guests) | [kernel.rs](../crates/firmware/tests/kernel.rs), [strata.bas](../fw/strata.bas), [strata.json](../results/strata.json) |
+| C14 | A crashed or stuck non-control task does not delay the control task | measured | measured(<!--n:strata.jitter_worst_cycles-->0<!--/n--> cycles worst jitter over <!--n:strata.jitter_starts_measured-->1067<!--/n--> starts) | [kernel.rs](../crates/firmware/tests/kernel.rs), [strata.bas](../fw/strata.bas), [strata.json](../results/strata.json) |
 | C15 | Malformed Modbus RTU frames are rejected and never reach control logic | tested | planned | planned (M6) |
 | C16 | A stuck or implausible sensor drives the affected outputs to the safe state | tested | planned | planned (M6) |
 | C17 | Random bit flips: outcome distribution is published, including silent corruption | measured | planned | planned (M6) |
