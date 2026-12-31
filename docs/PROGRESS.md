@@ -103,7 +103,10 @@ Last updated: 2026-12-31
 ## Broken or blocked
 
 - Modbus RTU: waiting for the specification, see the notes above.
-- Board (milestone 7): datasheets of the FPGA module and the other parts are not reachable from the cloud environment.
+- Board (milestone 7): one document is missing, the reference manual of the FPGA module (Digilent Cmod A7). digilent.com refuses automated downloads. Needed from it: power pins, row spacing and outline, block RAM of the 35T version.
+  - The FPGA pin behind each module pin is known from Digilent's own constraint file, https://github.com/Digilent/digilent-xdc, `Cmod-A7-Master.xdc`. It has no entries for module pins 24 and 25.
+  - The other parts can come from the catalogues of the two earlier board projects, which record the datasheet and what was compared: 24 V input (fuse 0451001, SMBJ33A, SS16, R-78HB5.0-0.5, AP2114H-3.3), isolated RS-485 (ADM2587E, SM712), optocouplers (LTV-817S), converter (MCP3208), relay (G5V-2-H1), key switch (SK12BG13), terminals (MSTBA), drivers (MMBTA06).
+  - Idea for the external watchdog without a new part: couple the heartbeat pin through a capacitor into a rectifier (BAV99) that holds the relay driver. A steady level of either kind lets the relay drop.
 - The RFC 8554 errata page (errata.rfc-editor.org) was not reachable. All test vectors verify.
 
 ## Known gaps, recorded honestly

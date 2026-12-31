@@ -84,7 +84,7 @@ let d = build("counter", || {
 - **The round trip is checked.** The emitted Verilog is parsed back by a separate recursive-descent parser and simulated against the original. Every signal the file declares is compared in every cycle, not only the ports.
 - **Source lines survive every step.** Waveforms, gates and the re-parsed Verilog all point at the Rust line that created the signal.
 - **The checks have teeth.** <!--n:quarry.gate_mutants-->300<!--/n--> single-gate bugs were injected into the netlists: <!--n:quarry.gate_mutants_caught-->279<!--/n--> caught, <!--n:quarry.gate_mutants_escaped-->21<!--/n--> escaped. <!--n:quarry.verilog_mutants-->300<!--/n--> operator swaps were injected into the Verilog text: <!--n:quarry.verilog_mutants_caught-->291<!--/n--> caught, <!--n:quarry.verilog_mutants_escaped-->9<!--/n--> escaped. Some escapes are provably harmless (an OR swapped for an XOR in a carry chain whose inputs are never both 1). They are not yet separated from real misses: that needs an equivalence check of two netlists, which the prover does not do yet.
-- **A fourth reading for speed.** `flint` turns the same design into Rust source at build time and compiles it. The whole SoC then runs at about <!--n:speed.compiled_cycles_per_second-->3700000<!--/n--> clock cycles per second, against <!--n:speed.interpreted_cycles_per_second-->180000<!--/n--> interpreted. Both were compared on <!--n:flint.outputs_compared-->44550000<!--/n--> output values: <!--n:flint.mismatches-->0<!--/n--> mismatches. The speed depends on the machine.
+- **A fourth reading for speed.** `flint` turns the same design into Rust source at build time and compiles it. The whole SoC then runs at about <!--n:speed.compiled_cycles_per_second-->4500000<!--/n--> clock cycles per second, against <!--n:speed.interpreted_cycles_per_second-->190000<!--/n--> interpreted. Both were compared on <!--n:flint.outputs_compared-->44550000<!--/n--> output values: <!--n:flint.mismatches-->0<!--/n--> mismatches. The speed depends on the machine.
 - **Limit.** The Verilog has only ever been read by this repo's own parser. No external simulator or synthesis tool has seen it.
 
 Try it: `cargo run --offline -p quarry -- list` and `cargo run --offline -p quarry -- emit uart_tx out/`.
@@ -179,7 +179,7 @@ fn fill(t: &mut [u32]) {
 - **Power may fail.** The power was cut at every flash write of an update: before it, after it, and in the middle with part of the bytes written. <!--n:plinth.power_cuts-->266<!--/n--> cuts. <!--n:plinth.power_cuts_old_image-->258<!--/n--> controllers started the old image, <!--n:plinth.power_cuts_new_image-->8<!--/n--> the new one, <!--n:plinth.power_cuts_no_image-->0<!--/n--> none.
 - **Only the ROM writes the flash.** Updates need the key switch and run inside the ROM. No task has a path to the flash.
 - **Two bugs found on the way, one in review and one by the power-cut test.** An update could have overwritten the only image that still worked. And a reset during an erase left the flash busy, so the next erase was ignored. Both are fixed and have a test.
-- **Boot time:** <!--n:rig.boot_cycles-->12740492<!--/n--> cycles for a <!--n:rig.image_bytes-->11476<!--/n--> byte image, most of it hashing.
+- **Boot time:** <!--n:rig.boot_cycles-->12740500<!--/n--> cycles for a <!--n:rig.image_bytes-->11476<!--/n--> byte image, most of it hashing.
 
 **The kernel.** A fixed frame of <!--n:strata.frame_cycles-->100000<!--/n--> cycles, cut into fixed slots. The timer ends every slot. The tables are generated at build time; nothing is created at run time.
 
