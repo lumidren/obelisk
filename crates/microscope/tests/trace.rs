@@ -192,6 +192,36 @@ fn an_old_event_is_still_followed() {
     assert!(live.kept.len() < 20);
 }
 
+/// The page pauses at the end of a frame. An event in that last frame can be
+/// followed although no frame comes after it, and a change made while the run
+/// stands still does not spoil the record.
+#[test]
+fn an_event_in_the_last_frame_before_a_pause_is_followed() {
+    let (mut live, mut lab) = running(true, 1);
+    live.works.plant.clear.level = 1.41;
+    live.demand(0.9);
+    let to_the_end_of_the_frame = |live: &mut Live| {
+        let end = live.frames.back().unwrap().end;
+        live.run(end - live.works.rig.cycle());
+    };
+    to_the_end_of_the_frame(&mut live);
+    for _ in 0..200 {
+        let seen = live.events.back().map_or(0, |e| e.id);
+        live.run(1);
+        to_the_end_of_the_frame(&mut live);
+        let Some(e) = live.events.back().filter(|e| e.id > seen && matches!(e.what, What::Output { .. })).cloned() else { continue };
+        let frame = live.frame_at(e.cycle).expect("the last frame counts as complete").clone();
+        lab.trace(&frame, &e).unwrap();
+        live.demand(0.2);
+        lab.trace(&live.frame_at(e.cycle).unwrap().clone(), &e).unwrap();
+        live.run(250_000);
+        let after = live.frame_at(e.cycle + 100_000).unwrap().clone();
+        lab.replay(&after).expect("the frame after the pause repeats itself");
+        return;
+    }
+    panic!("nothing moved");
+}
+
 /// One valve command of a fixed run, written down whole: the statement, the
 /// instruction, the cycles, the gates and the pin. The journey picture in the
 /// README is drawn from this file and from nothing else.

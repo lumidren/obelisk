@@ -187,6 +187,13 @@ impl Live {
                 self.event(cycle, What::Safe);
             }
         }
+        // A frame that ends exactly here is complete even if no other follows:
+        // a pause stops the run at this point.
+        if self.booted && self.works.rig.cycle() == self.boundary {
+            if let Some(f) = self.frames.back_mut() {
+                f.complete = true;
+            }
+        }
     }
 
     fn open_frame(&mut self, end: u64) {

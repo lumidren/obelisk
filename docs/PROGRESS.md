@@ -85,6 +85,7 @@ Last updated: 2027-01-01
 
 - **M8.**
   - The copper hop: `crates/microscope/src/board.rs`, `tests/board.rs`. Claim C18.
+  - Every kind of output event was clicked in the running demo with a browser. That found one old fault: an event in the last frame before a pause could not be followed. Fixed, with a test.
   - `crates/microscope`: `machine.rs` (address to program, line, variable), `live.rs` (run, events, a checkpoint per frame, troubles), `trace.rs` (replay, dataflow, pipeline, gate cone), `server.rs`. Page in `web/`, compiled in. `tests/trace.rs` checks every hop and writes one whole command to `results/journey.json`, which the README's journey picture is drawn from.
   - `crates/rvasm/src/dis.rs`: disassembler.
   - Looked at in Chromium at 1440 and 390 pixels: no console errors.
