@@ -21,14 +21,15 @@ fn spi(v: u32) -> u32 {
     return SPI_DATA;
 }
 
-// Loop current of a channel in microamperes. 4096 steps are 22 mA.
+// Loop current of a channel in microamperes. 4096 steps are 3.000 V across
+// 137 ohm on the board: 21.898 mA.
 fn current(channel: u32) -> u32 {
     SPI_CS = 2;
     spi(0x60 | (channel << 2));
     var v: u32 = spi(0) << 4;
     v = v | (spi(0) >> 4);
     SPI_CS = 0;
-    return (v * 22000) >> 12;
+    return (v * 21898) >> 12;
 }
 
 fn main() {

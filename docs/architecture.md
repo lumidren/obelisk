@@ -274,7 +274,7 @@ The communication task asks one question at a time, looks at the bus once per fr
 
 Plant time is compressed ten to one: the control program counts 100 ms per 10 ms frame, so that a tank fills while you watch. The factor is `SCAN_MS` against `FRAME` in `crates/firmware/src/product.rs`.
 
-The analog converter is modelled as an MCP3208 on SPI, 22 mA at full scale. Transmitters send 4-20 mA; less than 3.6 or more than 21 mA counts as a broken wire or a short circuit.
+The analog converter is modelled as an MCP3208 on SPI, 21.9 mA at full scale: the 3.000 V reference of the board across 137 ohm. Transmitters send 4-20 mA; less than 3.6 or more than 21 mA counts as a broken wire or a short circuit.
 
 ---
 

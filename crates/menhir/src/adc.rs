@@ -5,8 +5,9 @@
 //! `drivers/iio/adc/mcp320x.c`, Linux 6.12. The datasheet itself is checked
 //! when the board is designed.
 
-/// Loop current at full scale: 3.3 V across 150 ohms.
-pub const FULL_SCALE_UA: i64 = 22_000;
+/// Loop current at full scale: the 3.000 V reference of the board across its
+/// 137 ohm resistors. `fw/control.bas` counts with the same number.
+pub const FULL_SCALE_UA: i64 = 21_898;
 
 #[derive(Clone, Debug, Default)]
 pub struct Adc {
