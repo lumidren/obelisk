@@ -315,15 +315,19 @@ fn an_old_image_is_refused() {
     // Below the floor: refused at boot even though the signature is genuine.
     let mut f = flash(factory_flash(&old, 4, 5));
     assert_eq!(power_on(f.clone(), None).outcome, Outcome::Halts(0x5021));
+    // Every refusal that is asserted here is counted.
+    let mut refused = 1u64;
     // It is not a way back either: slot 1 is tried, slot 0 stays refused.
     f = with_slot1(f, &signed(6, 0));
     assert_eq!(power_on(f, None).outcome, Outcome::Runs(6));
+    refused += 1;
 
     // As an update: not newer than what runs, so refused, and nothing changes.
     for (version, expect) in [(4, "E2"), (6, "E2"), (7, "E2"), (8, "K")] {
         let b = power_on(factory(7, 5), Some(&signed(version, 0)));
         assert!(b.heard.ends_with(expect), "version {version}: {}", b.heard);
         assert_eq!(b.outcome, Outcome::Runs(version.max(7)), "version {version}");
+        refused += (expect == "E2") as u64;
     }
     // An update that raises the floor closes the way back for good.
     let b = power_on(factory(7, 0), Some(&signed(8, 8)));
@@ -331,7 +335,7 @@ fn an_old_image_is_refused() {
     let mut f = b.flash;
     f.mem[SLOT_AT[1] + PAYLOAD_AT] ^= 1;
     assert_eq!(power_on(f, None).outcome, Outcome::Halts(0x5023), "slot 0 too old, slot 1 damaged");
-    record(&[("old_images_refused", Json::from(5u64))]);
+    record(&[("old_images_refused", Json::from(refused))]);
     // Without raising it, the old image is still there as a fallback.
     let mut f = power_on(factory(7, 0), Some(&signed(8, 7))).flash;
     f.mem[SLOT_AT[1] + PAYLOAD_AT] ^= 1;

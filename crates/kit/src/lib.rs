@@ -41,6 +41,9 @@ pub fn repo_root() -> std::path::PathBuf {
 /// Merge `pairs` into `results/<name>.json`, keeping keys written by other
 /// runners of the same file. Keys are kept sorted so diffs stay small.
 pub fn write_results(name: &str, pairs: &[(&str, Json)]) {
+    // Tests of one binary run side by side and may merge into the same file.
+    static ONE_AT_A_TIME: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    let _guard = ONE_AT_A_TIME.lock().unwrap_or_else(|e| e.into_inner());
     let dir = repo_root().join("results");
     std::fs::create_dir_all(&dir).expect("create results dir");
     let path = dir.join(format!("{name}.json"));
