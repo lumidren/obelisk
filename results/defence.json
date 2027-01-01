@@ -21,7 +21,7 @@
     },
     "Control task erases the flash": {
       "protected": "held: flash untouched, starts again",
-      "baseline": "FAILED: flash changed"
+      "baseline": "FAILED: flash erased, controller never starts again"
     },
     "Task writes the control program's memory": {
       "protected": "held: stopped, plant runs on",

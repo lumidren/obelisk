@@ -31,7 +31,7 @@
 <path d="M393 277 l5 5.5 l9.5 -11" fill="none" stroke="#338ced" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="418" y="283" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#9198a1" text-anchor="start" font-weight="400" xml:space="preserve">flash untouched</text>
 <path d="M620 271 l12 12 M632 271 l-12 12" fill="none" stroke="#eb6263" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="644" y="283" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#f0f6fc" text-anchor="start" font-weight="400" xml:space="preserve">flash changed</text>
+<text x="644" y="283" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#f0f6fc" text-anchor="start" font-weight="400" xml:space="preserve">flash erased</text>
 <text x="16" y="329" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#f0f6fc" text-anchor="start" font-weight="400" xml:space="preserve">Task writes the control program&#x27;s memory</text>
 <path d="M393 323 l5 5.5 l9.5 -11" fill="none" stroke="#338ced" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="418" y="329" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#9198a1" text-anchor="start" font-weight="400" xml:space="preserve">stopped</text>

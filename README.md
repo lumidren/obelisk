@@ -132,7 +132,7 @@ The suite only ever targets the simulation in this repo.
 | Genuine but withdrawn old image | held: refused, safe state | FAILED: a withdrawn version runs again |
 | Update from somebody without the key | held: refused, old image runs on | FAILED: somebody else's program installed |
 | Power cut in the middle of an update | held: old image starts | held: old image starts |
-| Control task erases the flash | held: flash untouched, starts again | FAILED: flash changed |
+| Control task erases the flash | held: flash untouched, starts again | FAILED: flash erased, controller never starts again |
 | Task writes the control program's memory | held: stopped, plant runs on | FAILED: control program's memory overwritten |
 | Task drives the outputs itself | held: stopped, outputs untouched | FAILED: valve and pumps driven past the control program |
 | Task switches off the timer that ends its slot | held: stopped, plant runs on | FAILED: control program never runs again, outputs frozen at 0x09 |
@@ -328,7 +328,7 @@ let d = build("counter", || {
 - **The round trip is checked.** The emitted Verilog is parsed back by a separate recursive-descent parser and simulated against the original. Every signal the file declares is compared in every cycle, not only the ports.
 - **Source lines survive every step.** Waveforms, gates and the re-parsed Verilog all point at the Rust line that created the signal.
 - **The checks have teeth.** <!--n:quarry.gate_mutants-->300<!--/n--> single-gate bugs were injected into the netlists: <!--n:quarry.gate_mutants_caught-->279<!--/n--> caught, <!--n:quarry.gate_mutants_escaped-->21<!--/n--> escaped. <!--n:quarry.verilog_mutants-->300<!--/n--> operator swaps were injected into the Verilog text: <!--n:quarry.verilog_mutants_caught-->291<!--/n--> caught, <!--n:quarry.verilog_mutants_escaped-->9<!--/n--> escaped. Some escapes are provably harmless (an OR swapped for an XOR in a carry chain whose inputs are never both 1). They are not yet separated from real misses: that needs an equivalence check of two netlists, which the prover does not do yet.
-- **A fourth reading for speed.** `flint` turns the same design into Rust source at build time and compiles it. The whole SoC then runs at about <!--n:speed.compiled_cycles_per_second-->4300000<!--/n--> clock cycles per second, against <!--n:speed.interpreted_cycles_per_second-->190000<!--/n--> interpreted. Both were compared on <!--n:flint.outputs_compared-->44550000<!--/n--> output values: <!--n:flint.mismatches-->0<!--/n--> mismatches. The speed depends on the machine.
+- **A fourth reading for speed.** `flint` turns the same design into Rust source at build time and compiles it. The whole SoC then runs at about <!--n:speed.compiled_cycles_per_second-->4500000<!--/n--> clock cycles per second, against <!--n:speed.interpreted_cycles_per_second-->190000<!--/n--> interpreted. Both were compared on <!--n:flint.outputs_compared-->44550000<!--/n--> output values: <!--n:flint.mismatches-->0<!--/n--> mismatches. The speed depends on the machine.
 - **Limit.** The Verilog has only ever been read by this repo's own parser. No external simulator or synthesis tool has seen it.
 
 Try it: `cargo run --offline -p quarry -- list` and `cargo run --offline -p quarry -- emit uart_tx out/`.
