@@ -2,3 +2,5 @@
 *.png binary
 *.jpg binary
 *.bin binary
+*.bas linguist-detectable=false
+*.st linguist-detectable=false
