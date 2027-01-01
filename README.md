@@ -7,7 +7,7 @@
 
 An industrial controller is a stack of other people's black boxes: a licensed processor core, a vendor compiler, a closed boot loader, a kernel nobody on site has read.
 
-**OBELISK has none.** The hardware language, the RISC-V processor, the SAT solver that proves it, the compiler, the boot ROM, the kernel and the control language were all written here: <!--n:size.lines_total-->29301<!--/n--> lines, <!--n:size.external_crates-->0<!--/n--> external crates. Then it was attacked, and the results are published with the protections on and with them compiled out.
+**OBELISK has none.** The hardware language, the RISC-V processor, the SAT solver that proves it, the compiler, the boot ROM, the kernel and the control language were all written here: <!--n:size.lines_total-->29309<!--/n--> lines, <!--n:size.external_crates-->0<!--/n--> external crates. Then it was attacked, and the results are published with the protections on and with them compiled out.
 
 It runs a simulated water plant. There is no physical board yet, and the [limits](#honest-limits) are part of the result.
 
@@ -30,10 +30,10 @@ Nothing in that picture is drawn by hand. A test replays one frame of a real run
 |---|---|
 | Plant | V-101 is told to open at plant time 00:16.9. Raw water stands at 1.00 m. |
 | Control program | `fw/water.st` line 92 read `running` TRUE, `fill` TRUE, `raw_bad` FALSE, `flow_bad` FALSE and stored `v101` TRUE. |
-| Kernel | Frame 1, in the control task's slot: the statement ran 9 178 cycles into a frame of 99 799. Replay digest `766916cd1208b94a`. |
-| Processor | `sw t0, 0(a0)` at `0x8000a2b0` wrote `0x09` to the output device. It was in the memory stage in cycle 16 879 908. |
+| Kernel | Frame 1, in the control task's slot: the statement ran 9 178 cycles into a frame of 99 799. Replay digest `9142a14564767fa5`. |
+| Processor | `sw t0, 0(a0)` at `0x8000a2b0` wrote `0x09` to the output device. It was in the memory stage in cycle 16 896 616. |
 | Gates | 31 nearest of 2 499 gates in front of flip-flop `out.data[0]`. Its input is 1 in that cycle. |
-| Pin | `out_pins[0]` changes in cycle 16 879 909, one cycle after the store. |
+| Pin | `out_pins[0]` changes in cycle 16 896 617, one cycle after the store. |
 | Copper | Not built. The board is the next milestone. |
 <!--/t-->
 
@@ -293,7 +293,7 @@ let d = build("counter", || {
 - **The round trip is checked.** The emitted Verilog is parsed back by a separate recursive-descent parser and simulated against the original. Every signal the file declares is compared in every cycle, not only the ports.
 - **Source lines survive every step.** Waveforms, gates and the re-parsed Verilog all point at the Rust line that created the signal.
 - **The checks have teeth.** <!--n:quarry.gate_mutants-->300<!--/n--> single-gate bugs were injected into the netlists: <!--n:quarry.gate_mutants_caught-->279<!--/n--> caught, <!--n:quarry.gate_mutants_escaped-->21<!--/n--> escaped. <!--n:quarry.verilog_mutants-->300<!--/n--> operator swaps were injected into the Verilog text: <!--n:quarry.verilog_mutants_caught-->291<!--/n--> caught, <!--n:quarry.verilog_mutants_escaped-->9<!--/n--> escaped. Some escapes are provably harmless (an OR swapped for an XOR in a carry chain whose inputs are never both 1). They are not yet separated from real misses: that needs an equivalence check of two netlists, which the prover does not do yet.
-- **A fourth reading for speed.** `flint` turns the same design into Rust source at build time and compiles it. The whole SoC then runs at about <!--n:speed.compiled_cycles_per_second-->3900000<!--/n--> clock cycles per second, against <!--n:speed.interpreted_cycles_per_second-->120000<!--/n--> interpreted. Both were compared on <!--n:flint.outputs_compared-->44550000<!--/n--> output values: <!--n:flint.mismatches-->0<!--/n--> mismatches. The speed depends on the machine.
+- **A fourth reading for speed.** `flint` turns the same design into Rust source at build time and compiles it. The whole SoC then runs at about <!--n:speed.compiled_cycles_per_second-->4400000<!--/n--> clock cycles per second, against <!--n:speed.interpreted_cycles_per_second-->200000<!--/n--> interpreted. Both were compared on <!--n:flint.outputs_compared-->44550000<!--/n--> output values: <!--n:flint.mismatches-->0<!--/n--> mismatches. The speed depends on the machine.
 - **Limit.** The Verilog has only ever been read by this repo's own parser. No external simulator or synthesis tool has seen it.
 
 Try it: `cargo run --offline -p quarry -- list` and `cargo run --offline -p quarry -- emit uart_tx out/`.
@@ -351,7 +351,7 @@ fn fill(t: &mut [u32]) {
 - **The flash is locked after boot.** Updates need the key switch and run inside the ROM. Before the ROM starts the image it locks the flash's chip select until the next reset. That lock is proven on the gates (`C21-lock`).
 - **This README was wrong about that once.** It said no task had a path to the flash. The control task owns the SPI bus, because the sensor converter is on it, and the flash is on the same bus. A review found it. The lock is the fix, and a control task that erases the flash is now a case of the defensive suite: without the lock the controller never starts again.
 - **Bugs found on the way.** An update could have overwritten the only image that still worked (found in review). A reset during an erase left the flash busy, so the next erase was ignored (found by the power-cut test). Both are fixed and have a test.
-- **Boot time:** <!--n:rig.boot_cycles-->12740511<!--/n--> cycles for a <!--n:rig.image_bytes-->11476<!--/n--> byte image, most of it hashing.
+- **Boot time:** <!--n:rig.boot_cycles-->12757219<!--/n--> cycles for a <!--n:rig.image_bytes-->11476<!--/n--> byte image, most of it hashing.
 
 **The kernel.** A fixed frame of <!--n:strata.frame_cycles-->100000<!--/n--> cycles, cut into fixed slots. The timer ends every slot. The tables are generated at build time; nothing is created at run time.
 

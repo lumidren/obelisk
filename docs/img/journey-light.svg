@@ -64,11 +64,11 @@
 <text x="623.2" y="436" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">and stored</text>
 <rect x="703.2" y="418" width="91.1" height="26" rx="4" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
 <text x="748.75" y="435.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="600" xml:space="preserve">v101 TRUE</text>
-<text x="64" y="474" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">compiled to   sw t0, 0(a2)   at 0x800095e8, executed in cycle 16 879 030</text>
+<text x="64" y="474" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">compiled to   sw t0, 0(a2)   at 0x800095e8, executed in cycle 16 895 738</text>
 <path d="M64 498 H984" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="64" y="536" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">03</text>
 <text x="94" y="537" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#1f2328" text-anchor="start" font-weight="700" xml:space="preserve">Kernel</text>
-<text x="984" y="536" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">frame 1: 99 799 cycles, 51 827 instructions, replayed to digest 766916cd1208b94a</text>
+<text x="984" y="536" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">frame 1: 99 799 cycles, 51 827 instructions, replayed to digest 9142a14564767fa5</text>
 <text x="64" y="575" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">control</text>
 <rect x="190" y="569" width="794" height="2" rx="0" fill="#d1d9e0"/>
 <rect x="190" y="560" width="83.3549" height="20" rx="2" fill="#257de0"/>
@@ -94,12 +94,12 @@
 <text x="64" y="732" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">04</text>
 <text x="94" y="733" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#1f2328" text-anchor="start" font-weight="700" xml:space="preserve">Processor</text>
 <text x="984" y="732" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">sw t0, 0(a0)  at 0x8000a2b0 writes 0x09 to the output device at 0x10000700</text>
-<text x="228.667" y="768" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 879 905</text>
-<text x="366" y="768" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 879 906</text>
-<text x="503.333" y="768" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 879 907</text>
-<text x="640.667" y="768" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="700" xml:space="preserve">16 879 908</text>
-<text x="778" y="768" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 879 909</text>
-<text x="915.333" y="768" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 879 910</text>
+<text x="228.667" y="768" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 896 613</text>
+<text x="366" y="768" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 896 614</text>
+<text x="503.333" y="768" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 896 615</text>
+<text x="640.667" y="768" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="700" xml:space="preserve">16 896 616</text>
+<text x="778" y="768" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 896 617</text>
+<text x="915.333" y="768" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 896 618</text>
 <text x="64" y="799" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">Fetch</text>
 <rect x="163" y="780" width="131.333" height="28" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
 <text x="228.667" y="798.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="600" xml:space="preserve">0x8000a2b0</text>
@@ -169,7 +169,7 @@
 <path d="M64 978 H984" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="64" y="1016" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">05</text>
 <text x="94" y="1017" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#1f2328" text-anchor="start" font-weight="700" xml:space="preserve">Gates</text>
-<text x="984" y="1016" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">31 nearest of 2 499 gates in front of flip-flop out.data[0], cycle 16 879 908</text>
+<text x="984" y="1016" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">31 nearest of 2 499 gates in front of flip-flop out.data[0], cycle 16 896 616</text>
 <path d="M866.0 1222.0 C880.0 1222.0 876.0 1188.0 890.0 1188.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M630.0 1154.0 C644.0 1154.0 640.0 1171.0 654.0 1171.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M512.0 1154.0 C526.0 1154.0 522.0 1154.0 536.0 1154.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
@@ -308,16 +308,16 @@
 <text x="94" y="1389" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#1f2328" text-anchor="start" font-weight="700" xml:space="preserve">Pin</text>
 <text x="984" y="1388" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">out_pins[0] changes one cycle after the store</text>
 <text x="64" y="1450" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">V-101</text>
-<text x="228.667" y="1486" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 879 905</text>
-<text x="366" y="1486" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 879 906</text>
+<text x="228.667" y="1486" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 896 613</text>
+<text x="366" y="1486" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 896 614</text>
 <path d="M297.3 1422 V1468" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="503.333" y="1486" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 879 907</text>
+<text x="503.333" y="1486" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 896 615</text>
 <path d="M434.7 1422 V1468" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="640.667" y="1486" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 879 908</text>
+<text x="640.667" y="1486" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 896 616</text>
 <path d="M572.0 1422 V1468" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="778" y="1486" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 879 909</text>
+<text x="778" y="1486" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 896 617</text>
 <path d="M709.3 1422 V1468" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="915.333" y="1486" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 879 910</text>
+<text x="915.333" y="1486" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 896 618</text>
 <path d="M846.7 1422 V1468" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M160.0 1462 H297.3 V1462 H434.7 V1462 H572.0 V1462 H709.3 V1428 H846.7 V1428 H984.0" fill="none" stroke="#e0611f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M64 1500 H984" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
