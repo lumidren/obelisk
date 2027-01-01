@@ -292,3 +292,26 @@ Blue and orange as the two series colours, red only with a cross beside it. The 
 
 **D-091. The demo shows the program that runs, and counts what it says.**
 The comparison build runs a control program without plausibility checks; the page showed the protected one. The server now sends the text of the program of the machine that is running. The line under the trouble buttons said "Nothing stops it" whenever the comparison build was chosen; it now shows the kernel's own count of stopped tasks, whatever the build.
+
+## Modbus
+
+**D-092. The Modbus documents open from the cloud machine (replaces D-073).**
+Specification V1.1b3 and serial line guide V1.02 were read as PDF from modbus.org. `crates/firmware/tests/extract_modbus.py` copies the examples and CRC tables and records the hash of both files.
+
+**D-093. What goes over the bus is useful but not vital.**
+The valve position and the operator's chlorine target. The level, flow and chlorine loops stay on wires. A plant that stops because somebody cut a data cable would be a worse plant.
+
+**D-094. A small piece of hardware for torn frames.**
+The serial line guide wants frames with a silence of more than 1.5 characters dropped. The task looks at the bus once in 10 ms and cannot see such a silence. The receiver now marks the character behind it, and also a character that arrives behind a complete frame which nobody has collected yet. Without the second rule two halves, 5 characters apart, would have looked like one good frame. It is off by default and costs a flip-flop and a comparison.
+
+**D-095. The reply is judged against the request.**
+`judge` gets both frames. Length, station, function and count all follow from what was asked, so there is no table of allowed replies. The three questions have replies that differ in station, function or length, so a late reply to one cannot pass for an answer to another.
+
+**D-096. The test rebuilds the right frame.**
+The Basalt code checks field by field. The test makes the only acceptable frame from the request and compares bytes. Two ways to the same verdict, and a missing check shows up as a difference.
+
+**D-097. Process images have 16 words.**
+Eight were full. Changed in the compiler and in the reference interpreter.
+
+**D-098. The communication task is the third task.**
+It lives in the top 32 KiB of RAM. Its data shares addresses with the boot ROM's working memory, which is finished by then. The task could read what the ROM left there: image headers and signatures, nothing secret.

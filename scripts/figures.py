@@ -134,7 +134,7 @@ def journey(n, theme):
     """One recorded valve command, from the plant to the pin. Everything here
     is read from results/journey.json, which a test writes from a replay."""
     t, pipe, gates, plant = n["journey.trace"], n["journey.pipeline"], n["journey.gates"], n["journey.plant"]
-    heights = [234, 248, 196, 284, 372, 150, 84]
+    heights = [234, 248, 224, 284, 372, 150, 84]
     tops = [28]
     for h in heights:
         tops.append(tops[-1] + h)
@@ -223,7 +223,7 @@ def journey(n, theme):
     f = t["frame"]
     y = head(2, "Kernel", f"frame {f['index']}: {group(f['length'])} cycles, {group(t['instructions'])} instructions, replayed to digest {t['replay']}")
     X, W = 190, R - 190
-    lanes = ["control", "kernel", "diagnostics"]
+    lanes = ["control", "kernel", "communication", "diagnostics"]
     for k, who in enumerate(lanes):
         ly = y + k * 28
         s.text(L, ly + 15, who, 14)
@@ -233,11 +233,11 @@ def journey(n, theme):
                 s.rect(X + W * (a - f["start"]) / f["length"], ly, max(W * (b - a) / f["length"], 1.5), 20, "good" if who == "control" else "rest", 2)
     for cyc in (o["cycle"], dv["cycle"]):
         mx = X + W * (cyc - f["start"]) / f["length"]
-        s.path(f"M{mx:.1f} {y - 6} V{y + 84}", "pick", 1.5)
+        s.path(f"M{mx:.1f} {y - 6} V{y + 112}", "pick", 1.5)
     mx = X + W * (o["cycle"] - f["start"]) / f["length"]
-    s.text(mx + 14, y + 104, f"+{group(o['cycle'] - f['start'])}  the statement runs", 13, "ink", mono=True)
-    s.text(mx + 14, y + 122, f"+{group(dv['cycle'] - f['start'])}  the output word is written", 13, "ink", mono=True)
-    s.text(R, y + 104, f"one frame, {group(f['length'])} cycles", 13, "dim", "end")
+    s.text(mx + 14, y + 132, f"+{group(o['cycle'] - f['start'])}  the statement runs", 13, "ink", mono=True)
+    s.text(mx + 14, y + 150, f"+{group(dv['cycle'] - f['start'])}  the output word is written", 13, "ink", mono=True)
+    s.text(R, y + 132, f"one frame, {group(f['length'])} cycles", 13, "dim", "end")
 
     # 4. The processor: the store on its way through the pipeline.
     y = head(3, "Processor", f"{dv['text']}  at 0x{dv['pc']} writes 0x{dv['value']:02x} to the output device at 0x{dv['address']}")

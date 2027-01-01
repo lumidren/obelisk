@@ -71,10 +71,10 @@ The same thing, live, on any command you click:
 | Compiler | `basalt`, `rvasm` | A typed, bounds-checked systems language and IEC 61131-3 Structured Text, on one back end with an exact source map. |
 | Secure boot | `plinth`, `lms` | Hash-based signatures (LMS, RFC 8554), a version floor that only moves up, two image slots. |
 | Kernel | `strata` | A separation kernel: fixed time slots, isolated tasks, no dynamic memory. |
-| Plant | `cistern`, `rig` | A water works with tanks, pumps, a valve, dosing and lying sensors, driven by the real firmware through the pins. |
+| Plant | `cistern`, `rig` | A water works with tanks, pumps, a valve, dosing and lying sensors, driven by the real firmware through the pins, and two Modbus RTU stations on the RS-485 pins. |
 | Microscope | `microscope` | The live demo: a local web page in plain JavaScript, no external requests. |
 
-Not built: the Modbus RTU link, and the board with its schematic, layout and renders. Both are listed under [limits](#honest-limits).
+Not built: the board with its schematic, layout and renders. It is listed under [limits](#honest-limits).
 
 ## Then it was attacked
 
@@ -88,7 +88,7 @@ Every case runs twice: on the real build, and on a baseline with the protections
 <details>
 <summary><b>The same as text, and what is missing</b></summary>
 
-The baseline has no tags, no PMP, no safe-state logic, no bounds checks, no signature or version check, no flash lock, no plausibility checks.
+The baseline has no tags, no PMP, no safe-state logic, no bounds checks, no signature or version check, no flash lock, no look at the frames on the field bus, no plausibility checks.
 The suite only ever targets the simulation in this repo.
 
 <!--t:defence-->
@@ -110,8 +110,7 @@ The suite only ever targets the simulation in this repo.
 <!--/t-->
 
 The words after "held" name the mechanism that is expected to act. What the test asserts is the outcome: the state of the plant, the pins, the flash, or which image starts.
-Where the baseline holds too, something that cannot be switched off did the work: two image slots, and time slots that end by the clock.
-Malformed Modbus frames are missing: the bus is not built yet.
+Where the baseline holds too, something that cannot be switched off did the work: two image slots, time slots that end by the clock, and a control program that notices a silent bus.
 
 </details>
 
@@ -364,6 +363,19 @@ fn fill(t: &mut [u32]) {
 
 </details>
 
+<details>
+<summary><b>The field bus: Modbus RTU</b></summary>
+
+The controller is master on the RS-485 pins: 19200 baud, even parity. Two stations answer, bit by bit. The intake says where valve V-101 stands. The operator panel says how much chlorine is wanted, and shows levels and alarms.
+
+- **Written from the two Modbus documents.** The request and reply examples and the CRC tables were copied out of the PDFs by a script, and the code is tested against them.
+- **One right reply, and nothing else.** <!--n:modbus.replies_refused-->0<!--/n--> damaged, cut, stretched, misaddressed and invented replies were refused, <!--n:modbus.replies_accepted-->0<!--/n--> right ones accepted, <!--n:modbus.wrongly_accepted-->0<!--/n--> mistakes. The test rebuilds the one frame that would be right and compares bytes. With any single check taken out of the code, the test fails.
+- **On the wire.** <!--n:modbus_wire.kinds-->0<!--/n--> kinds of malformed reply, <!--n:modbus_wire.malformed_replies-->0<!--/n--> in all, each carrying a tempting value. Values that reached the control program: <!--n:modbus_wire.reached_control-->0<!--/n-->.
+- **Silence inside a frame.** The standard wants a frame with a pause of more than 1.5 characters thrown away. Only the receiver can see that pause, so the UART marks the character behind it.
+- **If the bus is lost** the alarm comes on and the plant runs on with the last good target.
+
+</details>
+
 ## Every claim, with its evidence
 
 Every security claim has an ID, and a link to the test or proof behind it before its status leaves `planned`.
@@ -391,7 +403,7 @@ Strength is stated in one of five words and they are never mixed:
 | C12 | An update interrupted by power loss at any flash write still boots a valid image | tested | tested(<!--n:plinth.power_cuts-->294<!--/n--> power cuts) | [boot.rs](crates/firmware/tests/boot.rs), [plinth.bas](fw/plinth.bas), [plinth.json](results/plinth.json) |
 | C13 | A task cannot read or write another task's memory or devices | tested | tested(<!--n:strata.single_step_attacks-->23<!--/n--> directed attacks, <!--n:strata.random_guests-->400<!--/n--> random guests) | [kernel.rs](crates/firmware/tests/kernel.rs), [strata.bas](fw/strata.bas), [strata.json](results/strata.json) |
 | C14 | A crashed or stuck non-control task does not delay the control task | measured | measured(<!--n:strata.jitter_worst_cycles-->0<!--/n--> cycles worst jitter over <!--n:strata.jitter_starts_measured-->1067<!--/n--> starts) | [kernel.rs](crates/firmware/tests/kernel.rs), [strata.bas](fw/strata.bas), [strata.json](results/strata.json) |
-| C15 | Malformed Modbus RTU frames are rejected and never reach control logic | tested | planned | planned (M6) |
+| C15 | Malformed Modbus RTU frames are rejected and never reach control logic | tested | tested(<!--n:modbus.replies_refused-->0<!--/n--> replies judged, <!--n:modbus_wire.malformed_replies-->0<!--/n--> on the wire) | [modbus.rs](crates/firmware/tests/modbus.rs), [on the wire](crates/rig/tests/modbus.rs), [modbus.bas](fw/modbus.bas), [modbus.json](results/modbus.json), [modbus_wire.json](results/modbus_wire.json) |
 | C16 | A level transmitter that breaks, sticks or jumps stops the pumps and valves that depend on it | tested | tested(<!--n:sensors.tested-->19<!--/n--> sensor faults, <!--n:sensors.missed-->4<!--/n--> missed: slow drift and chlorine meter) | [control.rs](crates/cistern/tests/control.rs), [defence.rs](crates/rig/tests/defence.rs), [sensors.json](results/sensors.json) |
 | C17 | Random bit flips: outcome distribution is published, including silent corruption | measured | measured(<!--n:bitflips.flips_each-->600<!--/n--> flips each in memory and registers, both builds) | [bitflips.rs](crates/rig/tests/bitflips.rs), [bitflips.json](results/bitflips.json) |
 | C18 | Every hop of the valve-to-copper trace is re-derived from recorded run data | tested | built(plant to pin: <!--n:microscope.events_traced-->66<!--/n--> commands traced, <!--n:microscope.events_failed-->0<!--/n--> failed; the copper hop waits for the board) | [trace.rs](crates/microscope/tests/trace.rs), [microscope.json](results/microscope.json), [journey.json](results/journey.json) |
@@ -416,9 +428,10 @@ That is the point: the tools are in the repo.
 
 - **Own tools checking own work.** The simulator, the solver and the checker were all written here, by one author. That is weaker than independent verification. The mitigations are separation (a second implementation for each critical tool) and published escape rates. They reduce the risk. They do not remove it.
 - **Everything is simulated.** Every number above was measured on this repo's own simulator. No FPGA synthesis, no timing closure, no clock speed, no physical board, no KiCad checks, no official RISC-V compliance suite. None of these can be run on the machine this was built on. Each stays pending until someone runs it.
-- **Not finished.** No Modbus RTU link (claim C15). No board (C19), so no board renders, and the trace ends at the pin, not at the copper (C18).
+- **Not finished.** No board (C19), so no board renders, and the trace ends at the pin, not at the copper (C18).
 - **Not a product.** OBELISK is not certified for anything, has had no independent security review and is not ready for a real plant.
 - **Threat model is finite.** Physical attacks, side channels, fault injection by glitching and a stolen signing key are out of scope. One consequence: the version floor is stored with a hash, not a signature, so someone who can write the flash chip itself can lower it. The list is in [docs/architecture.md](docs/architecture.md#16-threat-model).
+- **Modbus has no locks.** The protocol has no passwords and no signatures. Somebody on the cable who sends a perfect frame at the right moment is believed. The control program limits the damage: a chlorine target outside 0.2 to 0.8 mg/l is ignored.
 - **Test keys only.** Every signing key in this repo is a marked test key.
 
 <details>

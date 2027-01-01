@@ -87,7 +87,7 @@ Each interface is a data format with one writer. Formats are plain and versioned
 | `0x1000_0300` to `0x1000_03FF` | 256 B | WDT | Watchdog, lockable |
 | `0x1000_0400` to `0x1000_04FF` | 256 B | GPIO | Digital inputs, status LEDs |
 | `0x1000_0500` to `0x1000_05FF` | 256 B | SPI0 | Flash and ADC, separate chip selects |
-| `0x1000_0600` to `0x1000_06FF` | 256 B | RS485 | UART with 256-character FIFOs, parity, driver enable and a frame-gap flag |
+| `0x1000_0600` to `0x1000_06FF` | 256 B | RS485 | UART with 256-character FIFOs, parity, driver enable, a frame-gap flag and a mark on torn frames |
 | `0x1000_0700` to `0x1000_07FF` | 256 B | OUT | Safe output block |
 | `0x8000_0000` to `0x8001_FFFF` | 128 KiB | RAM | Tagged. Size is a build parameter and must fit the block RAM of the chosen FPGA module |
 
@@ -259,10 +259,18 @@ The version floor lives in SPI flash. It resists the update channel. It does not
 A small water treatment train: raw water intake, a dosing stage, a clear well, distribution.
 Tanks obey mass balance. Pumps follow a pump curve against head. Valves have travel time. Sensors have range, noise and lag.
 
-The controller is meant to reach the plant two ways, as a real PLC does. The first is built, the second is planned:
+The controller is meant to reach the plant two ways, as a real PLC does. Both are built:
 
 - **Hard-wired I/O** on the board: digital outputs, digital inputs, 4-20 mA inputs through an SPI ADC.
-- **Modbus RTU** over RS-485 to remote I/O stations inside the plant simulation. The controller is the master. Frames travel bit by bit through the simulated UART pins.
+- **Modbus RTU** over RS-485, 19200 baud, even parity, to two stations inside the plant simulation. The controller is the master. Frames travel bit by bit through the simulated UART pins.
+
+| Station | Registers | Content |
+|---------|-----------|---------|
+| 1, intake | input 0, 1 | position of V-101 in thousandths, river level in mm |
+| 2, operator panel | holding 0 | wanted chlorine in 0.01 mg/l |
+| | holding 16 to 20 | display: both levels, chlorine, outputs, what is wrong |
+
+The communication task asks one question at a time, looks at the bus once per frame and never waits for it. A reply reaches the control task only after every check in `fw/modbus.bas`: receiver errors, length, CRC, station, function, byte count or echo. Three unanswered questions in a row mark a station as lost.
 
 Plant time is compressed ten to one: the control program counts 100 ms per 10 ms frame, so that a tank fills while you watch. The factor is `SCAN_MS` against `FRAME` in `crates/firmware/src/product.rs`.
 
@@ -321,6 +329,7 @@ The demo follows one valve event down seven hops. Each hop is a lookup, and the 
 - Trojans in the FPGA, its bitstream tools or the module.
 - Bugs in machine-mode code beyond what the tests reach. The kernel is trusted, small and tested. It is not proven.
 - Jamming the bus. It is detected as a communication loss. It cannot be prevented.
+- Forged frames that are perfect: right station, function, length, CRC and moment. Modbus RTU has no authentication. The control program limits what such a frame can do: a chlorine target outside 0.2 to 0.8 mg/l is ignored.
 - Functional-safety or security certification of any kind.
 
 **Self-verification risk.** The tools that check the design were written alongside the design. A shared misunderstanding could pass both. Independent reference models and published mutation scores reduce this. Only outside review removes it.
@@ -355,7 +364,7 @@ Proofs abstract memories. RAM is modelled by one word at an arbitrary address, w
 | C12 | An update interrupted by power loss at any flash write still boots a valid image | tested | tested(<!--n:plinth.power_cuts-->294<!--/n--> power cuts) | [boot.rs](../crates/firmware/tests/boot.rs), [plinth.bas](../fw/plinth.bas), [plinth.json](../results/plinth.json) |
 | C13 | A task cannot read or write another task's memory or devices | tested | tested(<!--n:strata.single_step_attacks-->23<!--/n--> directed attacks, <!--n:strata.random_guests-->400<!--/n--> random guests) | [kernel.rs](../crates/firmware/tests/kernel.rs), [strata.bas](../fw/strata.bas), [strata.json](../results/strata.json) |
 | C14 | A crashed or stuck non-control task does not delay the control task | measured | measured(<!--n:strata.jitter_worst_cycles-->0<!--/n--> cycles worst jitter over <!--n:strata.jitter_starts_measured-->1067<!--/n--> starts) | [kernel.rs](../crates/firmware/tests/kernel.rs), [strata.bas](../fw/strata.bas), [strata.json](../results/strata.json) |
-| C15 | Malformed Modbus RTU frames are rejected and never reach control logic | tested | planned | planned (M6) |
+| C15 | Malformed Modbus RTU frames are rejected and never reach control logic | tested | tested(<!--n:modbus.replies_refused-->34955<!--/n--> replies judged, <!--n:modbus_wire.malformed_replies-->908<!--/n--> on the wire) | [modbus.rs](../crates/firmware/tests/modbus.rs), [on the wire](../crates/rig/tests/modbus.rs), [modbus.bas](../fw/modbus.bas), [modbus.json](../results/modbus.json), [modbus_wire.json](../results/modbus_wire.json) |
 | C16 | A level transmitter that breaks, sticks or jumps stops the pumps and valves that depend on it | tested | tested(<!--n:sensors.tested-->19<!--/n--> sensor faults, <!--n:sensors.missed-->4<!--/n--> missed: slow drift and chlorine meter) | [control.rs](../crates/cistern/tests/control.rs), [defence.rs](../crates/rig/tests/defence.rs), [sensors.json](../results/sensors.json) |
 | C17 | Random bit flips: outcome distribution is published, including silent corruption | measured | measured(<!--n:bitflips.flips_each-->600<!--/n--> flips each in memory and registers, both builds) | [bitflips.rs](../crates/rig/tests/bitflips.rs), [bitflips.json](../results/bitflips.json) |
 | C18 | Every hop of the valve-to-copper trace is re-derived from recorded run data | tested | built(plant to pin: <!--n:microscope.events_traced-->66<!--/n--> commands traced, <!--n:microscope.events_failed-->0<!--/n--> failed; the copper hop waits for the board) | [trace.rs](../crates/microscope/tests/trace.rs), [microscope.json](../results/microscope.json), [journey.json](../results/journey.json) |

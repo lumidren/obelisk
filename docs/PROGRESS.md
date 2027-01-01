@@ -14,7 +14,7 @@ Last updated: 2027-01-01
 | 3 | Proofs (`plumb`, `plumbcheck`) | done, pushed |
 | 4 | Compiler (`basalt`, `st`) | done, pushed |
 | 5 | Secure boot and kernel (`plinth`, `strata`) | done, pushed |
-| 6 | Plant and safety tests (`cistern`) | done except the Modbus RTU link (claim C15), which waits for the specification |
+| 6 | Plant and safety tests (`cistern`) | done, pushed |
 | 7 | Board (`OBELISK-1`) | not started |
 | 8 | Microscope | built from the plant to the pin; the copper hop waits for milestone 7 |
 
@@ -65,7 +65,7 @@ Last updated: 2027-01-01
   - `crates/menhir/src/flash.rs`: flash chip with power cuts, by byte or on wires. `crates/rig`: SoC plus flash plus console on the pins.
   - Claims C10 to C14.
 
-- **M6, without Modbus.**
+- **M6.**
   - `crates/cistern`: plant physics with water and chlorine balances, transmitters with faults. `tests/plant.rs`.
   - `fw/water.st`: the control program. `crates/cistern/tests/control.rs` runs it on the reference model, connected directly to the plant, and measures 19 sensor faults with and without its plausibility checks (`results/sensors.json`).
   - Not noticed by the control program, and to be published as such: a level drifting by 0.1 mm/s, a stuck chlorine meter, a chlorine meter that reads 0.3 mg/l low.
@@ -73,16 +73,16 @@ Last updated: 2027-01-01
   - `crates/rig/src/works.rs`: controller plus plant. Tests: `works.rs` (whole stack), `defence.rs` (13 cases, both builds; `OBELISK_CASE=word` runs a subset and publishes nothing), `bitflips.rs`.
   - `scripts/tables.py` renders the README tables from `results/`, `scripts/figures.py` the figures, `scripts/size.py` counts lines and outside packages into `results/size.json`.
 
+  - Field bus: `fw/modbus.bas` (frames), `fw/comm.bas` (task), `crates/cistern/src/modbus.rs` (stations), `crates/rig/src/bus.rs` (wires, and 16 kinds of malformed reply). Tests: `crates/firmware/tests/modbus.rs`, `crates/rig/tests/modbus.rs`. Claim C15.
+
+- **Review fixes.** The raised version floor is kept in both control blocks (D-084). The sensor test asserts (D-085). The busy-flash test damages a byte that matters.
+
 - **M8, without the board.**
   - `crates/microscope`: `machine.rs` (address to program, line, variable), `live.rs` (run, events, a checkpoint per frame, troubles), `trace.rs` (replay, dataflow, pipeline, gate cone), `server.rs`. Page in `web/`, compiled in. `tests/trace.rs` checks every hop and writes one whole command to `results/journey.json`, which the README's journey picture is drawn from.
   - `crates/rvasm/src/dis.rs`: disassembler.
   - Looked at in Chromium at 1440 and 390 pixels: no console errors.
 
 ## Next
-
-### Milestone 6: what is missing
-
-- Modbus RTU over the RS-485 pins: a comm task as master, stations in the plant, malformed frames in the defensive suite, claim C15.
 
 ### Milestone 7: board
 
@@ -98,11 +98,9 @@ Last updated: 2027-01-01
 
 - Time scale: the compiled simulator does 3 to 5 million cycles per second on this laptop (`results/speed.json` has the last measurement), so 10 MHz plant time runs at a third to a half of real time.
 - The baseline build needs a ROM without the signature check as well as `tags: false, pmp: false, bounds_checks: false`.
-- Modbus RTU needs the official documents (serial line guide V1.02, application protocol V1.1b3). modbus.org refuses automated downloads, so they have to be downloaded by hand. No frame code is written until then.
 
 ## Broken or blocked
 
-- Modbus RTU: waiting for the specification, see the notes above.
 - Board (milestone 7): one document is missing, the reference manual of the FPGA module (Digilent Cmod A7). digilent.com refuses automated downloads. Needed from it: power pins, row spacing and outline, block RAM of the 35T version.
   - The FPGA pin behind each module pin is known from Digilent's own constraint file, https://github.com/Digilent/digilent-xdc, `Cmod-A7-Master.xdc`. It has no entries for module pins 24 and 25.
   - The other parts can come from the catalogues of the two earlier board projects, which record the datasheet and what was compared: 24 V input (fuse 0451001, SMBJ33A, SS16, R-78HB5.0-0.5, AP2114H-3.3), isolated RS-485 (ADM2587E, SM712), optocouplers (LTV-817S), converter (MCP3208), relay (G5V-2-H1), key switch (SK12BG13), terminals (MSTBA), drivers (MMBTA06).

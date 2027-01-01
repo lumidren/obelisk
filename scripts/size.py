@@ -24,7 +24,7 @@ LAYERS = [
     ("prover", ["crates/plumb/", "crates/plumbcheck/", "crates/proofs/"]),
     ("compiler", ["crates/basalt/", "crates/rvasm/", "ref/"]),
     ("boot", ["crates/lms/", "crates/firmware/", "fw/plinth.bas", "fw/sha256.bas"]),
-    ("kernel", ["fw/strata.bas", "fw/strata.s", "fw/task.bas", "fw/diag.bas"]),
+    ("kernel", ["fw/strata.bas", "fw/strata.s", "fw/task.bas", "fw/diag.bas", "fw/comm.bas", "fw/modbus.bas"]),
     ("plant", ["crates/cistern/", "crates/rig/", "fw/"]),
     ("microscope", ["crates/microscope/", "web/"]),
     ("tooling", ["crates/kit/", "scripts/"]),

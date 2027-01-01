@@ -1,8 +1,8 @@
 {
-  "diff_instructions": 28074651,
+  "diff_instructions": 27854553,
   "diff_mismatches": 0,
   "diff_programs": 4000,
-  "diff_scans": 36408,
-  "diff_trapping_programs": 1115,
-  "diff_values": 821015
+  "diff_scans": 36369,
+  "diff_trapping_programs": 1117,
+  "diff_values": 1111309
 }
