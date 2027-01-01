@@ -224,8 +224,8 @@ function showPicked() {
 function showTimeline() {
   const t = picked, f = t.frame, W = 1100, L = 100;
   const x = (c) => L + ((c - f.start) / f.length) * (W - L - 10);
-  const s = el("svg", { viewBox: `0 0 ${W} 178`, width: "100%", style: "min-width:760px", role: "img", "aria-label": "Who had the processor during this frame" });
-  const rows = [["control", "Control", "var(--water)"], ["kernel", "Kernel", "var(--kernel)"], ["diagnostics", "Diagnostics", "var(--guest)"]];
+  const s = el("svg", { viewBox: `0 0 ${W} 212`, width: "100%", style: "min-width:760px", role: "img", "aria-label": "Who had the processor during this frame" });
+  const rows = [["control", "Control", "var(--water)"], ["kernel", "Kernel", "var(--kernel)"], ["communication", "Field bus", "var(--chlorine)"], ["diagnostics", "Diagnostics", "var(--guest)"]];
   rows.forEach(([, name], i) => {
     s.append(el("text", { x: 0, y: 34 + i * 34, "font-size": 14 }, name), el("line", { x1: L, x2: W - 10, y1: 40 + i * 34, y2: 40 + i * 34, stroke: "var(--line)" }));
   });
@@ -235,14 +235,14 @@ function showTimeline() {
   }
   const marks = t.kind === "output" ? [[t.origin.cycle, "statement"], [t.device.cycle, "output written"]] : [[t.focus, { fault: "stopped here", intruder: "output written", restored: "output written", safe: "safe state" }[t.kind]]];
   marks.forEach(([c, name], i) => {
-    const at = x(c), y = 132;
+    const at = x(c), y = 166;
     // Two marks are often close together: one label goes to each side.
     const end = marks.length === 2 ? i === 0 : at > W - 150;
     s.append(el("line", { x1: at, x2: at, y1: 8, y2: y - 12, stroke: "var(--pick)" }), el("text", { x: end ? at - 5 : at + 5, y, "font-size": 13, "text-anchor": end ? "end" : "start", style: "fill:var(--pick)" }, name));
   });
   for (let k = 0; k <= 5; k++) {
     const c = f.start + (f.length * k) / 5;
-    s.append(el("text", { x: x(c), y: 174, "font-size": 12, class: "num dim", "text-anchor": k === 5 ? "end" : k ? "middle" : "start" }, "+" + group(c - f.start)));
+    s.append(el("text", { x: x(c), y: 208, "font-size": 12, class: "num dim", "text-anchor": k === 5 ? "end" : k ? "middle" : "start" }, "+" + group(c - f.start)));
   }
   $("timeline").replaceChildren(s);
   $("kernel-note").textContent = `frame ${group(f.index)}, ${group(f.length)} cycles; the kernel's long stretches are waiting for a slot to begin`;
@@ -362,10 +362,11 @@ function buttons() {
 }
 function verdict(s) {
   const v = $("verdict");
-  const name = { memory: 1, outputs: 1, timer: 1, hog: 1 }[s.trouble] ? "task" : s.trouble === "none" ? "none" : "sensor";
+  const name = { memory: 1, outputs: 1, timer: 1, hog: 1 }[s.trouble] ? "task" : s.trouble === "garbled" || s.trouble === "cut" ? "bus" : s.trouble === "none" ? "none" : "sensor";
   const says = [];
   if (s.complaint & 1) says.push("raw level"); if (s.complaint & 2) says.push("clear level");
   if (s.complaint & 4) says.push("flow meters"); if (s.complaint & 8) says.push("chlorine meter");
+  if (s.complaint & 16) says.push("valve V-101");
   let bad = false, text;
   if (!s.booted) text = ["The boot ROM is ", el("b", {}, s.protected ? "checking the signature" : "loading the image without a check"), "."];
   else if (!s.healthy) text = ["The machine has stopped. ", el("b", {}, "All outputs show the safe word."), " Restart it to go on."];
@@ -375,6 +376,11 @@ function verdict(s) {
     else { bad = true; text = [el("b", {}, "Stopped 0 times so far."), s.protected ? "" : " This build has no tags and no PMP."]; }
   } else if (s.trouble === "hog") text = [el("b", {}, `${s.late} slots began late.`), " The timer ends the slot whether the task is done or not."];
   else if (says.length) text = ["The control program no longer trusts the ", el("b", {}, says.join(" and the ")), ". What depends on it is stopped until the operator resets it."];
+  else if (name === "bus") {
+    if (!s.protected && s.trouble === "garbled") { bad = true; text = [el("b", {}, "Every reply is believed."), " This build does not look at the frames. Watch the target below."]; }
+    else if (s.complaint & 32) text = [el("b", {}, "Bus lost."), " The alarm is on and the plant runs on with the last good target."];
+    else text = [el("b", {}, "Nothing bad gets through."), " The alarm comes after ten seconds without a good reply."];
+  } else if (s.complaint & 32) text = ["The field bus is coming back."];
   else if (name === "sensor") { bad = true; text = [el("b", {}, "Not noticed yet."), s.protected ? " The balance check runs once a minute of plant time." : " This build believes every sensor."]; }
   else text = [s.protected ? "All protections are built in." : "This is the comparison build: every protection is compiled out."];
   const key = text.map((t) => t.textContent || t).join("");
@@ -400,12 +406,13 @@ function onState(s) {
   $("r-health").style.color = s.healthy ? "" : "var(--bad)";
   for (const r of document.querySelectorAll("#troubles input")) if (document.activeElement !== r) r.checked = r.value === s.trouble;
   showPlant(s.plant);
+  $("bus").textContent = s.booted ? `Modbus: the control program doses for ${(s.bus.target / 65536).toFixed(2)} mg/l. ${group(s.bus.taken)} replies taken, ${group(s.bus.refused)} thrown away. It accepts targets from 0.20 to 0.80.` : "";
   verdict(s);
   showTape();
   buttons();
   // Something to look at from the start: follow the first real command.
   if (!picked && !asking && s.booted) {
-    const e = s.events.find((e) => e.kind === "output" && e.bit !== 2);
+    const e = s.events.findLast((e) => e.kind === "output" && e.bit !== 2 && e.cycle >= s.oldest);
     if (e) pick(e);
   }
 }
@@ -434,6 +441,8 @@ async function start() {
   $("strokes").addEventListener("change", showTape);
   $("demand").addEventListener("input", () => { $("demand-out").textContent = $("demand").value + "%"; });
   $("demand").addEventListener("change", () => act("demand", $("demand").value / 100));
+  $("target").addEventListener("input", () => { $("target-out").textContent = `${($("target").value / 100).toFixed(2)} mg/l`; });
+  $("target").addEventListener("change", () => act("panel", $("target").value));
   $("reset").addEventListener("click", () => act("reset"));
   $("restart").addEventListener("click", () => act("restart", "protected"));
   $("baseline").addEventListener("click", () => act("restart", "baseline"));

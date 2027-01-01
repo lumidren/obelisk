@@ -136,6 +136,14 @@ fn trouble_shows_the_layer_that_stops_it() {
     let frames = live.kernel("frames", 0);
     live.run(500_000);
     assert_eq!(live.kernel("frames", 0), frames, "the kernel never gets the processor back");
+    // Malformed replies on the field bus change nothing but the alarm.
+    let (mut live, mut lab) = running(true, 30);
+    live.cause(Trouble::GarbledBus);
+    live.run(20_000_000);
+    assert_eq!(live.task_word(0, "target", 0), 1 << 15, "still 0.50 mg/l");
+    let e = live.events.iter().find(|e| matches!(e.what, What::Output { bit: 4, on: true })).expect("an alarm").clone();
+    let frame = live.frame_at(e.cycle).unwrap().clone();
+    lab.trace(&frame, &e).unwrap();
     // And an output that the wrong task wrote is traced to that task.
     let (mut live, mut lab) = running(false, 5);
     live.cause(Trouble::DriveOutputs);

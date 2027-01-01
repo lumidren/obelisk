@@ -79,6 +79,7 @@ fieldset label { display: flex; gap: 9px; align-items: center; min-height: 34px;
 .knobs output { font-family: var(--mono); }
 .knobs input { width: 100%; margin: 8px 0 12px; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; }
+#bus { margin-bottom: 14px; font-size: 14px; min-height: 3em; }
 #verdict { margin-top: 12px; min-height: 3em; font-size: 15px; }
 #verdict b { color: var(--pick); font-weight: 600; } #verdict.bad b { color: var(--bad); }
 

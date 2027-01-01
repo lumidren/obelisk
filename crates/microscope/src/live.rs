@@ -4,7 +4,8 @@
 use crate::machine::{guest_region, Machine, OUTPUTS};
 use cistern::{Fault, AT201, LT101, LT201};
 use firmware::product::FRAME;
-use rig::works::{Moment, Works, RESET, START};
+use rig::bus::{Piece, MALFORMED};
+use rig::works::{Moment, Works, PANEL, PANEL_TARGET, RESET, START};
 use std::collections::VecDeque;
 use std::sync::Arc;
 
@@ -62,22 +63,31 @@ pub enum Trouble {
     BrokenWire,
     StuckLevel,
     LyingChlorine,
+    GarbledBus,
+    CutBus,
     WriteMemory,
     DriveOutputs,
     StopTimer,
     HogProcessor,
 }
 
-pub const TROUBLES: [(Trouble, &str, &str); 8] = [
+pub const TROUBLES: [(Trouble, &str, &str); 10] = [
     (Trouble::None, "none", "Nothing"),
     (Trouble::BrokenWire, "wire", "LT-201: broken wire"),
     (Trouble::StuckLevel, "stuck", "LT-101: stuck"),
     (Trouble::LyingChlorine, "chlorine", "AT-201: reads 0.3 mg/l low"),
+    (Trouble::GarbledBus, "garbled", "Field bus: malformed Modbus replies"),
+    (Trouble::CutBus, "cut", "Field bus: cable cut"),
     (Trouble::WriteMemory, "memory", "Task writes the control program's memory"),
     (Trouble::DriveOutputs, "outputs", "Task drives the outputs itself"),
     (Trouble::StopTimer, "timer", "Task switches off the timer"),
     (Trouble::HogProcessor, "hog", "Task never gives the processor back"),
 ];
+
+/// Every kind of malformed reply in turn.
+fn any_malformed(reply: &[u8], n: u64) -> Vec<Piece> {
+    MALFORMED[n as usize % MALFORMED.len()].1(reply, n)
+}
 
 pub struct Live {
     pub machine: Arc<Machine>,
@@ -229,12 +239,26 @@ impl Live {
         self.checkpoint();
     }
 
+    /// What the operator asks for on the panel, in hundredths of a mg/l.
+    pub fn panel(&mut self, target: u16) {
+        self.works.rig.bus.stations[PANEL].holding[PANEL_TARGET] = target.min(200);
+        self.checkpoint();
+    }
+
+    /// A word of a task's global variable.
+    pub fn task_word(&self, task: usize, name: &str, i: u32) -> u32 {
+        self.machine.image.tasks[task].global(name).map_or(0, |g| self.works.rig.soc.ram_word(g.addr + 4 * i))
+    }
+
     /// Cause one kind of trouble; the one before ends.
     pub fn cause(&mut self, t: Trouble) {
         for s in &mut self.works.plant.sensors {
             s.fail(Fault::None);
         }
         self.trouble = t;
+        let bus = &mut self.works.rig.bus;
+        bus.cut = t == Trouble::CutBus;
+        bus.spoil = (t == Trouble::GarbledBus).then_some(any_malformed);
         let sensors = &mut self.works.plant.sensors;
         match t {
             Trouble::BrokenWire => sensors[LT201].fail(Fault::Open),

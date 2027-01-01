@@ -9,6 +9,7 @@ use crate::machine::{Machine, OUTPUTS};
 use crate::trace::Lab;
 use firmware::product::{FRAME, SCAN_MS};
 use kit::Json;
+use rig::works::{PANEL, PANEL_TARGET};
 use std::collections::HashMap;
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{TcpListener, TcpStream};
@@ -179,6 +180,15 @@ fn state(s: &Shared, since: &mut u64, run: &mut u64) -> Json {
         ("late", number(if l.booted { l.kernel("late", 0) as u64 } else { 0 })),
         ("outputs", number(l.works.rig.outputs() as u64)),
         (
+            "bus",
+            Json::obj(vec![
+                ("asked", number(l.works.rig.bus.stations[PANEL].holding[PANEL_TARGET] as u64)),
+                ("target", number(if l.booted { l.task_word(0, "target", 0) as u64 } else { 0 })),
+                ("taken", number(if l.booted { l.task_word(2, "refused", 0) as u64 } else { 0 })),
+                ("refused", number(if l.booted { (1..8).map(|i| l.task_word(2, "refused", i) as u64).sum() } else { 0 })),
+            ]),
+        ),
+        (
             "plant",
             Json::obj(vec![
                 ("time", Json::from((p.time * 10.0).round() / 10.0)),
@@ -264,6 +274,7 @@ fn act(s: &Shared, q: &HashMap<String, String>) -> Result<Json, String> {
         "resume" => s.running().paused = false,
         "reset" => s.running().live.press_reset(),
         "demand" => s.running().live.demand(to.parse().map_err(|_| "demand is a number from 0 to 1")?),
+        "panel" => s.running().live.panel(to.parse().map_err(|_| "the target is a whole number")?),
         "cause" => {
             let t = TROUBLES.iter().find(|t| t.1 == to).ok_or("unknown trouble")?.0;
             let mut r = s.running();

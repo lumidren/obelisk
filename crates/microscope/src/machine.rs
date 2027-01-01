@@ -4,7 +4,7 @@
 use basalt::Compiled;
 use cistern::Plant;
 use firmware::boot::{self, factory_flash, sign_image, test_signer, FLASH_BYTES};
-use firmware::product::{self, CONTROL_BASE, GUEST_BASE, REGION, WATER_ST};
+use firmware::product::{self, COMM_BASE, CONTROL_BASE, GUEST_BASE, REGION, WATER_ST};
 use firmware::{build, Image};
 use menhir::flash::Flash;
 use menhir::Cfg;
@@ -18,6 +18,7 @@ pub enum Who {
     Kernel,
     Control,
     Guest,
+    Comm,
 }
 
 impl Who {
@@ -27,6 +28,7 @@ impl Who {
             Who::Kernel => "kernel",
             Who::Control => "control",
             Who::Guest => "diagnostics",
+            Who::Comm => "communication",
         }
     }
 }
@@ -82,7 +84,8 @@ impl Machine {
             0..=0xFFFF => Who::Rom,
             _ if pc < CONTROL_BASE => Who::Kernel,
             _ if pc < CONTROL_BASE + 2 * REGION => Who::Control,
-            _ => Who::Guest,
+            _ if pc < COMM_BASE => Who::Guest,
+            _ => Who::Comm,
         }
     }
 
@@ -93,6 +96,7 @@ impl Machine {
             Who::Kernel => &self.image.kernel,
             Who::Control => &self.image.tasks[0],
             Who::Guest => &self.image.tasks[1],
+            Who::Comm => &self.image.tasks[2],
         };
         (c, who)
     }
