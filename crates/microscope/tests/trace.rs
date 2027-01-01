@@ -178,3 +178,41 @@ fn an_old_event_is_still_followed() {
     assert!(live.kept.iter().all(|f| f.notable));
     assert!(live.kept.len() < 20);
 }
+
+/// One valve command of a fixed run, written down whole: the statement, the
+/// instruction, the cycles, the gates and the pin. The journey picture in the
+/// README is drawn from this file and from nothing else.
+#[test]
+fn the_first_valve_command_is_written_down() {
+    const SEED: u64 = 5;
+    let machine = Arc::new(Machine::new(true));
+    let mut live = Live::new(machine.clone(), SEED);
+    let mut lab = Lab::new(machine);
+    let mut plant = None;
+    let mut found = None;
+    for _ in 0..400 {
+        live.run(100_000);
+        let Some(e) = live.events.iter().find(|e| matches!(e.what, What::Output { bit: 0, on: true })).cloned() else { continue };
+        // The plant as it stands within one frame of the command.
+        let p = &live.works.plant;
+        plant.get_or_insert_with(|| (p.time, p.raw.level, p.clear.level, p.demand));
+        if let Some(f) = live.frame_at(e.cycle) {
+            found = Some((e, f.clone()));
+            break;
+        }
+    }
+    let (e, frame) = found.expect("V-101 is told to open soon after the start");
+    let (time, raw, clear, demand) = plant.unwrap();
+    let trace = lab.trace(&frame, &e).unwrap();
+    assert_eq!(trace.get("kind").unwrap().as_str(), Some("output"));
+    let device = trace.get("device").unwrap().get("cycle").unwrap().as_i64().unwrap() as u64;
+    let pipeline = lab.pipeline(&frame, device, 4, 3);
+    let gates = lab.gates(&frame, device, &e.what).unwrap();
+    // The same command traced again gives the same record.
+    assert_eq!(lab.trace(&frame, &e).unwrap().pretty(), trace.pretty());
+    if !kit::fast_mode() {
+        let round = |v: f64| Json::from((v * 1e3).round() / 1e3);
+        let plant = Json::obj(vec![("time", round(time)), ("raw", round(raw)), ("clear", round(clear)), ("demand", round(demand))]);
+        kit::write_results("journey", &[("seed", Json::from(SEED)), ("plant", plant), ("trace", trace), ("pipeline", pipeline), ("gates", gates)]);
+    }
+}
