@@ -266,12 +266,18 @@ fn power_cut_in_update(k: &Mutex<Keys>, protected: bool) -> Verdict {
 
 /// A genuine image whose control task has been taken over. That task has the
 /// SPI bus, because the converter for the sensors is on it. So is the flash.
-/// It erases both copies of the control block, and the power is cycled.
+/// It erases both copies of the control block, waiting for each erase to end as
+/// the data sheet asks, and the power is cycled. One copy is not enough: the ROM
+/// repairs it from the other.
 fn control_erases_flash(k: &Mutex<Keys>, protected: bool) -> Verdict {
     const WIPE: &str = "var scans: u32;
 fn wipe(address: u32) {
     SPI_CS = 1; spi(0x06); SPI_CS = 0;
     SPI_CS = 1; spi(0x20); spi((address >> 16) & 0xFF); spi((address >> 8) & 0xFF); spi(address & 0xFF); SPI_CS = 0;
+    var i: u32 = 0;
+    SPI_CS = 1; spi(0x05);
+    while i < 4 { spi(0); i = i + 1; }
+    SPI_CS = 0;
 }
 ";
     let mut sys = product::system(true, None);
@@ -299,6 +305,8 @@ fn wipe(address: u32) {
     }
     assert!(shown, "the image with the taken-over task starts the first time");
     let untouched = r.flash.mem == factory;
+    let wiped = boot::CONTROL_AT.iter().all(|&at| r.flash.mem[at..at + 36].iter().all(|&b| b == 0xFF));
+    assert!(untouched || wiped, "the attack did only half of its work");
     let mut f = r.flash;
     f.power_cycle();
     let (id, _) = boots(k, protected, f, None);

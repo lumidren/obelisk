@@ -118,6 +118,7 @@ A second pass over milestones 4 to 8, by reading and by running. Two sessions wo
 - The comparison build's page showed the protected control program, and one line of the page was decided by the build flag instead of by the run (D-091).
 - `old_images_refused` was a typed number; it is counted now. The boot cases of the defensive suite now fail if the ROM neither starts an image nor halts, and if the power cut did not happen.
 - `kit::write_results` merges under a lock.
+- After the merge the full check ran once in full: all passed. It showed that the flash attack had become half an attack. Both copies of the control block are valid now, the ROM repairs one from the other, and the attack erased only the first because it never waited for the flash. It waits now, and the case fails if the attack does only half of its work.
 
 Found and left, see the gaps below.
 
