@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Verify everything this machine can verify. No network, no installs.
-#   scripts/check.sh          full run: full test sizes, rewrites results/ and
-#                             the numbers in README.md and docs/architecture.md
+#   scripts/check.sh          full run: full test sizes, rewrites results/, the
+#                             numbers in README.md and docs/architecture.md,
+#                             and the figures in docs/img
 #   scripts/check.sh --fast   short run: small test sizes, changes no files
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -33,6 +34,7 @@ fi
 
 if [ $FAST = 0 ]; then
   step "numbers"
+  $PY scripts/size.py
   $PY scripts/numbers.py
   $PY scripts/figures.py
 fi
