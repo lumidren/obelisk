@@ -7,11 +7,11 @@
   "lines_compiler": 6731,
   "lines_hdl": 6176,
   "lines_kernel": 709,
-  "lines_microscope": 2487,
+  "lines_microscope": 2523,
   "lines_plant": 2303,
   "lines_processor": 5359,
   "lines_prover": 3033,
   "lines_tooling": 1479,
-  "lines_total": 37244,
-  "rust_tests": 184
+  "lines_total": 37280,
+  "rust_tests": 185
 }

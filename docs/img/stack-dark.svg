@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 514" width="1000" height="514" role="img" aria-label="Every layer of OBELISK with its size in lines and one measured number">
 <title>Every layer of OBELISK with its size in lines and one measured number</title>
-<text x="0" y="26" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#f0f6fc" text-anchor="start" font-weight="700" xml:space="preserve">37 244 lines, 16 crates, 0 of them from outside.</text>
+<text x="0" y="26" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#f0f6fc" text-anchor="start" font-weight="700" xml:space="preserve">37 280 lines, 16 crates, 0 of them from outside.</text>
 <rect x="0" y="54" width="1000" height="50" rx="0" fill="#151b23"/>
 <text x="14" y="76" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#f0f6fc" text-anchor="start" font-weight="700" xml:space="preserve">Microscope</text>
 <text x="14" y="94" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400" xml:space="preserve">microscope, web</text>
-<path d="M236 71 H353.9 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H236 Z" fill="#338ced" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="365.93" y="84" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1" text-anchor="start" font-weight="400" xml:space="preserve">2 487 lines</text>
+<path d="M236 71 H355.7 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H236 Z" fill="#338ced" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="367.695" y="84" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1" text-anchor="start" font-weight="400" xml:space="preserve">2 523 lines</text>
 <text x="986" y="76" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#f0f6fc" text-anchor="end" font-weight="700" xml:space="preserve">66</text>
 <text x="986" y="94" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198a1" text-anchor="end" font-weight="400" xml:space="preserve">commands traced, 0 failed</text>
 <text x="14" y="126" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#f0f6fc" text-anchor="start" font-weight="700" xml:space="preserve">Plant and attacks</text>

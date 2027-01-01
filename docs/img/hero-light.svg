@@ -20,7 +20,7 @@
 <text x="230" y="156" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">Every layer. No black boxes.</text>
 <text x="230" y="192" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">An industrial controller designed from the logic gates up.</text>
 <path d="M230 232 V296" fill="none" stroke="#d1d9e0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="244" y="262" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" fill="#1f2328" text-anchor="start" font-weight="750" xml:space="preserve">37 244</text>
+<text x="244" y="262" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" fill="#1f2328" text-anchor="start" font-weight="750" xml:space="preserve">37 280</text>
 <text x="244" y="286" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">lines, 0 external crates</text>
 <path d="M422 232 V296" fill="none" stroke="#d1d9e0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="436" y="262" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" fill="#1f2328" text-anchor="start" font-weight="750" xml:space="preserve">19 of 19</text>
