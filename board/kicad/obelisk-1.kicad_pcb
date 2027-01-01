@@ -2076,7 +2076,7 @@
   )
   (footprint "obelisk:R_0805" (layer "F.Cu") (tstamp 3ddd2742-9d79-53c1-bbe8-f4c725ca288b) (at 80.8 139 180) (attr smd)
     (fp_text reference "R60" (at 0 0 180) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))) (tstamp ccdc9eff-c5ff-5dc6-9ab6-fc8e80e2a65b))
-    (fp_text value "10k" (at 0 1.2 180) (layer "F.Fab") hide (effects (font (size 0.8 0.8) (thickness 0.12))) (tstamp ad9cc71e-adc3-50b5-b1e7-48d20e8b3f03))
+    (fp_text value "4.7k" (at 0 1.2 180) (layer "F.Fab") hide (effects (font (size 0.8 0.8) (thickness 0.12))) (tstamp ad9cc71e-adc3-50b5-b1e7-48d20e8b3f03))
     (fp_rect (start -1.62 -1.025) (end 1.62 1.025) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") (tstamp 08bb242a-fcd3-5ce6-a999-4f090c9190bb))
     (pad "1" smd rect (at -0.845 0 180) (size 1.05 1.55) (layers "F.Cu" "F.Paste" "F.Mask") (net 28 "BUS_DE") (tstamp af32ca7e-1f11-5d82-830c-79a690e09c46))
     (pad "2" smd rect (at 0.845 0 180) (size 1.05 1.55) (layers "F.Cu" "F.Paste" "F.Mask") (net 78 "GND") (tstamp af5eda6d-ea17-5da5-8bb5-3765dfe5d6ae))

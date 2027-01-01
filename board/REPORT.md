@@ -30,6 +30,7 @@ True of the netlist, and so of the copper, because the copper equals the netlist
 ## Open before anybody orders this
 
 - **Current of the module.** Its manual asks for 5 V and shows a 5 V supply; it does not say how much it draws. The converter gives 0.5 A. Measure it first.
+- **Pins while the chip loads.** The module leaves PUDC_B (ball P15) open in its schematic, so the pins may be pulled up weakly during loading. The loads stay off, because the relay needs a heartbeat, and the bus driver is held off by 4.7 kohm. The alarm lamp may glow.
 - **No synthesis.** The pin list has not been through an FPGA tool, and the 50 MHz of the module still have to become the 10 MHz the design counts on.
 - **MSTBA 2,5/2-G-5,08 + MSTB 2,5/2-ST-5,08** (partly): pitch, hole size and lengths from the product pages; the pin row agrees with the KiCad 9 footprint; the mated depth is not confirmed.
 - **W25Q16JVSNIQ** (second): the commands 02, 03, 05, 06 and 20 were taken from the Linux kernel; check both against the datasheet before ordering.

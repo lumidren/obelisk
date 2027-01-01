@@ -252,7 +252,8 @@ def build():
     s.C('100nF', '+3V3', 'GND', (u.ref, 2))
     s.C('100nF', '+3V3', 'GND', (u.ref, 8))
     s.R('10k', '+3V3', 'BUS_RX', (u.ref, 4))
-    s.R('10k', 'BUS_DE', 'GND', (u.ref, 6))
+    # 4.7 k: stronger than a pull-up inside the FPGA, which may be on while the chip loads
+    s.R('4.7k', 'BUS_DE', 'GND', (u.ref, 6))
     s.C('100nF', 'VISO', 'GND_BUS', (u.ref, 12))
     s.C('10uF', 'VISO', 'GND_BUS', (u.ref, 12))
     s.part('FERRITE', 'L', '1.5k at 100 MHz', {1: 'VISO', 2: 'VISO_IN'}, (u.ref, 19))

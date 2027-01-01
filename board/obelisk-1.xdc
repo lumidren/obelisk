@@ -28,5 +28,6 @@ set_property -dict { PACKAGE_PIN H26  IOSTANDARD LVCMOS33 } [get_ports {key}]   
 set_property -dict { PACKAGE_PIN E26  IOSTANDARD LVCMOS33 } [get_ports {uart0_tx}]   ;# CON_TX
 set_property -dict { PACKAGE_PIN E25  IOSTANDARD LVCMOS33 } [get_ports {uart0_rx}]   ;# CON_RX
 
-# The chip starts with its outputs off: no pull-ups on pins that are not driven yet.
+# After loading, pins without a function are pulled down. While the chip loads, a pin of its own, PUDC_B, decides
+# about pull-ups, and the module leaves it open. The board counts on neither: no heartbeat, no relay, no load.
 set_property BITSTREAM.CONFIG.UNUSEDPIN PULLDOWN [current_design]

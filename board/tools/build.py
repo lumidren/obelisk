@@ -117,7 +117,7 @@ def constraints(board):
          'set_property -dict { PACKAGE_PIN %s IOSTANDARD LVCMOS33 } [get_ports clk50]' % CLOCK_BALL, 'create_clock -period 20.000 [get_ports clk50]', '']
     for port, (_header, _n, ball, net) in board.design.pinmap.items():
         o.append('set_property -dict { PACKAGE_PIN %-4s IOSTANDARD LVCMOS33 } [get_ports {%s}]   ;# %s' % (ball, port, net))
-    o += ['', '# The chip starts with its outputs off: no pull-ups on pins that are not driven yet.', 'set_property BITSTREAM.CONFIG.UNUSEDPIN PULLDOWN [current_design]', '']
+    o += ['', '# After loading, pins without a function are pulled down. While the chip loads, a pin of its own, PUDC_B, decides', '# about pull-ups, and the module leaves it open. The board counts on neither: no heartbeat, no relay, no load.', 'set_property BITSTREAM.CONFIG.UNUSEDPIN PULLDOWN [current_design]', '']
     return '\n'.join(o)
 
 
@@ -181,6 +181,7 @@ def main():
     lines += ['- %s%s' % ('' if ok else 'FAILED: ', text) for text, ok in d.claims]
     lines += ['', '## Open before anybody orders this', '',
               '- **Current of the module.** Its manual asks for 5 V and shows a 5 V supply; it does not say how much it draws. The converter gives 0.5 A. Measure it first.',
+              '- **Pins while the chip loads.** The module leaves PUDC_B (ball P15) open in its schematic, so the pins may be pulled up weakly during loading. The loads stay off, because the relay needs a heartbeat, and the bus driver is held off by 4.7 kohm. The alarm lamp may glow.',
               '- **No synthesis.** The pin list has not been through an FPGA tool, and the 50 MHz of the module still have to become the 10 MHz the design counts on.']
     lines += ['- **%s** (%s): %s.' % (parts.CATALOGUE[k]['mpn'], parts.CATALOGUE[k]['status'], parts.CATALOGUE[k]['note']) for k in dict.fromkeys(g[0] for g in groups) if parts.CATALOGUE[k]['status'] in ('second', 'partly')]
     lines += ['- Problem: ' + p for p in problems]
