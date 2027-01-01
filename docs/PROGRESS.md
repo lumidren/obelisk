@@ -2,7 +2,7 @@
 
 Exact state of the build. Read this first in every session. Update it in the same commit as the work.
 
-Last updated: 2026-12-31
+Last updated: 2027-01-01
 
 ## Milestones
 
@@ -70,11 +70,11 @@ Last updated: 2026-12-31
   - `fw/water.st`: the control program. `crates/cistern/tests/control.rs` runs it on the reference model, connected directly to the plant, and measures 19 sensor faults with and without its plausibility checks (`results/sensors.json`).
   - Not noticed by the control program, and to be published as such: a level drifting by 0.1 mm/s, a stuck chlorine meter, a chlorine meter that reads 0.3 mg/l low.
   - `crates/firmware/src/product.rs`: the plant firmware (`fw/water.st` in `fw/control.bas`, diagnostics in `fw/diag.bas`) and its baseline. `boot::rom_without_checks` is the baseline ROM.
-  - `crates/rig/src/works.rs`: controller plus plant. Tests: `works.rs` (whole stack), `defence.rs` (12 cases, both builds), `bitflips.rs`.
-  - `scripts/tables.py` renders the README tables from `results/`, `scripts/figures.py` the figures.
+  - `crates/rig/src/works.rs`: controller plus plant. Tests: `works.rs` (whole stack), `defence.rs` (13 cases, both builds; `OBELISK_CASE=word` runs a subset and publishes nothing), `bitflips.rs`.
+  - `scripts/tables.py` renders the README tables from `results/`, `scripts/figures.py` the figures, `scripts/size.py` counts lines and outside packages into `results/size.json`.
 
 - **M8, without the board.**
-  - `crates/microscope`: `machine.rs` (address to program, line, variable), `live.rs` (run, events, a checkpoint per frame, troubles), `trace.rs` (replay, dataflow, pipeline, gate cone), `server.rs`. Page in `web/`, compiled in. `tests/trace.rs` checks every hop.
+  - `crates/microscope`: `machine.rs` (address to program, line, variable), `live.rs` (run, events, a checkpoint per frame, troubles), `trace.rs` (replay, dataflow, pipeline, gate cone), `server.rs`. Page in `web/`, compiled in. `tests/trace.rs` checks every hop and writes one whole command to `results/journey.json`, which the README's journey picture is drawn from.
   - `crates/rvasm/src/dis.rs`: disassembler.
   - Looked at in Chromium at 1440 and 390 pixels: no console errors.
 
@@ -96,7 +96,7 @@ Last updated: 2026-12-31
 
 ### Notes for the next step
 
-- Time scale: the compiled simulator does roughly 3 million cycles per second, so 10 MHz plant time runs at about a third of real time.
+- Time scale: the compiled simulator does 3 to 5 million cycles per second on this laptop (`results/speed.json` has the last measurement), so 10 MHz plant time runs at a third to a half of real time.
 - The baseline build needs a ROM without the signature check as well as `tags: false, pmp: false, bounds_checks: false`.
 - Modbus RTU needs the official documents (serial line guide V1.02, application protocol V1.1b3). modbus.org refuses automated downloads, so they have to be downloaded by hand. No frame code is written until then.
 
@@ -109,7 +109,28 @@ Last updated: 2026-12-31
   - Idea for the external watchdog without a new part: couple the heartbeat pin through a capacitor into a rectifier (BAV99) that holds the relay driver. A steady level of either kind lets the relay drop.
 - The RFC 8554 errata page (errata.rfc-editor.org) was not reachable. All test vectors verify.
 
+## Review of 2027-01-01
+
+A second pass over milestones 4 to 8, by reading and by running. Fixed:
+
+- The control task could reach the flash over the shared SPI bus, and three documents said it could not. Now a hardware lock set by the ROM, proven (`C21-lock`), with an attack case (D-084).
+- An event in the live demo could only be followed for about six seconds (D-085).
+- The comparison build's page showed the protected control program, and one line of the page was decided by the build flag instead of by the run (D-089).
+- `old_images_refused` was a typed number; it is counted now. The boot cases of the defensive suite now fail if the ROM neither starts an image nor halts, and if the power cut did not happen.
+- `kit::write_results` merges under a lock.
+
+Found and left, see the gaps below.
+
 ## Known gaps, recorded honestly
+
+- The words after "held" in the defence table name the expected mechanism. Several cases assert only the outcome (running flag, pins, boot result), not the mechanism: the kernel's fault counter is not read, "valve closed" is not checked. The README says so under the table.
+- The RFC 8554 vector is verified by the ROM's verifier code on the reference model with the message hashing replaced, not by the unmodified ROM on the pipeline.
+- The sensor table (C16) is measured; its test publishes and asserts nothing. Only the two sensor cases of the defensive suite are asserted.
+- `least_slack_cycles` comes from separate five-frame runs, not from the jitter runs it is printed beside.
+- The version floor's control block is hashed, not signed: someone who can write the flash chip itself can lower it. Physical access is out of scope; the flash lock covers software.
+- The microscope server starts a thread per connection without a limit and a panic in the replay would poison its lock. It listens on loopback only.
+- Some test loops have no cycle limit and would hang instead of failing (`defence.rs` stuck-sensor case, `kernel.rs`, `boot.rs`, `control.rs`).
+- The trace's "roots" can be incomplete: conditions of `IF` are not followed.
 
 - Escaped mutants (quarry back-end tests and the SoC mutation campaign) are not classified as equivalent or missed. It needs a miter of two netlists in `plumb`; not built yet (D-029).
 - Fetch consistency (the word decode sees is the word memory holds at that address) is tested, not proven. A proof needs the one-word abstraction on the fetch port plus the fact that tags do not change while user-mode instructions are in flight.
@@ -130,6 +151,8 @@ scripts/check.sh                 # everything, full sizes, rewrites results/ and
 scripts/check.sh --fast          # short, changes no files
 python3 scripts/checkdocs.py    # documents only
 python3 scripts/numbers.py      # copy results/ values into the doc number markers
+python3 scripts/size.py         # count lines and outside packages into results/size.json
+python3 scripts/figures.py      # redraw docs/img from results/
 cargo test --offline -j 2 -p quarry
 cargo test --offline -j 2 -p iss
 cargo test --offline -j 2 -p plumb -p plumbcheck
@@ -144,6 +167,7 @@ cargo test --offline -j 2 -p firmware --test boot -- --nocapture           # boo
 cargo test --offline -j 2 -p rig -- --nocapture                            # whole chain, plant, defensive suite, bit flips; about seven minutes
 cargo test --offline -j 2 -p microscope -- --nocapture                     # every hop of the trace
 scripts/demo.sh                                                            # the live demo
+OBELISK_CASE=flash cargo test --offline -j 2 -p rig --test defence -- --nocapture   # one case of the defensive suite
 cargo test --offline -j 2 -p menhir --test directed -- --nocapture
 OBELISK_FAST=1 cargo test --offline -j 2 -p menhir --test random -- --nocapture   # short campaign
 cargo test --offline -j 2 -p menhir --test random -- --nocapture                  # 10 million instructions, about 5 minutes
@@ -155,4 +179,4 @@ Rust builds always use `cargo --offline -j 2`. On Windows use `py -3.12` for `py
 
 ## Machine rules (short form)
 
-No installs. No Docker. One heavy job at a time, under 2 GB RAM. Small commits. Push after each step that passes.
+No installs. No Docker. One heavy job at a time, under 2 GB RAM. Commit only as lumidren with the existing git identity: small commits, one short plain subject, no body, no trailers, no other names. Push after each step that passes.
