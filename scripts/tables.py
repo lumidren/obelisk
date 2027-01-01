@@ -44,6 +44,13 @@ def bitflips(n):
     return grid(["Build and place"] + [t for _, t in fates], rows)
 
 
+def copper(w):
+    """The way of an output over the board, in words."""
+    end = w["terminal"]
+    return (f"FPGA ball {w['ball']}, module pin {w['header']}.{w['pin']}, then " + ", ".join(p["part"] for p in w["through"]) +
+            f", to terminal {end['part']} ({end['title']} {end['label']}): {sum(c['mm'] for c in w['copper']):.0f} mm of track in {len(w['nets'])} nets. Designed and routed, not built.")
+
+
 def journey(n):
     """The recorded command of results/journey.json, hop by hop."""
     t, pipe, gates, plant = n["journey.trace"], n["journey.pipeline"], n["journey.gates"], n["journey.plant"]
@@ -61,7 +68,7 @@ def journey(n):
         ["Processor", f"`{d['text']}` at `0x{d['pc']}` wrote `0x{d['value']:02x}` to the output device. It was in the memory stage in cycle {group(d['cycle'])}."],
         ["Gates", f"{len(gates['gates'])} nearest of {group(gates['cone'])} gates in front of flip-flop `{gates['title']}`. Its input is {int(gates['gates'][0]['value'])} in that cycle."],
         ["Pin", f"`out_pins[{bit}]` changes in cycle {group(change)}, one cycle after the store."],
-        ["Copper", "Not built. The board is the next milestone."],
+        ["Copper", copper(t["copper"])],
     ]
     return grid(["Layer", "What the recording shows"], rows)
 

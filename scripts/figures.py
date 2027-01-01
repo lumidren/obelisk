@@ -78,19 +78,16 @@ def clock(seconds):
 def hero(n, theme):
     """The name, the tagline and four measured numbers."""
     s = Svg(1000, 320, "OBELISK. Every layer. No black boxes. An industrial controller designed from the logic gates up.", theme)
-    # The mark: a monolith cut into its seven layers, and one command through six of them.
+    # The mark: a monolith cut into its seven layers, and one command through all of them.
     cx, top, base, layers = 96, 64, 296, 7
     half = lambda y: 26 + (y - top) * 22 / (base - top)
     s.path(f"M{cx} 22 L{cx + half(top)} {top} H{cx - half(top)} Z", "dim", 1.5, fill="band")
     step = (base - top) / layers
     for i in range(layers):
         a, b = top + i * step, top + (i + 1) * step
-        last = i == layers - 1
-        s.path(f"M{cx - half(a)} {a + 2} H{cx + half(a)} L{cx + half(b)} {b} H{cx - half(b)} Z", "line" if last else "dim", 1.5,
-               ' stroke-dasharray="4 5"' if last else "", fill="ground" if last else "band")
-    s.path(f"M{cx} {top + 10} V{top + 6 * step - 6}", "pick", 3)
-    s.path(f"M{cx} {top + 6 * step + 6} V{base - 8}", "dim", 2, ' stroke-dasharray="2 6"')
-    for i in range(6):
+        s.path(f"M{cx - half(a)} {a + 2} H{cx + half(a)} L{cx + half(b)} {b} H{cx - half(b)} Z", "dim", 1.5, fill="band")
+    s.path(f"M{cx} {top + 10} V{base - 14}", "pick", 3)
+    for i in range(7):
         s.dot(cx, top + (i + 0.5) * step, 4.5, "pick")
     s.text(226, 116, "OBELISK", 92, weight=800, extra=' letter-spacing="3"')
     s.text(230, 156, "Every layer. No black boxes.", 27, "dim")
@@ -134,13 +131,13 @@ def journey(n, theme):
     """One recorded valve command, from the plant to the pin. Everything here
     is read from results/journey.json, which a test writes from a replay."""
     t, pipe, gates, plant = n["journey.trace"], n["journey.pipeline"], n["journey.gates"], n["journey.plant"]
-    heights = [234, 248, 224, 284, 372, 150, 84]
+    heights = [234, 248, 224, 284, 372, 150, 400]
     tops = [28]
     for h in heights:
         tops.append(tops[-1] + h)
     s = Svg(1000, tops[-1] + 34, f"One recorded command followed down: {t['name']} is told to open, through the control program, kernel, pipeline and gates to the pin", theme)
     c = s.c
-    s.add(f"<style>@keyframes fall{{0%{{transform:translateY(0);opacity:0}}6%{{opacity:1}}94%{{opacity:1}}100%{{transform:translateY({tops[5] - tops[0]}px);opacity:0}}}}"
+    s.add(f"<style>@keyframes fall{{0%{{transform:translateY(0);opacity:0}}6%{{opacity:1}}94%{{opacity:1}}100%{{transform:translateY({tops[6] - tops[0]}px);opacity:0}}}}"
           ".pulse{animation:fall 7s linear infinite}@media (prefers-reduced-motion: reduce){.pulse{display:none}}</style>")
     RAIL, L, R = 30, 64, 984
 
@@ -148,9 +145,8 @@ def journey(n, theme):
         y = tops[i]
         if i:
             s.path(f"M{L} {y - 12} H{R}", "line", 1)
-        last = i == 6
         s.text(L, y + 26, f"{i + 1:02d}", 13, "dim", mono=True)
-        s.text(L + 30, y + 27, name, 21, "dim" if last else "ink", weight=700)
+        s.text(L + 30, y + 27, name, 21, "ink", weight=700)
         s.text(R, y + 26, note, 13.5, "dim", "end")
         return y + 50
 
@@ -160,13 +156,13 @@ def journey(n, theme):
         s.text(x + w / 2, y + 17.5, text, 13, "ink", "middle", 600 if lit else 400, True)
         return x + w + 8
 
-    # The rail: the command itself. Solid as far as the run was recorded.
+    # The rail: the command itself. Solid as far as the run was recorded; the
+    # copper is looked up in the layout of a board that is not built.
     node = lambda i: tops[i] + 21
     s.path(f"M{RAIL} {node(0)} V{node(5)}", "pick", 3)
-    s.path(f"M{RAIL} {node(5)} V{node(6)}", "dim", 2, ' stroke-dasharray="2 7"')
-    for i in range(6):
+    s.path(f"M{RAIL} {node(5)} V{node(6)}", "pick", 3, ' stroke-dasharray="3 7"')
+    for i in range(7):
         s.add(f'<circle cx="{RAIL}" cy="{node(i)}" r="7" fill="{c["pick"]}" stroke="{c["ground"]}" stroke-width="2"/>')
-    s.add(f'<circle cx="{RAIL}" cy="{node(6)}" r="6" fill="{c["ground"]}" stroke="{c["dim"]}" stroke-width="2"/>')
     s.add(f'<circle class="pulse" cx="{RAIL}" cy="{node(0)}" r="3.5" fill="{c["ink"]}"/>')
 
     # 1. Plant.
@@ -318,10 +314,47 @@ def journey(n, theme):
             s.path(f"M{GX + k * cw:.1f} {hi - 6} V{lo + 6}", "line", 1)
     s.path(d.strip(), "pick", 2.5)
 
-    # 7. Copper: not there.
-    y = head(6, "Copper", "not built yet")
-    s.text(L + 30, y + 4, "The board is the next milestone. Until it exists the trail ends at the pin.", 14, "dim")
-    s.text(L, tops[-1] + 18, f"Drawn by scripts/figures.py from results/journey.json: one command of a recorded run (seed {n['journey.seed']}). Nothing in it is typed in.", 12.5, "dim")
+    # 7. The copper, from the layout files of the board.
+    w = t["copper"]
+    y = head(6, "Copper", f"FPGA ball {w['ball']} to terminal {w['terminal']['title']} {w['terminal']['label']}, on the routed board OBELISK-1, which is not built")
+    board = json.loads((ROOT / "board" / "scope.json").read_text(encoding="utf-8"))
+    mine = [tr for tr in board["tracks"] if tr[2] in w["nets"]]
+    xs, ys = [p[0] for tr in mine for p in tr[3]], [p[1] for tr in mine for p in tr[3]]
+    BW, BH = R - L, 290
+    k = min(BW / (max(xs) - min(xs) + 14), BH / (max(ys) - min(ys) + 6))
+    ox, oy = L + BW / 2 - k * (min(xs) + max(xs)) / 2, y - 6 + BH / 2 + k * (min(ys) + max(ys)) / 2
+    bx, by = (lambda v: ox + k * v), (lambda v: oy - k * v)
+    s.add(f'<clipPath id="board"><rect x="{L}" y="{y - 6:g}" width="{BW}" height="{BH}" rx="5"/></clipPath>')
+    s.rect(L, y - 6, BW, BH, "band", 5)
+    s.add('<g clip-path="url(#board)">')
+    for name, _x0, y0, _x1, y1 in board["circuits"]:
+        if name == "FIELD":
+            s.rect(L, by(min(y1, board["height"])), BW, by(y0) - by(min(y1, board["height"])), "soft", 0, ' opacity="0.5"')
+            s.text(R - 12, by(y0) - 10, "field side, 24 V", 12.5, "dim", "end")
+            s.text(R - 12, by(y0) + 30, "logic side, 3.3 V", 12.5, "dim", "end")
+    line = lambda tr: "M" + " L".join(f"{bx(px):.1f} {by(py):.1f}" for px, py in tr[3])
+    near = lambda a, b: L - 30 < bx(a) < R + 30 and y - 40 < by(b) < y + BH + 30
+    for tr in board["tracks"]:
+        if tr[2] not in w["nets"] and any(near(*p) for p in tr[3]):
+            s.path(line(tr), "line", max(1.2, k * tr[1] * 0.8))
+    stops = {(w["part"], str(w["pin"])), (w["terminal"]["part"], w["terminal"]["pin"])} | {(p["part"], p[e]) for p in w["through"] for e in ("in", "out")}
+    for part, pin, net, px, py, pw, ph, th in board["pads"]:
+        if near(px, py):
+            hit = (part, pin) in stops
+            s.rect(round(bx(px), 1), round(by(py + ph), 1), round(k * pw, 1), round(k * ph, 1), "pick" if hit else "rest" if net in w["nets"] else "line", round(k * pw / 2, 1) if th else 1)
+    for tr in mine:
+        s.path(line(tr), "pick", round(k * tr[1], 1), ' stroke-dasharray="7 6"' if tr[0] else "")
+    for vx, vy, net in board["vias"]:
+        if net in w["nets"]:
+            s.dot(round(bx(vx), 1), round(by(vy), 1), round(k * 0.3, 1), "pick")
+    s.add("</g>")
+    where = {b[0]: (b[2] + b[4] / 2, b[3] + b[5] / 2) for b in board["bodies"]}
+    for p in w["through"]:
+        px, py = where[p["part"]]
+        s.text(round(bx(px), 1), round(by(py) + 4.5, 1), p["part"], 13, "ink", "middle", 700, True)
+    s.text(L, y + BH + 16, f"{w['header']}.{w['pin']} > " + " > ".join(p["part"] for p in w["through"]) + f" > {w['terminal']['part']}.{w['terminal']['pin']}", 13, "ink", mono=True)
+    s.text(R, y + BH + 16, "dashed: on the back of the board", 13, "dim", "end")
+    s.text(L, tops[-1] + 18, f"Drawn by scripts/figures.py from results/journey.json, one command of a recorded run (seed {n["journey.seed"]}), and board/scope.json. Nothing in it is typed in.", 12.5, "dim")
     return s.done()
 
 
@@ -336,10 +369,11 @@ def stack(n, theme):
         ("Prover", "plumb, plumbcheck", "prover", f"{n['proofs.properties_proven']} of {n['proofs.properties']}", "properties proven"),
         ("Processor", "menhir, iss", "processor", group(n["menhir.lockstep_instructions"]), f"instructions, {n['menhir.lockstep_mismatches']} mismatches"),
         ("Hardware language", "quarry, flint", "hdl", group(n["quarry.fuzz_comparisons"]), f"comparisons, {n['quarry.fuzz_mismatches']} mismatches"),
+        ("Board", "board/tools", "board", f"{n['board.routed']} of {n['board.connections']}", f"connections routed, {n['board.copper_errors']} errors; not built"),
     ]
     H = 50
-    s = Svg(1000, 64 + H * (len(rows) + 1), "Every layer of OBELISK with its size in lines and one measured number", theme)
-    s.text(0, 26, f"{group(n['size.lines_total'])} lines in {n['size.crates']} crates. {n['size.external_crates']} of them from anywhere else.", 24, weight=700)
+    s = Svg(1000, 64 + H * len(rows), "Every layer of OBELISK with its size in lines and one measured number", theme)
+    s.text(0, 26, f"{group(n['size.lines_total'])} lines, {n['size.crates']} crates, {n['size.external_crates']} of them from outside.", 24, weight=700)
     most = max(n[f"size.lines_{key}"] for _, _, key, _, _ in rows)
     X, W = 236, 330
     for i, (name, crates, key, big, small) in enumerate(rows):
@@ -355,11 +389,6 @@ def stack(n, theme):
         s.text(986, y + 22, big, 17, "ink", "end", 700)
         s.text(986, y + 40, small, 12.5, "dim", "end")
     y = 54 + len(rows) * H
-    s.text(14, y + 22, "Board", 16, "dim", weight=700)
-    s.text(14, y + 40, "OBELISK-1", 12, "dim", mono=True)
-    s.path(f"M{X} {y + 25} H{X + 120}", "dim", 2, ' stroke-dasharray="3 7"')
-    s.text(X + 132, y + 30, "not designed yet", 13, "dim")
-    s.text(986, y + 30, "next", 17, "dim", "end", 700)
     return s.done()
 
 

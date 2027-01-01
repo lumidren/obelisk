@@ -32,6 +32,11 @@ else
   exit 1
 fi
 
+step "board"
+# Rebuilds every board file from the one source and the stored route into a
+# scratch folder, checks the copper, and compares with what is in the repo.
+$PY board/tools/build.py --check
+
 if [ $FAST = 0 ]; then
   step "numbers"
   $PY scripts/size.py

@@ -15,7 +15,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "results" / "size.json"
-CODE = {".rs", ".bas", ".st", ".s", ".py", ".js", ".css", ".html", ".sh"}
+CODE = {".mjs", ".rs", ".bas", ".st", ".s", ".py", ".js", ".css", ".html", ".sh"}
 
 # Each layer and the paths that belong to it. The first match wins.
 LAYERS = [
@@ -27,6 +27,7 @@ LAYERS = [
     ("kernel", ["fw/strata.bas", "fw/strata.s", "fw/task.bas", "fw/diag.bas", "fw/comm.bas", "fw/modbus.bas"]),
     ("plant", ["crates/cistern/", "crates/rig/", "fw/"]),
     ("microscope", ["crates/microscope/", "web/"]),
+    ("board", ["board/tools/"]),
     ("tooling", ["crates/kit/", "scripts/"]),
 ]
 
