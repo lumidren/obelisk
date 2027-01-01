@@ -111,11 +111,11 @@ Last updated: 2027-01-01
 
 ## Review of 2027-01-01
 
-A second pass over milestones 4 to 8, by reading and by running. Fixed:
+A second pass over milestones 4 to 8, by reading and by running. Two sessions worked on it at the same time and pushed to the same branch; the other one fixed the version floor (D-084) and made the sensor test assert (D-085). Fetch before every push. Fixed here:
 
-- The control task could reach the flash over the shared SPI bus, and three documents said it could not. Now a hardware lock set by the ROM, proven (`C21-lock`), with an attack case (D-084).
-- An event in the live demo could only be followed for about six seconds (D-085).
-- The comparison build's page showed the protected control program, and one line of the page was decided by the build flag instead of by the run (D-089).
+- The control task could reach the flash over the shared SPI bus, and three documents said it could not. Now a hardware lock set by the ROM, proven (`C21-lock`), with an attack case (D-086).
+- An event in the live demo could only be followed for about six seconds (D-087).
+- The comparison build's page showed the protected control program, and one line of the page was decided by the build flag instead of by the run (D-091).
 - `old_images_refused` was a typed number; it is counted now. The boot cases of the defensive suite now fail if the ROM neither starts an image nor halts, and if the power cut did not happen.
 - `kit::write_results` merges under a lock.
 
@@ -125,7 +125,6 @@ Found and left, see the gaps below.
 
 - The words after "held" in the defence table name the expected mechanism. Several cases assert only the outcome (running flag, pins, boot result), not the mechanism: the kernel's fault counter is not read, "valve closed" is not checked. The README says so under the table.
 - The RFC 8554 vector is verified by the ROM's verifier code on the reference model with the message hashing replaced, not by the unmodified ROM on the pipeline.
-- The sensor table (C16) is measured; its test publishes and asserts nothing. Only the two sensor cases of the defensive suite are asserted.
 - `least_slack_cycles` comes from separate five-frame runs, not from the jitter runs it is printed beside.
 - The version floor's control block is hashed, not signed: someone who can write the flash chip itself can lower it. Physical access is out of scope; the flash lock covers software.
 - The microscope server starts a thread per connection without a limit and a panic in the replay would poison its lock. It listens on loopback only.
