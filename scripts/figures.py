@@ -16,11 +16,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "img"
 SANS = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace"
+# Blue and orange are a pair that stays apart for colour-blind readers, and
+# both clear 3:1 against their background. Red only ever comes with a cross.
 THEMES = {
-    "light": dict(ink="#1f2328", dim="#59636e", line="#d1d9e0", band="#f6f8fa", rest="#c3ccd5", good="#2a78d6", bad="#d03b3b",
-                  pick="#b45f00", water="#cfe3f7", ground="#ffffff"),
-    "dark": dict(ink="#f0f6fc", dim="#9198a1", line="#30363d", band="#151b23", rest="#4b545f", good="#3987e5", bad="#e0524d",
-                 pick="#ffb347", water="#17395e", ground="#0d1117"),
+    "light": dict(ink="#1f2328", dim="#59636e", line="#d1d9e0", band="#f6f8fa", rest="#c2c9d1", good="#257de0", bad="#dc3c3d",
+                  pick="#e0611f", soft="#fdeee5", water="#cfe3f7", ground="#ffffff"),
+    "dark": dict(ink="#f0f6fc", dim="#9198a1", line="#30363d", band="#151b23", rest="#4b545f", good="#338ced", bad="#eb6263",
+                 pick="#e76624", soft="#3b2014", water="#17395e", ground="#0d1117"),
 }
 
 
@@ -69,82 +71,361 @@ class Svg:
         return "\n".join(self.o + ["</svg>"]) + "\n"
 
 
+def clock(seconds):
+    return f"{int(seconds) // 3600:02d}:{int(seconds) // 60 % 60:02d}:{seconds % 60:04.1f}"
+
+
 def hero(n, theme):
-    """A core sample: one command on its way through every layer."""
-    s = Svg(1280, 900, "OBELISK: one valve command on its way through seven layers, from the plant to the copper", theme)
-    s.text(40, 92, "OBELISK", 84, weight=800, extra=' letter-spacing="2"')
-    s.text(44, 130, "Every layer. No black boxes.", 24, "dim")
-    s.text(1240, 92, "An industrial controller", 24, anchor="end", weight=600)
-    s.text(1240, 124, "designed from the logic gates up", 24, "dim", "end")
-    top, h, L = 164, 100, 226
-    x = 700.0
-    layers = [
-        ("Plant", "a valve opens", f"{n['defence.protected_held']} of {n['defence.cases']}", "attacks held"),
-        ("Control program", "one line decided it", group(n["st.diff_programs"]), "programs match a second interpreter"),
-        ("Kernel", "in its time slot", f"{n['strata.jitter_worst_cycles']} cycles", "worst jitter, measured"),
-        ("Processor", "one store instruction", group(n["menhir.lockstep_instructions"]), "instructions in lockstep"),
-        ("Gates", "one flip-flop", f"{n['proofs.properties_proven']} of {n['proofs.properties']}", "properties proven"),
-        ("Pin", "one level changes", group(n["microscope.events_traced"]), "commands traced to here"),
-        ("Copper", "one trace", "next", "the board is not designed yet"),
+    """The name, the tagline and four measured numbers."""
+    s = Svg(1000, 320, "OBELISK. Every layer. No black boxes. An industrial controller designed from the logic gates up.", theme)
+    # The mark: a monolith cut into its seven layers, and one command through six of them.
+    cx, top, base, layers = 96, 64, 296, 7
+    half = lambda y: 26 + (y - top) * 22 / (base - top)
+    s.path(f"M{cx} 22 L{cx + half(top)} {top} H{cx - half(top)} Z", "dim", 1.5, fill="band")
+    step = (base - top) / layers
+    for i in range(layers):
+        a, b = top + i * step, top + (i + 1) * step
+        last = i == layers - 1
+        s.path(f"M{cx - half(a)} {a + 2} H{cx + half(a)} L{cx + half(b)} {b} H{cx - half(b)} Z", "line" if last else "dim", 1.5,
+               ' stroke-dasharray="4 5"' if last else "", fill="ground" if last else "band")
+    s.path(f"M{cx} {top + 10} V{top + 6 * step - 6}", "pick", 3)
+    s.path(f"M{cx} {top + 6 * step + 6} V{base - 8}", "dim", 2, ' stroke-dasharray="2 6"')
+    for i in range(6):
+        s.dot(cx, top + (i + 0.5) * step, 4.5, "pick")
+    s.text(226, 116, "OBELISK", 92, weight=800, extra=' letter-spacing="3"')
+    s.text(230, 156, "Every layer. No black boxes.", 27, "dim")
+    s.text(230, 192, "An industrial controller designed from the logic gates up.", 18)
+    facts = [
+        (group(n["size.lines_total"]), f"lines, {n['size.external_crates']} external crates"),
+        (f"{n['proofs.properties_proven']} of {n['proofs.properties']}", "properties proven"),
+        (group(n["menhir.lockstep_instructions"]), "instructions in lockstep"),
+        (f"{n['defence.protected_held']} of {n['defence.cases']}", "attacks held, simulated"),
     ]
-    for i, (name, sub, big, small) in enumerate(layers):
-        y = top + i * h
-        if i % 2 == 0:
-            s.rect(0, y, 1280, h, "band")
+    for i, (big, small) in enumerate(facts):
+        x = 230 + i * 192
+        s.path(f"M{x} 232 V296", "line", 1.5)
+        s.text(x + 14, 262, big, 28, weight=750)
+        s.text(x + 14, 286, small, 12.5, "dim")
+    return s.done()
+
+
+def hero_narrow(n, theme):
+    """The hero for a phone: the same words and numbers, stacked."""
+    s = Svg(480, 372, "OBELISK. Every layer. No black boxes. An industrial controller designed from the logic gates up.", theme)
+    s.rect(2, 6, 64, 5, "pick", 2.5)
+    s.text(0, 96, "OBELISK", 86, weight=800, extra=' letter-spacing="2"')
+    s.text(2, 134, "Every layer. No black boxes.", 26, "dim")
+    s.text(2, 168, "An industrial controller designed from the logic gates up.", 16.5)
+    facts = [
+        (group(n["size.lines_total"]), f"lines, {n['size.external_crates']} external crates"),
+        (f"{n['proofs.properties_proven']} of {n['proofs.properties']}", "properties proven"),
+        (group(n["menhir.lockstep_instructions"]), "instructions in lockstep"),
+        (f"{n['defence.protected_held']} of {n['defence.cases']}", "attacks held, simulated"),
+    ]
+    for i, (big, small) in enumerate(facts):
+        x, y = 2 + (i % 2) * 240, 206 + (i // 2) * 84
+        s.path(f"M{x} {y} V{y + 62}", "line", 1.5)
+        s.text(x + 14, y + 30, big, 30, weight=750)
+        s.text(x + 14, y + 54, small, 15, "dim")
+    return s.done()
+
+
+def journey(n, theme):
+    """One recorded valve command, from the plant to the pin. Everything here
+    is read from results/journey.json, which a test writes from a replay."""
+    t, pipe, gates, plant = n["journey.trace"], n["journey.pipeline"], n["journey.gates"], n["journey.plant"]
+    heights = [234, 248, 196, 284, 372, 150, 84]
+    tops = [28]
+    for h in heights:
+        tops.append(tops[-1] + h)
+    s = Svg(1000, tops[-1] + 34, f"One recorded command followed down: {t['name']} is told to open, through the control program, kernel, pipeline and gates to the pin", theme)
+    c = s.c
+    s.add(f"<style>@keyframes fall{{0%{{transform:translateY(0);opacity:0}}6%{{opacity:1}}94%{{opacity:1}}100%{{transform:translateY({tops[5] - tops[0]}px);opacity:0}}}}"
+          ".pulse{animation:fall 7s linear infinite}@media (prefers-reduced-motion: reduce){.pulse{display:none}}</style>")
+    RAIL, L, R = 30, 64, 984
+
+    def head(i, name, note):
+        y = tops[i]
+        if i:
+            s.path(f"M{L} {y - 12} H{R}", "line", 1)
         last = i == 6
-        s.text(40, y + 47, name, 22, "dim" if last else "ink", weight=650)
-        s.text(40, y + 72, sub, 16, "dim")
-        s.text(1240, y + 47, big, 26, "dim" if last else "ink", "end", 700)
-        s.text(1240, y + 72, small, 16, "dim", "end")
-    row = lambda i: top + i * h
-    # The command itself, down through all of them. Everything else covers it.
-    for a, b in [(row(0) + 84, row(1) + 31), (row(1) + 69, row(2) + 38), (row(2) + 64, row(3) + 38), (row(3) + 60, row(4) + 24), (row(4) + 76, row(5) + 28)]:
-        s.path(f"M{x} {a} V{b}", "pick", 3)
-    s.path(f"M{x} {row(5) + 72} V{row(6) + 14}", "dim", 3, ' stroke-dasharray="3 9"')
-    # Plant: a tank, a pipe and the valve.
-    y = row(0)
-    s.rect(L + 74, y + 50, 116, 32, "water")
-    s.path(f"M{L + 74} {y + 20} V{y + 82} H{L + 190} V{y + 20}", "dim")
-    s.path(f"M{L + 190} {y + 66} H{x - 24} M{x + 24} {y + 66} H{x + 190}", "rest", 6)
-    s.path(f"M{x - 24} {y + 48} L{x + 24} {y + 84} V{y + 48} L{x - 24} {y + 84} Z", "pick", 2.5, fill="ground")
-    # Control program: the real line.
-    y = row(1)
-    code = next(l for l in (ROOT / "fw" / "water.st").read_text(encoding="utf-8").splitlines() if l.strip().startswith("v101 :="))
-    s.rect(L + 60, y + 31, 650, 38, "ground", 3, f' stroke="{s.c["pick"]}" stroke-width="1.5"')
-    s.text(L + 78, y + 56, code.strip(), 17, "pick", mono=True)
-    # Kernel: two frames of slots.
-    y = row(2)
-    for k in range(2):
-        a = L + 60 + k * 290
-        s.rect(a, y + 38, 170, 26, "good", 3)
-        s.rect(a + 174, y + 38, 112, 26, "rest", 3)
-        s.text(a + 85, y + 56, "control", 14, "#ffffff", "middle", 600)
-        s.text(a + 230, y + 56, "other task", 14, "ink", "middle")
-    # Processor: the instruction moving through the stages.
-    y = row(3)
-    for r in range(3):
-        for k, st in enumerate(["F", "D", "X", "M", "W"]):
-            a, b = x - 130 + (k + r - 1) * 52, y + 12 + r * 26
-            mine = r == 1
-            s.rect(a, b, 48, 22, "pick" if mine else "line", 2, "")
-            s.text(a + 24, b + 16, st, 14, "ground" if mine else "ink", "middle", 700 if mine else 400, True)
-    # Gates.
-    y = row(4)
-    gate = lambda gx, gy, lit: s.path(f"M{gx} {gy - 14} H{gx + 14} A14 14 0 0 1 {gx + 14} {gy + 14} H{gx} Z", "pick" if lit else "dim", 2, fill="ground")
-    s.path(f"M{x - 230} {y + 24} H{x - 180} M{x - 230} {y + 38} H{x - 180} M{x - 230} {y + 70} H{x - 180}", "dim")
-    s.path(f"M{x - 152} {y + 31} H{x - 110} V{y + 43} H{x - 90} M{x - 152} {y + 63} H{x - 110} V{y + 57} H{x - 90} M{x - 62} {y + 50} H{x - 22}", "pick", 2.5)
-    gate(x - 180, y + 31, True); gate(x - 180, y + 63, True); gate(x - 90, y + 50, True)
-    s.rect(x - 22, y + 24, 44, 52, "ground", 2, f' stroke="{s.c["pick"]}" stroke-width="2.5"')
-    s.text(x, y + 56, "FF", 16, "pick", "middle", 700, True)
-    s.path(f"M{x + 22} {y + 50} H{x + 150}", "dim")
-    # Pin: a level that rises.
-    y = row(5)
-    s.path(f"M{x - 260} {y + 72} H{x} V{y + 28} H{x + 230}", "pick", 3)
-    # Copper: dashed, because it does not exist.
-    y = row(6)
-    s.path(f"M{x} {y + 14} V{y + 40} L{x + 26} {y + 66} H{x + 200}", "dim", 3, ' stroke-dasharray="3 9"')
-    for b in (row(1) + 31, row(2) + 38, row(3) + 38, row(4) + 24, row(5) + 28):
-        s.dot(x, b, 5, "pick")
+        s.text(L, y + 26, f"{i + 1:02d}", 13, "dim", mono=True)
+        s.text(L + 30, y + 27, name, 21, "dim" if last else "ink", weight=700)
+        s.text(R, y + 26, note, 13.5, "dim", "end")
+        return y + 50
+
+    def chip(x, y, text, lit=False, w=None):
+        w = w or 7.9 * len(text) + 20
+        s.rect(x, y, w, 26, "soft" if lit else "band", 4, f' stroke="{c["pick" if lit else "line"]}" stroke-width="{1.5 if lit else 1}"')
+        s.text(x + w / 2, y + 17.5, text, 13, "ink", "middle", 600 if lit else 400, True)
+        return x + w + 8
+
+    # The rail: the command itself. Solid as far as the run was recorded.
+    node = lambda i: tops[i] + 21
+    s.path(f"M{RAIL} {node(0)} V{node(5)}", "pick", 3)
+    s.path(f"M{RAIL} {node(5)} V{node(6)}", "dim", 2, ' stroke-dasharray="2 7"')
+    for i in range(6):
+        s.add(f'<circle cx="{RAIL}" cy="{node(i)}" r="7" fill="{c["pick"]}" stroke="{c["ground"]}" stroke-width="2"/>')
+    s.add(f'<circle cx="{RAIL}" cy="{node(6)}" r="6" fill="{c["ground"]}" stroke="{c["dim"]}" stroke-width="2"/>')
+    s.add(f'<circle class="pulse" cx="{RAIL}" cy="{node(0)}" r="3.5" fill="{c["ink"]}"/>')
+
+    # 1. Plant.
+    y = head(0, "Plant", f"{t['name']} is told to {'open' if t['on'] else 'close'} at plant time {clock(t['time'])}")
+    source = (ROOT / "crates" / "cistern" / "src" / "lib.rs").read_text(encoding="utf-8")
+    tank_height = float(re.search(r"raw: Tank::new\([\d.]+, ([\d.]+),", source)[1])
+    water = (ROOT / "fw" / "water.st").read_text(encoding="utf-8").splitlines()
+    marks = [float(v) for v in re.findall(r"raw [<>] ([\d.]+)", water[t["line"] - 2])]
+    py, tx, tw, th = y + 26, 300, 150, 100
+    s.text(L, py - 12, "river", 13, "dim")
+    s.path(f"M{L} {py} H{158} M{202} {py} H{tx + 40} V{py + 22}", "rest", 6)
+    s.path(f"M158 {py - 16} L202 {py + 16} V{py - 16} L158 {py + 16} Z", "pick", 2.5, fill="soft")
+    s.text(180, py - 26, t["name"], 14, weight=700, anchor="middle")
+    s.text(180, py + 36, "opens" if t["on"] else "closes", 13, "dim", "middle")
+    level = th * plant["raw"] / tank_height
+    s.rect(tx, py + 14 + th - level, tw, level, "water")
+    s.path(f"M{tx} {py + 8} V{py + 14 + th} H{tx + tw} V{py + 8}", "dim", 2)
+    for m in marks:
+        my = py + 14 + th - th * m / tank_height
+        s.path(f"M{tx} {my} H{tx + tw}", "dim", 1, ' stroke-dasharray="4 4"')
+        s.text(tx + tw + 8, my + 4, f"{m:.1f} m", 12, "dim", mono=True)
+    s.text(tx + tw / 2, py + 14 + th - level / 2 + 5, f"{plant['raw']:.2f} m", 15, weight=700, anchor="middle", mono=True)
+    s.text(tx + tw / 2, py + 14 + th + 20, "T-101 raw water", 12.5, "dim", "middle")
+    facts = [("plant time", clock(plant["time"])), ("raw water, T-101", f"{plant['raw']:.2f} m"), ("clear well, T-201", f"{plant['clear']:.2f} m"), ("town demand", f"{plant['demand'] * 100:.0f} %")]
+    for i, (k, v) in enumerate(facts):
+        fy = y + 22 + i * 30
+        s.path(f"M620 {fy + 9} H{R}", "line", 1)
+        s.text(620, fy, k, 14, "dim")
+        s.text(R, fy, v, 14, "ink", "end", 600, True)
+
+    # 2. The control program: the statement and what it read.
+    o, dv = t["origin"], t["device"]
+    y = head(1, "Control program", f"fw/water.st line {t['line']} decided it")
+    rows = range(t["line"] - 2, t["line"] + 1)
+    s.rect(L, y, R - L, 24 * len(rows) + 16, "band", 5)
+    for k, ln in enumerate(rows):
+        ly = y + 8 + k * 24
+        if ln == t["line"]:
+            s.rect(L, ly, R - L, 24, "soft")
+            s.rect(L, ly, 4, 24, "pick")
+        s.text(L + 44, ly + 17, ln, 13, "dim", "end", mono=True)
+        s.text(L + 60, ly + 17, water[ln - 1].strip(), 13, "ink" if ln == t["line"] else "dim", weight=600 if ln == t["line"] else 400, mono=True)
+    cy = y + 24 * len(rows) + 34
+    word = lambda v: ("TRUE" if v["value"] else "FALSE") if v["kind"] == "BOOL" else str(v["value"])
+    s.text(L, cy + 17, "it read", 13.5, "dim")
+    x = L + 64
+    for v in t["variables"][1:]:
+        x = chip(x, cy, f"{v['name']} {word(v)}")
+    s.text(x + 4, cy + 18, "and stored", 13.5, "dim")
+    chip(x + 84, cy, f"{t['variables'][0]['name']} {word(t['variables'][0])}", True)
+    s.text(L, cy + 56, f"compiled to   {o['text']}   at 0x{o['pc']}, executed in cycle {group(o['cycle'])}", 13, "dim", mono=True)
+
+    # 3. The kernel: who had the processor during that frame.
+    f = t["frame"]
+    y = head(2, "Kernel", f"frame {f['index']}: {group(f['length'])} cycles, {group(t['instructions'])} instructions, replayed to digest {t['replay']}")
+    X, W = 190, R - 190
+    lanes = ["control", "kernel", "diagnostics"]
+    for k, who in enumerate(lanes):
+        ly = y + k * 28
+        s.text(L, ly + 15, who, 14)
+        s.rect(X, ly + 9, W, 2, "line")
+        for name, a, b in f["spans"]:
+            if name == who:
+                s.rect(X + W * (a - f["start"]) / f["length"], ly, max(W * (b - a) / f["length"], 1.5), 20, "good" if who == "control" else "rest", 2)
+    for cyc in (o["cycle"], dv["cycle"]):
+        mx = X + W * (cyc - f["start"]) / f["length"]
+        s.path(f"M{mx:.1f} {y - 6} V{y + 84}", "pick", 1.5)
+    mx = X + W * (o["cycle"] - f["start"]) / f["length"]
+    s.text(mx + 14, y + 104, f"+{group(o['cycle'] - f['start'])}  the statement runs", 13, "ink", mono=True)
+    s.text(mx + 14, y + 122, f"+{group(dv['cycle'] - f['start'])}  the output word is written", 13, "ink", mono=True)
+    s.text(R, y + 104, f"one frame, {group(f['length'])} cycles", 13, "dim", "end")
+
+    # 4. The processor: the store on its way through the pipeline.
+    y = head(3, "Processor", f"{dv['text']}  at 0x{dv['pc']} writes 0x{dv['value']:02x} to the output device at 0x{dv['address']}")
+    cols = [col for col in pipe["columns"] if dv["cycle"] - 3 <= col["cycle"] <= dv["cycle"] + 2]
+    GX = 160
+    cw = (R - GX) / len(cols)
+    for k, col in enumerate(cols):
+        at = col["cycle"] == dv["cycle"]
+        s.text(GX + k * cw + cw / 2, y + 12, group(col["cycle"]), 12.5, "ink" if at else "dim", "middle", 700 if at else 400, True)
+    for r, stage in enumerate(["Fetch", "Decode", "Execute", "Memory", "Output pins"]):
+        ry = y + 24 + r * 34
+        s.text(L, ry + 19, stage, 14, "dim" if r == 4 else "ink")
+        for k, col in enumerate(cols):
+            if r < 4:
+                st = col["stages"][r]
+                label = "" if st is None else st.get("text") or "0x" + st["pc"]
+                mine = st is not None and st["pc"] == dv["pc"]
+            else:
+                label = f"0x{col['out']:02x}"
+                mine = k > 0 and col["out"] != cols[k - 1]["out"]
+            s.rect(GX + k * cw + 3, ry, cw - 6, 28, "soft" if mine else "band", 3, f' stroke="{c["pick"]}" stroke-width="1.5"' if mine else "")
+            s.text(GX + k * cw + cw / 2, ry + 18.5, label, 12, "ink" if mine else "dim", "middle", 600 if mine else 400, True)
+    s.text(L, y + 24 + 5 * 34 + 14, "Each column is one clock cycle, read back from the pipeline registers of the design.", 13, "dim")
+
+    # 5. The gates in front of the flip-flop, with their values in that cycle.
+    g = gates["gates"]
+    y = head(4, "Gates", f"{len(g)} nearest of {group(gates['cone'])} gates in front of flip-flop {gates['title']}, cycle {group(gates['cycle'])}")
+    depth = max(x["depth"] for x in g)
+    NW, NH = 94, 20
+    colw = (R - L - NW) / depth
+    mid = y + 148
+    where = {}
+    for d in range(depth + 1):
+        column = [x for x in g if x["depth"] == d]
+        gap = min(34, 272 / max(len(column), 1))
+        for k, x in enumerate(column):
+            where[x["id"]] = (R - NW - d * colw, mid + (k - (len(column) - 1) / 2) * gap)
+    value = {x["id"]: x["value"] for x in g}
+    for lit in (False, True):   # lit wires on top
+        for x in g:
+            px, pyy = where[x["id"]]
+            for src in x["from"]:
+                if value[src] != lit:
+                    continue
+                sx, sy = where[src]
+                s.path(f"M{sx + NW:.1f} {sy:.1f} C{sx + NW + 14:.1f} {sy:.1f} {px - 14:.1f} {pyy:.1f} {px:.1f} {pyy:.1f}", "pick" if lit else "line", 1.8 if lit else 1.2)
+    for x in g:
+        gx, gy = where[x["id"]]
+        lit = x["value"]
+        if x["cut"]:
+            s.path(f"M{gx - 12:.1f} {gy:.1f} H{gx:.1f}", "dim", 1.2, ' stroke-dasharray="2 3"')
+        s.rect(gx, gy - NH / 2, NW, NH, "soft" if lit else "ground", 3, f' stroke="{c["pick" if lit else "rest"]}" stroke-width="{1.5 if lit else 1}"')
+        label = x["name"] or {"dff": "FF"}.get(x["kind"], x["kind"].upper())
+        s.text(gx + 6, gy + 4, label, 10.5, "ink" if lit else "dim", mono=True)
+        s.text(gx + NW - 6, gy + 4, int(lit), 11, "ink" if lit else "dim", "end", 700, True)
+    rx, ry = where[g[0]["id"]]
+    s.path(f"M{rx + NW / 2} {ry + NH / 2} V{ry + 44}", "pick", 1.8)
+    s.rect(rx - 26, ry + 44, NW + 26, 42, "ground", 3, f' stroke="{c["pick"]}" stroke-width="2"')
+    s.text(rx + NW / 2 - 13, ry + 62, "flip-flop", 12, "dim", "middle")
+    s.text(rx + NW / 2 - 13, ry + 78, gates["title"], 12, "ink", "middle", 700, True)
+    s.rect(L, y + 300 - 14, 14, 14, "soft", 3, f' stroke="{c["pick"]}" stroke-width="1.5"')
+    s.text(L + 22, y + 298, "carries 1", 13, "dim")
+    s.rect(L + 100, y + 300 - 14, 14, 14, "ground", 3, f' stroke="{c["rest"]}"')
+    s.text(L + 122, y + 298, "carries 0", 13, "dim")
+    s.text(R, y + 298, f"root gate described at {g[0]['source'].rsplit(':', 1)[0]}", 13, "dim", "end", mono=True)
+
+    # 6. The pin, on the same cycles as the pipeline above.
+    bit = t["bit"]
+    y = head(5, "Pin", f"out_pins[{bit}] changes one cycle after the store")
+    lo, hi = y + 50, y + 16
+    s.text(L, y + 38, t["name"], 14)
+    d = ""
+    for k, col in enumerate(cols):
+        lv = hi if col["out"] >> bit & 1 else lo
+        d += (f"M{GX:.1f} {lv} " if k == 0 else f"V{lv} ") + f"H{GX + (k + 1) * cw:.1f} "
+        s.text(GX + k * cw + cw / 2, lo + 24, group(col["cycle"]), 12, "dim", "middle", mono=True)
+        if k:
+            s.path(f"M{GX + k * cw:.1f} {hi - 6} V{lo + 6}", "line", 1)
+    s.path(d.strip(), "pick", 2.5)
+
+    # 7. Copper: not there.
+    y = head(6, "Copper", "not built yet")
+    s.text(L + 30, y + 4, "The board is the next milestone. Until it exists the trail ends at the pin.", 14, "dim")
+    s.text(L, tops[-1] + 18, f"Drawn by scripts/figures.py from results/journey.json: one command of a recorded run (seed {n['journey.seed']}). Nothing in it is typed in.", 12.5, "dim")
+    return s.done()
+
+
+def stack(n, theme):
+    """What was written, layer by layer, and one measured number for each."""
+    rows = [
+        ("Microscope", "microscope, web", "microscope", group(n["microscope.events_traced"]), f"commands traced, {n['microscope.events_failed']} failed"),
+        ("Plant and attacks", "cistern, rig", "plant", f"{n['defence.protected_held']} of {n['defence.cases']}", "attacks held in simulation"),
+        ("Kernel", "strata", "kernel", f"{n['strata.jitter_worst_cycles']} cycles", f"jitter over {group(n['strata.jitter_starts_measured'])} starts"),
+        ("Secure boot", "plinth, lms", "boot", group(n["plinth.power_cuts"]), f"power cuts, {n['plinth.power_cuts_no_image']} dead controllers"),
+        ("Compiler", "basalt, rvasm, ref", "compiler", group(n["basalt.diff_programs"] + n["st.diff_programs"]), f"programs checked, {n['basalt.diff_mismatches'] + n['st.diff_mismatches']} mismatches"),
+        ("Prover", "plumb, plumbcheck", "prover", f"{n['proofs.properties_proven']} of {n['proofs.properties']}", "properties proven"),
+        ("Processor", "menhir, iss", "processor", group(n["menhir.lockstep_instructions"]), f"instructions, {n['menhir.lockstep_mismatches']} mismatches"),
+        ("Hardware language", "quarry, flint", "hdl", group(n["quarry.fuzz_comparisons"]), f"comparisons, {n['quarry.fuzz_mismatches']} mismatches"),
+    ]
+    H = 50
+    s = Svg(1000, 64 + H * (len(rows) + 1), "Every layer of OBELISK with its size in lines and one measured number", theme)
+    s.text(0, 26, f"{group(n['size.lines_total'])} lines in {n['size.crates']} crates. {n['size.external_crates']} of them from anywhere else.", 24, weight=700)
+    most = max(n[f"size.lines_{key}"] for _, _, key, _, _ in rows)
+    X, W = 236, 330
+    for i, (name, crates, key, big, small) in enumerate(rows):
+        y = 54 + i * H
+        if i % 2 == 0:
+            s.rect(0, y, 1000, H, "band")
+        s.text(14, y + 22, name, 16, weight=700)
+        s.text(14, y + 40, crates, 12, "dim", mono=True)
+        lines = n[f"size.lines_{key}"]
+        w = W * lines / most
+        s.path(f"M{X} {y + 17} H{X + w - 4:.1f} a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H{X} Z", "none", 0, fill="good")
+        s.text(X + w + 8, y + 30, f"{group(lines)} lines", 13, "dim")
+        s.text(986, y + 22, big, 17, "ink", "end", 700)
+        s.text(986, y + 40, small, 12.5, "dim", "end")
+    y = 54 + len(rows) * H
+    s.text(14, y + 22, "Board", 16, "dim", weight=700)
+    s.text(14, y + 40, "OBELISK-1", 12, "dim", mono=True)
+    s.path(f"M{X} {y + 25} H{X + 120}", "dim", 2, ' stroke-dasharray="3 7"')
+    s.text(X + 132, y + 30, "not designed yet", 13, "dim")
+    s.text(986, y + 30, "next", 17, "dim", "end", 700)
+    return s.done()
+
+
+def proofs(n, theme):
+    """Every property and how it was proven, and what the mutants say."""
+    ids = sorted((k[len("proofs."):-len("_verdict")] for k in n if k.startswith("proofs.") and k.endswith("_verdict")),
+                 key=lambda k: (not k[0] == "C", int(re.sub(r"\D", "", k.split("_")[0]) or 0), k))
+    per, TW, TH = 5, 194, 50
+    grid = -(-len(ids) // per) * (TH + 8)
+    s = Svg(1000, 70 + grid + 166, "Every security property of the processor, proven on its gate netlist, and how many planted bugs were caught", theme)
+    s.text(0, 26, f"{n['proofs.properties_proven']} of {n['proofs.properties']} properties proven on the gates", 24, weight=700)
+    s.text(0, 52, f"{n['proofs.unsat_results_checked']} UNSAT results, {group(n['proofs.formula_clauses'])} clauses. Every proof was checked again by a separate small checker.", 15, "dim")
+    for i, key in enumerate(ids):
+        x, y = (i % per) * (TW + 7.5), 70 + (i // per) * (TH + 8)
+        ok = str(n[f"proofs.{key}_verdict"]).startswith("proven")
+        s.rect(x, y, TW, TH, "band", 4)
+        s.tick(x + 22, y + 26, ok)
+        s.text(x + 42, y + 22, key.replace("_", "-"), 14, weight=700, mono=True)
+        s.text(x + 42, y + 40, f"induction, depth {n[f'proofs.{key}_depth']}" if ok else str(n[f"proofs.{key}_verdict"]), 12.5, "dim")
+    y = 70 + grid + 40
+    s.text(0, y, "Then the design was broken on purpose", 18, weight=700)
+    X, W = 236, 560
+    for k, (key, name) in enumerate([("security", "Protection logic"), ("core", "Rest of the processor")]):
+        by = y + 24 + k * 48
+        total, caught, escaped = n[f"mutation.{key}_mutants"], n[f"mutation.{key}_caught"], n[f"mutation.{key}_escaped"]
+        s.text(0, by + 15, name, 15)
+        s.text(0, by + 33, f"{total} planted bugs", 12.5, "dim")
+        cwid = W * caught / total
+        s.rect(X, by + 4, cwid - 2, 20, "good", 3)
+        s.rect(X + cwid, by + 4, W * escaped / total, 20, "bad", 3)
+        s.text(X + 8, by + 19, f"{caught} caught", 13, "#ffffff", weight=700)
+        s.text(X + W + 10, by + 19, f"{escaped} escaped", 13, "ink", weight=700)
+        s.text(X, by + 40, f"proofs caught {n[f'mutation.{key}_caught_by_proofs']}, lockstep caught {n[f'mutation.{key}_caught_by_lockstep']}", 12.5, "dim")
+    return s.done()
+
+
+def tag(n, theme):
+    s = Svg(1000, 300, "A task tries to write a word that carries another task's owner tag, and the processor refuses", theme)
+    s.text(0, 24, "Every word of memory carries its owner", 24, weight=700)
+    # A drawing of the rule, not of recorded memory: the words show no values.
+    for i, (t, who) in enumerate([("1", "control"), ("2", "diagnostics"), ("1", "control")]):
+        y = 62 + i * 52
+        s.rect(430, y, 330, 40, "band", 3, f' stroke="{s.c["line"]}"')
+        s.text(595, y + 25, "32 bits of data", 14, "dim", "middle")
+        s.rect(766, y, 52, 40, "good" if t == "2" else "rest", 3)
+        s.text(792, y + 27, t, 19, "#ffffff" if t == "2" else "ink", "middle", 700, True)
+        s.text(834, y + 25, f"owned by {who}", 15, "dim")
+    s.text(792, 50, "4-bit tag", 13, "dim", "middle")
+    s.rect(0, 100, 210, 64, "band", 4, f' stroke="{s.c["dim"]}"')
+    s.text(105, 127, "Task 2 is running", 17, "ink", "middle", 700)
+    s.text(105, 150, "it owns tag 2", 15, "dim", "middle")
+    s.path("M210 134 H416", "good", 2.5)
+    s.path("M406 126 L418 134 L406 142", "good", 2.5)
+    s.text(232, 124, "its own word: allowed", 14, "dim")
+    s.path("M130 164 V186 H416", "bad", 2.5)
+    s.path("M406 178 L418 186 L406 194", "bad", 2.5)
+    s.rect(288, 174, 24, 24, "ground", 12)
+    s.tick(300, 186, False)
+    s.text(150, 224, "another task's word: trap, before anything changes", 14, "ink", weight=600)
+    facts = [(group(n["menhir.tags_gates"]), "gates"), (f"{n['menhir.tags_gates_percent']}%", "of the design"), (group(n["menhir.tags_extra_cycles"]), "extra clock cycles"),
+             (group(n["menhir.lockstep_tag_faults"]), "tag faults matched the reference model")]
+    x = 0
+    for big, small in facts:
+        s.text(x, 270, big, 30, weight=700)
+        s.text(x, 292, small, 14, "dim")
+        x += 120 if len(small) < 8 else 180 if len(small) < 20 else 300
     return s.done()
 
 
@@ -225,40 +506,6 @@ def power(n, theme):
     return s.done()
 
 
-def tag(n, theme):
-    s = Svg(1000, 330, "A task tries to write a word that carries another task's owner tag, and the processor refuses", theme)
-    s.text(0, 24, "Every word of memory carries its owner", 24, weight=700)
-    # The word.
-    words = [("9 3 A 7 0 0 1 C", "1", "control"), ("0 0 0 0 0 4 B 0", "2", "guest"), ("F F 0 2 1 1 8 0", "1", "control")]
-    for i, (v, t, who) in enumerate(words):
-        y = 62 + i * 56
-        s.rect(430, y, 330, 42, "band", 3, f' stroke="{s.c["line"]}"')
-        s.text(595, y + 27, v, 18, "ink", "middle", mono=True)
-        s.rect(766, y, 52, 42, "good" if t == "1" else "rest", 3)
-        s.text(792, y + 28, t, 20, "#ffffff" if t == "1" else "ink", "middle", 700, True)
-        s.text(834, y + 27, f"owned by {who}", 16, "dim")
-    s.text(595, 50, "32 bits of data", 14, "dim", "middle")
-    s.text(792, 50, "tag", 14, "dim", "middle")
-    s.rect(0, 106, 210, 66, "band", 4, f' stroke="{s.c["dim"]}"')
-    s.text(105, 134, "Task 2 is running", 17, "ink", "middle", 700)
-    s.text(105, 157, "it owns tag 2", 15, "dim", "middle")
-    s.path("M210 139 H416", "good", 2.5)
-    s.path("M406 131 L418 139 L406 147", "good", 2.5)
-    s.text(232, 130, "allowed", 15, "dim")
-    s.path("M130 172 V195 H340", "bad", 2.5)
-    s.tick(362, 195, False)
-    s.text(150, 218, "trap, before anything changes", 15, "ink", weight=600)
-    # What it costs.
-    facts = [(group(n["menhir.tags_gates"]), "gates"), (f"{n['menhir.tags_gates_percent']}%", "of the design"), (group(n["menhir.tags_extra_cycles"]), "extra clock cycles"),
-             (f"{n['strata.random_guests']}", "random programs tried to escape"), (group(n["strata.random_guest_escapes"]), "did")]
-    x = 0
-    for big, small in facts:
-        s.text(x, 284, big, 32, weight=700)
-        s.text(x, 308, small, 15, "dim")
-        x += 120 if len(small) < 8 else 172 if len(small) < 20 else 280
-    return s.done()
-
-
 def timing(n, theme):
     s = Svg(1000, 300, "The control task starts at the same clock cycle of every frame, whatever its neighbour does", theme)
     s.text(0, 30, f"{n['strata.jitter_worst_cycles']} cycles of jitter, whatever the neighbour does", 24, weight=700)
@@ -283,28 +530,7 @@ def timing(n, theme):
     return s.done()
 
 
-def status(n, theme):
-    """The milestone table of docs/PROGRESS.md as a picture."""
-    rows = re.findall(r"^\| ([1-8]) \| ([^|]+) \| ([^|]+) \|$", (ROOT / "docs" / "PROGRESS.md").read_text(encoding="utf-8"), re.M)
-    s = Svg(1000, 290, "Which of the eight milestones are built", theme)
-    for i, (num, name, state) in enumerate(rows):
-        x, y = (i % 4) * 252, (i // 4) * 146
-        full = state.startswith("done") and "except" not in state
-        none = state.startswith("not started")
-        s.rect(x, y, 244, 134, "band", 4)
-        s.text(x + 16, y + 40, num, 28, "dim" if none else "ink", weight=800)
-        s.text(x + 48, y + 39, re.sub(r" \(.*", "", name).replace("Hardware language and simulator", "Hardware language").replace("Secure boot and kernel", "Boot and kernel").replace("Plant and safety tests", "Plant and attacks"), 18, "dim" if none else "ink", weight=650)
-        parts = re.search(r"\((.*)\)", name)
-        s.text(x + 16, y + 68, parts[1].replace("`", "") if parts else "live demo", 14, "dim", mono=bool(parts))
-        s.rect(x + 16, y + 88, 212, 8, "line", 4)
-        if not none:
-            s.rect(x + 16, y + 88, 212 if full else 170, 8, "good", 4)
-        word = "built" if full else "next: the board" if none else "built, Modbus link missing" if "Modbus" in state else "built down to the pin"
-        s.text(x + 16, y + 118, word, 15, "dim" if none else "ink")
-    return s.done()
-
-
-FIGURES = {"status": status, "hero": hero, "defence": defence, "bitflips": bitflips, "power": power, "tag": tag, "timing": timing}
+FIGURES = {"hero": hero, "hero-narrow": hero_narrow, "journey": journey, "stack": stack, "proofs": proofs, "defence": defence, "bitflips": bitflips, "power": power, "tag": tag, "timing": timing}
 
 
 def files(numbers):

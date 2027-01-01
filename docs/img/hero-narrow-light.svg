@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 372" width="480" height="372" role="img" aria-label="OBELISK. Every layer. No black boxes. An industrial controller designed from the logic gates up.">
+<title>OBELISK. Every layer. No black boxes. An industrial controller designed from the logic gates up.</title>
+<rect x="2" y="6" width="64" height="5" rx="2.5" fill="#e0611f"/>
+<text x="0" y="96" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="86" fill="#1f2328" text-anchor="start" font-weight="800" letter-spacing="2" xml:space="preserve">OBELISK</text>
+<text x="2" y="134" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">Every layer. No black boxes.</text>
+<text x="2" y="168" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.5" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">An industrial controller designed from the logic gates up.</text>
+<path d="M2 206 V268" fill="none" stroke="#d1d9e0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="16" y="236" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" fill="#1f2328" text-anchor="start" font-weight="750" xml:space="preserve">29 175</text>
+<text x="16" y="260" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">lines, 0 external crates</text>
+<path d="M242 206 V268" fill="none" stroke="#d1d9e0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="256" y="236" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" fill="#1f2328" text-anchor="start" font-weight="750" xml:space="preserve">19 of 19</text>
+<text x="256" y="260" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">properties proven</text>
+<path d="M2 290 V352" fill="none" stroke="#d1d9e0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="16" y="320" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" fill="#1f2328" text-anchor="start" font-weight="750" xml:space="preserve">10 000 635</text>
+<text x="16" y="344" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">instructions in lockstep</text>
+<path d="M242 290 V352" fill="none" stroke="#d1d9e0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="256" y="320" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" fill="#1f2328" text-anchor="start" font-weight="750" xml:space="preserve">13 of 13</text>
+<text x="256" y="344" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">attacks held, simulated</text>
+</svg>

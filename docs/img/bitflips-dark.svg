@@ -1,32 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 384" width="1000" height="384" role="img" aria-label="What a random bit flip does: unnoticed errors are far rarer on the protected build">
 <title>What a random bit flip does: unnoticed errors are far rarer on the protected build</title>
-<text x="0" y="30" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#f0f6fc" text-anchor="start" font-weight="700" xml:space="preserve">1 200 random bit flips: 16 went unnoticed. Without protections, 191.</text>
+<text x="0" y="30" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#f0f6fc" text-anchor="start" font-weight="700" xml:space="preserve">1 200 random bit flips: 16 went unnoticed. Without protections, 190.</text>
 <rect x="0" y="54" width="14" height="14" rx="3" fill="#4b545f"/>
 <text x="22" y="67" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#9198a1" text-anchor="start" font-weight="400" xml:space="preserve">no effect seen</text>
-<rect x="172" y="54" width="14" height="14" rx="3" fill="#3987e5"/>
+<rect x="172" y="54" width="14" height="14" rx="3" fill="#338ced"/>
 <text x="194" y="67" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#9198a1" text-anchor="start" font-weight="400" xml:space="preserve">caught: task restarted, alarm or safe state</text>
-<rect x="576" y="54" width="14" height="14" rx="3" fill="#e0524d"/>
+<rect x="576" y="54" width="14" height="14" rx="3" fill="#eb6263"/>
 <text x="598" y="67" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#9198a1" text-anchor="start" font-weight="400" xml:space="preserve">nobody noticed</text>
 <text x="0" y="112" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#f0f6fc" text-anchor="start" font-weight="700" xml:space="preserve">Protected</text>
 <text x="0" y="143" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#9198a1" text-anchor="start" font-weight="400" xml:space="preserve">memory</text>
 <rect x="176" y="126" width="447.167" height="22" rx="2" fill="#4b545f"/>
-<rect x="625.167" y="126" width="236" height="22" rx="2" fill="#3987e5"/>
-<rect x="863.167" y="126" width="10.8333" height="22" rx="2" fill="#e0524d"/>
+<rect x="625.167" y="126" width="236" height="22" rx="2" fill="#338ced"/>
+<rect x="863.167" y="126" width="10.8333" height="22" rx="2" fill="#eb6263"/>
 <text x="886" y="143" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#f0f6fc" text-anchor="start" font-weight="700" xml:space="preserve">11 unnoticed</text>
 <text x="0" y="179" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#9198a1" text-anchor="start" font-weight="400" xml:space="preserve">registers</text>
-<rect x="176" y="162" width="586" height="22" rx="2" fill="#4b545f"/>
-<rect x="764" y="162" width="104.167" height="22" rx="2" fill="#3987e5"/>
-<rect x="870.167" y="162" width="3.83333" height="22" rx="2" fill="#e0524d"/>
+<rect x="176" y="162" width="582.5" height="22" rx="2" fill="#4b545f"/>
+<rect x="760.5" y="162" width="107.667" height="22" rx="2" fill="#338ced"/>
+<rect x="870.167" y="162" width="3.83333" height="22" rx="2" fill="#eb6263"/>
 <text x="886" y="179" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#f0f6fc" text-anchor="start" font-weight="700" xml:space="preserve">5 unnoticed</text>
 <text x="0" y="228" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#f0f6fc" text-anchor="start" font-weight="700" xml:space="preserve">Protections out</text>
 <text x="0" y="259" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#9198a1" text-anchor="start" font-weight="400" xml:space="preserve">memory</text>
 <rect x="176" y="242" width="509" height="22" rx="2" fill="#4b545f"/>
-<rect x="687" y="242" width="3.83333" height="22" rx="2" fill="#3987e5"/>
-<rect x="692.833" y="242" width="181.167" height="22" rx="2" fill="#e0524d"/>
+<rect x="687" y="242" width="3.83333" height="22" rx="2" fill="#338ced"/>
+<rect x="692.833" y="242" width="181.167" height="22" rx="2" fill="#eb6263"/>
 <text x="886" y="259" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#f0f6fc" text-anchor="start" font-weight="700" xml:space="preserve">157 unnoticed</text>
 <text x="0" y="295" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#9198a1" text-anchor="start" font-weight="400" xml:space="preserve">registers</text>
-<rect x="176" y="278" width="658.333" height="22" rx="2" fill="#4b545f"/>
-<rect x="836.333" y="278" width="37.6667" height="22" rx="2" fill="#e0524d"/>
-<text x="886" y="295" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#f0f6fc" text-anchor="start" font-weight="700" xml:space="preserve">34 unnoticed</text>
+<rect x="176" y="278" width="659.5" height="22" rx="2" fill="#4b545f"/>
+<rect x="837.5" y="278" width="36.5" height="22" rx="2" fill="#eb6263"/>
+<text x="886" y="295" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#f0f6fc" text-anchor="start" font-weight="700" xml:space="preserve">33 unnoticed</text>
 <text x="0" y="372" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#9198a1" text-anchor="start" font-weight="400" xml:space="preserve">600 flips per bar, one bit each, at a random moment while the simulated plant runs</text>
 </svg>

@@ -44,7 +44,29 @@ def bitflips(n):
     return grid(["Build and place"] + [t for _, t in fates], rows)
 
 
-TABLES = {"defence": defence, "sensors": sensors, "bitflips": bitflips}
+def journey(n):
+    """The recorded command of results/journey.json, hop by hop."""
+    t, pipe, gates, plant = n["journey.trace"], n["journey.pipeline"], n["journey.gates"], n["journey.plant"]
+    group = lambda v: f"{int(v):,}".replace(",", " ")
+    word = lambda v: ("TRUE" if v["value"] else "FALSE") if v["kind"] == "BOOL" else str(v["value"])
+    o, d, f = t["origin"], t["device"], t["frame"]
+    read = ", ".join(f"`{v['name']}` {word(v)}" for v in t["variables"][1:])
+    bit = t["bit"]
+    change = next(c["cycle"] for a, c in zip(pipe["columns"], pipe["columns"][1:]) if (a["out"] ^ c["out"]) >> bit & 1)
+    seconds = plant["time"]
+    rows = [
+        ["Plant", f"{t['name']} is told to {'open' if t['on'] else 'close'} at plant time {int(seconds) // 60:02d}:{seconds % 60:04.1f}. Raw water stands at {plant['raw']:.2f} m."],
+        ["Control program", f"`fw/water.st` line {t['line']} read {read} and stored `{t['variables'][0]['name']}` {word(t['variables'][0])}."],
+        ["Kernel", f"Frame {f['index']}, in the control task's slot: the statement ran {group(o['cycle'] - f['start'])} cycles into a frame of {group(f['length'])}. Replay digest `{t['replay']}`."],
+        ["Processor", f"`{d['text']}` at `0x{d['pc']}` wrote `0x{d['value']:02x}` to the output device. It was in the memory stage in cycle {group(d['cycle'])}."],
+        ["Gates", f"{len(gates['gates'])} nearest of {group(gates['cone'])} gates in front of flip-flop `{gates['title']}`. Its input is {int(gates['gates'][0]['value'])} in that cycle."],
+        ["Pin", f"`out_pins[{bit}]` changes in cycle {group(change)}, one cycle after the store."],
+        ["Copper", "Not built. The board is the next milestone."],
+    ]
+    return grid(["Layer", "What the recording shows"], rows)
+
+
+TABLES = {"defence": defence, "sensors": sensors, "bitflips": bitflips, "journey": journey}
 
 
 def render(name, numbers):

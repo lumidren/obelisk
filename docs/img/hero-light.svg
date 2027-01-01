@@ -1,104 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" width="1280" height="900" role="img" aria-label="OBELISK: one valve command on its way through seven layers, from the plant to the copper">
-<title>OBELISK: one valve command on its way through seven layers, from the plant to the copper</title>
-<text x="40" y="92" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="84" fill="#1f2328" text-anchor="start" font-weight="800" letter-spacing="2" xml:space="preserve">OBELISK</text>
-<text x="44" y="130" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">Every layer. No black boxes.</text>
-<text x="1240" y="92" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#1f2328" text-anchor="end" font-weight="600" xml:space="preserve">An industrial controller</text>
-<text x="1240" y="124" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">designed from the logic gates up</text>
-<rect x="0" y="164" width="1280" height="100" rx="0" fill="#f6f8fa"/>
-<text x="40" y="211" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#1f2328" text-anchor="start" font-weight="650" xml:space="preserve">Plant</text>
-<text x="40" y="236" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">a valve opens</text>
-<text x="1240" y="211" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">12 of 12</text>
-<text x="1240" y="236" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">attacks held</text>
-<text x="40" y="311" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#1f2328" text-anchor="start" font-weight="650" xml:space="preserve">Control program</text>
-<text x="40" y="336" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">one line decided it</text>
-<text x="1240" y="311" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">4 000</text>
-<text x="1240" y="336" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">programs match a second interpreter</text>
-<rect x="0" y="364" width="1280" height="100" rx="0" fill="#f6f8fa"/>
-<text x="40" y="411" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#1f2328" text-anchor="start" font-weight="650" xml:space="preserve">Kernel</text>
-<text x="40" y="436" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">in its time slot</text>
-<text x="1240" y="411" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">0 cycles</text>
-<text x="1240" y="436" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">worst jitter, measured</text>
-<text x="40" y="511" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#1f2328" text-anchor="start" font-weight="650" xml:space="preserve">Processor</text>
-<text x="40" y="536" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">one store instruction</text>
-<text x="1240" y="511" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">10 000 635</text>
-<text x="1240" y="536" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">instructions in lockstep</text>
-<rect x="0" y="564" width="1280" height="100" rx="0" fill="#f6f8fa"/>
-<text x="40" y="611" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#1f2328" text-anchor="start" font-weight="650" xml:space="preserve">Gates</text>
-<text x="40" y="636" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">one flip-flop</text>
-<text x="1240" y="611" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">18 of 18</text>
-<text x="1240" y="636" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">properties proven</text>
-<text x="40" y="711" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#1f2328" text-anchor="start" font-weight="650" xml:space="preserve">Pin</text>
-<text x="40" y="736" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">one level changes</text>
-<text x="1240" y="711" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">66</text>
-<text x="1240" y="736" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">commands traced to here</text>
-<rect x="0" y="764" width="1280" height="100" rx="0" fill="#f6f8fa"/>
-<text x="40" y="811" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#59636e" text-anchor="start" font-weight="650" xml:space="preserve">Copper</text>
-<text x="40" y="836" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">one trace</text>
-<text x="1240" y="811" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">next</text>
-<text x="1240" y="836" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">the board is not designed yet</text>
-<path d="M700.0 248 V295" fill="none" stroke="#b45f00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M700.0 333 V402" fill="none" stroke="#b45f00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M700.0 428 V502" fill="none" stroke="#b45f00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M700.0 524 V588" fill="none" stroke="#b45f00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M700.0 640 V692" fill="none" stroke="#b45f00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M700.0 736 V778" fill="none" stroke="#59636e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 9"/>
-<rect x="300" y="214" width="116" height="32" rx="0" fill="#cfe3f7"/>
-<path d="M300 184 V246 H416 V184" fill="none" stroke="#59636e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M416 230 H676.0 M724.0 230 H890.0" fill="none" stroke="#c3ccd5" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M676.0 212 L724.0 248 V212 L676.0 248 Z" fill="#ffffff" stroke="#b45f00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="286" y="295" width="650" height="38" rx="3" fill="#ffffff" stroke="#b45f00" stroke-width="1.5"/>
-<text x="304" y="320" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="17" fill="#b45f00" text-anchor="start" font-weight="400" xml:space="preserve">v101 := running AND fill AND NOT raw_bad AND NOT flow_bad;</text>
-<rect x="286" y="402" width="170" height="26" rx="3" fill="#2a78d6"/>
-<rect x="460" y="402" width="112" height="26" rx="3" fill="#c3ccd5"/>
-<text x="371" y="420" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" xml:space="preserve">control</text>
-<text x="516" y="420" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="400" xml:space="preserve">other task</text>
-<rect x="576" y="402" width="170" height="26" rx="3" fill="#2a78d6"/>
-<rect x="750" y="402" width="112" height="26" rx="3" fill="#c3ccd5"/>
-<text x="661" y="420" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" xml:space="preserve">control</text>
-<text x="806" y="420" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="400" xml:space="preserve">other task</text>
-<rect x="518" y="476" width="48" height="22" rx="2" fill="#d1d9e0"/>
-<text x="542" y="492" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="400" xml:space="preserve">F</text>
-<rect x="570" y="476" width="48" height="22" rx="2" fill="#d1d9e0"/>
-<text x="594" y="492" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="400" xml:space="preserve">D</text>
-<rect x="622" y="476" width="48" height="22" rx="2" fill="#d1d9e0"/>
-<text x="646" y="492" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="400" xml:space="preserve">X</text>
-<rect x="674" y="476" width="48" height="22" rx="2" fill="#d1d9e0"/>
-<text x="698" y="492" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="400" xml:space="preserve">M</text>
-<rect x="726" y="476" width="48" height="22" rx="2" fill="#d1d9e0"/>
-<text x="750" y="492" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="400" xml:space="preserve">W</text>
-<rect x="570" y="502" width="48" height="22" rx="2" fill="#b45f00"/>
-<text x="594" y="518" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" xml:space="preserve">F</text>
-<rect x="622" y="502" width="48" height="22" rx="2" fill="#b45f00"/>
-<text x="646" y="518" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" xml:space="preserve">D</text>
-<rect x="674" y="502" width="48" height="22" rx="2" fill="#b45f00"/>
-<text x="698" y="518" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" xml:space="preserve">X</text>
-<rect x="726" y="502" width="48" height="22" rx="2" fill="#b45f00"/>
-<text x="750" y="518" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" xml:space="preserve">M</text>
-<rect x="778" y="502" width="48" height="22" rx="2" fill="#b45f00"/>
-<text x="802" y="518" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" xml:space="preserve">W</text>
-<rect x="622" y="528" width="48" height="22" rx="2" fill="#d1d9e0"/>
-<text x="646" y="544" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="400" xml:space="preserve">F</text>
-<rect x="674" y="528" width="48" height="22" rx="2" fill="#d1d9e0"/>
-<text x="698" y="544" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="400" xml:space="preserve">D</text>
-<rect x="726" y="528" width="48" height="22" rx="2" fill="#d1d9e0"/>
-<text x="750" y="544" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="400" xml:space="preserve">X</text>
-<rect x="778" y="528" width="48" height="22" rx="2" fill="#d1d9e0"/>
-<text x="802" y="544" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="400" xml:space="preserve">M</text>
-<rect x="830" y="528" width="48" height="22" rx="2" fill="#d1d9e0"/>
-<text x="854" y="544" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="400" xml:space="preserve">W</text>
-<path d="M470.0 588 H520.0 M470.0 602 H520.0 M470.0 634 H520.0" fill="none" stroke="#59636e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M548.0 595 H590.0 V607 H610.0 M548.0 627 H590.0 V621 H610.0 M638.0 614 H678.0" fill="none" stroke="#b45f00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M520.0 581 H534.0 A14 14 0 0 1 534.0 609 H520.0 Z" fill="#ffffff" stroke="#b45f00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M520.0 613 H534.0 A14 14 0 0 1 534.0 641 H520.0 Z" fill="#ffffff" stroke="#b45f00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M610.0 600 H624.0 A14 14 0 0 1 624.0 628 H610.0 Z" fill="#ffffff" stroke="#b45f00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="678" y="588" width="44" height="52" rx="2" fill="#ffffff" stroke="#b45f00" stroke-width="2.5"/>
-<text x="700" y="620" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="16" fill="#b45f00" text-anchor="middle" font-weight="700" xml:space="preserve">FF</text>
-<path d="M722.0 614 H850.0" fill="none" stroke="#59636e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M440.0 736 H700.0 V692 H930.0" fill="none" stroke="#b45f00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M700.0 778 V804 L726.0 830 H900.0" fill="none" stroke="#59636e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 9"/>
-<circle cx="700" cy="295" r="5" fill="#b45f00"/>
-<circle cx="700" cy="402" r="5" fill="#b45f00"/>
-<circle cx="700" cy="502" r="5" fill="#b45f00"/>
-<circle cx="700" cy="588" r="5" fill="#b45f00"/>
-<circle cx="700" cy="692" r="5" fill="#b45f00"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="1000" height="320" role="img" aria-label="OBELISK. Every layer. No black boxes. An industrial controller designed from the logic gates up.">
+<title>OBELISK. Every layer. No black boxes. An industrial controller designed from the logic gates up.</title>
+<path d="M96 22 L122.0 64 H70.0 Z" fill="#f6f8fa" stroke="#59636e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M70.0 66.0 H122.0 L125.14285714285714 97.14285714285714 H66.85714285714286 Z" fill="#f6f8fa" stroke="#59636e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M66.85714285714286 99.14285714285714 H125.14285714285714 L128.28571428571428 130.28571428571428 H63.714285714285715 Z" fill="#f6f8fa" stroke="#59636e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M63.714285714285715 132.28571428571428 H128.28571428571428 L131.42857142857144 163.42857142857144 H60.57142857142857 Z" fill="#f6f8fa" stroke="#59636e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60.57142857142857 165.42857142857144 H131.42857142857144 L134.57142857142856 196.57142857142858 H57.42857142857143 Z" fill="#f6f8fa" stroke="#59636e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M57.42857142857143 198.57142857142858 H134.57142857142856 L137.71428571428572 229.71428571428572 H54.285714285714285 Z" fill="#f6f8fa" stroke="#59636e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M54.285714285714285 231.71428571428572 H137.71428571428572 L140.85714285714286 262.8571428571429 H51.14285714285714 Z" fill="#f6f8fa" stroke="#59636e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M51.14285714285714 264.8571428571429 H140.85714285714286 L144.0 296.0 H48.0 Z" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<path d="M96 74 V256.8571428571429" fill="none" stroke="#e0611f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M96 268.8571428571429 V288" fill="none" stroke="#59636e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 6"/>
+<circle cx="96" cy="80.5714" r="4.5" fill="#e0611f"/>
+<circle cx="96" cy="113.714" r="4.5" fill="#e0611f"/>
+<circle cx="96" cy="146.857" r="4.5" fill="#e0611f"/>
+<circle cx="96" cy="180" r="4.5" fill="#e0611f"/>
+<circle cx="96" cy="213.143" r="4.5" fill="#e0611f"/>
+<circle cx="96" cy="246.286" r="4.5" fill="#e0611f"/>
+<text x="226" y="116" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="92" fill="#1f2328" text-anchor="start" font-weight="800" letter-spacing="3" xml:space="preserve">OBELISK</text>
+<text x="230" y="156" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">Every layer. No black boxes.</text>
+<text x="230" y="192" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">An industrial controller designed from the logic gates up.</text>
+<path d="M230 232 V296" fill="none" stroke="#d1d9e0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="244" y="262" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" fill="#1f2328" text-anchor="start" font-weight="750" xml:space="preserve">29 175</text>
+<text x="244" y="286" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">lines, 0 external crates</text>
+<path d="M422 232 V296" fill="none" stroke="#d1d9e0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="436" y="262" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" fill="#1f2328" text-anchor="start" font-weight="750" xml:space="preserve">19 of 19</text>
+<text x="436" y="286" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">properties proven</text>
+<path d="M614 232 V296" fill="none" stroke="#d1d9e0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="628" y="262" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" fill="#1f2328" text-anchor="start" font-weight="750" xml:space="preserve">10 000 635</text>
+<text x="628" y="286" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">instructions in lockstep</text>
+<path d="M806 232 V296" fill="none" stroke="#d1d9e0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="820" y="262" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" fill="#1f2328" text-anchor="start" font-weight="750" xml:space="preserve">13 of 13</text>
+<text x="820" y="286" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">attacks held, simulated</text>
 </svg>
