@@ -510,6 +510,24 @@ fn c5_locked<'a>(d: &'a Design, nl: &'a Netlist) -> Problem<'a> {
     .watching(&["wdt.lock", "wdt.enable", "wdt.period", "wdt.count"])
 }
 
+/// C21: a chip select that is locked stays locked, and its pin stays off.
+fn c21_lock<'a>(d: &'a Design, nl: &'a Netlist) -> Problem<'a> {
+    Problem::new("C21-lock", d, nl, |u, t| {
+        let l0 = u.sig("spi.lock", t - 1);
+        let l1 = u.sig("spi.lock", t);
+        let pin = u.sig("spi.select", t);
+        let mut all = u.t();
+        for i in 0..l0.len() {
+            let held = u.and(l1[i], !pin[i]);
+            let ok = u.implies(l0[i], held);
+            all = u.and(all, ok);
+        }
+        all
+    })
+    .from_frame(1)
+    .watching(&["spi.lock", "spi.cs"])
+}
+
 /// The cycle counter, which is also the timer, goes up by one every cycle.
 /// Found missing by the mutation campaign: a counter that ran backwards
 /// passed everything else.
@@ -550,6 +568,7 @@ pub fn all() -> Vec<Spec> {
         Spec { id: "C4-sticky", claim: "C4", text: "Expiry and halt never clear; a locked safe word never changes", max_k: 0, build: c4_sticky },
         Spec { id: "C4-countdown", claim: "C4", text: "A running watchdog that is not kicked counts down by one per cycle and expires at zero", max_k: 0, build: c4_countdown },
         Spec { id: "C5-locked", claim: "C5", text: "Once locked: lock, enable and period never change; the count only falls or reloads the period", max_k: 0, build: c5_locked },
+        Spec { id: "C21-lock", claim: "C21", text: "A chip select that is locked stays locked, and its pin stays off, until reset", max_k: 0, build: c21_lock },
         Spec { id: "T-mcycle", claim: "timer", text: "The cycle counter, which is the timer, increases by one every cycle", max_k: 0, build: t_mcycle },
         Spec { id: "C20-privilege", claim: "C20", text: "Privilege rises only by a trap, and a trap continues at the handler address in machine mode", max_k: 1, build: c20_privilege },
     ]
