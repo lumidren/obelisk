@@ -7,7 +7,7 @@
 
 An industrial controller is a stack of other people's black boxes: a licensed processor core, a vendor compiler, a closed boot loader, a kernel nobody on site has read.
 
-**OBELISK has none.** The hardware language, the RISC-V processor, the SAT solver that proves it, the compiler, the boot ROM, the kernel and the control language were all written here: <!--n:size.lines_total-->29175<!--/n--> lines, <!--n:size.external_crates-->0<!--/n--> external crates. Then it was attacked, and the results are published with the protections on and with them compiled out.
+**OBELISK has none.** The hardware language, the RISC-V processor, the SAT solver that proves it, the compiler, the boot ROM, the kernel and the control language were all written here: <!--n:size.lines_total-->29301<!--/n--> lines, <!--n:size.external_crates-->0<!--/n--> external crates. Then it was attacked, and the results are published with the protections on and with them compiled out.
 
 It runs a simulated water plant. There is no physical board yet, and the [limits](#honest-limits) are part of the result.
 

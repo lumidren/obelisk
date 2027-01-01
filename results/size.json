@@ -2,15 +2,15 @@
   "crates": 16,
   "external_crates": 0,
   "files": 106,
-  "lines_boot": 2249,
+  "lines_boot": 2356,
   "lines_compiler": 6729,
   "lines_hdl": 6176,
   "lines_kernel": 486,
   "lines_microscope": 2120,
-  "lines_plant": 1700,
+  "lines_plant": 1719,
   "lines_processor": 5242,
   "lines_prover": 3033,
   "lines_tooling": 1440,
-  "lines_total": 29175,
-  "rust_tests": 173
+  "lines_total": 29301,
+  "rust_tests": 175
 }
