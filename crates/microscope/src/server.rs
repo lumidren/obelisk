@@ -332,6 +332,9 @@ fn answer(mut c: TcpStream, s: &Shared) -> std::io::Result<()> {
     let (path, query) = target.split_once('?').unwrap_or((target, ""));
     let q: HashMap<String, String> = query.split('&').filter_map(|p| p.split_once('=')).map(|(k, v)| (k.to_string(), v.to_string())).collect();
     if method == "GET" {
+        if path == "/board.json" {
+            return send(&mut c, "200 OK", "application/json", crate::board::LAYOUT.as_bytes());
+        }
         if let Some((_, kind, body)) = PAGE.iter().find(|p| p.0 == path) {
             return send(&mut c, "200 OK", kind, body.as_bytes());
         }

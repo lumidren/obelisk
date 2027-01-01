@@ -85,8 +85,16 @@
   </section>
 
   <section id="copper" data-layer="Copper">
-    <h2>Copper <small>not built yet</small></h2>
-    <p>The circuit board is the next milestone. Until it exists the trail ends at the pin: there is no net or trace to show.</p>
+    <h2>Copper <small id="copper-note"></small></h2>
+    <div class="split">
+      <div id="board"></div>
+      <div>
+        <h3>From the module to the terminal</h3>
+        <ol id="way"></ol>
+        <button id="whole" type="button" aria-pressed="false">Show the whole board</button>
+        <p class="hint">OBELISK-1 is designed and routed, not built. This is the copper of its layout files.</p>
+      </div>
+    </div>
   </section>
 </main>
 <script src="/app.js"></script>

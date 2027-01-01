@@ -268,6 +268,7 @@ impl Lab {
                 o.push(("bit", n(bit as u64)));
                 o.push(("on", Json::from(on)));
                 o.push(("name", Json::from(OUTPUTS[bit as usize].1)));
+                o.push(("copper", crate::board::way(bit).ok_or("this output has no way through the board")?));
                 let origin = self.origin(&r, &device, bit);
                 let intruder = self.machine.who(device.pc) == Who::Guest;
                 if intruder || matches!(&origin, Err(e) if e == UNCHANGED) {

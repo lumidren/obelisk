@@ -5,7 +5,7 @@
 const $ = (id) => document.getElementById(id);
 const SVG = "http://www.w3.org/2000/svg";
 function el(name, attrs = {}, ...kids) {
-  const svg = ["svg", "g", "path", "rect", "circle", "line", "text", "polygon", "title"].includes(name);
+  const svg = ["svg", "g", "path", "rect", "circle", "line", "text", "polygon", "polyline", "title"].includes(name);
   const e = svg ? document.createElementNS(SVG, name) : document.createElement(name);
   for (const [k, v] of Object.entries(attrs)) if (v !== null && v !== undefined) e.setAttribute(k, v);
   e.append(...kids.filter((k) => k !== null));
@@ -93,6 +93,11 @@ function drawPlant() {
   parts["n-cl"] = text(576, 318, "", "num", 13, "middle");
   parts["n-harm"] = text(872, 40, "", "num", 14, "end");
   $("scheme").append(s);
+  // A click anywhere on the symbol or its name counts, also between the two.
+  for (const g of s.querySelectorAll(".thing")) {
+    const r = g.getBBox();
+    g.prepend(el("rect", { class: "reach", x: r.x - 4, y: r.y - 4, width: r.width + 8, height: r.height + 8 }));
+  }
 }
 function showPlant(p) {
   const level = (id, v) => {
@@ -211,11 +216,12 @@ function showPicked() {
   for (const [id, bit] of [["v101", 0], ["p101", 1], ["p201", 2], ["p301", 3]]) parts[id].classList.toggle("picked", isOutput(t) && t.bit === bit);
   showTape();
   showTimeline();
+  showCopper();
   const links = [...$("rail").children];
   links.forEach((a, i) => {
-    const skip = (i === 1 && t.kind !== "output") || (i === 5 && !isOutput(t));
-    a.classList.toggle("lit", i < 6 && !skip);
-    a.classList.toggle("end", i === 5 || (!isOutput(t) && i === 4));
+    const skip = (i === 1 && t.kind !== "output") || (i >= 5 && !isOutput(t));
+    a.classList.toggle("lit", !skip);
+    a.classList.toggle("end", i === 6 || (!isOutput(t) && i === 4));
   });
 }
 
@@ -352,6 +358,64 @@ function showPin(p) {
   $("pin-note").textContent = `output ${picked.bit} of the chip, port out_pins[${picked.bit}]; it changes one cycle after the store`;
 }
 
+// ---- copper ------------------------------------------------------------------------------
+
+let layout = null;      // the board, from /board.json
+let whole = false;
+const WHAT = { "470R": "470 ohm", "LTV-817S": "optocoupler: light crosses to the field side", "4.7k": "4.7 kohm", MMBTA06: "transistor: it pulls the output to 0 V" };
+
+function drawBoard() {
+  const b = layout, H = b.height, y = (v) => H - v;
+  const s = el("svg", { role: "img", "aria-label": "Copper of the board with the way of the selected output" });
+  s.append(el("rect", { class: "b-edge", x: 0, y: 0, width: b.width, height: H, rx: 2.5 }));
+  for (const [, x0, y0, x1, y1] of b.circuits) s.append(el("rect", { class: "b-field", x: Math.max(0, x0), y: y(Math.min(y1, H)), width: Math.min(x1, b.width) - Math.max(0, x0), height: Math.min(y1, H) - Math.max(0, y0) }));
+  const [mx0, my0, mx1, my1] = b.module;
+  s.append(el("rect", { class: "b-module", x: mx0, y: y(my1), width: mx1 - mx0, height: my1 - my0 }), el("text", { class: "b-name", x: (mx0 + mx1) / 2, y: y((my0 + my1) / 2), "font-size": 5, "text-anchor": "middle" }, "FPGA module"));
+  const back = el("g", { class: "b-back" }), front = el("g", { class: "b-front" });
+  for (const [layer, width, net, pts] of b.tracks) (layer ? back : front).append(el("polyline", { points: pts.map(([px, py]) => `${px},${y(py)}`).join(" "), "stroke-width": width, "data-net": net }));
+  const pads = el("g", { class: "b-pads" });
+  for (const [part, pin, net, x0, y0, w, h, through] of b.pads) pads.append(el("rect", { x: x0, y: y(y0 + h), width: w, height: h, rx: through ? w / 2 : 0.1, "data-net": net, "data-pad": `${part}.${pin}` }));
+  for (const [px, py, net] of b.vias) pads.append(el("circle", { cx: px, cy: y(py), r: 0.3, "data-net": net }));
+  const names = el("g", {});
+  for (const [part, , x0, y0, w, h] of b.bodies) names.append(el("text", { class: "b-name", x: x0 + w / 2, y: y(y0 + h / 2) + 0.5, "font-size": 1.5, "text-anchor": "middle", "data-part": part }, part));
+  s.append(back, front, pads, names);
+  $("board").replaceChildren(s);
+}
+function showCopper() {
+  const w = picked && picked.copper;
+  if (!layout) return;
+  const s = $("board").firstChild;
+  const nets = new Set(w ? w.nets : []), on = new Set(), parts = new Set(w ? [w.terminal.part, w.part, ...w.through.map((t) => t.part)] : []);
+  if (w) {
+    on.add(`${w.part}.${w.pin}`).add(`${w.terminal.part}.${w.terminal.pin}`);
+    for (const t of w.through) on.add(`${t.part}.${t.in}`).add(`${t.part}.${t.out}`);
+  }
+  let x0 = 1e9, y0 = 1e9, x1 = 0, y1 = 0;
+  for (const e of s.querySelectorAll("[data-net]")) {
+    const hit = nets.has(e.dataset.net);
+    e.classList.toggle("hit", hit);
+    e.classList.toggle("stop", on.has(e.dataset.pad));
+    if (hit) { const r = e.getBBox(); x0 = Math.min(x0, r.x); y0 = Math.min(y0, r.y); x1 = Math.max(x1, r.x + r.width); y1 = Math.max(y1, r.y + r.height); }
+  }
+  for (const e of s.querySelectorAll("[data-part]")) e.classList.toggle("hit", parts.has(e.dataset.part));
+  const view = !w || whole ? [-2, -2, layout.width + 4, layout.height + 4] : [x0 - 5, y0 - 5, x1 - x0 + 10, y1 - y0 + 10];
+  s.setAttribute("viewBox", view.map((v) => v.toFixed(1)).join(" "));
+  $("whole").disabled = !w;
+  if (!w) {
+    $("copper-note").textContent = picked ? "no output changed, so nothing moves on the board" : "waiting for the first command";
+    $("way").replaceChildren();
+    return;
+  }
+  $("copper-note").textContent = `${picked.name}: pin ${w.ball} of the FPGA to terminal ${w.terminal.title} ${w.terminal.label}`;
+  const copper = (i) => { const c = w.copper[i]; return `${c.mm.toFixed(1)} mm of track${c.vias ? `, ${c.vias} via${c.vias > 1 ? "s" : ""}` : ""}`; };
+  const item = (head, text) => el("li", {}, el("b", {}, head), " ", text, el("br"), el("small", {}, ""));
+  const list = [item(`Module ${w.header}, pin ${w.pin}`, `FPGA ball ${w.ball}, port ${w.port}`)];
+  w.through.forEach((t) => list.push(item(t.part, WHAT[t.value] || t.value)));
+  list.push(item(`${w.terminal.part}, pin ${w.terminal.pin}`, `screw terminal ${w.terminal.title} ${w.terminal.label}`));
+  list.slice(0, -1).forEach((li, i) => { li.querySelector("small").textContent = `net ${w.nets[i]}, ${copper(i)}`; });
+  $("way").replaceChildren(...list);
+}
+
 // ---- controls ---------------------------------------------------------------------------
 
 function buttons() {
@@ -420,6 +484,7 @@ function clearViews() {
   asking = 0;
   for (const id of ["variables", "timeline", "stages", "cone", "wave"]) $(id).replaceChildren();
   for (const id of ["control-note", "kernel-note", "pipeline-note", "gates-note", "pin-note"]) $(id).textContent = "waiting for the first command";
+  showCopper();
   for (const a of $("rail").children) a.className = "";
   for (const d of $("source").children) d.className = "";
 }
@@ -429,6 +494,9 @@ async function start() {
   for (const s of document.querySelectorAll("section")) $("rail").append(el("a", { href: "#" + s.id }, s.dataset.layer));
   const setup = await ask("/api/setup");
   drawSource(setup.source);
+  layout = await ask("/board.json");
+  drawBoard();
+  $("whole").addEventListener("click", () => { whole = !whole; $("whole").setAttribute("aria-pressed", whole); $("whole").textContent = whole ? "Follow the command" : "Show the whole board"; showCopper(); });
   for (const [id, name] of setup.troubles) {
     const r = el("input", { type: "radio", name: "trouble", value: id });
     r.checked = id === "none";

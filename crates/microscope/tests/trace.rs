@@ -1,4 +1,4 @@
-//! Claim C18: every hop is derived again from the recorded run and checked
+//! Claim C18, from the plant to the pin: every hop is derived again from the recorded run and checked
 //! against something that was found another way.
 
 use kit::Json;
@@ -83,6 +83,11 @@ fn every_output_change_is_followed_to_its_statement() {
         let g = lab.gates(&frame, device, &e.what).unwrap();
         let root = &g.get("gates").unwrap().as_arr().unwrap()[0];
         assert_eq!(root.get("value").unwrap().as_bool(), Some(on), "input of the flip-flop");
+        // The way over the board starts at this very port. tests/board.rs
+        // follows its copper.
+        let way = get("copper");
+        assert_eq!(way.get("port").unwrap().as_str(), Some(format!("out_pins[{bit}]").as_str()));
+        assert_eq!(way.get("nets").unwrap().as_arr().unwrap().len(), way.get("copper").unwrap().as_arr().unwrap().len());
         hops += 1;
         *kinds.entry(var).or_insert(0) += 1;
     }
