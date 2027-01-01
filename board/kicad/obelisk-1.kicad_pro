@@ -1,0 +1,268 @@
+{
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.15,
+        "min_copper_edge_clearance": 0.3,
+        "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.25,
+        "min_through_hole_diameter": 0.3,
+        "min_track_width": 0.2,
+        "min_via_annular_width": 0.13,
+        "min_via_diameter": 0.6
+      }
+    }
+  },
+  "meta": {
+    "filename": "obelisk-1.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Default",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "FIELD",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "BUS",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      }
+    ],
+    "meta": {
+      "version": 3
+    },
+    "netclass_patterns": [
+      {
+        "netclass": "BUS",
+        "pattern": "BUS_A"
+      },
+      {
+        "netclass": "BUS",
+        "pattern": "BUS_B"
+      },
+      {
+        "netclass": "BUS",
+        "pattern": "BUS_T"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DI0_A"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DI0_L"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DI1_A"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DI1_L"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DI2_A"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DI2_L"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DI3_A"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DI3_L"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DO0_B"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DO0_E"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DO0_L"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DO1_B"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DO1_E"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DO1_L"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DO2_B"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DO2_E"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DO2_L"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DO3_B"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DO3_E"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DO3_L"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DO4_B"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DO4_E"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DO4_L"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DO5_B"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DO5_E"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "DO5_L"
+      },
+      {
+        "netclass": "BUS",
+        "pattern": "GND_BUS"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "GND_FIELD"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "IN0"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "IN1"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "IN2"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "IN3"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "OUT0"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "OUT1"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "OUT2"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "OUT3"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "OUT4"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "OUT5"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "VF"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "VF_SAFE"
+      },
+      {
+        "netclass": "BUS",
+        "pattern": "VISO"
+      },
+      {
+        "netclass": "BUS",
+        "pattern": "VISO_IN"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "unconnected-(K1-NC1-Pad6)"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "unconnected-(K1-NO2-Pad9)"
+      }
+    ]
+  }
+}

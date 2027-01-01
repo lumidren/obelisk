@@ -1,0 +1,186 @@
+[
+ {
+  "port": "out_pins[0]",
+  "header": "U4",
+  "pin": 59,
+  "part": "J3",
+  "ball": "U2",
+  "net": "DO0"
+ },
+ {
+  "port": "out_pins[1]",
+  "header": "U4",
+  "pin": 57,
+  "part": "J3",
+  "ball": "T2",
+  "net": "DO1"
+ },
+ {
+  "port": "out_pins[2]",
+  "header": "U4",
+  "pin": 55,
+  "part": "J3",
+  "ball": "R1",
+  "net": "DO2"
+ },
+ {
+  "port": "out_pins[3]",
+  "header": "U4",
+  "pin": 53,
+  "part": "J3",
+  "ball": "N1",
+  "net": "DO3"
+ },
+ {
+  "port": "out_pins[4]",
+  "header": "U4",
+  "pin": 51,
+  "part": "J3",
+  "ball": "P6",
+  "net": "DO4"
+ },
+ {
+  "port": "out_pins[5]",
+  "header": "U4",
+  "pin": 49,
+  "part": "J3",
+  "ball": "T4",
+  "net": "DO5"
+ },
+ {
+  "port": "wdt_heartbeat",
+  "header": "U4",
+  "pin": 47,
+  "part": "J3",
+  "ball": "R3",
+  "net": "HEARTBEAT"
+ },
+ {
+  "port": "healthy",
+  "header": "U4",
+  "pin": 45,
+  "part": "J3",
+  "ball": "K1",
+  "net": "HEALTHY"
+ },
+ {
+  "port": "gpio_in[0]",
+  "header": "U4",
+  "pin": 43,
+  "part": "J3",
+  "ball": "M6",
+  "net": "DI0"
+ },
+ {
+  "port": "gpio_in[1]",
+  "header": "U4",
+  "pin": 41,
+  "part": "J3",
+  "ball": "N3",
+  "net": "DI1"
+ },
+ {
+  "port": "gpio_in[2]",
+  "header": "U4",
+  "pin": 39,
+  "part": "J3",
+  "ball": "M4",
+  "net": "DI2"
+ },
+ {
+  "port": "gpio_in[3]",
+  "header": "U4",
+  "pin": 33,
+  "part": "J3",
+  "ball": "H9",
+  "net": "DI3"
+ },
+ {
+  "port": "rs485_de",
+  "header": "U2",
+  "pin": 60,
+  "part": "J2",
+  "ball": "AB26",
+  "net": "BUS_DE"
+ },
+ {
+  "port": "rs485_tx",
+  "header": "U2",
+  "pin": 58,
+  "part": "J2",
+  "ball": "W25",
+  "net": "BUS_TX"
+ },
+ {
+  "port": "rs485_rx",
+  "header": "U2",
+  "pin": 56,
+  "part": "J2",
+  "ball": "W21",
+  "net": "BUS_RX"
+ },
+ {
+  "port": "spi_cs_n[0]",
+  "header": "U2",
+  "pin": 54,
+  "part": "J2",
+  "ball": "AB24",
+  "net": "FLASH_CS"
+ },
+ {
+  "port": "spi_miso",
+  "header": "U2",
+  "pin": 50,
+  "part": "J2",
+  "ball": "Y22",
+  "net": "SPI_MISO"
+ },
+ {
+  "port": "spi_mosi",
+  "header": "U2",
+  "pin": 48,
+  "part": "J2",
+  "ball": "V23",
+  "net": "SPI_MOSI"
+ },
+ {
+  "port": "spi_sclk",
+  "header": "U2",
+  "pin": 46,
+  "part": "J2",
+  "ball": "U21",
+  "net": "SPI_SCLK"
+ },
+ {
+  "port": "spi_cs_n[1]",
+  "header": "U2",
+  "pin": 44,
+  "part": "J2",
+  "ball": "T24",
+  "net": "ADC_CS"
+ },
+ {
+  "port": "key",
+  "header": "U2",
+  "pin": 12,
+  "part": "J2",
+  "ball": "H26",
+  "net": "KEY"
+ },
+ {
+  "port": "uart0_tx",
+  "header": "U2",
+  "pin": 8,
+  "part": "J2",
+  "ball": "E26",
+  "net": "CON_TX"
+ },
+ {
+  "port": "uart0_rx",
+  "header": "U2",
+  "pin": 10,
+  "part": "J2",
+  "ball": "E25",
+  "net": "CON_RX"
+ }
+]

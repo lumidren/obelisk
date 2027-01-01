@@ -1,0 +1,6 @@
+(footprint "TestPad_D1.5" (version 20221018) (generator obelisk_tools) (layer "F.Cu") (attr smd exclude_from_bom)
+    (fp_text reference "REF**" (at 0 0) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))) (tstamp 88a28fff-bc07-5c6e-a2e9-2770f982ea39))
+    (fp_text value "TestPad_D1.5" (at 0 1.2) (layer "F.Fab") hide (effects (font (size 0.8 0.8) (thickness 0.12))) (tstamp 2f5903e6-a748-5a16-bedb-50422c02a97d))
+    (fp_rect (start -1 -0.9886) (end 1 0.9886) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") (tstamp 0b57fd3f-5e52-58d4-96f6-47c5c34483bb))
+    (pad "1" smd circle (at 0 0) (size 1.5 1.5) (layers "F.Cu" "F.Mask") (tstamp 14c6bf8c-554d-5db6-b262-f53c59cc56cc))
+)

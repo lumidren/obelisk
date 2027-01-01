@@ -1,0 +1,16 @@
+{
+  "drc_errors": 0,
+  "drc_kinds": "none",
+  "drc_warnings": 0,
+  "erc_errors": 0,
+  "erc_kinds": "none",
+  "erc_warnings": 0,
+  "errors_with_4mm_rule": 22,
+  "parity_errors": 0,
+  "parity_kinds": "none",
+  "parity_warnings": 0,
+  "unconnected_errors": 0,
+  "unconnected_kinds": "none",
+  "unconnected_warnings": 0,
+  "version": "9.0.8"
+}

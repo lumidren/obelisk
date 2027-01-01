@@ -1,0 +1,2985 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="726.44mm" height="721.36mm" viewBox="0 0 726.44 721.36">
+<style>
+  .sheet { fill: #ffffff; }
+  .wire { stroke: #009600; stroke-width: 0.15; fill: none; }
+  .body { stroke: #840000; stroke-width: 0.2; fill: #ffffc2; }
+  .line { stroke: #840000; stroke-width: 0.2; fill: none; }
+  .solid { stroke: #840000; stroke-width: 0.2; fill: #840000; }
+  .pin { stroke: #840000; stroke-width: 0.15; fill: none; }
+  .nc { stroke: #0000c2; stroke-width: 0.18; fill: none; }
+  .frame { stroke: #1a4d99; stroke-width: 0.2; stroke-dasharray: 1.2 0.8; fill: none; }
+  .border { stroke: #840000; stroke-width: 0.3; fill: none; }
+  text { font-family: "DejaVu Sans Mono", Consolas, "Courier New", monospace; }
+  .label { font-size: 1.45px; fill: #0f0f0f; }
+  .ref { font-size: 1.5px; fill: #008484; font-weight: bold; }
+  .value { font-size: 1.4px; fill: #008484; }
+  .pinname { font-size: 1.25px; fill: #006464; }
+  .pinnum { font-size: 0.95px; fill: #a90000; }
+  .caption { font-size: 1.0px; fill: #840000; }
+  .title { font-size: 3.2px; fill: #1a4d99; font-weight: bold; }
+  .note { font-size: 1.5px; fill: #1a4d99; }
+  .block { font-size: 2.2px; fill: #840000; }
+  .dnp { font-size: 1.3px; fill: #c20000; font-weight: bold; }
+</style>
+<rect class="sheet" width="726.44" height="721.36"/>
+<rect class="border" x="5" y="5" width="716.44" height="711.36"/>
+<rect class="frame" x="12.7" y="12.7" width="167.64" height="68.58"/>
+<text class="title" x="15.24" y="18.5">24 V INPUT</text>
+<text class="note" x="15.24" y="21.9">Fuse, surge clamp, series diode against reversed wires. A reversed supply blows the fuse through the clamp.</text>
+<rect class="frame" x="187.96" y="12.7" width="167.64" height="91.44"/>
+<text class="title" x="190.5" y="18.5">5 V AND 3.3 V</text>
+<text class="note" x="190.5" y="21.9">One converter for the FPGA module alone, one for everything else. 3.3 V powers the peripherals, not the module.</text>
+<rect class="frame" x="363.22" y="12.7" width="167.64" height="144.78"/>
+<text class="title" x="365.76" y="18.5">FPGA MODULE</text>
+<text class="note" x="365.76" y="21.9">QMTECH XC7A100T core board, plugged in from above. Pin names are FPGA balls. Banks 34 and 35 run from the module's own 3.3 V.</text>
+<rect class="frame" x="538.48" y="12.7" width="167.64" height="73.66"/>
+<text class="title" x="541.02" y="18.5">FLASH AND CONSOLE</text>
+<text class="note" x="541.02" y="21.9">The flash holds the boot control blocks and both firmware images. The console is 3.3 V, 115200 baud.</text>
+<rect class="frame" x="12.7" y="165.1" width="167.64" height="71.12"/>
+<text class="title" x="15.24" y="170.9">KEY SWITCH</text>
+<text class="note" x="15.24" y="174.3">Turned: the boot ROM takes an update. The key comes out only when it is off.</text>
+<rect class="frame" x="187.96" y="165.1" width="167.64" height="101.6"/>
+<text class="title" x="190.5" y="170.9">WATCHDOG RELAY</text>
+<text class="note" x="190.5" y="174.3">Closes only while the heartbeat toggles AND the chip reports healthy. A heartbeat stuck high or low lets it drop: the capacitor passes changes, not levels.</text>
+<rect class="frame" x="363.22" y="165.1" width="167.64" height="76.2"/>
+<text class="title" x="365.76" y="170.9">FIELD SUPPLY</text>
+<text class="note" x="365.76" y="174.3">A separate 24 V supply for the field side. VF_SAFE is VF behind the relay.</text>
+<rect class="frame" x="12.7" y="274.32" width="297.18" height="160.02"/>
+<text class="title" x="15.24" y="280.12">OUTPUTS</text>
+<text class="note" x="15.24" y="283.52">Loads sit between V+ and an output, 100 mA each. Output 4, the alarm, has V+ before the relay, and the resting contact of the relay switches it on.</text>
+<rect class="frame" x="317.5" y="274.32" width="261.62" height="99.06"/>
+<text class="title" x="320.04" y="280.12">INPUTS</text>
+<text class="note" x="320.04" y="283.52">24 V between an input and 0V. About 4 mA.</text>
+<rect class="frame" x="12.7" y="441.96" width="167.64" height="83.82"/>
+<text class="title" x="15.24" y="447.76">CONVERTER</text>
+<text class="note" x="15.24" y="451.16">Twelve bits against a 3.000 V reference.</text>
+<rect class="frame" x="187.96" y="441.96" width="462.28" height="99.06"/>
+<text class="title" x="190.5" y="447.76">LOOP INPUTS</text>
+<text class="note" x="190.5" y="451.16">4 to 20 mA across 137 ohm to 0V: 3.000 V are 21.9 mA. Not isolated. 24 V straight onto an input overheats its resistor.</text>
+<rect class="frame" x="12.7" y="548.64" width="167.64" height="134.62"/>
+<text class="title" x="15.24" y="554.44">FIELD BUS</text>
+<text class="note" x="15.24" y="557.84">Isolated RS-485. The receiver is off while the driver is on. The jumper adds 120 ohm at the end of a line.</text>
+<rect class="frame" x="187.96" y="548.64" width="167.64" height="43.18"/>
+<text class="title" x="190.5" y="554.44">TEST PADS</text>
+<line class="wire" x1="38.1" y1="38.1" x2="40.64" y2="38.1"/>
+<line class="wire" x1="38.1" y1="40.64" x2="40.64" y2="40.64"/>
+<line class="wire" x1="25.4" y1="59.69" x2="25.4" y2="58.42"/>
+<line class="wire" x1="25.4" y1="67.31" x2="25.4" y2="68.58"/>
+<line class="wire" x1="50.8" y1="59.69" x2="50.8" y2="58.42"/>
+<line class="wire" x1="50.8" y1="67.31" x2="50.8" y2="68.58"/>
+<line class="wire" x1="76.2" y1="59.69" x2="76.2" y2="58.42"/>
+<line class="wire" x1="76.2" y1="67.31" x2="76.2" y2="68.58"/>
+<line class="wire" x1="101.6" y1="59.69" x2="101.6" y2="58.42"/>
+<line class="wire" x1="101.6" y1="67.31" x2="101.6" y2="68.58"/>
+<line class="wire" x1="205.74" y1="38.1" x2="203.2" y2="38.1"/>
+<line class="wire" x1="205.74" y1="40.64" x2="203.2" y2="40.64"/>
+<line class="wire" x1="226.06" y1="38.1" x2="228.6" y2="38.1"/>
+<line class="wire" x1="200.66" y1="59.69" x2="200.66" y2="58.42"/>
+<line class="wire" x1="200.66" y1="67.31" x2="200.66" y2="68.58"/>
+<line class="wire" x1="226.06" y1="59.69" x2="226.06" y2="58.42"/>
+<line class="wire" x1="226.06" y1="67.31" x2="226.06" y2="68.58"/>
+<line class="wire" x1="254" y1="38.1" x2="251.46" y2="38.1"/>
+<line class="wire" x1="254" y1="40.64" x2="251.46" y2="40.64"/>
+<line class="wire" x1="274.32" y1="38.1" x2="276.86" y2="38.1"/>
+<line class="wire" x1="251.46" y1="59.69" x2="251.46" y2="58.42"/>
+<line class="wire" x1="251.46" y1="67.31" x2="251.46" y2="68.58"/>
+<line class="wire" x1="276.86" y1="59.69" x2="276.86" y2="58.42"/>
+<line class="wire" x1="276.86" y1="67.31" x2="276.86" y2="68.58"/>
+<line class="wire" x1="299.72" y1="38.1" x2="297.18" y2="38.1"/>
+<line class="wire" x1="299.72" y1="40.64" x2="297.18" y2="40.64"/>
+<line class="wire" x1="320.04" y1="38.1" x2="322.58" y2="38.1"/>
+<line class="wire" x1="320.04" y1="40.64" x2="322.58" y2="40.64"/>
+<line class="wire" x1="302.26" y1="59.69" x2="302.26" y2="58.42"/>
+<line class="wire" x1="302.26" y1="67.31" x2="302.26" y2="68.58"/>
+<line class="wire" x1="327.66" y1="59.69" x2="327.66" y2="58.42"/>
+<line class="wire" x1="327.66" y1="67.31" x2="327.66" y2="68.58"/>
+<line class="wire" x1="200.66" y1="82.55" x2="200.66" y2="81.28"/>
+<line class="wire" x1="200.66" y1="90.17" x2="200.66" y2="91.44"/>
+<line class="wire" x1="226.06" y1="82.55" x2="226.06" y2="81.28"/>
+<line class="wire" x1="226.06" y1="90.17" x2="226.06" y2="91.44"/>
+<line class="wire" x1="381" y1="38.1" x2="378.46" y2="38.1"/>
+<line class="wire" x1="381" y1="43.18" x2="378.46" y2="43.18"/>
+<line class="wire" x1="381" y1="114.3" x2="378.46" y2="114.3"/>
+<line class="wire" x1="381" y1="116.84" x2="378.46" y2="116.84"/>
+<line class="wire" x1="401.32" y1="38.1" x2="403.86" y2="38.1"/>
+<line class="wire" x1="401.32" y1="43.18" x2="403.86" y2="43.18"/>
+<line class="wire" x1="401.32" y1="45.72" x2="403.86" y2="45.72"/>
+<line class="wire" x1="401.32" y1="48.26" x2="403.86" y2="48.26"/>
+<line class="wire" x1="401.32" y1="50.8" x2="403.86" y2="50.8"/>
+<line class="wire" x1="401.32" y1="91.44" x2="403.86" y2="91.44"/>
+<line class="wire" x1="401.32" y1="93.98" x2="403.86" y2="93.98"/>
+<line class="wire" x1="401.32" y1="96.52" x2="403.86" y2="96.52"/>
+<line class="wire" x1="401.32" y1="99.06" x2="403.86" y2="99.06"/>
+<line class="wire" x1="401.32" y1="104.14" x2="403.86" y2="104.14"/>
+<line class="wire" x1="401.32" y1="106.68" x2="403.86" y2="106.68"/>
+<line class="wire" x1="401.32" y1="109.22" x2="403.86" y2="109.22"/>
+<line class="wire" x1="401.32" y1="111.76" x2="403.86" y2="111.76"/>
+<line class="wire" x1="401.32" y1="114.3" x2="403.86" y2="114.3"/>
+<line class="wire" x1="401.32" y1="116.84" x2="403.86" y2="116.84"/>
+<line class="wire" x1="375.92" y1="135.89" x2="375.92" y2="134.62"/>
+<line class="wire" x1="375.92" y1="143.51" x2="375.92" y2="144.78"/>
+<line class="wire" x1="439.42" y1="38.1" x2="436.88" y2="38.1"/>
+<line class="wire" x1="439.42" y1="43.18" x2="436.88" y2="43.18"/>
+<line class="wire" x1="439.42" y1="78.74" x2="436.88" y2="78.74"/>
+<line class="wire" x1="439.42" y1="86.36" x2="436.88" y2="86.36"/>
+<line class="wire" x1="439.42" y1="88.9" x2="436.88" y2="88.9"/>
+<line class="wire" x1="439.42" y1="91.44" x2="436.88" y2="91.44"/>
+<line class="wire" x1="439.42" y1="93.98" x2="436.88" y2="93.98"/>
+<line class="wire" x1="439.42" y1="96.52" x2="436.88" y2="96.52"/>
+<line class="wire" x1="439.42" y1="99.06" x2="436.88" y2="99.06"/>
+<line class="wire" x1="439.42" y1="101.6" x2="436.88" y2="101.6"/>
+<line class="wire" x1="439.42" y1="104.14" x2="436.88" y2="104.14"/>
+<line class="wire" x1="439.42" y1="106.68" x2="436.88" y2="106.68"/>
+<line class="wire" x1="439.42" y1="109.22" x2="436.88" y2="109.22"/>
+<line class="wire" x1="439.42" y1="111.76" x2="436.88" y2="111.76"/>
+<line class="wire" x1="439.42" y1="114.3" x2="436.88" y2="114.3"/>
+<line class="wire" x1="439.42" y1="116.84" x2="436.88" y2="116.84"/>
+<line class="wire" x1="474.98" y1="38.1" x2="477.52" y2="38.1"/>
+<line class="wire" x1="474.98" y1="43.18" x2="477.52" y2="43.18"/>
+<line class="wire" x1="474.98" y1="114.3" x2="477.52" y2="114.3"/>
+<line class="wire" x1="474.98" y1="116.84" x2="477.52" y2="116.84"/>
+<line class="wire" x1="401.32" y1="135.89" x2="401.32" y2="134.62"/>
+<line class="wire" x1="401.32" y1="143.51" x2="401.32" y2="144.78"/>
+<line class="wire" x1="561.34" y1="38.1" x2="558.8" y2="38.1"/>
+<line class="wire" x1="561.34" y1="40.64" x2="558.8" y2="40.64"/>
+<line class="wire" x1="561.34" y1="43.18" x2="558.8" y2="43.18"/>
+<line class="wire" x1="561.34" y1="45.72" x2="558.8" y2="45.72"/>
+<line class="wire" x1="581.66" y1="38.1" x2="584.2" y2="38.1"/>
+<line class="wire" x1="581.66" y1="40.64" x2="584.2" y2="40.64"/>
+<line class="wire" x1="581.66" y1="43.18" x2="584.2" y2="43.18"/>
+<line class="wire" x1="581.66" y1="45.72" x2="584.2" y2="45.72"/>
+<line class="wire" x1="551.18" y1="64.77" x2="551.18" y2="63.5"/>
+<line class="wire" x1="551.18" y1="72.39" x2="551.18" y2="73.66"/>
+<line class="wire" x1="576.58" y1="64.77" x2="576.58" y2="63.5"/>
+<line class="wire" x1="576.58" y1="72.39" x2="576.58" y2="73.66"/>
+<line class="wire" x1="622.3" y1="39.37" x2="624.84" y2="39.37"/>
+<line class="wire" x1="622.3" y1="41.91" x2="624.84" y2="41.91"/>
+<line class="wire" x1="622.3" y1="44.45" x2="624.84" y2="44.45"/>
+<line class="wire" x1="601.98" y1="64.77" x2="601.98" y2="63.5"/>
+<line class="wire" x1="601.98" y1="72.39" x2="601.98" y2="73.66"/>
+<line class="wire" x1="627.38" y1="64.77" x2="627.38" y2="63.5"/>
+<line class="wire" x1="627.38" y1="72.39" x2="627.38" y2="73.66"/>
+<line class="wire" x1="30.48" y1="190.5" x2="27.94" y2="190.5"/>
+<line class="wire" x1="55.88" y1="190.5" x2="58.42" y2="190.5"/>
+<line class="wire" x1="55.88" y1="195.58" x2="58.42" y2="195.58"/>
+<line class="wire" x1="25.4" y1="214.63" x2="25.4" y2="213.36"/>
+<line class="wire" x1="25.4" y1="222.25" x2="25.4" y2="223.52"/>
+<line class="wire" x1="50.8" y1="214.63" x2="50.8" y2="213.36"/>
+<line class="wire" x1="50.8" y1="222.25" x2="50.8" y2="223.52"/>
+<line class="wire" x1="76.2" y1="214.63" x2="76.2" y2="213.36"/>
+<line class="wire" x1="76.2" y1="222.25" x2="76.2" y2="223.52"/>
+<line class="wire" x1="205.74" y1="195.58" x2="203.2" y2="195.58"/>
+<line class="wire" x1="226.06" y1="195.58" x2="228.6" y2="195.58"/>
+<line class="wire" x1="226.06" y1="198.12" x2="228.6" y2="198.12"/>
+<line class="wire" x1="200.66" y1="222.25" x2="200.66" y2="220.98"/>
+<line class="wire" x1="200.66" y1="229.87" x2="200.66" y2="231.14"/>
+<line class="wire" x1="246.38" y1="226.06" x2="243.84" y2="226.06"/>
+<line class="wire" x1="251.46" y1="219.71" x2="251.46" y2="218.44"/>
+<line class="wire" x1="251.46" y1="232.41" x2="251.46" y2="233.68"/>
+<line class="wire" x1="271.78" y1="222.25" x2="271.78" y2="220.98"/>
+<line class="wire" x1="271.78" y1="229.87" x2="271.78" y2="231.14"/>
+<line class="wire" x1="297.18" y1="222.25" x2="297.18" y2="220.98"/>
+<line class="wire" x1="297.18" y1="229.87" x2="297.18" y2="231.14"/>
+<line class="wire" x1="220.98" y1="248.92" x2="218.44" y2="248.92"/>
+<line class="wire" x1="226.06" y1="242.57" x2="226.06" y2="241.3"/>
+<line class="wire" x1="226.06" y1="255.27" x2="226.06" y2="256.54"/>
+<line class="wire" x1="246.38" y1="245.11" x2="246.38" y2="243.84"/>
+<line class="wire" x1="246.38" y1="252.73" x2="246.38" y2="254"/>
+<line class="wire" x1="256.54" y1="190.5" x2="254" y2="190.5"/>
+<line class="wire" x1="256.54" y1="193.04" x2="254" y2="193.04"/>
+<line class="wire" x1="276.86" y1="190.5" x2="279.4" y2="190.5"/>
+<line class="wire" x1="276.86" y1="195.58" x2="279.4" y2="195.58"/>
+<line class="wire" x1="276.86" y1="198.12" x2="279.4" y2="198.12"/>
+<line class="wire" x1="276.86" y1="200.66" x2="279.4" y2="200.66"/>
+<line class="wire" x1="271.78" y1="245.11" x2="271.78" y2="243.84"/>
+<line class="wire" x1="271.78" y1="252.73" x2="271.78" y2="254"/>
+<line class="wire" x1="297.18" y1="245.11" x2="297.18" y2="243.84"/>
+<line class="wire" x1="297.18" y1="252.73" x2="297.18" y2="254"/>
+<line class="wire" x1="322.58" y1="245.11" x2="322.58" y2="243.84"/>
+<line class="wire" x1="322.58" y1="252.73" x2="322.58" y2="254"/>
+<line class="wire" x1="388.62" y1="194.31" x2="391.16" y2="194.31"/>
+<line class="wire" x1="388.62" y1="196.85" x2="391.16" y2="196.85"/>
+<line class="wire" x1="375.92" y1="219.71" x2="375.92" y2="218.44"/>
+<line class="wire" x1="375.92" y1="227.33" x2="375.92" y2="228.6"/>
+<line class="wire" x1="429.26" y1="190.5" x2="431.8" y2="190.5"/>
+<line class="wire" x1="429.26" y1="193.04" x2="431.8" y2="193.04"/>
+<line class="wire" x1="429.26" y1="195.58" x2="431.8" y2="195.58"/>
+<line class="wire" x1="429.26" y1="198.12" x2="431.8" y2="198.12"/>
+<line class="wire" x1="429.26" y1="200.66" x2="431.8" y2="200.66"/>
+<line class="wire" x1="467.36" y1="193.04" x2="469.9" y2="193.04"/>
+<line class="wire" x1="467.36" y1="195.58" x2="469.9" y2="195.58"/>
+<line class="wire" x1="467.36" y1="198.12" x2="469.9" y2="198.12"/>
+<line class="wire" x1="30.48" y1="299.72" x2="27.94" y2="299.72"/>
+<line class="wire" x1="30.48" y1="302.26" x2="27.94" y2="302.26"/>
+<line class="wire" x1="50.8" y1="299.72" x2="53.34" y2="299.72"/>
+<line class="wire" x1="50.8" y1="302.26" x2="53.34" y2="302.26"/>
+<line class="wire" x1="25.4" y1="321.31" x2="25.4" y2="320.04"/>
+<line class="wire" x1="25.4" y1="328.93" x2="25.4" y2="330.2"/>
+<line class="wire" x1="71.12" y1="325.12" x2="68.58" y2="325.12"/>
+<line class="wire" x1="76.2" y1="318.77" x2="76.2" y2="317.5"/>
+<line class="wire" x1="76.2" y1="331.47" x2="76.2" y2="332.74"/>
+<line class="wire" x1="96.52" y1="321.31" x2="96.52" y2="320.04"/>
+<line class="wire" x1="96.52" y1="328.93" x2="96.52" y2="330.2"/>
+<line class="wire" x1="121.92" y1="321.31" x2="121.92" y2="320.04"/>
+<line class="wire" x1="121.92" y1="328.93" x2="121.92" y2="330.2"/>
+<line class="wire" x1="147.32" y1="321.31" x2="147.32" y2="320.04"/>
+<line class="wire" x1="147.32" y1="328.93" x2="147.32" y2="330.2"/>
+<line class="wire" x1="172.72" y1="321.31" x2="172.72" y2="320.04"/>
+<line class="wire" x1="172.72" y1="328.93" x2="172.72" y2="330.2"/>
+<line class="wire" x1="198.12" y1="321.31" x2="198.12" y2="320.04"/>
+<line class="wire" x1="198.12" y1="328.93" x2="198.12" y2="330.2"/>
+<line class="wire" x1="78.74" y1="299.72" x2="76.2" y2="299.72"/>
+<line class="wire" x1="78.74" y1="302.26" x2="76.2" y2="302.26"/>
+<line class="wire" x1="99.06" y1="299.72" x2="101.6" y2="299.72"/>
+<line class="wire" x1="99.06" y1="302.26" x2="101.6" y2="302.26"/>
+<line class="wire" x1="223.52" y1="321.31" x2="223.52" y2="320.04"/>
+<line class="wire" x1="223.52" y1="328.93" x2="223.52" y2="330.2"/>
+<line class="wire" x1="269.24" y1="325.12" x2="266.7" y2="325.12"/>
+<line class="wire" x1="274.32" y1="318.77" x2="274.32" y2="317.5"/>
+<line class="wire" x1="274.32" y1="331.47" x2="274.32" y2="332.74"/>
+<line class="wire" x1="25.4" y1="344.17" x2="25.4" y2="342.9"/>
+<line class="wire" x1="25.4" y1="351.79" x2="25.4" y2="353.06"/>
+<line class="wire" x1="50.8" y1="344.17" x2="50.8" y2="342.9"/>
+<line class="wire" x1="50.8" y1="351.79" x2="50.8" y2="353.06"/>
+<line class="wire" x1="76.2" y1="344.17" x2="76.2" y2="342.9"/>
+<line class="wire" x1="76.2" y1="351.79" x2="76.2" y2="353.06"/>
+<line class="wire" x1="101.6" y1="344.17" x2="101.6" y2="342.9"/>
+<line class="wire" x1="101.6" y1="351.79" x2="101.6" y2="353.06"/>
+<line class="wire" x1="127" y1="344.17" x2="127" y2="342.9"/>
+<line class="wire" x1="127" y1="351.79" x2="127" y2="353.06"/>
+<line class="wire" x1="127" y1="299.72" x2="124.46" y2="299.72"/>
+<line class="wire" x1="127" y1="302.26" x2="124.46" y2="302.26"/>
+<line class="wire" x1="147.32" y1="299.72" x2="149.86" y2="299.72"/>
+<line class="wire" x1="147.32" y1="302.26" x2="149.86" y2="302.26"/>
+<line class="wire" x1="152.4" y1="344.17" x2="152.4" y2="342.9"/>
+<line class="wire" x1="152.4" y1="351.79" x2="152.4" y2="353.06"/>
+<line class="wire" x1="198.12" y1="347.98" x2="195.58" y2="347.98"/>
+<line class="wire" x1="203.2" y1="341.63" x2="203.2" y2="340.36"/>
+<line class="wire" x1="203.2" y1="354.33" x2="203.2" y2="355.6"/>
+<line class="wire" x1="223.52" y1="344.17" x2="223.52" y2="342.9"/>
+<line class="wire" x1="223.52" y1="351.79" x2="223.52" y2="353.06"/>
+<line class="wire" x1="248.92" y1="344.17" x2="248.92" y2="342.9"/>
+<line class="wire" x1="248.92" y1="351.79" x2="248.92" y2="353.06"/>
+<line class="wire" x1="274.32" y1="344.17" x2="274.32" y2="342.9"/>
+<line class="wire" x1="274.32" y1="351.79" x2="274.32" y2="353.06"/>
+<line class="wire" x1="25.4" y1="367.03" x2="25.4" y2="365.76"/>
+<line class="wire" x1="25.4" y1="374.65" x2="25.4" y2="375.92"/>
+<line class="wire" x1="50.8" y1="367.03" x2="50.8" y2="365.76"/>
+<line class="wire" x1="50.8" y1="374.65" x2="50.8" y2="375.92"/>
+<line class="wire" x1="175.26" y1="299.72" x2="172.72" y2="299.72"/>
+<line class="wire" x1="175.26" y1="302.26" x2="172.72" y2="302.26"/>
+<line class="wire" x1="195.58" y1="299.72" x2="198.12" y2="299.72"/>
+<line class="wire" x1="195.58" y1="302.26" x2="198.12" y2="302.26"/>
+<line class="wire" x1="76.2" y1="367.03" x2="76.2" y2="365.76"/>
+<line class="wire" x1="76.2" y1="374.65" x2="76.2" y2="375.92"/>
+<line class="wire" x1="121.92" y1="370.84" x2="119.38" y2="370.84"/>
+<line class="wire" x1="127" y1="364.49" x2="127" y2="363.22"/>
+<line class="wire" x1="127" y1="377.19" x2="127" y2="378.46"/>
+<line class="wire" x1="147.32" y1="367.03" x2="147.32" y2="365.76"/>
+<line class="wire" x1="147.32" y1="374.65" x2="147.32" y2="375.92"/>
+<line class="wire" x1="172.72" y1="367.03" x2="172.72" y2="365.76"/>
+<line class="wire" x1="172.72" y1="374.65" x2="172.72" y2="375.92"/>
+<line class="wire" x1="198.12" y1="367.03" x2="198.12" y2="365.76"/>
+<line class="wire" x1="198.12" y1="374.65" x2="198.12" y2="375.92"/>
+<line class="wire" x1="223.52" y1="367.03" x2="223.52" y2="365.76"/>
+<line class="wire" x1="223.52" y1="374.65" x2="223.52" y2="375.92"/>
+<line class="wire" x1="248.92" y1="367.03" x2="248.92" y2="365.76"/>
+<line class="wire" x1="248.92" y1="374.65" x2="248.92" y2="375.92"/>
+<line class="wire" x1="223.52" y1="299.72" x2="220.98" y2="299.72"/>
+<line class="wire" x1="223.52" y1="302.26" x2="220.98" y2="302.26"/>
+<line class="wire" x1="243.84" y1="299.72" x2="246.38" y2="299.72"/>
+<line class="wire" x1="243.84" y1="302.26" x2="246.38" y2="302.26"/>
+<line class="wire" x1="274.32" y1="367.03" x2="274.32" y2="365.76"/>
+<line class="wire" x1="274.32" y1="374.65" x2="274.32" y2="375.92"/>
+<line class="wire" x1="45.72" y1="393.7" x2="43.18" y2="393.7"/>
+<line class="wire" x1="50.8" y1="387.35" x2="50.8" y2="386.08"/>
+<line class="wire" x1="50.8" y1="400.05" x2="50.8" y2="401.32"/>
+<line class="wire" x1="71.12" y1="389.89" x2="71.12" y2="388.62"/>
+<line class="wire" x1="71.12" y1="397.51" x2="71.12" y2="398.78"/>
+<line class="wire" x1="96.52" y1="389.89" x2="96.52" y2="388.62"/>
+<line class="wire" x1="96.52" y1="397.51" x2="96.52" y2="398.78"/>
+<line class="wire" x1="121.92" y1="389.89" x2="121.92" y2="388.62"/>
+<line class="wire" x1="121.92" y1="397.51" x2="121.92" y2="398.78"/>
+<line class="wire" x1="147.32" y1="389.89" x2="147.32" y2="388.62"/>
+<line class="wire" x1="147.32" y1="397.51" x2="147.32" y2="398.78"/>
+<line class="wire" x1="172.72" y1="389.89" x2="172.72" y2="388.62"/>
+<line class="wire" x1="172.72" y1="397.51" x2="172.72" y2="398.78"/>
+<line class="wire" x1="271.78" y1="299.72" x2="269.24" y2="299.72"/>
+<line class="wire" x1="271.78" y1="302.26" x2="269.24" y2="302.26"/>
+<line class="wire" x1="292.1" y1="299.72" x2="294.64" y2="299.72"/>
+<line class="wire" x1="292.1" y1="302.26" x2="294.64" y2="302.26"/>
+<line class="wire" x1="198.12" y1="389.89" x2="198.12" y2="388.62"/>
+<line class="wire" x1="198.12" y1="397.51" x2="198.12" y2="398.78"/>
+<line class="wire" x1="243.84" y1="393.7" x2="241.3" y2="393.7"/>
+<line class="wire" x1="248.92" y1="387.35" x2="248.92" y2="386.08"/>
+<line class="wire" x1="248.92" y1="400.05" x2="248.92" y2="401.32"/>
+<line class="wire" x1="269.24" y1="389.89" x2="269.24" y2="388.62"/>
+<line class="wire" x1="269.24" y1="397.51" x2="269.24" y2="398.78"/>
+<line class="wire" x1="25.4" y1="412.75" x2="25.4" y2="411.48"/>
+<line class="wire" x1="25.4" y1="420.37" x2="25.4" y2="421.64"/>
+<line class="wire" x1="50.8" y1="412.75" x2="50.8" y2="411.48"/>
+<line class="wire" x1="50.8" y1="420.37" x2="50.8" y2="421.64"/>
+<line class="wire" x1="76.2" y1="412.75" x2="76.2" y2="411.48"/>
+<line class="wire" x1="76.2" y1="420.37" x2="76.2" y2="421.64"/>
+<line class="wire" x1="101.6" y1="412.75" x2="101.6" y2="411.48"/>
+<line class="wire" x1="101.6" y1="420.37" x2="101.6" y2="421.64"/>
+<line class="wire" x1="342.9" y1="299.72" x2="345.44" y2="299.72"/>
+<line class="wire" x1="342.9" y1="302.26" x2="345.44" y2="302.26"/>
+<line class="wire" x1="342.9" y1="304.8" x2="345.44" y2="304.8"/>
+<line class="wire" x1="342.9" y1="307.34" x2="345.44" y2="307.34"/>
+<line class="wire" x1="342.9" y1="309.88" x2="345.44" y2="309.88"/>
+<line class="wire" x1="381" y1="303.53" x2="378.46" y2="303.53"/>
+<line class="wire" x1="381" y1="306.07" x2="378.46" y2="306.07"/>
+<line class="wire" x1="401.32" y1="303.53" x2="403.86" y2="303.53"/>
+<line class="wire" x1="401.32" y1="306.07" x2="403.86" y2="306.07"/>
+<line class="wire" x1="330.2" y1="328.93" x2="330.2" y2="327.66"/>
+<line class="wire" x1="330.2" y1="336.55" x2="330.2" y2="337.82"/>
+<line class="wire" x1="355.6" y1="328.93" x2="355.6" y2="327.66"/>
+<line class="wire" x1="355.6" y1="336.55" x2="355.6" y2="337.82"/>
+<line class="wire" x1="381" y1="328.93" x2="381" y2="327.66"/>
+<line class="wire" x1="381" y1="336.55" x2="381" y2="337.82"/>
+<line class="wire" x1="406.4" y1="328.93" x2="406.4" y2="327.66"/>
+<line class="wire" x1="406.4" y1="336.55" x2="406.4" y2="337.82"/>
+<line class="wire" x1="434.34" y1="303.53" x2="431.8" y2="303.53"/>
+<line class="wire" x1="434.34" y1="306.07" x2="431.8" y2="306.07"/>
+<line class="wire" x1="454.66" y1="303.53" x2="457.2" y2="303.53"/>
+<line class="wire" x1="454.66" y1="306.07" x2="457.2" y2="306.07"/>
+<line class="wire" x1="431.8" y1="328.93" x2="431.8" y2="327.66"/>
+<line class="wire" x1="431.8" y1="336.55" x2="431.8" y2="337.82"/>
+<line class="wire" x1="457.2" y1="328.93" x2="457.2" y2="327.66"/>
+<line class="wire" x1="457.2" y1="336.55" x2="457.2" y2="337.82"/>
+<line class="wire" x1="482.6" y1="328.93" x2="482.6" y2="327.66"/>
+<line class="wire" x1="482.6" y1="336.55" x2="482.6" y2="337.82"/>
+<line class="wire" x1="508" y1="328.93" x2="508" y2="327.66"/>
+<line class="wire" x1="508" y1="336.55" x2="508" y2="337.82"/>
+<line class="wire" x1="487.68" y1="303.53" x2="485.14" y2="303.53"/>
+<line class="wire" x1="487.68" y1="306.07" x2="485.14" y2="306.07"/>
+<line class="wire" x1="508" y1="303.53" x2="510.54" y2="303.53"/>
+<line class="wire" x1="508" y1="306.07" x2="510.54" y2="306.07"/>
+<line class="wire" x1="533.4" y1="328.93" x2="533.4" y2="327.66"/>
+<line class="wire" x1="533.4" y1="336.55" x2="533.4" y2="337.82"/>
+<line class="wire" x1="330.2" y1="351.79" x2="330.2" y2="350.52"/>
+<line class="wire" x1="330.2" y1="359.41" x2="330.2" y2="360.68"/>
+<line class="wire" x1="355.6" y1="351.79" x2="355.6" y2="350.52"/>
+<line class="wire" x1="355.6" y1="359.41" x2="355.6" y2="360.68"/>
+<line class="wire" x1="381" y1="351.79" x2="381" y2="350.52"/>
+<line class="wire" x1="381" y1="359.41" x2="381" y2="360.68"/>
+<line class="wire" x1="541.02" y1="303.53" x2="538.48" y2="303.53"/>
+<line class="wire" x1="541.02" y1="306.07" x2="538.48" y2="306.07"/>
+<line class="wire" x1="561.34" y1="303.53" x2="563.88" y2="303.53"/>
+<line class="wire" x1="561.34" y1="306.07" x2="563.88" y2="306.07"/>
+<line class="wire" x1="406.4" y1="351.79" x2="406.4" y2="350.52"/>
+<line class="wire" x1="406.4" y1="359.41" x2="406.4" y2="360.68"/>
+<line class="wire" x1="431.8" y1="351.79" x2="431.8" y2="350.52"/>
+<line class="wire" x1="431.8" y1="359.41" x2="431.8" y2="360.68"/>
+<line class="wire" x1="457.2" y1="351.79" x2="457.2" y2="350.52"/>
+<line class="wire" x1="457.2" y1="359.41" x2="457.2" y2="360.68"/>
+<line class="wire" x1="482.6" y1="351.79" x2="482.6" y2="350.52"/>
+<line class="wire" x1="482.6" y1="359.41" x2="482.6" y2="360.68"/>
+<line class="wire" x1="30.48" y1="467.36" x2="27.94" y2="467.36"/>
+<line class="wire" x1="30.48" y1="469.9" x2="27.94" y2="469.9"/>
+<line class="wire" x1="30.48" y1="472.44" x2="27.94" y2="472.44"/>
+<line class="wire" x1="30.48" y1="474.98" x2="27.94" y2="474.98"/>
+<line class="wire" x1="30.48" y1="477.52" x2="27.94" y2="477.52"/>
+<line class="wire" x1="30.48" y1="480.06" x2="27.94" y2="480.06"/>
+<line class="wire" x1="30.48" y1="482.6" x2="27.94" y2="482.6"/>
+<line class="wire" x1="30.48" y1="485.14" x2="27.94" y2="485.14"/>
+<line class="wire" x1="50.8" y1="467.36" x2="53.34" y2="467.36"/>
+<line class="wire" x1="50.8" y1="469.9" x2="53.34" y2="469.9"/>
+<line class="wire" x1="50.8" y1="472.44" x2="53.34" y2="472.44"/>
+<line class="wire" x1="50.8" y1="474.98" x2="53.34" y2="474.98"/>
+<line class="wire" x1="50.8" y1="477.52" x2="53.34" y2="477.52"/>
+<line class="wire" x1="50.8" y1="480.06" x2="53.34" y2="480.06"/>
+<line class="wire" x1="50.8" y1="482.6" x2="53.34" y2="482.6"/>
+<line class="wire" x1="50.8" y1="485.14" x2="53.34" y2="485.14"/>
+<line class="wire" x1="25.4" y1="504.19" x2="25.4" y2="502.92"/>
+<line class="wire" x1="25.4" y1="511.81" x2="25.4" y2="513.08"/>
+<line class="wire" x1="50.8" y1="504.19" x2="50.8" y2="502.92"/>
+<line class="wire" x1="50.8" y1="511.81" x2="50.8" y2="513.08"/>
+<line class="wire" x1="81.28" y1="474.98" x2="78.74" y2="474.98"/>
+<line class="wire" x1="81.28" y1="477.52" x2="78.74" y2="477.52"/>
+<line class="wire" x1="101.6" y1="474.98" x2="104.14" y2="474.98"/>
+<line class="wire" x1="76.2" y1="504.19" x2="76.2" y2="502.92"/>
+<line class="wire" x1="76.2" y1="511.81" x2="76.2" y2="513.08"/>
+<line class="wire" x1="101.6" y1="504.19" x2="101.6" y2="502.92"/>
+<line class="wire" x1="101.6" y1="511.81" x2="101.6" y2="513.08"/>
+<line class="wire" x1="213.36" y1="467.36" x2="215.9" y2="467.36"/>
+<line class="wire" x1="213.36" y1="469.9" x2="215.9" y2="469.9"/>
+<line class="wire" x1="213.36" y1="472.44" x2="215.9" y2="472.44"/>
+<line class="wire" x1="213.36" y1="474.98" x2="215.9" y2="474.98"/>
+<line class="wire" x1="213.36" y1="477.52" x2="215.9" y2="477.52"/>
+<line class="wire" x1="246.38" y1="467.36" x2="248.92" y2="467.36"/>
+<line class="wire" x1="246.38" y1="469.9" x2="248.92" y2="469.9"/>
+<line class="wire" x1="246.38" y1="472.44" x2="248.92" y2="472.44"/>
+<line class="wire" x1="246.38" y1="474.98" x2="248.92" y2="474.98"/>
+<line class="wire" x1="246.38" y1="477.52" x2="248.92" y2="477.52"/>
+<line class="wire" x1="200.66" y1="496.57" x2="200.66" y2="495.3"/>
+<line class="wire" x1="200.66" y1="504.19" x2="200.66" y2="505.46"/>
+<line class="wire" x1="274.32" y1="471.17" x2="271.78" y2="471.17"/>
+<line class="wire" x1="294.64" y1="471.17" x2="297.18" y2="471.17"/>
+<line class="wire" x1="294.64" y1="473.71" x2="297.18" y2="473.71"/>
+<line class="wire" x1="226.06" y1="496.57" x2="226.06" y2="495.3"/>
+<line class="wire" x1="226.06" y1="504.19" x2="226.06" y2="505.46"/>
+<line class="wire" x1="251.46" y1="496.57" x2="251.46" y2="495.3"/>
+<line class="wire" x1="251.46" y1="504.19" x2="251.46" y2="505.46"/>
+<line class="wire" x1="276.86" y1="496.57" x2="276.86" y2="495.3"/>
+<line class="wire" x1="276.86" y1="504.19" x2="276.86" y2="505.46"/>
+<line class="wire" x1="322.58" y1="471.17" x2="320.04" y2="471.17"/>
+<line class="wire" x1="342.9" y1="471.17" x2="345.44" y2="471.17"/>
+<line class="wire" x1="342.9" y1="473.71" x2="345.44" y2="473.71"/>
+<line class="wire" x1="302.26" y1="496.57" x2="302.26" y2="495.3"/>
+<line class="wire" x1="302.26" y1="504.19" x2="302.26" y2="505.46"/>
+<line class="wire" x1="327.66" y1="496.57" x2="327.66" y2="495.3"/>
+<line class="wire" x1="327.66" y1="504.19" x2="327.66" y2="505.46"/>
+<line class="wire" x1="353.06" y1="496.57" x2="353.06" y2="495.3"/>
+<line class="wire" x1="353.06" y1="504.19" x2="353.06" y2="505.46"/>
+<line class="wire" x1="370.84" y1="471.17" x2="368.3" y2="471.17"/>
+<line class="wire" x1="391.16" y1="471.17" x2="393.7" y2="471.17"/>
+<line class="wire" x1="391.16" y1="473.71" x2="393.7" y2="473.71"/>
+<line class="wire" x1="378.46" y1="496.57" x2="378.46" y2="495.3"/>
+<line class="wire" x1="378.46" y1="504.19" x2="378.46" y2="505.46"/>
+<line class="wire" x1="403.86" y1="496.57" x2="403.86" y2="495.3"/>
+<line class="wire" x1="403.86" y1="504.19" x2="403.86" y2="505.46"/>
+<line class="wire" x1="429.26" y1="496.57" x2="429.26" y2="495.3"/>
+<line class="wire" x1="429.26" y1="504.19" x2="429.26" y2="505.46"/>
+<line class="wire" x1="419.1" y1="471.17" x2="416.56" y2="471.17"/>
+<line class="wire" x1="439.42" y1="471.17" x2="441.96" y2="471.17"/>
+<line class="wire" x1="439.42" y1="473.71" x2="441.96" y2="473.71"/>
+<line class="wire" x1="454.66" y1="496.57" x2="454.66" y2="495.3"/>
+<line class="wire" x1="454.66" y1="504.19" x2="454.66" y2="505.46"/>
+<line class="wire" x1="480.06" y1="496.57" x2="480.06" y2="495.3"/>
+<line class="wire" x1="480.06" y1="504.19" x2="480.06" y2="505.46"/>
+<line class="wire" x1="505.46" y1="496.57" x2="505.46" y2="495.3"/>
+<line class="wire" x1="505.46" y1="504.19" x2="505.46" y2="505.46"/>
+<line class="wire" x1="467.36" y1="471.17" x2="464.82" y2="471.17"/>
+<line class="wire" x1="487.68" y1="471.17" x2="490.22" y2="471.17"/>
+<line class="wire" x1="487.68" y1="473.71" x2="490.22" y2="473.71"/>
+<line class="wire" x1="530.86" y1="496.57" x2="530.86" y2="495.3"/>
+<line class="wire" x1="530.86" y1="504.19" x2="530.86" y2="505.46"/>
+<line class="wire" x1="556.26" y1="496.57" x2="556.26" y2="495.3"/>
+<line class="wire" x1="556.26" y1="504.19" x2="556.26" y2="505.46"/>
+<line class="wire" x1="581.66" y1="496.57" x2="581.66" y2="495.3"/>
+<line class="wire" x1="581.66" y1="504.19" x2="581.66" y2="505.46"/>
+<line class="wire" x1="515.62" y1="471.17" x2="513.08" y2="471.17"/>
+<line class="wire" x1="535.94" y1="471.17" x2="538.48" y2="471.17"/>
+<line class="wire" x1="535.94" y1="473.71" x2="538.48" y2="473.71"/>
+<line class="wire" x1="607.06" y1="496.57" x2="607.06" y2="495.3"/>
+<line class="wire" x1="607.06" y1="504.19" x2="607.06" y2="505.46"/>
+<line class="wire" x1="200.66" y1="519.43" x2="200.66" y2="518.16"/>
+<line class="wire" x1="200.66" y1="527.05" x2="200.66" y2="528.32"/>
+<line class="wire" x1="226.06" y1="519.43" x2="226.06" y2="518.16"/>
+<line class="wire" x1="226.06" y1="527.05" x2="226.06" y2="528.32"/>
+<line class="wire" x1="563.88" y1="471.17" x2="561.34" y2="471.17"/>
+<line class="wire" x1="584.2" y1="471.17" x2="586.74" y2="471.17"/>
+<line class="wire" x1="584.2" y1="473.71" x2="586.74" y2="473.71"/>
+<line class="wire" x1="251.46" y1="519.43" x2="251.46" y2="518.16"/>
+<line class="wire" x1="251.46" y1="527.05" x2="251.46" y2="528.32"/>
+<line class="wire" x1="276.86" y1="519.43" x2="276.86" y2="518.16"/>
+<line class="wire" x1="276.86" y1="527.05" x2="276.86" y2="528.32"/>
+<line class="wire" x1="302.26" y1="519.43" x2="302.26" y2="518.16"/>
+<line class="wire" x1="302.26" y1="527.05" x2="302.26" y2="528.32"/>
+<line class="wire" x1="612.14" y1="471.17" x2="609.6" y2="471.17"/>
+<line class="wire" x1="632.46" y1="471.17" x2="635" y2="471.17"/>
+<line class="wire" x1="632.46" y1="473.71" x2="635" y2="473.71"/>
+<line class="wire" x1="327.66" y1="519.43" x2="327.66" y2="518.16"/>
+<line class="wire" x1="327.66" y1="527.05" x2="327.66" y2="528.32"/>
+<line class="wire" x1="353.06" y1="519.43" x2="353.06" y2="518.16"/>
+<line class="wire" x1="353.06" y1="527.05" x2="353.06" y2="528.32"/>
+<line class="wire" x1="33.02" y1="574.04" x2="30.48" y2="574.04"/>
+<line class="wire" x1="33.02" y1="576.58" x2="30.48" y2="576.58"/>
+<line class="wire" x1="33.02" y1="579.12" x2="30.48" y2="579.12"/>
+<line class="wire" x1="33.02" y1="581.66" x2="30.48" y2="581.66"/>
+<line class="wire" x1="33.02" y1="584.2" x2="30.48" y2="584.2"/>
+<line class="wire" x1="33.02" y1="586.74" x2="30.48" y2="586.74"/>
+<line class="wire" x1="33.02" y1="589.28" x2="30.48" y2="589.28"/>
+<line class="wire" x1="33.02" y1="591.82" x2="30.48" y2="591.82"/>
+<line class="wire" x1="33.02" y1="594.36" x2="30.48" y2="594.36"/>
+<line class="wire" x1="33.02" y1="596.9" x2="30.48" y2="596.9"/>
+<line class="wire" x1="58.42" y1="574.04" x2="60.96" y2="574.04"/>
+<line class="wire" x1="58.42" y1="576.58" x2="60.96" y2="576.58"/>
+<line class="wire" x1="58.42" y1="579.12" x2="60.96" y2="579.12"/>
+<line class="wire" x1="58.42" y1="581.66" x2="60.96" y2="581.66"/>
+<line class="wire" x1="58.42" y1="584.2" x2="60.96" y2="584.2"/>
+<line class="wire" x1="58.42" y1="586.74" x2="60.96" y2="586.74"/>
+<line class="wire" x1="58.42" y1="589.28" x2="60.96" y2="589.28"/>
+<line class="wire" x1="58.42" y1="591.82" x2="60.96" y2="591.82"/>
+<line class="wire" x1="58.42" y1="594.36" x2="60.96" y2="594.36"/>
+<line class="wire" x1="58.42" y1="596.9" x2="60.96" y2="596.9"/>
+<line class="wire" x1="25.4" y1="615.95" x2="25.4" y2="614.68"/>
+<line class="wire" x1="25.4" y1="623.57" x2="25.4" y2="624.84"/>
+<line class="wire" x1="50.8" y1="615.95" x2="50.8" y2="614.68"/>
+<line class="wire" x1="50.8" y1="623.57" x2="50.8" y2="624.84"/>
+<line class="wire" x1="76.2" y1="615.95" x2="76.2" y2="614.68"/>
+<line class="wire" x1="76.2" y1="623.57" x2="76.2" y2="624.84"/>
+<line class="wire" x1="101.6" y1="615.95" x2="101.6" y2="614.68"/>
+<line class="wire" x1="101.6" y1="623.57" x2="101.6" y2="624.84"/>
+<line class="wire" x1="127" y1="615.95" x2="127" y2="614.68"/>
+<line class="wire" x1="127" y1="623.57" x2="127" y2="624.84"/>
+<line class="wire" x1="152.4" y1="615.95" x2="152.4" y2="614.68"/>
+<line class="wire" x1="152.4" y1="623.57" x2="152.4" y2="624.84"/>
+<line class="wire" x1="25.4" y1="638.81" x2="25.4" y2="637.54"/>
+<line class="wire" x1="25.4" y1="646.43" x2="25.4" y2="647.7"/>
+<line class="wire" x1="50.8" y1="638.81" x2="50.8" y2="637.54"/>
+<line class="wire" x1="50.8" y1="646.43" x2="50.8" y2="647.7"/>
+<line class="wire" x1="76.2" y1="638.81" x2="76.2" y2="637.54"/>
+<line class="wire" x1="76.2" y1="646.43" x2="76.2" y2="647.7"/>
+<line class="wire" x1="101.6" y1="638.81" x2="101.6" y2="637.54"/>
+<line class="wire" x1="101.6" y1="646.43" x2="101.6" y2="647.7"/>
+<line class="wire" x1="96.52" y1="582.93" x2="99.06" y2="582.93"/>
+<line class="wire" x1="96.52" y1="585.47" x2="99.06" y2="585.47"/>
+<line class="wire" x1="96.52" y1="588.01" x2="99.06" y2="588.01"/>
+<line class="wire" x1="147.32" y1="642.62" x2="144.78" y2="642.62"/>
+<line class="wire" x1="152.4" y1="636.27" x2="152.4" y2="635"/>
+<line class="wire" x1="152.4" y1="648.97" x2="152.4" y2="650.24"/>
+<line class="wire" x1="25.4" y1="661.67" x2="25.4" y2="660.4"/>
+<line class="wire" x1="25.4" y1="669.29" x2="25.4" y2="670.56"/>
+<line class="wire" x1="50.8" y1="661.67" x2="50.8" y2="660.4"/>
+<line class="wire" x1="50.8" y1="669.29" x2="50.8" y2="670.56"/>
+<line class="wire" x1="200.66" y1="576.58" x2="200.66" y2="577.85"/>
+<line class="wire" x1="218.44" y1="576.58" x2="218.44" y2="577.85"/>
+<line class="wire" x1="236.22" y1="576.58" x2="236.22" y2="577.85"/>
+<line class="wire" x1="254" y1="576.58" x2="254" y2="577.85"/>
+<line class="wire" x1="271.78" y1="576.58" x2="271.78" y2="577.85"/>
+<line class="wire" x1="289.56" y1="576.58" x2="289.56" y2="577.85"/>
+<path class="nc" d="M380.4 40.04l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 45.12l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 47.66l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 50.2l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 52.74l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 55.28l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 57.82l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 60.36l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 62.9l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 65.44l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 67.98l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 70.52l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 73.06l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 75.6l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 78.14l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 80.68l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 83.22l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 85.76l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 88.3l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 90.84l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 93.38l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 95.92l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 98.46l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 101l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 103.54l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 106.08l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 108.62l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M380.4 111.16l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M400.72 40.04l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M400.72 52.74l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M400.72 55.28l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M400.72 57.82l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M400.72 60.36l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M400.72 62.9l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M400.72 65.44l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M400.72 67.98l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M400.72 70.52l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M400.72 73.06l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M400.72 75.6l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M400.72 78.14l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M400.72 80.68l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M400.72 83.22l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M400.72 85.76l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M400.72 88.3l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M400.72 101l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M438.82 40.04l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M438.82 45.12l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M438.82 47.66l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M438.82 50.2l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M438.82 52.74l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M438.82 55.28l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M438.82 57.82l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M438.82 60.36l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M438.82 62.9l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M438.82 65.44l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M438.82 67.98l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M438.82 70.52l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M438.82 73.06l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M438.82 75.6l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M438.82 80.68l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M438.82 83.22l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 40.04l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 45.12l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 47.66l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 50.2l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 52.74l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 55.28l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 57.82l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 60.36l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 62.9l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 65.44l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 67.98l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 70.52l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 73.06l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 75.6l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 78.14l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 80.68l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 83.22l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 85.76l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 88.3l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 90.84l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 93.38l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 95.92l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 98.46l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 101l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 103.54l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 106.08l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 108.62l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M474.38 111.16l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M55.28 192.44l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M276.26 192.44l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<path class="nc" d="M276.26 202.6l1.2 1.2m0 -1.2l-1.2 1.2"/>
+<text class="label" x="40.94" y="37.75">24V_IN</text>
+<text class="label" x="40.94" y="40.29">GND</text>
+<text class="label" x="25.7" y="58.07">24V_IN</text>
+<text class="label" x="25.7" y="68.23">24V_FUSED</text>
+<text class="label" x="51.1" y="58.07">24V_FUSED</text>
+<text class="label" x="51.1" y="68.23">GND</text>
+<text class="label" x="76.5" y="58.07">+24V</text>
+<text class="label" x="76.5" y="68.23">24V_FUSED</text>
+<text class="label" x="101.9" y="58.07">+24V</text>
+<text class="label" x="101.9" y="68.23">GND</text>
+<text class="label" x="202.9" y="37.75" text-anchor="end">+24V</text>
+<text class="label" x="202.9" y="40.29" text-anchor="end">GND</text>
+<text class="label" x="228.9" y="37.75">+5V_M</text>
+<text class="label" x="200.96" y="58.07">+24V</text>
+<text class="label" x="200.96" y="68.23">GND</text>
+<text class="label" x="226.36" y="58.07">+5V_M</text>
+<text class="label" x="226.36" y="68.23">GND</text>
+<text class="label" x="251.16" y="37.75" text-anchor="end">+24V</text>
+<text class="label" x="251.16" y="40.29" text-anchor="end">GND</text>
+<text class="label" x="277.16" y="37.75">+5V</text>
+<text class="label" x="251.76" y="58.07">+24V</text>
+<text class="label" x="251.76" y="68.23">GND</text>
+<text class="label" x="277.16" y="58.07">+5V</text>
+<text class="label" x="277.16" y="68.23">GND</text>
+<text class="label" x="296.88" y="37.75" text-anchor="end">+5V</text>
+<text class="label" x="296.88" y="40.29" text-anchor="end">GND</text>
+<text class="label" x="322.88" y="37.75">+3V3</text>
+<text class="label" x="322.88" y="40.29">+3V3</text>
+<text class="label" x="302.56" y="58.07">+5V</text>
+<text class="label" x="302.56" y="68.23">GND</text>
+<text class="label" x="327.96" y="58.07">+3V3</text>
+<text class="label" x="327.96" y="68.23">GND</text>
+<text class="label" x="200.96" y="80.93">PWR_K</text>
+<text class="label" x="200.96" y="91.09">+3V3</text>
+<text class="label" x="226.36" y="80.93">PWR_K</text>
+<text class="label" x="226.36" y="91.09">GND</text>
+<text class="label" x="378.16" y="37.75" text-anchor="end">GND</text>
+<text class="label" x="378.16" y="42.83" text-anchor="end">GND</text>
+<text class="label" x="378.16" y="113.95" text-anchor="end">GND</text>
+<text class="label" x="378.16" y="116.49" text-anchor="end">+5V_M</text>
+<text class="label" x="404.16" y="37.75">GND</text>
+<text class="label" x="404.16" y="42.83">GND</text>
+<text class="label" x="404.16" y="45.37">CON_TX</text>
+<text class="label" x="404.16" y="47.91">CON_RX</text>
+<text class="label" x="404.16" y="50.45">KEY</text>
+<text class="label" x="404.16" y="91.09">ADC_CS</text>
+<text class="label" x="404.16" y="93.63">SPI_SCLK</text>
+<text class="label" x="404.16" y="96.17">SPI_MOSI</text>
+<text class="label" x="404.16" y="98.71">SPI_MISO</text>
+<text class="label" x="404.16" y="103.79">FLASH_CS</text>
+<text class="label" x="404.16" y="106.33">BUS_RX</text>
+<text class="label" x="404.16" y="108.87">BUS_TX</text>
+<text class="label" x="404.16" y="111.41">BUS_DE</text>
+<text class="label" x="404.16" y="113.95">GND</text>
+<text class="label" x="404.16" y="116.49">+5V_M</text>
+<text class="label" x="376.22" y="134.27">+5V_M</text>
+<text class="label" x="376.22" y="144.43">GND</text>
+<text class="label" x="436.58" y="37.75" text-anchor="end">GND</text>
+<text class="label" x="436.58" y="42.83" text-anchor="end">GND</text>
+<text class="label" x="436.58" y="78.39" text-anchor="end">DI3</text>
+<text class="label" x="436.58" y="86.01" text-anchor="end">DI2</text>
+<text class="label" x="436.58" y="88.55" text-anchor="end">DI1</text>
+<text class="label" x="436.58" y="91.09" text-anchor="end">DI0</text>
+<text class="label" x="436.58" y="93.63" text-anchor="end">HEALTHY</text>
+<text class="label" x="436.58" y="96.17" text-anchor="end">HEARTBEAT</text>
+<text class="label" x="436.58" y="98.71" text-anchor="end">DO5</text>
+<text class="label" x="436.58" y="101.25" text-anchor="end">DO4</text>
+<text class="label" x="436.58" y="103.79" text-anchor="end">DO3</text>
+<text class="label" x="436.58" y="106.33" text-anchor="end">DO2</text>
+<text class="label" x="436.58" y="108.87" text-anchor="end">DO1</text>
+<text class="label" x="436.58" y="111.41" text-anchor="end">DO0</text>
+<text class="label" x="436.58" y="113.95" text-anchor="end">GND</text>
+<text class="label" x="436.58" y="116.49" text-anchor="end">+5V_M</text>
+<text class="label" x="477.82" y="37.75">GND</text>
+<text class="label" x="477.82" y="42.83">GND</text>
+<text class="label" x="477.82" y="113.95">GND</text>
+<text class="label" x="477.82" y="116.49">+5V_M</text>
+<text class="label" x="401.62" y="134.27">+5V_M</text>
+<text class="label" x="401.62" y="144.43">GND</text>
+<text class="label" x="558.5" y="37.75" text-anchor="end">FLASH_CS</text>
+<text class="label" x="558.5" y="40.29" text-anchor="end">SPI_MISO</text>
+<text class="label" x="558.5" y="42.83" text-anchor="end">+3V3</text>
+<text class="label" x="558.5" y="45.37" text-anchor="end">GND</text>
+<text class="label" x="584.5" y="37.75">+3V3</text>
+<text class="label" x="584.5" y="40.29">+3V3</text>
+<text class="label" x="584.5" y="42.83">SPI_SCLK</text>
+<text class="label" x="584.5" y="45.37">SPI_MOSI</text>
+<text class="label" x="551.48" y="63.15">+3V3</text>
+<text class="label" x="551.48" y="73.31">GND</text>
+<text class="label" x="576.88" y="63.15">+3V3</text>
+<text class="label" x="576.88" y="73.31">FLASH_CS</text>
+<text class="label" x="625.14" y="39.02">GND</text>
+<text class="label" x="625.14" y="41.56">CON_TX_R</text>
+<text class="label" x="625.14" y="44.1">CON_RX</text>
+<text class="label" x="602.28" y="63.15">CON_TX</text>
+<text class="label" x="602.28" y="73.31">CON_TX_R</text>
+<text class="label" x="627.68" y="63.15">+3V3</text>
+<text class="label" x="627.68" y="73.31">CON_RX</text>
+<text class="label" x="27.64" y="190.15" text-anchor="end">+3V3</text>
+<text class="label" x="58.72" y="190.15">KEY_SW</text>
+<text class="label" x="58.72" y="195.23">GND</text>
+<text class="label" x="25.7" y="213.01">KEY_SW</text>
+<text class="label" x="25.7" y="223.17">KEY</text>
+<text class="label" x="51.1" y="213.01">KEY_SW</text>
+<text class="label" x="51.1" y="223.17">GND</text>
+<text class="label" x="76.5" y="213.01">KEY</text>
+<text class="label" x="76.5" y="223.17">GND</text>
+<text class="label" x="202.9" y="195.23" text-anchor="end">PUMP</text>
+<text class="label" x="228.9" y="195.23">ARM</text>
+<text class="label" x="228.9" y="197.77">GND</text>
+<text class="label" x="200.96" y="220.63">HEARTBEAT</text>
+<text class="label" x="200.96" y="230.79">PUMP</text>
+<text class="label" x="243.54" y="225.71" text-anchor="end">ARM</text>
+<text class="label" x="251.76" y="218.09">RELAY_LO</text>
+<text class="label" x="251.76" y="233.33">RELAY_MID</text>
+<text class="label" x="272.08" y="220.63">ARM</text>
+<text class="label" x="272.08" y="230.79">GND</text>
+<text class="label" x="297.48" y="220.63">ARM</text>
+<text class="label" x="297.48" y="230.79">GND</text>
+<text class="label" x="218.14" y="248.57" text-anchor="end">HEALTHY</text>
+<text class="label" x="226.36" y="240.95">RELAY_MID</text>
+<text class="label" x="226.36" y="256.19">GND</text>
+<text class="label" x="246.68" y="243.49">HEALTHY</text>
+<text class="label" x="246.68" y="253.65">GND</text>
+<text class="label" x="253.7" y="190.15" text-anchor="end">+5V</text>
+<text class="label" x="253.7" y="192.69" text-anchor="end">RELAY_LO</text>
+<text class="label" x="279.7" y="190.15">VF</text>
+<text class="label" x="279.7" y="195.23">VF_SAFE</text>
+<text class="label" x="279.7" y="197.77">GND_FIELD</text>
+<text class="label" x="279.7" y="200.31">OUT4</text>
+<text class="label" x="272.08" y="243.49">+5V</text>
+<text class="label" x="272.08" y="253.65">RELAY_LO</text>
+<text class="label" x="297.48" y="243.49">RELAY_LO</text>
+<text class="label" x="297.48" y="253.65">ARMED_A</text>
+<text class="label" x="322.88" y="243.49">+5V</text>
+<text class="label" x="322.88" y="253.65">ARMED_A</text>
+<text class="label" x="391.46" y="193.96">VF</text>
+<text class="label" x="391.46" y="196.5">GND_FIELD</text>
+<text class="label" x="376.22" y="218.09">VF</text>
+<text class="label" x="376.22" y="228.25">GND_FIELD</text>
+<text class="label" x="432.1" y="190.15">OUT0</text>
+<text class="label" x="432.1" y="192.69">OUT1</text>
+<text class="label" x="432.1" y="195.23">OUT2</text>
+<text class="label" x="432.1" y="197.77">OUT3</text>
+<text class="label" x="432.1" y="200.31">VF_SAFE</text>
+<text class="label" x="470.2" y="192.69">OUT4</text>
+<text class="label" x="470.2" y="195.23">VF</text>
+<text class="label" x="470.2" y="197.77">OUT5</text>
+<text class="label" x="27.64" y="299.37" text-anchor="end">DO0_A</text>
+<text class="label" x="27.64" y="301.91" text-anchor="end">GND</text>
+<text class="label" x="53.64" y="299.37">VF</text>
+<text class="label" x="53.64" y="301.91">DO0_E</text>
+<text class="label" x="25.7" y="319.69">DO0</text>
+<text class="label" x="25.7" y="329.85">DO0_A</text>
+<text class="label" x="68.28" y="324.77" text-anchor="end">DO0_B</text>
+<text class="label" x="76.5" y="317.15">OUT0</text>
+<text class="label" x="76.5" y="332.39">GND_FIELD</text>
+<text class="label" x="96.82" y="319.69">DO0_E</text>
+<text class="label" x="96.82" y="329.85">DO0_B</text>
+<text class="label" x="122.22" y="319.69">DO0_B</text>
+<text class="label" x="122.22" y="329.85">GND_FIELD</text>
+<text class="label" x="147.62" y="319.69">VF_SAFE</text>
+<text class="label" x="147.62" y="329.85">OUT0</text>
+<text class="label" x="173.02" y="319.69">OUT0</text>
+<text class="label" x="173.02" y="329.85">DO0_L</text>
+<text class="label" x="198.42" y="319.69">VF_SAFE</text>
+<text class="label" x="198.42" y="329.85">DO0_L</text>
+<text class="label" x="75.9" y="299.37" text-anchor="end">DO1_A</text>
+<text class="label" x="75.9" y="301.91" text-anchor="end">GND</text>
+<text class="label" x="101.9" y="299.37">VF</text>
+<text class="label" x="101.9" y="301.91">DO1_E</text>
+<text class="label" x="223.82" y="319.69">DO1</text>
+<text class="label" x="223.82" y="329.85">DO1_A</text>
+<text class="label" x="266.4" y="324.77" text-anchor="end">DO1_B</text>
+<text class="label" x="274.62" y="317.15">OUT1</text>
+<text class="label" x="274.62" y="332.39">GND_FIELD</text>
+<text class="label" x="25.7" y="342.55">DO1_E</text>
+<text class="label" x="25.7" y="352.71">DO1_B</text>
+<text class="label" x="51.1" y="342.55">DO1_B</text>
+<text class="label" x="51.1" y="352.71">GND_FIELD</text>
+<text class="label" x="76.5" y="342.55">VF_SAFE</text>
+<text class="label" x="76.5" y="352.71">OUT1</text>
+<text class="label" x="101.9" y="342.55">OUT1</text>
+<text class="label" x="101.9" y="352.71">DO1_L</text>
+<text class="label" x="127.3" y="342.55">VF_SAFE</text>
+<text class="label" x="127.3" y="352.71">DO1_L</text>
+<text class="label" x="124.16" y="299.37" text-anchor="end">DO2_A</text>
+<text class="label" x="124.16" y="301.91" text-anchor="end">GND</text>
+<text class="label" x="150.16" y="299.37">VF</text>
+<text class="label" x="150.16" y="301.91">DO2_E</text>
+<text class="label" x="152.7" y="342.55">DO2</text>
+<text class="label" x="152.7" y="352.71">DO2_A</text>
+<text class="label" x="195.28" y="347.63" text-anchor="end">DO2_B</text>
+<text class="label" x="203.5" y="340.01">OUT2</text>
+<text class="label" x="203.5" y="355.25">GND_FIELD</text>
+<text class="label" x="223.82" y="342.55">DO2_E</text>
+<text class="label" x="223.82" y="352.71">DO2_B</text>
+<text class="label" x="249.22" y="342.55">DO2_B</text>
+<text class="label" x="249.22" y="352.71">GND_FIELD</text>
+<text class="label" x="274.62" y="342.55">VF_SAFE</text>
+<text class="label" x="274.62" y="352.71">OUT2</text>
+<text class="label" x="25.7" y="365.41">OUT2</text>
+<text class="label" x="25.7" y="375.57">DO2_L</text>
+<text class="label" x="51.1" y="365.41">VF_SAFE</text>
+<text class="label" x="51.1" y="375.57">DO2_L</text>
+<text class="label" x="172.42" y="299.37" text-anchor="end">DO3_A</text>
+<text class="label" x="172.42" y="301.91" text-anchor="end">GND</text>
+<text class="label" x="198.42" y="299.37">VF</text>
+<text class="label" x="198.42" y="301.91">DO3_E</text>
+<text class="label" x="76.5" y="365.41">DO3</text>
+<text class="label" x="76.5" y="375.57">DO3_A</text>
+<text class="label" x="119.08" y="370.49" text-anchor="end">DO3_B</text>
+<text class="label" x="127.3" y="362.87">OUT3</text>
+<text class="label" x="127.3" y="378.11">GND_FIELD</text>
+<text class="label" x="147.62" y="365.41">DO3_E</text>
+<text class="label" x="147.62" y="375.57">DO3_B</text>
+<text class="label" x="173.02" y="365.41">DO3_B</text>
+<text class="label" x="173.02" y="375.57">GND_FIELD</text>
+<text class="label" x="198.42" y="365.41">VF_SAFE</text>
+<text class="label" x="198.42" y="375.57">OUT3</text>
+<text class="label" x="223.82" y="365.41">OUT3</text>
+<text class="label" x="223.82" y="375.57">DO3_L</text>
+<text class="label" x="249.22" y="365.41">VF_SAFE</text>
+<text class="label" x="249.22" y="375.57">DO3_L</text>
+<text class="label" x="220.68" y="299.37" text-anchor="end">DO4_A</text>
+<text class="label" x="220.68" y="301.91" text-anchor="end">GND</text>
+<text class="label" x="246.68" y="299.37">VF</text>
+<text class="label" x="246.68" y="301.91">DO4_E</text>
+<text class="label" x="274.62" y="365.41">DO4</text>
+<text class="label" x="274.62" y="375.57">DO4_A</text>
+<text class="label" x="42.88" y="393.35" text-anchor="end">DO4_B</text>
+<text class="label" x="51.1" y="385.73">OUT4</text>
+<text class="label" x="51.1" y="400.97">GND_FIELD</text>
+<text class="label" x="71.42" y="388.27">DO4_E</text>
+<text class="label" x="71.42" y="398.43">DO4_B</text>
+<text class="label" x="96.82" y="388.27">DO4_B</text>
+<text class="label" x="96.82" y="398.43">GND_FIELD</text>
+<text class="label" x="122.22" y="388.27">VF</text>
+<text class="label" x="122.22" y="398.43">OUT4</text>
+<text class="label" x="147.62" y="388.27">OUT4</text>
+<text class="label" x="147.62" y="398.43">DO4_L</text>
+<text class="label" x="173.02" y="388.27">VF</text>
+<text class="label" x="173.02" y="398.43">DO4_L</text>
+<text class="label" x="268.94" y="299.37" text-anchor="end">DO5_A</text>
+<text class="label" x="268.94" y="301.91" text-anchor="end">GND</text>
+<text class="label" x="294.94" y="299.37">VF</text>
+<text class="label" x="294.94" y="301.91">DO5_E</text>
+<text class="label" x="198.42" y="388.27">DO5</text>
+<text class="label" x="198.42" y="398.43">DO5_A</text>
+<text class="label" x="241" y="393.35" text-anchor="end">DO5_B</text>
+<text class="label" x="249.22" y="385.73">OUT5</text>
+<text class="label" x="249.22" y="400.97">GND_FIELD</text>
+<text class="label" x="269.54" y="388.27">DO5_E</text>
+<text class="label" x="269.54" y="398.43">DO5_B</text>
+<text class="label" x="25.7" y="411.13">DO5_B</text>
+<text class="label" x="25.7" y="421.29">GND_FIELD</text>
+<text class="label" x="51.1" y="411.13">VF_SAFE</text>
+<text class="label" x="51.1" y="421.29">OUT5</text>
+<text class="label" x="76.5" y="411.13">OUT5</text>
+<text class="label" x="76.5" y="421.29">DO5_L</text>
+<text class="label" x="101.9" y="411.13">VF_SAFE</text>
+<text class="label" x="101.9" y="421.29">DO5_L</text>
+<text class="label" x="345.74" y="299.37">IN0</text>
+<text class="label" x="345.74" y="301.91">IN1</text>
+<text class="label" x="345.74" y="304.45">IN2</text>
+<text class="label" x="345.74" y="306.99">IN3</text>
+<text class="label" x="345.74" y="309.53">GND_FIELD</text>
+<text class="label" x="378.16" y="303.18" text-anchor="end">DI0_A</text>
+<text class="label" x="378.16" y="305.72" text-anchor="end">GND_FIELD</text>
+<text class="label" x="404.16" y="303.18">+3V3</text>
+<text class="label" x="404.16" y="305.72">DI0</text>
+<text class="label" x="330.5" y="327.31">DI0_A</text>
+<text class="label" x="330.5" y="337.47">DI0_L</text>
+<text class="label" x="355.9" y="327.31">IN0</text>
+<text class="label" x="355.9" y="337.47">DI0_L</text>
+<text class="label" x="381.3" y="327.31">DI0_L</text>
+<text class="label" x="381.3" y="337.47">GND_FIELD</text>
+<text class="label" x="406.7" y="327.31">DI0</text>
+<text class="label" x="406.7" y="337.47">GND</text>
+<text class="label" x="431.5" y="303.18" text-anchor="end">DI1_A</text>
+<text class="label" x="431.5" y="305.72" text-anchor="end">GND_FIELD</text>
+<text class="label" x="457.5" y="303.18">+3V3</text>
+<text class="label" x="457.5" y="305.72">DI1</text>
+<text class="label" x="432.1" y="327.31">DI1_A</text>
+<text class="label" x="432.1" y="337.47">DI1_L</text>
+<text class="label" x="457.5" y="327.31">IN1</text>
+<text class="label" x="457.5" y="337.47">DI1_L</text>
+<text class="label" x="482.9" y="327.31">DI1_L</text>
+<text class="label" x="482.9" y="337.47">GND_FIELD</text>
+<text class="label" x="508.3" y="327.31">DI1</text>
+<text class="label" x="508.3" y="337.47">GND</text>
+<text class="label" x="484.84" y="303.18" text-anchor="end">DI2_A</text>
+<text class="label" x="484.84" y="305.72" text-anchor="end">GND_FIELD</text>
+<text class="label" x="510.84" y="303.18">+3V3</text>
+<text class="label" x="510.84" y="305.72">DI2</text>
+<text class="label" x="533.7" y="327.31">DI2_A</text>
+<text class="label" x="533.7" y="337.47">DI2_L</text>
+<text class="label" x="330.5" y="350.17">IN2</text>
+<text class="label" x="330.5" y="360.33">DI2_L</text>
+<text class="label" x="355.9" y="350.17">DI2_L</text>
+<text class="label" x="355.9" y="360.33">GND_FIELD</text>
+<text class="label" x="381.3" y="350.17">DI2</text>
+<text class="label" x="381.3" y="360.33">GND</text>
+<text class="label" x="538.18" y="303.18" text-anchor="end">DI3_A</text>
+<text class="label" x="538.18" y="305.72" text-anchor="end">GND_FIELD</text>
+<text class="label" x="564.18" y="303.18">+3V3</text>
+<text class="label" x="564.18" y="305.72">DI3</text>
+<text class="label" x="406.7" y="350.17">DI3_A</text>
+<text class="label" x="406.7" y="360.33">DI3_L</text>
+<text class="label" x="432.1" y="350.17">IN3</text>
+<text class="label" x="432.1" y="360.33">DI3_L</text>
+<text class="label" x="457.5" y="350.17">DI3_L</text>
+<text class="label" x="457.5" y="360.33">GND_FIELD</text>
+<text class="label" x="482.9" y="350.17">DI3</text>
+<text class="label" x="482.9" y="360.33">GND</text>
+<text class="label" x="27.64" y="467.01" text-anchor="end">AI0_F</text>
+<text class="label" x="27.64" y="469.55" text-anchor="end">AI1_F</text>
+<text class="label" x="27.64" y="472.09" text-anchor="end">AI2_F</text>
+<text class="label" x="27.64" y="474.63" text-anchor="end">AI3_F</text>
+<text class="label" x="27.64" y="477.17" text-anchor="end">AI4_F</text>
+<text class="label" x="27.64" y="479.71" text-anchor="end">AI5_F</text>
+<text class="label" x="27.64" y="482.25" text-anchor="end">AI6_F</text>
+<text class="label" x="27.64" y="484.79" text-anchor="end">AI7_F</text>
+<text class="label" x="53.64" y="467.01">+3V3</text>
+<text class="label" x="53.64" y="469.55">VREF</text>
+<text class="label" x="53.64" y="472.09">GND</text>
+<text class="label" x="53.64" y="474.63">SPI_SCLK</text>
+<text class="label" x="53.64" y="477.17">SPI_MISO</text>
+<text class="label" x="53.64" y="479.71">SPI_MOSI</text>
+<text class="label" x="53.64" y="482.25">ADC_CS</text>
+<text class="label" x="53.64" y="484.79">GND</text>
+<text class="label" x="25.7" y="502.57">+3V3</text>
+<text class="label" x="25.7" y="512.73">GND</text>
+<text class="label" x="51.1" y="502.57">+3V3</text>
+<text class="label" x="51.1" y="512.73">ADC_CS</text>
+<text class="label" x="78.44" y="474.63" text-anchor="end">+3V3</text>
+<text class="label" x="78.44" y="477.17" text-anchor="end">GND</text>
+<text class="label" x="104.44" y="474.63">VREF</text>
+<text class="label" x="76.5" y="502.57">+3V3</text>
+<text class="label" x="76.5" y="512.73">GND</text>
+<text class="label" x="101.9" y="502.57">VREF</text>
+<text class="label" x="101.9" y="512.73">GND</text>
+<text class="label" x="216.2" y="467.01">AI0</text>
+<text class="label" x="216.2" y="469.55">AI1</text>
+<text class="label" x="216.2" y="472.09">AI2</text>
+<text class="label" x="216.2" y="474.63">AI3</text>
+<text class="label" x="216.2" y="477.17">GND</text>
+<text class="label" x="249.22" y="467.01">AI4</text>
+<text class="label" x="249.22" y="469.55">AI5</text>
+<text class="label" x="249.22" y="472.09">AI6</text>
+<text class="label" x="249.22" y="474.63">AI7</text>
+<text class="label" x="249.22" y="477.17">GND</text>
+<text class="label" x="200.96" y="494.95">AI0</text>
+<text class="label" x="200.96" y="505.11">GND</text>
+<text class="label" x="271.48" y="470.82" text-anchor="end">AI0_F</text>
+<text class="label" x="297.48" y="470.82">+3V3</text>
+<text class="label" x="297.48" y="473.36">GND</text>
+<text class="label" x="226.36" y="494.95">AI0</text>
+<text class="label" x="226.36" y="505.11">AI0_F</text>
+<text class="label" x="251.76" y="494.95">AI0_F</text>
+<text class="label" x="251.76" y="505.11">GND</text>
+<text class="label" x="277.16" y="494.95">AI1</text>
+<text class="label" x="277.16" y="505.11">GND</text>
+<text class="label" x="319.74" y="470.82" text-anchor="end">AI1_F</text>
+<text class="label" x="345.74" y="470.82">+3V3</text>
+<text class="label" x="345.74" y="473.36">GND</text>
+<text class="label" x="302.56" y="494.95">AI1</text>
+<text class="label" x="302.56" y="505.11">AI1_F</text>
+<text class="label" x="327.96" y="494.95">AI1_F</text>
+<text class="label" x="327.96" y="505.11">GND</text>
+<text class="label" x="353.36" y="494.95">AI2</text>
+<text class="label" x="353.36" y="505.11">GND</text>
+<text class="label" x="368" y="470.82" text-anchor="end">AI2_F</text>
+<text class="label" x="394" y="470.82">+3V3</text>
+<text class="label" x="394" y="473.36">GND</text>
+<text class="label" x="378.76" y="494.95">AI2</text>
+<text class="label" x="378.76" y="505.11">AI2_F</text>
+<text class="label" x="404.16" y="494.95">AI2_F</text>
+<text class="label" x="404.16" y="505.11">GND</text>
+<text class="label" x="429.56" y="494.95">AI3</text>
+<text class="label" x="429.56" y="505.11">GND</text>
+<text class="label" x="416.26" y="470.82" text-anchor="end">AI3_F</text>
+<text class="label" x="442.26" y="470.82">+3V3</text>
+<text class="label" x="442.26" y="473.36">GND</text>
+<text class="label" x="454.96" y="494.95">AI3</text>
+<text class="label" x="454.96" y="505.11">AI3_F</text>
+<text class="label" x="480.36" y="494.95">AI3_F</text>
+<text class="label" x="480.36" y="505.11">GND</text>
+<text class="label" x="505.76" y="494.95">AI4</text>
+<text class="label" x="505.76" y="505.11">GND</text>
+<text class="label" x="464.52" y="470.82" text-anchor="end">AI4_F</text>
+<text class="label" x="490.52" y="470.82">+3V3</text>
+<text class="label" x="490.52" y="473.36">GND</text>
+<text class="label" x="531.16" y="494.95">AI4</text>
+<text class="label" x="531.16" y="505.11">AI4_F</text>
+<text class="label" x="556.56" y="494.95">AI4_F</text>
+<text class="label" x="556.56" y="505.11">GND</text>
+<text class="label" x="581.96" y="494.95">AI5</text>
+<text class="label" x="581.96" y="505.11">GND</text>
+<text class="label" x="512.78" y="470.82" text-anchor="end">AI5_F</text>
+<text class="label" x="538.78" y="470.82">+3V3</text>
+<text class="label" x="538.78" y="473.36">GND</text>
+<text class="label" x="607.36" y="494.95">AI5</text>
+<text class="label" x="607.36" y="505.11">AI5_F</text>
+<text class="label" x="200.96" y="517.81">AI5_F</text>
+<text class="label" x="200.96" y="527.97">GND</text>
+<text class="label" x="226.36" y="517.81">AI6</text>
+<text class="label" x="226.36" y="527.97">GND</text>
+<text class="label" x="561.04" y="470.82" text-anchor="end">AI6_F</text>
+<text class="label" x="587.04" y="470.82">+3V3</text>
+<text class="label" x="587.04" y="473.36">GND</text>
+<text class="label" x="251.76" y="517.81">AI6</text>
+<text class="label" x="251.76" y="527.97">AI6_F</text>
+<text class="label" x="277.16" y="517.81">AI6_F</text>
+<text class="label" x="277.16" y="527.97">GND</text>
+<text class="label" x="302.56" y="517.81">AI7</text>
+<text class="label" x="302.56" y="527.97">GND</text>
+<text class="label" x="609.3" y="470.82" text-anchor="end">AI7_F</text>
+<text class="label" x="635.3" y="470.82">+3V3</text>
+<text class="label" x="635.3" y="473.36">GND</text>
+<text class="label" x="327.96" y="517.81">AI7</text>
+<text class="label" x="327.96" y="527.97">AI7_F</text>
+<text class="label" x="353.36" y="517.81">AI7_F</text>
+<text class="label" x="353.36" y="527.97">GND</text>
+<text class="label" x="30.18" y="573.69" text-anchor="end">GND</text>
+<text class="label" x="30.18" y="576.23" text-anchor="end">+3V3</text>
+<text class="label" x="30.18" y="578.77" text-anchor="end">GND</text>
+<text class="label" x="30.18" y="581.31" text-anchor="end">BUS_RX</text>
+<text class="label" x="30.18" y="583.85" text-anchor="end">BUS_DE</text>
+<text class="label" x="30.18" y="586.39" text-anchor="end">BUS_DE</text>
+<text class="label" x="30.18" y="588.93" text-anchor="end">BUS_TX</text>
+<text class="label" x="30.18" y="591.47" text-anchor="end">+3V3</text>
+<text class="label" x="30.18" y="594.01" text-anchor="end">GND</text>
+<text class="label" x="30.18" y="596.55" text-anchor="end">GND</text>
+<text class="label" x="61.26" y="573.69">GND_BUS</text>
+<text class="label" x="61.26" y="576.23">VISO_IN</text>
+<text class="label" x="61.26" y="578.77">BUS_A</text>
+<text class="label" x="61.26" y="581.31">BUS_B</text>
+<text class="label" x="61.26" y="583.85">GND_BUS</text>
+<text class="label" x="61.26" y="586.39">BUS_B</text>
+<text class="label" x="61.26" y="588.93">GND_BUS</text>
+<text class="label" x="61.26" y="591.47">BUS_A</text>
+<text class="label" x="61.26" y="594.01">VISO</text>
+<text class="label" x="61.26" y="596.55">GND_BUS</text>
+<text class="label" x="25.7" y="614.33">+3V3</text>
+<text class="label" x="25.7" y="624.49">GND</text>
+<text class="label" x="51.1" y="614.33">+3V3</text>
+<text class="label" x="51.1" y="624.49">GND</text>
+<text class="label" x="76.5" y="614.33">+3V3</text>
+<text class="label" x="76.5" y="624.49">GND</text>
+<text class="label" x="101.9" y="614.33">+3V3</text>
+<text class="label" x="101.9" y="624.49">BUS_RX</text>
+<text class="label" x="127.3" y="614.33">BUS_DE</text>
+<text class="label" x="127.3" y="624.49">GND</text>
+<text class="label" x="152.7" y="614.33">VISO</text>
+<text class="label" x="152.7" y="624.49">GND_BUS</text>
+<text class="label" x="25.7" y="637.19">VISO</text>
+<text class="label" x="25.7" y="647.35">GND_BUS</text>
+<text class="label" x="51.1" y="637.19">VISO</text>
+<text class="label" x="51.1" y="647.35">VISO_IN</text>
+<text class="label" x="76.5" y="637.19">VISO_IN</text>
+<text class="label" x="76.5" y="647.35">GND_BUS</text>
+<text class="label" x="101.9" y="637.19">VISO_IN</text>
+<text class="label" x="101.9" y="647.35">GND_BUS</text>
+<text class="label" x="99.36" y="582.58">BUS_A</text>
+<text class="label" x="99.36" y="585.12">BUS_B</text>
+<text class="label" x="99.36" y="587.66">GND_BUS</text>
+<text class="label" x="144.48" y="642.27" text-anchor="end">BUS_A</text>
+<text class="label" x="152.7" y="634.65">BUS_B</text>
+<text class="label" x="152.7" y="649.89">GND_BUS</text>
+<text class="label" x="25.7" y="660.05">BUS_A</text>
+<text class="label" x="25.7" y="670.21">BUS_T</text>
+<text class="label" x="51.1" y="660.05">BUS_T</text>
+<text class="label" x="51.1" y="670.21">BUS_B</text>
+<text class="label" x="200.96" y="577.5">+24V</text>
+<text class="label" x="218.74" y="577.5">+5V</text>
+<text class="label" x="236.52" y="577.5">+5V_M</text>
+<text class="label" x="254.3" y="577.5">+3V3</text>
+<text class="label" x="272.08" y="577.5">VREF</text>
+<text class="label" x="289.86" y="577.5">GND</text>
+<rect class="body" x="20.32" y="35.56" width="15.24" height="7.62"/>
+<line class="pin" x1="38.1" y1="38.1" x2="35.56" y2="38.1"/>
+<text class="pinnum" x="36.83" y="37.8" text-anchor="middle">1</text>
+<text class="pinname" x="34.86" y="38.55" text-anchor="end">1</text>
+<line class="pin" x1="38.1" y1="40.64" x2="35.56" y2="40.64"/>
+<text class="pinnum" x="36.83" y="40.34" text-anchor="middle">2</text>
+<text class="pinname" x="34.86" y="41.09" text-anchor="end">2</text>
+<text class="ref" x="20.32" y="33.52">J1</text>
+<text class="value" x="20.32" y="47.49">24 V DC</text>
+<rect class="line" x="24.384" y="60.96" width="2.032" height="5.08"/>
+<polyline class="line" points="23.622,65.278 24.384,65.278 26.416,61.722 27.178,61.722"/>
+<line class="pin" x1="25.4" y1="59.69" x2="25.4" y2="60.96"/>
+<line class="pin" x1="25.4" y1="67.31" x2="25.4" y2="66.04"/>
+<text class="ref" x="27.94" y="62.73">F1</text>
+<text class="value" x="27.94" y="65.27">1 A fast</text>
+<polyline class="line" points="49.53,64.77 52.07,64.77 50.8,62.23 49.53,64.77"/>
+<polyline class="line" points="49.022,62.738 49.53,62.23 52.07,62.23 52.578,61.722"/>
+<line class="pin" x1="50.8" y1="59.69" x2="50.8" y2="62.23"/>
+<line class="pin" x1="50.8" y1="67.31" x2="50.8" y2="64.77"/>
+<text class="ref" x="53.34" y="62.73">D1</text>
+<text class="value" x="53.34" y="65.27">SMBJ33A</text>
+<polyline class="line" points="74.93,64.77 77.47,64.77 76.2,62.23 74.93,64.77"/>
+<polyline class="line" points="74.93,62.738 74.93,62.23 77.47,62.23 77.47,61.722"/>
+<line class="pin" x1="76.2" y1="59.69" x2="76.2" y2="62.23"/>
+<line class="pin" x1="76.2" y1="67.31" x2="76.2" y2="64.77"/>
+<text class="ref" x="78.74" y="62.73">D2</text>
+<text class="value" x="78.74" y="65.27">SS16</text>
+<polyline class="line" points="99.568,62.738 103.632,62.738"/>
+<polyline class="line" points="99.568,64.262 103.632,64.262"/>
+<polyline class="line" points="99.06,61.468 100.076,61.468"/>
+<polyline class="line" points="99.568,60.96 99.568,61.976"/>
+<line class="pin" x1="101.6" y1="59.69" x2="101.6" y2="62.738"/>
+<line class="pin" x1="101.6" y1="67.31" x2="101.6" y2="64.262"/>
+<text class="ref" x="104.14" y="62.73">C1</text>
+<text class="value" x="104.14" y="65.27">47uF 63V</text>
+<rect class="body" x="208.28" y="35.56" width="15.24" height="7.62"/>
+<line class="pin" x1="205.74" y1="38.1" x2="208.28" y2="38.1"/>
+<text class="pinnum" x="207.01" y="37.8" text-anchor="middle">1</text>
+<text class="pinname" x="208.98" y="38.55" text-anchor="start">VIN</text>
+<line class="pin" x1="205.74" y1="40.64" x2="208.28" y2="40.64"/>
+<text class="pinnum" x="207.01" y="40.34" text-anchor="middle">2</text>
+<text class="pinname" x="208.98" y="41.09" text-anchor="start">GND</text>
+<line class="pin" x1="226.06" y1="38.1" x2="223.52" y2="38.1"/>
+<text class="pinnum" x="224.79" y="37.8" text-anchor="middle">3</text>
+<text class="pinname" x="222.82" y="38.55" text-anchor="end">VOUT</text>
+<text class="ref" x="208.28" y="33.52">U1</text>
+<text class="value" x="208.28" y="47.49">R-78HB5.0-0.5</text>
+<polyline class="line" points="198.628,62.738 202.692,62.738"/>
+<polyline class="line" points="198.628,64.262 202.692,64.262"/>
+<line class="pin" x1="200.66" y1="59.69" x2="200.66" y2="62.738"/>
+<line class="pin" x1="200.66" y1="67.31" x2="200.66" y2="64.262"/>
+<text class="ref" x="203.2" y="62.73">C2</text>
+<text class="value" x="203.2" y="65.27">100nF 100V</text>
+<polyline class="line" points="224.028,62.738 228.092,62.738"/>
+<polyline class="line" points="224.028,64.262 228.092,64.262"/>
+<line class="pin" x1="226.06" y1="59.69" x2="226.06" y2="62.738"/>
+<line class="pin" x1="226.06" y1="67.31" x2="226.06" y2="64.262"/>
+<text class="ref" x="228.6" y="62.73">C3</text>
+<text class="value" x="228.6" y="65.27">10uF</text>
+<rect class="body" x="256.54" y="35.56" width="15.24" height="7.62"/>
+<line class="pin" x1="254" y1="38.1" x2="256.54" y2="38.1"/>
+<text class="pinnum" x="255.27" y="37.8" text-anchor="middle">1</text>
+<text class="pinname" x="257.24" y="38.55" text-anchor="start">VIN</text>
+<line class="pin" x1="254" y1="40.64" x2="256.54" y2="40.64"/>
+<text class="pinnum" x="255.27" y="40.34" text-anchor="middle">2</text>
+<text class="pinname" x="257.24" y="41.09" text-anchor="start">GND</text>
+<line class="pin" x1="274.32" y1="38.1" x2="271.78" y2="38.1"/>
+<text class="pinnum" x="273.05" y="37.8" text-anchor="middle">3</text>
+<text class="pinname" x="271.08" y="38.55" text-anchor="end">VOUT</text>
+<text class="ref" x="256.54" y="33.52">U2</text>
+<text class="value" x="256.54" y="47.49">R-78HB5.0-0.5</text>
+<polyline class="line" points="249.428,62.738 253.492,62.738"/>
+<polyline class="line" points="249.428,64.262 253.492,64.262"/>
+<line class="pin" x1="251.46" y1="59.69" x2="251.46" y2="62.738"/>
+<line class="pin" x1="251.46" y1="67.31" x2="251.46" y2="64.262"/>
+<text class="ref" x="254" y="62.73">C4</text>
+<text class="value" x="254" y="65.27">100nF 100V</text>
+<polyline class="line" points="274.828,62.738 278.892,62.738"/>
+<polyline class="line" points="274.828,64.262 278.892,64.262"/>
+<line class="pin" x1="276.86" y1="59.69" x2="276.86" y2="62.738"/>
+<line class="pin" x1="276.86" y1="67.31" x2="276.86" y2="64.262"/>
+<text class="ref" x="279.4" y="62.73">C5</text>
+<text class="value" x="279.4" y="65.27">10uF</text>
+<rect class="body" x="302.26" y="35.56" width="15.24" height="7.62"/>
+<line class="pin" x1="299.72" y1="38.1" x2="302.26" y2="38.1"/>
+<text class="pinnum" x="300.99" y="37.8" text-anchor="middle">3</text>
+<text class="pinname" x="302.96" y="38.55" text-anchor="start">VIN</text>
+<line class="pin" x1="299.72" y1="40.64" x2="302.26" y2="40.64"/>
+<text class="pinnum" x="300.99" y="40.34" text-anchor="middle">1</text>
+<text class="pinname" x="302.96" y="41.09" text-anchor="start">GND</text>
+<line class="pin" x1="320.04" y1="38.1" x2="317.5" y2="38.1"/>
+<text class="pinnum" x="318.77" y="37.8" text-anchor="middle">2</text>
+<text class="pinname" x="316.8" y="38.55" text-anchor="end">VOUT</text>
+<line class="pin" x1="320.04" y1="40.64" x2="317.5" y2="40.64"/>
+<text class="pinnum" x="318.77" y="40.34" text-anchor="middle">4</text>
+<text class="pinname" x="316.8" y="41.09" text-anchor="end">TAB</text>
+<text class="ref" x="302.26" y="33.52">U3</text>
+<text class="value" x="302.26" y="47.49">AP2114H-3.3</text>
+<polyline class="line" points="300.228,62.738 304.292,62.738"/>
+<polyline class="line" points="300.228,64.262 304.292,64.262"/>
+<line class="pin" x1="302.26" y1="59.69" x2="302.26" y2="62.738"/>
+<line class="pin" x1="302.26" y1="67.31" x2="302.26" y2="64.262"/>
+<text class="ref" x="304.8" y="62.73">C6</text>
+<text class="value" x="304.8" y="65.27">1uF</text>
+<polyline class="line" points="325.628,62.738 329.692,62.738"/>
+<polyline class="line" points="325.628,64.262 329.692,64.262"/>
+<line class="pin" x1="327.66" y1="59.69" x2="327.66" y2="62.738"/>
+<line class="pin" x1="327.66" y1="67.31" x2="327.66" y2="64.262"/>
+<text class="ref" x="330.2" y="62.73">C7</text>
+<text class="value" x="330.2" y="65.27">10uF</text>
+<polyline class="line" points="199.39,87.63 201.93,87.63 200.66,85.09 199.39,87.63"/>
+<polyline class="line" points="199.39,85.09 201.93,85.09"/>
+<polyline class="line" points="198.882,86.614 197.612,85.344"/>
+<polyline class="line" points="198.374,85.344 197.612,85.344 197.612,86.106"/>
+<polyline class="line" points="198.882,87.884 197.612,86.614"/>
+<polyline class="line" points="198.374,86.614 197.612,86.614 197.612,87.376"/>
+<line class="pin" x1="200.66" y1="82.55" x2="200.66" y2="85.09"/>
+<line class="pin" x1="200.66" y1="90.17" x2="200.66" y2="87.63"/>
+<text class="ref" x="203.2" y="85.59">D3</text>
+<text class="value" x="203.2" y="88.13">POWER</text>
+<rect class="line" x="225.044" y="83.82" width="2.032" height="5.08"/>
+<line class="pin" x1="226.06" y1="82.55" x2="226.06" y2="83.82"/>
+<line class="pin" x1="226.06" y1="90.17" x2="226.06" y2="88.9"/>
+<text class="ref" x="228.6" y="85.59">R1</text>
+<text class="value" x="228.6" y="88.13">470R</text>
+<rect class="body" x="383.54" y="35.56" width="15.24" height="83.82"/>
+<line class="pin" x1="381" y1="38.1" x2="383.54" y2="38.1"/>
+<text class="pinnum" x="382.27" y="37.8" text-anchor="middle">1</text>
+<text class="pinname" x="384.24" y="38.55" text-anchor="start">GND</text>
+<line class="pin" x1="381" y1="40.64" x2="383.54" y2="40.64"/>
+<text class="pinnum" x="382.27" y="40.34" text-anchor="middle">3</text>
+<text class="pinname" x="384.24" y="41.09" text-anchor="start">3V3</text>
+<line class="pin" x1="381" y1="43.18" x2="383.54" y2="43.18"/>
+<text class="pinnum" x="382.27" y="42.88" text-anchor="middle">5</text>
+<text class="pinname" x="384.24" y="43.63" text-anchor="start">GND</text>
+<line class="pin" x1="381" y1="45.72" x2="383.54" y2="45.72"/>
+<text class="pinnum" x="382.27" y="45.42" text-anchor="middle">7</text>
+<text class="pinname" x="384.24" y="46.17" text-anchor="start">D26</text>
+<line class="pin" x1="381" y1="48.26" x2="383.54" y2="48.26"/>
+<text class="pinnum" x="382.27" y="47.96" text-anchor="middle">9</text>
+<text class="pinname" x="384.24" y="48.71" text-anchor="start">D25</text>
+<line class="pin" x1="381" y1="50.8" x2="383.54" y2="50.8"/>
+<text class="pinnum" x="382.27" y="50.5" text-anchor="middle">11</text>
+<text class="pinname" x="384.24" y="51.25" text-anchor="start">G26</text>
+<line class="pin" x1="381" y1="53.34" x2="383.54" y2="53.34"/>
+<text class="pinnum" x="382.27" y="53.04" text-anchor="middle">13</text>
+<text class="pinname" x="384.24" y="53.79" text-anchor="start">E23</text>
+<line class="pin" x1="381" y1="55.88" x2="383.54" y2="55.88"/>
+<text class="pinnum" x="382.27" y="55.58" text-anchor="middle">15</text>
+<text class="pinname" x="384.24" y="56.33" text-anchor="start">F22</text>
+<line class="pin" x1="381" y1="58.42" x2="383.54" y2="58.42"/>
+<text class="pinnum" x="382.27" y="58.12" text-anchor="middle">17</text>
+<text class="pinname" x="384.24" y="58.87" text-anchor="start">J26</text>
+<line class="pin" x1="381" y1="60.96" x2="383.54" y2="60.96"/>
+<text class="pinnum" x="382.27" y="60.66" text-anchor="middle">19</text>
+<text class="pinname" x="384.24" y="61.41" text-anchor="start">G21</text>
+<line class="pin" x1="381" y1="63.5" x2="383.54" y2="63.5"/>
+<text class="pinnum" x="382.27" y="63.2" text-anchor="middle">21</text>
+<text class="pinname" x="384.24" y="63.95" text-anchor="start">H22</text>
+<line class="pin" x1="381" y1="66.04" x2="383.54" y2="66.04"/>
+<text class="pinnum" x="382.27" y="65.74" text-anchor="middle">23</text>
+<text class="pinname" x="384.24" y="66.49" text-anchor="start">J21</text>
+<line class="pin" x1="381" y1="68.58" x2="383.54" y2="68.58"/>
+<text class="pinnum" x="382.27" y="68.28" text-anchor="middle">25</text>
+<text class="pinname" x="384.24" y="69.03" text-anchor="start">K26</text>
+<line class="pin" x1="381" y1="71.12" x2="383.54" y2="71.12"/>
+<text class="pinnum" x="382.27" y="70.82" text-anchor="middle">27</text>
+<text class="pinname" x="384.24" y="71.57" text-anchor="start">K23</text>
+<line class="pin" x1="381" y1="73.66" x2="383.54" y2="73.66"/>
+<text class="pinnum" x="382.27" y="73.36" text-anchor="middle">29</text>
+<text class="pinname" x="384.24" y="74.11" text-anchor="start">M26</text>
+<line class="pin" x1="381" y1="76.2" x2="383.54" y2="76.2"/>
+<text class="pinnum" x="382.27" y="75.9" text-anchor="middle">31</text>
+<text class="pinname" x="384.24" y="76.65" text-anchor="start">L23</text>
+<line class="pin" x1="381" y1="78.74" x2="383.54" y2="78.74"/>
+<text class="pinnum" x="382.27" y="78.44" text-anchor="middle">33</text>
+<text class="pinname" x="384.24" y="79.19" text-anchor="start">P26</text>
+<line class="pin" x1="381" y1="81.28" x2="383.54" y2="81.28"/>
+<text class="pinnum" x="382.27" y="80.98" text-anchor="middle">35</text>
+<text class="pinname" x="384.24" y="81.73" text-anchor="start">M25</text>
+<line class="pin" x1="381" y1="83.82" x2="383.54" y2="83.82"/>
+<text class="pinnum" x="382.27" y="83.52" text-anchor="middle">37</text>
+<text class="pinname" x="384.24" y="84.27" text-anchor="start">N22</text>
+<line class="pin" x1="381" y1="86.36" x2="383.54" y2="86.36"/>
+<text class="pinnum" x="382.27" y="86.06" text-anchor="middle">39</text>
+<text class="pinname" x="384.24" y="86.81" text-anchor="start">P24</text>
+<line class="pin" x1="381" y1="88.9" x2="383.54" y2="88.9"/>
+<text class="pinnum" x="382.27" y="88.6" text-anchor="middle">41</text>
+<text class="pinname" x="384.24" y="89.35" text-anchor="start">P25</text>
+<line class="pin" x1="381" y1="91.44" x2="383.54" y2="91.44"/>
+<text class="pinnum" x="382.27" y="91.14" text-anchor="middle">43</text>
+<text class="pinname" x="384.24" y="91.89" text-anchor="start">T25</text>
+<line class="pin" x1="381" y1="93.98" x2="383.54" y2="93.98"/>
+<text class="pinnum" x="382.27" y="93.68" text-anchor="middle">45</text>
+<text class="pinname" x="384.24" y="94.43" text-anchor="start">V21</text>
+<line class="pin" x1="381" y1="96.52" x2="383.54" y2="96.52"/>
+<text class="pinnum" x="382.27" y="96.22" text-anchor="middle">47</text>
+<text class="pinname" x="384.24" y="96.97" text-anchor="start">W23</text>
+<line class="pin" x1="381" y1="99.06" x2="383.54" y2="99.06"/>
+<text class="pinnum" x="382.27" y="98.76" text-anchor="middle">49</text>
+<text class="pinname" x="384.24" y="99.51" text-anchor="start">Y23</text>
+<line class="pin" x1="381" y1="101.6" x2="383.54" y2="101.6"/>
+<text class="pinnum" x="382.27" y="101.3" text-anchor="middle">51</text>
+<text class="pinname" x="384.24" y="102.05" text-anchor="start">AA25</text>
+<line class="pin" x1="381" y1="104.14" x2="383.54" y2="104.14"/>
+<text class="pinnum" x="382.27" y="103.84" text-anchor="middle">53</text>
+<text class="pinname" x="384.24" y="104.59" text-anchor="start">AC24</text>
+<line class="pin" x1="381" y1="106.68" x2="383.54" y2="106.68"/>
+<text class="pinnum" x="382.27" y="106.38" text-anchor="middle">55</text>
+<text class="pinname" x="384.24" y="107.13" text-anchor="start">Y21</text>
+<line class="pin" x1="381" y1="109.22" x2="383.54" y2="109.22"/>
+<text class="pinnum" x="382.27" y="108.92" text-anchor="middle">57</text>
+<text class="pinname" x="384.24" y="109.67" text-anchor="start">Y26</text>
+<line class="pin" x1="381" y1="111.76" x2="383.54" y2="111.76"/>
+<text class="pinnum" x="382.27" y="111.46" text-anchor="middle">59</text>
+<text class="pinname" x="384.24" y="112.21" text-anchor="start">AC26</text>
+<line class="pin" x1="381" y1="114.3" x2="383.54" y2="114.3"/>
+<text class="pinnum" x="382.27" y="114" text-anchor="middle">61</text>
+<text class="pinname" x="384.24" y="114.75" text-anchor="start">GND</text>
+<line class="pin" x1="381" y1="116.84" x2="383.54" y2="116.84"/>
+<text class="pinnum" x="382.27" y="116.54" text-anchor="middle">63</text>
+<text class="pinname" x="384.24" y="117.29" text-anchor="start">VIN</text>
+<line class="pin" x1="401.32" y1="38.1" x2="398.78" y2="38.1"/>
+<text class="pinnum" x="400.05" y="37.8" text-anchor="middle">2</text>
+<text class="pinname" x="398.08" y="38.55" text-anchor="end">GND</text>
+<line class="pin" x1="401.32" y1="40.64" x2="398.78" y2="40.64"/>
+<text class="pinnum" x="400.05" y="40.34" text-anchor="middle">4</text>
+<text class="pinname" x="398.08" y="41.09" text-anchor="end">3V3</text>
+<line class="pin" x1="401.32" y1="43.18" x2="398.78" y2="43.18"/>
+<text class="pinnum" x="400.05" y="42.88" text-anchor="middle">6</text>
+<text class="pinname" x="398.08" y="43.63" text-anchor="end">GND</text>
+<line class="pin" x1="401.32" y1="45.72" x2="398.78" y2="45.72"/>
+<text class="pinnum" x="400.05" y="45.42" text-anchor="middle">8</text>
+<text class="pinname" x="398.08" y="46.17" text-anchor="end">E26</text>
+<line class="pin" x1="401.32" y1="48.26" x2="398.78" y2="48.26"/>
+<text class="pinnum" x="400.05" y="47.96" text-anchor="middle">10</text>
+<text class="pinname" x="398.08" y="48.71" text-anchor="end">E25</text>
+<line class="pin" x1="401.32" y1="50.8" x2="398.78" y2="50.8"/>
+<text class="pinnum" x="400.05" y="50.5" text-anchor="middle">12</text>
+<text class="pinname" x="398.08" y="51.25" text-anchor="end">H26</text>
+<line class="pin" x1="401.32" y1="53.34" x2="398.78" y2="53.34"/>
+<text class="pinnum" x="400.05" y="53.04" text-anchor="middle">14</text>
+<text class="pinname" x="398.08" y="53.79" text-anchor="end">F23</text>
+<line class="pin" x1="401.32" y1="55.88" x2="398.78" y2="55.88"/>
+<text class="pinnum" x="400.05" y="55.58" text-anchor="middle">16</text>
+<text class="pinname" x="398.08" y="56.33" text-anchor="end">G22</text>
+<line class="pin" x1="401.32" y1="58.42" x2="398.78" y2="58.42"/>
+<text class="pinnum" x="400.05" y="58.12" text-anchor="middle">18</text>
+<text class="pinname" x="398.08" y="58.87" text-anchor="end">J25</text>
+<line class="pin" x1="401.32" y1="60.96" x2="398.78" y2="60.96"/>
+<text class="pinnum" x="400.05" y="60.66" text-anchor="middle">20</text>
+<text class="pinname" x="398.08" y="61.41" text-anchor="end">G20</text>
+<line class="pin" x1="401.32" y1="63.5" x2="398.78" y2="63.5"/>
+<text class="pinnum" x="400.05" y="63.2" text-anchor="middle">22</text>
+<text class="pinname" x="398.08" y="63.95" text-anchor="end">H21</text>
+<line class="pin" x1="401.32" y1="66.04" x2="398.78" y2="66.04"/>
+<text class="pinnum" x="400.05" y="65.74" text-anchor="middle">24</text>
+<text class="pinname" x="398.08" y="66.49" text-anchor="end">K21</text>
+<line class="pin" x1="401.32" y1="68.58" x2="398.78" y2="68.58"/>
+<text class="pinnum" x="400.05" y="68.28" text-anchor="middle">26</text>
+<text class="pinname" x="398.08" y="69.03" text-anchor="end">K25</text>
+<line class="pin" x1="401.32" y1="71.12" x2="398.78" y2="71.12"/>
+<text class="pinnum" x="400.05" y="70.82" text-anchor="middle">28</text>
+<text class="pinname" x="398.08" y="71.57" text-anchor="end">K22</text>
+<line class="pin" x1="401.32" y1="73.66" x2="398.78" y2="73.66"/>
+<text class="pinnum" x="400.05" y="73.36" text-anchor="middle">30</text>
+<text class="pinname" x="398.08" y="74.11" text-anchor="end">N26</text>
+<line class="pin" x1="401.32" y1="76.2" x2="398.78" y2="76.2"/>
+<text class="pinnum" x="400.05" y="75.9" text-anchor="middle">32</text>
+<text class="pinname" x="398.08" y="76.65" text-anchor="end">L22</text>
+<line class="pin" x1="401.32" y1="78.74" x2="398.78" y2="78.74"/>
+<text class="pinnum" x="400.05" y="78.44" text-anchor="middle">34</text>
+<text class="pinname" x="398.08" y="79.19" text-anchor="end">R26</text>
+<line class="pin" x1="401.32" y1="81.28" x2="398.78" y2="81.28"/>
+<text class="pinnum" x="400.05" y="80.98" text-anchor="middle">36</text>
+<text class="pinname" x="398.08" y="81.73" text-anchor="end">M24</text>
+<line class="pin" x1="401.32" y1="83.82" x2="398.78" y2="83.82"/>
+<text class="pinnum" x="400.05" y="83.52" text-anchor="middle">38</text>
+<text class="pinname" x="398.08" y="84.27" text-anchor="end">N21</text>
+<line class="pin" x1="401.32" y1="86.36" x2="398.78" y2="86.36"/>
+<text class="pinnum" x="400.05" y="86.06" text-anchor="middle">40</text>
+<text class="pinname" x="398.08" y="86.81" text-anchor="end">P23</text>
+<line class="pin" x1="401.32" y1="88.9" x2="398.78" y2="88.9"/>
+<text class="pinnum" x="400.05" y="88.6" text-anchor="middle">42</text>
+<text class="pinname" x="398.08" y="89.35" text-anchor="end">R25</text>
+<line class="pin" x1="401.32" y1="91.44" x2="398.78" y2="91.44"/>
+<text class="pinnum" x="400.05" y="91.14" text-anchor="middle">44</text>
+<text class="pinname" x="398.08" y="91.89" text-anchor="end">T24</text>
+<line class="pin" x1="401.32" y1="93.98" x2="398.78" y2="93.98"/>
+<text class="pinnum" x="400.05" y="93.68" text-anchor="middle">46</text>
+<text class="pinname" x="398.08" y="94.43" text-anchor="end">U21</text>
+<line class="pin" x1="401.32" y1="96.52" x2="398.78" y2="96.52"/>
+<text class="pinnum" x="400.05" y="96.22" text-anchor="middle">48</text>
+<text class="pinname" x="398.08" y="96.97" text-anchor="end">V23</text>
+<line class="pin" x1="401.32" y1="99.06" x2="398.78" y2="99.06"/>
+<text class="pinnum" x="400.05" y="98.76" text-anchor="middle">50</text>
+<text class="pinname" x="398.08" y="99.51" text-anchor="end">Y22</text>
+<line class="pin" x1="401.32" y1="101.6" x2="398.78" y2="101.6"/>
+<text class="pinnum" x="400.05" y="101.3" text-anchor="middle">52</text>
+<text class="pinname" x="398.08" y="102.05" text-anchor="end">Y25</text>
+<line class="pin" x1="401.32" y1="104.14" x2="398.78" y2="104.14"/>
+<text class="pinnum" x="400.05" y="103.84" text-anchor="middle">54</text>
+<text class="pinname" x="398.08" y="104.59" text-anchor="end">AB24</text>
+<line class="pin" x1="401.32" y1="106.68" x2="398.78" y2="106.68"/>
+<text class="pinnum" x="400.05" y="106.38" text-anchor="middle">56</text>
+<text class="pinname" x="398.08" y="107.13" text-anchor="end">W21</text>
+<line class="pin" x1="401.32" y1="109.22" x2="398.78" y2="109.22"/>
+<text class="pinnum" x="400.05" y="108.92" text-anchor="middle">58</text>
+<text class="pinname" x="398.08" y="109.67" text-anchor="end">W25</text>
+<line class="pin" x1="401.32" y1="111.76" x2="398.78" y2="111.76"/>
+<text class="pinnum" x="400.05" y="111.46" text-anchor="middle">60</text>
+<text class="pinname" x="398.08" y="112.21" text-anchor="end">AB26</text>
+<line class="pin" x1="401.32" y1="114.3" x2="398.78" y2="114.3"/>
+<text class="pinnum" x="400.05" y="114" text-anchor="middle">62</text>
+<text class="pinname" x="398.08" y="114.75" text-anchor="end">GND</text>
+<line class="pin" x1="401.32" y1="116.84" x2="398.78" y2="116.84"/>
+<text class="pinnum" x="400.05" y="116.54" text-anchor="middle">64</text>
+<text class="pinname" x="398.08" y="117.29" text-anchor="end">VIN</text>
+<text class="ref" x="383.54" y="33.52">J2</text>
+<text class="value" x="383.54" y="123.69">MODULE U2</text>
+<polyline class="line" points="373.888,138.938 377.952,138.938"/>
+<polyline class="line" points="373.888,140.462 377.952,140.462"/>
+<line class="pin" x1="375.92" y1="135.89" x2="375.92" y2="138.938"/>
+<line class="pin" x1="375.92" y1="143.51" x2="375.92" y2="140.462"/>
+<text class="ref" x="378.46" y="138.93">C8</text>
+<text class="value" x="378.46" y="141.47">10uF</text>
+<rect class="body" x="441.96" y="35.56" width="30.48" height="83.82"/>
+<line class="pin" x1="439.42" y1="38.1" x2="441.96" y2="38.1"/>
+<text class="pinnum" x="440.69" y="37.8" text-anchor="middle">1</text>
+<text class="pinname" x="442.66" y="38.55" text-anchor="start">GND</text>
+<line class="pin" x1="439.42" y1="40.64" x2="441.96" y2="40.64"/>
+<text class="pinnum" x="440.69" y="40.34" text-anchor="middle">3</text>
+<text class="pinname" x="442.66" y="41.09" text-anchor="start">VCCO_34_35</text>
+<line class="pin" x1="439.42" y1="43.18" x2="441.96" y2="43.18"/>
+<text class="pinnum" x="440.69" y="42.88" text-anchor="middle">5</text>
+<text class="pinname" x="442.66" y="43.63" text-anchor="start">GND</text>
+<line class="pin" x1="439.42" y1="45.72" x2="441.96" y2="45.72"/>
+<text class="pinnum" x="440.69" y="45.42" text-anchor="middle">7</text>
+<text class="pinname" x="442.66" y="46.17" text-anchor="start">B5</text>
+<line class="pin" x1="439.42" y1="48.26" x2="441.96" y2="48.26"/>
+<text class="pinnum" x="440.69" y="47.96" text-anchor="middle">9</text>
+<text class="pinname" x="442.66" y="48.71" text-anchor="start">B4</text>
+<line class="pin" x1="439.42" y1="50.8" x2="441.96" y2="50.8"/>
+<text class="pinnum" x="440.69" y="50.5" text-anchor="middle">11</text>
+<text class="pinname" x="442.66" y="51.25" text-anchor="start">A3</text>
+<line class="pin" x1="439.42" y1="53.34" x2="441.96" y2="53.34"/>
+<text class="pinnum" x="440.69" y="53.04" text-anchor="middle">13</text>
+<text class="pinname" x="442.66" y="53.79" text-anchor="start">D4</text>
+<line class="pin" x1="439.42" y1="55.88" x2="441.96" y2="55.88"/>
+<text class="pinnum" x="440.69" y="55.58" text-anchor="middle">15</text>
+<text class="pinname" x="442.66" y="56.33" text-anchor="start">C2</text>
+<line class="pin" x1="439.42" y1="58.42" x2="441.96" y2="58.42"/>
+<text class="pinnum" x="440.69" y="58.12" text-anchor="middle">17</text>
+<text class="pinname" x="442.66" y="58.87" text-anchor="start">E5</text>
+<line class="pin" x1="439.42" y1="60.96" x2="441.96" y2="60.96"/>
+<text class="pinnum" x="440.69" y="60.66" text-anchor="middle">19</text>
+<text class="pinname" x="442.66" y="61.41" text-anchor="start">C1</text>
+<line class="pin" x1="439.42" y1="63.5" x2="441.96" y2="63.5"/>
+<text class="pinnum" x="440.69" y="63.2" text-anchor="middle">21</text>
+<text class="pinname" x="442.66" y="63.95" text-anchor="start">E1</text>
+<line class="pin" x1="439.42" y1="66.04" x2="441.96" y2="66.04"/>
+<text class="pinnum" x="440.69" y="65.74" text-anchor="middle">23</text>
+<text class="pinname" x="442.66" y="66.49" text-anchor="start">F2</text>
+<line class="pin" x1="439.42" y1="68.58" x2="441.96" y2="68.58"/>
+<text class="pinnum" x="440.69" y="68.28" text-anchor="middle">25</text>
+<text class="pinname" x="442.66" y="69.03" text-anchor="start">G4</text>
+<line class="pin" x1="439.42" y1="71.12" x2="441.96" y2="71.12"/>
+<text class="pinnum" x="440.69" y="70.82" text-anchor="middle">27</text>
+<text class="pinname" x="442.66" y="71.57" text-anchor="start">G2</text>
+<line class="pin" x1="439.42" y1="73.66" x2="441.96" y2="73.66"/>
+<text class="pinnum" x="440.69" y="73.36" text-anchor="middle">29</text>
+<text class="pinname" x="442.66" y="74.11" text-anchor="start">J4</text>
+<line class="pin" x1="439.42" y1="76.2" x2="441.96" y2="76.2"/>
+<text class="pinnum" x="440.69" y="75.9" text-anchor="middle">31</text>
+<text class="pinname" x="442.66" y="76.65" text-anchor="start">H2</text>
+<line class="pin" x1="439.42" y1="78.74" x2="441.96" y2="78.74"/>
+<text class="pinnum" x="440.69" y="78.44" text-anchor="middle">33</text>
+<text class="pinname" x="442.66" y="79.19" text-anchor="start">H9</text>
+<line class="pin" x1="439.42" y1="81.28" x2="441.96" y2="81.28"/>
+<text class="pinnum" x="440.69" y="80.98" text-anchor="middle">35</text>
+<text class="pinname" x="442.66" y="81.73" text-anchor="start">M2</text>
+<line class="pin" x1="439.42" y1="83.82" x2="441.96" y2="83.82"/>
+<text class="pinnum" x="440.69" y="83.52" text-anchor="middle">37</text>
+<text class="pinname" x="442.66" y="84.27" text-anchor="start">L5</text>
+<line class="pin" x1="439.42" y1="86.36" x2="441.96" y2="86.36"/>
+<text class="pinnum" x="440.69" y="86.06" text-anchor="middle">39</text>
+<text class="pinname" x="442.66" y="86.81" text-anchor="start">M4</text>
+<line class="pin" x1="439.42" y1="88.9" x2="441.96" y2="88.9"/>
+<text class="pinnum" x="440.69" y="88.6" text-anchor="middle">41</text>
+<text class="pinname" x="442.66" y="89.35" text-anchor="start">N3</text>
+<line class="pin" x1="439.42" y1="91.44" x2="441.96" y2="91.44"/>
+<text class="pinnum" x="440.69" y="91.14" text-anchor="middle">43</text>
+<text class="pinname" x="442.66" y="91.89" text-anchor="start">M6</text>
+<line class="pin" x1="439.42" y1="93.98" x2="441.96" y2="93.98"/>
+<text class="pinnum" x="440.69" y="93.68" text-anchor="middle">45</text>
+<text class="pinname" x="442.66" y="94.43" text-anchor="start">K1</text>
+<line class="pin" x1="439.42" y1="96.52" x2="441.96" y2="96.52"/>
+<text class="pinnum" x="440.69" y="96.22" text-anchor="middle">47</text>
+<text class="pinname" x="442.66" y="96.97" text-anchor="start">R3</text>
+<line class="pin" x1="439.42" y1="99.06" x2="441.96" y2="99.06"/>
+<text class="pinnum" x="440.69" y="98.76" text-anchor="middle">49</text>
+<text class="pinname" x="442.66" y="99.51" text-anchor="start">T4</text>
+<line class="pin" x1="439.42" y1="101.6" x2="441.96" y2="101.6"/>
+<text class="pinnum" x="440.69" y="101.3" text-anchor="middle">51</text>
+<text class="pinname" x="442.66" y="102.05" text-anchor="start">P6</text>
+<line class="pin" x1="439.42" y1="104.14" x2="441.96" y2="104.14"/>
+<text class="pinnum" x="440.69" y="103.84" text-anchor="middle">53</text>
+<text class="pinname" x="442.66" y="104.59" text-anchor="start">N1</text>
+<line class="pin" x1="439.42" y1="106.68" x2="441.96" y2="106.68"/>
+<text class="pinnum" x="440.69" y="106.38" text-anchor="middle">55</text>
+<text class="pinname" x="442.66" y="107.13" text-anchor="start">R1</text>
+<line class="pin" x1="439.42" y1="109.22" x2="441.96" y2="109.22"/>
+<text class="pinnum" x="440.69" y="108.92" text-anchor="middle">57</text>
+<text class="pinname" x="442.66" y="109.67" text-anchor="start">T2</text>
+<line class="pin" x1="439.42" y1="111.76" x2="441.96" y2="111.76"/>
+<text class="pinnum" x="440.69" y="111.46" text-anchor="middle">59</text>
+<text class="pinname" x="442.66" y="112.21" text-anchor="start">U2</text>
+<line class="pin" x1="439.42" y1="114.3" x2="441.96" y2="114.3"/>
+<text class="pinnum" x="440.69" y="114" text-anchor="middle">61</text>
+<text class="pinname" x="442.66" y="114.75" text-anchor="start">GND</text>
+<line class="pin" x1="439.42" y1="116.84" x2="441.96" y2="116.84"/>
+<text class="pinnum" x="440.69" y="116.54" text-anchor="middle">63</text>
+<text class="pinname" x="442.66" y="117.29" text-anchor="start">VIN</text>
+<line class="pin" x1="474.98" y1="38.1" x2="472.44" y2="38.1"/>
+<text class="pinnum" x="473.71" y="37.8" text-anchor="middle">2</text>
+<text class="pinname" x="471.74" y="38.55" text-anchor="end">GND</text>
+<line class="pin" x1="474.98" y1="40.64" x2="472.44" y2="40.64"/>
+<text class="pinnum" x="473.71" y="40.34" text-anchor="middle">4</text>
+<text class="pinname" x="471.74" y="41.09" text-anchor="end">VCCO_34_35</text>
+<line class="pin" x1="474.98" y1="43.18" x2="472.44" y2="43.18"/>
+<text class="pinnum" x="473.71" y="42.88" text-anchor="middle">6</text>
+<text class="pinname" x="471.74" y="43.63" text-anchor="end">GND</text>
+<line class="pin" x1="474.98" y1="45.72" x2="472.44" y2="45.72"/>
+<text class="pinnum" x="473.71" y="45.42" text-anchor="middle">8</text>
+<text class="pinname" x="471.74" y="46.17" text-anchor="end">A5</text>
+<line class="pin" x1="474.98" y1="48.26" x2="472.44" y2="48.26"/>
+<text class="pinnum" x="473.71" y="47.96" text-anchor="middle">10</text>
+<text class="pinname" x="471.74" y="48.71" text-anchor="end">A4</text>
+<line class="pin" x1="474.98" y1="50.8" x2="472.44" y2="50.8"/>
+<text class="pinnum" x="473.71" y="50.5" text-anchor="middle">12</text>
+<text class="pinname" x="471.74" y="51.25" text-anchor="end">A2</text>
+<line class="pin" x1="474.98" y1="53.34" x2="472.44" y2="53.34"/>
+<text class="pinnum" x="473.71" y="53.04" text-anchor="middle">14</text>
+<text class="pinname" x="471.74" y="53.79" text-anchor="end">C4</text>
+<line class="pin" x1="474.98" y1="55.88" x2="472.44" y2="55.88"/>
+<text class="pinnum" x="473.71" y="55.58" text-anchor="middle">16</text>
+<text class="pinname" x="471.74" y="56.33" text-anchor="end">B2_VREF</text>
+<line class="pin" x1="474.98" y1="58.42" x2="472.44" y2="58.42"/>
+<text class="pinnum" x="473.71" y="58.12" text-anchor="middle">18</text>
+<text class="pinname" x="471.74" y="58.87" text-anchor="end">D5</text>
+<line class="pin" x1="474.98" y1="60.96" x2="472.44" y2="60.96"/>
+<text class="pinnum" x="473.71" y="60.66" text-anchor="middle">20</text>
+<text class="pinname" x="471.74" y="61.41" text-anchor="end">B1</text>
+<line class="pin" x1="474.98" y1="63.5" x2="472.44" y2="63.5"/>
+<text class="pinnum" x="473.71" y="63.2" text-anchor="middle">22</text>
+<text class="pinname" x="471.74" y="63.95" text-anchor="end">D1</text>
+<line class="pin" x1="474.98" y1="66.04" x2="472.44" y2="66.04"/>
+<text class="pinnum" x="473.71" y="65.74" text-anchor="middle">24</text>
+<text class="pinname" x="471.74" y="66.49" text-anchor="end">E2</text>
+<line class="pin" x1="474.98" y1="68.58" x2="472.44" y2="68.58"/>
+<text class="pinnum" x="473.71" y="68.28" text-anchor="middle">26</text>
+<text class="pinname" x="471.74" y="69.03" text-anchor="end">F4</text>
+<line class="pin" x1="474.98" y1="71.12" x2="472.44" y2="71.12"/>
+<text class="pinnum" x="473.71" y="70.82" text-anchor="middle">28</text>
+<text class="pinname" x="471.74" y="71.57" text-anchor="end">G1</text>
+<line class="pin" x1="474.98" y1="73.66" x2="472.44" y2="73.66"/>
+<text class="pinnum" x="473.71" y="73.36" text-anchor="middle">30</text>
+<text class="pinname" x="471.74" y="74.11" text-anchor="end">H4</text>
+<line class="pin" x1="474.98" y1="76.2" x2="472.44" y2="76.2"/>
+<text class="pinnum" x="473.71" y="75.9" text-anchor="middle">32</text>
+<text class="pinname" x="471.74" y="76.65" text-anchor="end">H1</text>
+<line class="pin" x1="474.98" y1="78.74" x2="472.44" y2="78.74"/>
+<text class="pinnum" x="473.71" y="78.44" text-anchor="middle">34</text>
+<text class="pinname" x="471.74" y="79.19" text-anchor="end">G9_VREF</text>
+<line class="pin" x1="474.98" y1="81.28" x2="472.44" y2="81.28"/>
+<text class="pinnum" x="473.71" y="80.98" text-anchor="middle">36</text>
+<text class="pinname" x="471.74" y="81.73" text-anchor="end">L2</text>
+<line class="pin" x1="474.98" y1="83.82" x2="472.44" y2="83.82"/>
+<text class="pinnum" x="473.71" y="83.52" text-anchor="middle">38</text>
+<text class="pinname" x="471.74" y="84.27" text-anchor="end">K5</text>
+<line class="pin" x1="474.98" y1="86.36" x2="472.44" y2="86.36"/>
+<text class="pinnum" x="473.71" y="86.06" text-anchor="middle">40</text>
+<text class="pinname" x="471.74" y="86.81" text-anchor="end">L4</text>
+<line class="pin" x1="474.98" y1="88.9" x2="472.44" y2="88.9"/>
+<text class="pinnum" x="473.71" y="88.6" text-anchor="middle">42</text>
+<text class="pinname" x="471.74" y="89.35" text-anchor="end">N2</text>
+<line class="pin" x1="474.98" y1="91.44" x2="472.44" y2="91.44"/>
+<text class="pinnum" x="473.71" y="91.14" text-anchor="middle">44</text>
+<text class="pinname" x="471.74" y="91.89" text-anchor="end">M5_VREF</text>
+<line class="pin" x1="474.98" y1="93.98" x2="472.44" y2="93.98"/>
+<text class="pinnum" x="473.71" y="93.68" text-anchor="middle">46</text>
+<text class="pinname" x="471.74" y="94.43" text-anchor="end">J1</text>
+<line class="pin" x1="474.98" y1="96.52" x2="472.44" y2="96.52"/>
+<text class="pinnum" x="473.71" y="96.22" text-anchor="middle">48</text>
+<text class="pinname" x="471.74" y="96.97" text-anchor="end">P3</text>
+<line class="pin" x1="474.98" y1="99.06" x2="472.44" y2="99.06"/>
+<text class="pinnum" x="473.71" y="98.76" text-anchor="middle">50</text>
+<text class="pinname" x="471.74" y="99.51" text-anchor="end">T3</text>
+<line class="pin" x1="474.98" y1="101.6" x2="472.44" y2="101.6"/>
+<text class="pinnum" x="473.71" y="101.3" text-anchor="middle">52</text>
+<text class="pinname" x="471.74" y="102.05" text-anchor="end">P5_VREF</text>
+<line class="pin" x1="474.98" y1="104.14" x2="472.44" y2="104.14"/>
+<text class="pinnum" x="473.71" y="103.84" text-anchor="middle">54</text>
+<text class="pinname" x="471.74" y="104.59" text-anchor="end">M1</text>
+<line class="pin" x1="474.98" y1="106.68" x2="472.44" y2="106.68"/>
+<text class="pinnum" x="473.71" y="106.38" text-anchor="middle">56</text>
+<text class="pinname" x="471.74" y="107.13" text-anchor="end">P1</text>
+<line class="pin" x1="474.98" y1="109.22" x2="472.44" y2="109.22"/>
+<text class="pinnum" x="473.71" y="108.92" text-anchor="middle">58</text>
+<text class="pinname" x="471.74" y="109.67" text-anchor="end">R2</text>
+<line class="pin" x1="474.98" y1="111.76" x2="472.44" y2="111.76"/>
+<text class="pinnum" x="473.71" y="111.46" text-anchor="middle">60</text>
+<text class="pinname" x="471.74" y="112.21" text-anchor="end">U1</text>
+<line class="pin" x1="474.98" y1="114.3" x2="472.44" y2="114.3"/>
+<text class="pinnum" x="473.71" y="114" text-anchor="middle">62</text>
+<text class="pinname" x="471.74" y="114.75" text-anchor="end">GND</text>
+<line class="pin" x1="474.98" y1="116.84" x2="472.44" y2="116.84"/>
+<text class="pinnum" x="473.71" y="116.54" text-anchor="middle">64</text>
+<text class="pinname" x="471.74" y="117.29" text-anchor="end">VIN</text>
+<text class="ref" x="441.96" y="33.52">J3</text>
+<text class="value" x="441.96" y="123.69">MODULE U4</text>
+<polyline class="line" points="399.288,138.938 403.352,138.938"/>
+<polyline class="line" points="399.288,140.462 403.352,140.462"/>
+<line class="pin" x1="401.32" y1="135.89" x2="401.32" y2="138.938"/>
+<line class="pin" x1="401.32" y1="143.51" x2="401.32" y2="140.462"/>
+<text class="ref" x="403.86" y="138.93">C9</text>
+<text class="value" x="403.86" y="141.47">10uF</text>
+<rect class="body" x="563.88" y="35.56" width="15.24" height="12.7"/>
+<line class="pin" x1="561.34" y1="38.1" x2="563.88" y2="38.1"/>
+<text class="pinnum" x="562.61" y="37.8" text-anchor="middle">1</text>
+<text class="pinname" x="564.58" y="38.55" text-anchor="start">CS</text>
+<line class="pin" x1="561.34" y1="40.64" x2="563.88" y2="40.64"/>
+<text class="pinnum" x="562.61" y="40.34" text-anchor="middle">2</text>
+<text class="pinname" x="564.58" y="41.09" text-anchor="start">DO</text>
+<line class="pin" x1="561.34" y1="43.18" x2="563.88" y2="43.18"/>
+<text class="pinnum" x="562.61" y="42.88" text-anchor="middle">3</text>
+<text class="pinname" x="564.58" y="43.63" text-anchor="start">WP</text>
+<line class="pin" x1="561.34" y1="45.72" x2="563.88" y2="45.72"/>
+<text class="pinnum" x="562.61" y="45.42" text-anchor="middle">4</text>
+<text class="pinname" x="564.58" y="46.17" text-anchor="start">GND</text>
+<line class="pin" x1="581.66" y1="38.1" x2="579.12" y2="38.1"/>
+<text class="pinnum" x="580.39" y="37.8" text-anchor="middle">8</text>
+<text class="pinname" x="578.42" y="38.55" text-anchor="end">VCC</text>
+<line class="pin" x1="581.66" y1="40.64" x2="579.12" y2="40.64"/>
+<text class="pinnum" x="580.39" y="40.34" text-anchor="middle">7</text>
+<text class="pinname" x="578.42" y="41.09" text-anchor="end">HOLD</text>
+<line class="pin" x1="581.66" y1="43.18" x2="579.12" y2="43.18"/>
+<text class="pinnum" x="580.39" y="42.88" text-anchor="middle">6</text>
+<text class="pinname" x="578.42" y="43.63" text-anchor="end">CLK</text>
+<line class="pin" x1="581.66" y1="45.72" x2="579.12" y2="45.72"/>
+<text class="pinnum" x="580.39" y="45.42" text-anchor="middle">5</text>
+<text class="pinname" x="578.42" y="46.17" text-anchor="end">DI</text>
+<text class="ref" x="563.88" y="33.52">U4</text>
+<text class="value" x="563.88" y="52.57">W25Q16JV</text>
+<polyline class="line" points="549.148,67.818 553.212,67.818"/>
+<polyline class="line" points="549.148,69.342 553.212,69.342"/>
+<line class="pin" x1="551.18" y1="64.77" x2="551.18" y2="67.818"/>
+<line class="pin" x1="551.18" y1="72.39" x2="551.18" y2="69.342"/>
+<text class="ref" x="553.72" y="67.81">C10</text>
+<text class="value" x="553.72" y="70.35">100nF</text>
+<rect class="line" x="575.564" y="66.04" width="2.032" height="5.08"/>
+<line class="pin" x1="576.58" y1="64.77" x2="576.58" y2="66.04"/>
+<line class="pin" x1="576.58" y1="72.39" x2="576.58" y2="71.12"/>
+<text class="ref" x="579.12" y="67.81">R2</text>
+<text class="value" x="579.12" y="70.35">10k</text>
+<rect class="body" x="604.52" y="36.83" width="15.24" height="10.16"/>
+<line class="pin" x1="622.3" y1="39.37" x2="619.76" y2="39.37"/>
+<text class="pinnum" x="621.03" y="39.07" text-anchor="middle">1</text>
+<text class="pinname" x="619.06" y="39.82" text-anchor="end">1</text>
+<line class="pin" x1="622.3" y1="41.91" x2="619.76" y2="41.91"/>
+<text class="pinnum" x="621.03" y="41.61" text-anchor="middle">2</text>
+<text class="pinname" x="619.06" y="42.36" text-anchor="end">2</text>
+<line class="pin" x1="622.3" y1="44.45" x2="619.76" y2="44.45"/>
+<text class="pinnum" x="621.03" y="44.15" text-anchor="middle">3</text>
+<text class="pinname" x="619.06" y="44.9" text-anchor="end">3</text>
+<text class="ref" x="604.52" y="34.79">J4</text>
+<text class="value" x="604.52" y="51.3">CONSOLE</text>
+<rect class="line" x="600.964" y="66.04" width="2.032" height="5.08"/>
+<line class="pin" x1="601.98" y1="64.77" x2="601.98" y2="66.04"/>
+<line class="pin" x1="601.98" y1="72.39" x2="601.98" y2="71.12"/>
+<text class="ref" x="604.52" y="67.81">R3</text>
+<text class="value" x="604.52" y="70.35">470R</text>
+<rect class="line" x="626.364" y="66.04" width="2.032" height="5.08"/>
+<line class="pin" x1="627.38" y1="64.77" x2="627.38" y2="66.04"/>
+<line class="pin" x1="627.38" y1="72.39" x2="627.38" y2="71.12"/>
+<text class="ref" x="629.92" y="67.81">R4</text>
+<text class="value" x="629.92" y="70.35">10k</text>
+<rect class="body" x="33.02" y="187.96" width="20.32" height="10.16"/>
+<line class="pin" x1="30.48" y1="190.5" x2="33.02" y2="190.5"/>
+<text class="pinnum" x="31.75" y="190.2" text-anchor="middle">1</text>
+<text class="pinname" x="33.72" y="190.95" text-anchor="start">COM</text>
+<line class="pin" x1="55.88" y1="190.5" x2="53.34" y2="190.5"/>
+<text class="pinnum" x="54.61" y="190.2" text-anchor="middle">2</text>
+<text class="pinname" x="52.64" y="190.95" text-anchor="end">ON</text>
+<line class="pin" x1="55.88" y1="193.04" x2="53.34" y2="193.04"/>
+<text class="pinnum" x="54.61" y="192.74" text-anchor="middle">3</text>
+<text class="pinname" x="52.64" y="193.49" text-anchor="end">OFF</text>
+<line class="pin" x1="55.88" y1="195.58" x2="53.34" y2="195.58"/>
+<text class="pinnum" x="54.61" y="195.28" text-anchor="middle">M</text>
+<text class="pinname" x="52.64" y="196.03" text-anchor="end">BRACKET</text>
+<text class="ref" x="33.02" y="185.92">SW1</text>
+<text class="value" x="33.02" y="202.43">UPDATE</text>
+<rect class="line" x="24.384" y="215.9" width="2.032" height="5.08"/>
+<line class="pin" x1="25.4" y1="214.63" x2="25.4" y2="215.9"/>
+<line class="pin" x1="25.4" y1="222.25" x2="25.4" y2="220.98"/>
+<text class="ref" x="27.94" y="217.67">R5</text>
+<text class="value" x="27.94" y="220.21">1k</text>
+<rect class="line" x="49.784" y="215.9" width="2.032" height="5.08"/>
+<line class="pin" x1="50.8" y1="214.63" x2="50.8" y2="215.9"/>
+<line class="pin" x1="50.8" y1="222.25" x2="50.8" y2="220.98"/>
+<text class="ref" x="53.34" y="217.67">R6</text>
+<text class="value" x="53.34" y="220.21">10k</text>
+<polyline class="line" points="74.168,217.678 78.232,217.678"/>
+<polyline class="line" points="74.168,219.202 78.232,219.202"/>
+<line class="pin" x1="76.2" y1="214.63" x2="76.2" y2="217.678"/>
+<line class="pin" x1="76.2" y1="222.25" x2="76.2" y2="219.202"/>
+<text class="ref" x="78.74" y="217.67">C11</text>
+<text class="value" x="78.74" y="220.21">100nF</text>
+<rect class="body" x="208.28" y="193.04" width="15.24" height="7.62"/>
+<line class="pin" x1="205.74" y1="195.58" x2="208.28" y2="195.58"/>
+<text class="pinnum" x="207.01" y="195.28" text-anchor="middle">3</text>
+<text class="pinname" x="208.98" y="196.03" text-anchor="start">MID</text>
+<line class="pin" x1="226.06" y1="195.58" x2="223.52" y2="195.58"/>
+<text class="pinnum" x="224.79" y="195.28" text-anchor="middle">2</text>
+<text class="pinname" x="222.82" y="196.03" text-anchor="end">K</text>
+<line class="pin" x1="226.06" y1="198.12" x2="223.52" y2="198.12"/>
+<text class="pinnum" x="224.79" y="197.82" text-anchor="middle">1</text>
+<text class="pinname" x="222.82" y="198.57" text-anchor="end">A</text>
+<text class="ref" x="208.28" y="191">D4</text>
+<text class="value" x="208.28" y="204.97">BAV99</text>
+<polyline class="line" points="198.628,225.298 202.692,225.298"/>
+<polyline class="line" points="198.628,226.822 202.692,226.822"/>
+<line class="pin" x1="200.66" y1="222.25" x2="200.66" y2="225.298"/>
+<line class="pin" x1="200.66" y1="229.87" x2="200.66" y2="226.822"/>
+<text class="ref" x="203.2" y="225.29">C12</text>
+<text class="value" x="203.2" y="227.83">1uF</text>
+<rect class="body" x="248.92" y="222.25" width="5.08" height="7.62"/>
+<text class="caption" x="252.06" y="227.91" text-anchor="middle">N-FET</text>
+<line class="pin" x1="246.38" y1="226.06" x2="248.92" y2="226.06"/>
+<text class="pinnum" x="247.65" y="225.76" text-anchor="middle">1</text>
+<text class="pinnum" x="249.22" y="225.56" text-anchor="start">G</text>
+<line class="pin" x1="251.46" y1="219.71" x2="251.46" y2="222.25"/>
+<text class="pinnum" x="251.76" y="221.28" text-anchor="start">3</text>
+<text class="pinnum" x="251.16" y="223.15" text-anchor="end">D</text>
+<line class="pin" x1="251.46" y1="232.41" x2="251.46" y2="229.87"/>
+<text class="pinnum" x="251.76" y="231.44" text-anchor="start">2</text>
+<text class="pinnum" x="251.16" y="229.57" text-anchor="end">S</text>
+<text class="ref" x="255.27" y="224.02">Q1</text>
+<text class="value" x="255.27" y="229.1">SI2302</text>
+<polyline class="line" points="269.748,225.298 273.812,225.298"/>
+<polyline class="line" points="269.748,226.822 273.812,226.822"/>
+<line class="pin" x1="271.78" y1="222.25" x2="271.78" y2="225.298"/>
+<line class="pin" x1="271.78" y1="229.87" x2="271.78" y2="226.822"/>
+<text class="ref" x="274.32" y="225.29">C13</text>
+<text class="value" x="274.32" y="227.83">1uF</text>
+<rect class="line" x="296.164" y="223.52" width="2.032" height="5.08"/>
+<line class="pin" x1="297.18" y1="222.25" x2="297.18" y2="223.52"/>
+<line class="pin" x1="297.18" y1="229.87" x2="297.18" y2="228.6"/>
+<text class="ref" x="299.72" y="225.29">R7</text>
+<text class="value" x="299.72" y="227.83">100k</text>
+<rect class="body" x="223.52" y="245.11" width="5.08" height="7.62"/>
+<text class="caption" x="226.66" y="250.77" text-anchor="middle">N-FET</text>
+<line class="pin" x1="220.98" y1="248.92" x2="223.52" y2="248.92"/>
+<text class="pinnum" x="222.25" y="248.62" text-anchor="middle">1</text>
+<text class="pinnum" x="223.82" y="248.42" text-anchor="start">G</text>
+<line class="pin" x1="226.06" y1="242.57" x2="226.06" y2="245.11"/>
+<text class="pinnum" x="226.36" y="244.14" text-anchor="start">3</text>
+<text class="pinnum" x="225.76" y="246.01" text-anchor="end">D</text>
+<line class="pin" x1="226.06" y1="255.27" x2="226.06" y2="252.73"/>
+<text class="pinnum" x="226.36" y="254.3" text-anchor="start">2</text>
+<text class="pinnum" x="225.76" y="252.43" text-anchor="end">S</text>
+<text class="ref" x="229.87" y="246.88">Q2</text>
+<text class="value" x="229.87" y="251.96">SI2302</text>
+<rect class="line" x="245.364" y="246.38" width="2.032" height="5.08"/>
+<line class="pin" x1="246.38" y1="245.11" x2="246.38" y2="246.38"/>
+<line class="pin" x1="246.38" y1="252.73" x2="246.38" y2="251.46"/>
+<text class="ref" x="248.92" y="248.15">R8</text>
+<text class="value" x="248.92" y="250.69">10k</text>
+<rect class="body" x="259.08" y="187.96" width="15.24" height="17.78"/>
+<line class="pin" x1="256.54" y1="190.5" x2="259.08" y2="190.5"/>
+<text class="pinnum" x="257.81" y="190.2" text-anchor="middle">1</text>
+<text class="pinname" x="259.78" y="190.95" text-anchor="start">COIL</text>
+<line class="pin" x1="256.54" y1="193.04" x2="259.08" y2="193.04"/>
+<text class="pinnum" x="257.81" y="192.74" text-anchor="middle">16</text>
+<text class="pinname" x="259.78" y="193.49" text-anchor="start">COIL</text>
+<line class="pin" x1="276.86" y1="190.5" x2="274.32" y2="190.5"/>
+<text class="pinnum" x="275.59" y="190.2" text-anchor="middle">4</text>
+<text class="pinname" x="273.62" y="190.95" text-anchor="end">COM1</text>
+<line class="pin" x1="276.86" y1="193.04" x2="274.32" y2="193.04"/>
+<text class="pinnum" x="275.59" y="192.74" text-anchor="middle">6</text>
+<text class="pinname" x="273.62" y="193.49" text-anchor="end">NC1</text>
+<line class="pin" x1="276.86" y1="195.58" x2="274.32" y2="195.58"/>
+<text class="pinnum" x="275.59" y="195.28" text-anchor="middle">8</text>
+<text class="pinname" x="273.62" y="196.03" text-anchor="end">NO1</text>
+<line class="pin" x1="276.86" y1="198.12" x2="274.32" y2="198.12"/>
+<text class="pinnum" x="275.59" y="197.82" text-anchor="middle">13</text>
+<text class="pinname" x="273.62" y="198.57" text-anchor="end">COM2</text>
+<line class="pin" x1="276.86" y1="200.66" x2="274.32" y2="200.66"/>
+<text class="pinnum" x="275.59" y="200.36" text-anchor="middle">11</text>
+<text class="pinname" x="273.62" y="201.11" text-anchor="end">NC2</text>
+<line class="pin" x1="276.86" y1="203.2" x2="274.32" y2="203.2"/>
+<text class="pinnum" x="275.59" y="202.9" text-anchor="middle">9</text>
+<text class="pinname" x="273.62" y="203.65" text-anchor="end">NO2</text>
+<text class="ref" x="259.08" y="185.92">K1</text>
+<text class="value" x="259.08" y="210.05">G5V-2-H1 DC5</text>
+<polyline class="line" points="270.51,250.19 273.05,250.19 271.78,247.65 270.51,250.19"/>
+<polyline class="line" points="270.51,247.65 273.05,247.65"/>
+<line class="pin" x1="271.78" y1="245.11" x2="271.78" y2="247.65"/>
+<line class="pin" x1="271.78" y1="252.73" x2="271.78" y2="250.19"/>
+<text class="ref" x="274.32" y="248.15">D5</text>
+<text class="value" x="274.32" y="250.69">1N4148W</text>
+<polyline class="line" points="295.91,250.19 298.45,250.19 297.18,247.65 295.91,250.19"/>
+<polyline class="line" points="295.91,247.65 298.45,247.65"/>
+<polyline class="line" points="295.402,249.174 294.132,247.904"/>
+<polyline class="line" points="294.894,247.904 294.132,247.904 294.132,248.666"/>
+<polyline class="line" points="295.402,250.444 294.132,249.174"/>
+<polyline class="line" points="294.894,249.174 294.132,249.174 294.132,249.936"/>
+<line class="pin" x1="297.18" y1="245.11" x2="297.18" y2="247.65"/>
+<line class="pin" x1="297.18" y1="252.73" x2="297.18" y2="250.19"/>
+<text class="ref" x="299.72" y="248.15">D6</text>
+<text class="value" x="299.72" y="250.69">ARMED</text>
+<rect class="line" x="321.564" y="246.38" width="2.032" height="5.08"/>
+<line class="pin" x1="322.58" y1="245.11" x2="322.58" y2="246.38"/>
+<line class="pin" x1="322.58" y1="252.73" x2="322.58" y2="251.46"/>
+<text class="ref" x="325.12" y="248.15">R9</text>
+<text class="value" x="325.12" y="250.69">1k</text>
+<rect class="body" x="370.84" y="191.77" width="15.24" height="7.62"/>
+<line class="pin" x1="388.62" y1="194.31" x2="386.08" y2="194.31"/>
+<text class="pinnum" x="387.35" y="194.01" text-anchor="middle">1</text>
+<text class="pinname" x="385.38" y="194.76" text-anchor="end">1</text>
+<line class="pin" x1="388.62" y1="196.85" x2="386.08" y2="196.85"/>
+<text class="pinnum" x="387.35" y="196.55" text-anchor="middle">2</text>
+<text class="pinname" x="385.38" y="197.3" text-anchor="end">2</text>
+<text class="ref" x="370.84" y="189.73">J5</text>
+<text class="value" x="370.84" y="203.7">FIELD 24 V</text>
+<polyline class="line" points="373.888,222.758 377.952,222.758"/>
+<polyline class="line" points="373.888,224.282 377.952,224.282"/>
+<line class="pin" x1="375.92" y1="219.71" x2="375.92" y2="222.758"/>
+<line class="pin" x1="375.92" y1="227.33" x2="375.92" y2="224.282"/>
+<text class="ref" x="378.46" y="222.75">C14</text>
+<text class="value" x="378.46" y="225.29">100nF 100V</text>
+<rect class="body" x="411.48" y="187.96" width="15.24" height="15.24"/>
+<line class="pin" x1="429.26" y1="190.5" x2="426.72" y2="190.5"/>
+<text class="pinnum" x="427.99" y="190.2" text-anchor="middle">1</text>
+<text class="pinname" x="426.02" y="190.95" text-anchor="end">1</text>
+<line class="pin" x1="429.26" y1="193.04" x2="426.72" y2="193.04"/>
+<text class="pinnum" x="427.99" y="192.74" text-anchor="middle">2</text>
+<text class="pinname" x="426.02" y="193.49" text-anchor="end">2</text>
+<line class="pin" x1="429.26" y1="195.58" x2="426.72" y2="195.58"/>
+<text class="pinnum" x="427.99" y="195.28" text-anchor="middle">3</text>
+<text class="pinname" x="426.02" y="196.03" text-anchor="end">3</text>
+<line class="pin" x1="429.26" y1="198.12" x2="426.72" y2="198.12"/>
+<text class="pinnum" x="427.99" y="197.82" text-anchor="middle">4</text>
+<text class="pinname" x="426.02" y="198.57" text-anchor="end">4</text>
+<line class="pin" x1="429.26" y1="200.66" x2="426.72" y2="200.66"/>
+<text class="pinnum" x="427.99" y="200.36" text-anchor="middle">5</text>
+<text class="pinname" x="426.02" y="201.11" text-anchor="end">5</text>
+<text class="ref" x="411.48" y="185.92">J6</text>
+<text class="value" x="411.48" y="207.51">OUTPUTS</text>
+<rect class="body" x="449.58" y="190.5" width="15.24" height="10.16"/>
+<line class="pin" x1="467.36" y1="193.04" x2="464.82" y2="193.04"/>
+<text class="pinnum" x="466.09" y="192.74" text-anchor="middle">1</text>
+<text class="pinname" x="464.12" y="193.49" text-anchor="end">1</text>
+<line class="pin" x1="467.36" y1="195.58" x2="464.82" y2="195.58"/>
+<text class="pinnum" x="466.09" y="195.28" text-anchor="middle">2</text>
+<text class="pinname" x="464.12" y="196.03" text-anchor="end">2</text>
+<line class="pin" x1="467.36" y1="198.12" x2="464.82" y2="198.12"/>
+<text class="pinnum" x="466.09" y="197.82" text-anchor="middle">3</text>
+<text class="pinname" x="464.12" y="198.57" text-anchor="end">3</text>
+<text class="ref" x="449.58" y="188.46">J7</text>
+<text class="value" x="449.58" y="204.97">ALARM</text>
+<rect class="body" x="33.02" y="297.18" width="15.24" height="7.62"/>
+<line class="pin" x1="30.48" y1="299.72" x2="33.02" y2="299.72"/>
+<text class="pinnum" x="31.75" y="299.42" text-anchor="middle">1</text>
+<text class="pinname" x="33.72" y="300.17" text-anchor="start">A</text>
+<line class="pin" x1="30.48" y1="302.26" x2="33.02" y2="302.26"/>
+<text class="pinnum" x="31.75" y="301.96" text-anchor="middle">2</text>
+<text class="pinname" x="33.72" y="302.71" text-anchor="start">K</text>
+<line class="pin" x1="50.8" y1="299.72" x2="48.26" y2="299.72"/>
+<text class="pinnum" x="49.53" y="299.42" text-anchor="middle">4</text>
+<text class="pinname" x="47.56" y="300.17" text-anchor="end">C</text>
+<line class="pin" x1="50.8" y1="302.26" x2="48.26" y2="302.26"/>
+<text class="pinnum" x="49.53" y="301.96" text-anchor="middle">3</text>
+<text class="pinname" x="47.56" y="302.71" text-anchor="end">E</text>
+<text class="ref" x="33.02" y="295.14">U5</text>
+<text class="value" x="33.02" y="309.11">LTV-817S</text>
+<rect class="line" x="24.384" y="322.58" width="2.032" height="5.08"/>
+<line class="pin" x1="25.4" y1="321.31" x2="25.4" y2="322.58"/>
+<line class="pin" x1="25.4" y1="328.93" x2="25.4" y2="327.66"/>
+<text class="ref" x="27.94" y="324.35">R10</text>
+<text class="value" x="27.94" y="326.89">470R</text>
+<rect class="body" x="73.66" y="321.31" width="5.08" height="7.62"/>
+<text class="caption" x="76.8" y="326.97" text-anchor="middle">NPN</text>
+<line class="pin" x1="71.12" y1="325.12" x2="73.66" y2="325.12"/>
+<text class="pinnum" x="72.39" y="324.82" text-anchor="middle">1</text>
+<text class="pinnum" x="73.96" y="324.62" text-anchor="start">B</text>
+<line class="pin" x1="76.2" y1="318.77" x2="76.2" y2="321.31"/>
+<text class="pinnum" x="76.5" y="320.34" text-anchor="start">3</text>
+<text class="pinnum" x="75.9" y="322.21" text-anchor="end">C</text>
+<line class="pin" x1="76.2" y1="331.47" x2="76.2" y2="328.93"/>
+<text class="pinnum" x="76.5" y="330.5" text-anchor="start">2</text>
+<text class="pinnum" x="75.9" y="328.63" text-anchor="end">E</text>
+<text class="ref" x="80.01" y="323.08">Q3</text>
+<text class="value" x="80.01" y="328.16">MMBTA06</text>
+<rect class="line" x="95.504" y="322.58" width="2.032" height="5.08"/>
+<line class="pin" x1="96.52" y1="321.31" x2="96.52" y2="322.58"/>
+<line class="pin" x1="96.52" y1="328.93" x2="96.52" y2="327.66"/>
+<text class="ref" x="99.06" y="324.35">R11</text>
+<text class="value" x="99.06" y="326.89">4.7k</text>
+<rect class="line" x="120.904" y="322.58" width="2.032" height="5.08"/>
+<line class="pin" x1="121.92" y1="321.31" x2="121.92" y2="322.58"/>
+<line class="pin" x1="121.92" y1="328.93" x2="121.92" y2="327.66"/>
+<text class="ref" x="124.46" y="324.35">R12</text>
+<text class="value" x="124.46" y="326.89">10k</text>
+<polyline class="line" points="146.05,326.39 148.59,326.39 147.32,323.85 146.05,326.39"/>
+<polyline class="line" points="146.05,324.358 146.05,323.85 148.59,323.85 148.59,323.342"/>
+<line class="pin" x1="147.32" y1="321.31" x2="147.32" y2="323.85"/>
+<line class="pin" x1="147.32" y1="328.93" x2="147.32" y2="326.39"/>
+<text class="ref" x="149.86" y="324.35">D7</text>
+<text class="value" x="149.86" y="326.89">SS16</text>
+<polyline class="line" points="171.45,326.39 173.99,326.39 172.72,323.85 171.45,326.39"/>
+<polyline class="line" points="171.45,323.85 173.99,323.85"/>
+<polyline class="line" points="170.942,325.374 169.672,324.104"/>
+<polyline class="line" points="170.434,324.104 169.672,324.104 169.672,324.866"/>
+<polyline class="line" points="170.942,326.644 169.672,325.374"/>
+<polyline class="line" points="170.434,325.374 169.672,325.374 169.672,326.136"/>
+<line class="pin" x1="172.72" y1="321.31" x2="172.72" y2="323.85"/>
+<line class="pin" x1="172.72" y1="328.93" x2="172.72" y2="326.39"/>
+<text class="ref" x="175.26" y="324.35">D8</text>
+<text class="value" x="175.26" y="326.89">OUT 0</text>
+<rect class="line" x="197.104" y="322.58" width="2.032" height="5.08"/>
+<line class="pin" x1="198.12" y1="321.31" x2="198.12" y2="322.58"/>
+<line class="pin" x1="198.12" y1="328.93" x2="198.12" y2="327.66"/>
+<text class="ref" x="200.66" y="324.35">R13</text>
+<text class="value" x="200.66" y="326.89">10k</text>
+<rect class="body" x="81.28" y="297.18" width="15.24" height="7.62"/>
+<line class="pin" x1="78.74" y1="299.72" x2="81.28" y2="299.72"/>
+<text class="pinnum" x="80.01" y="299.42" text-anchor="middle">1</text>
+<text class="pinname" x="81.98" y="300.17" text-anchor="start">A</text>
+<line class="pin" x1="78.74" y1="302.26" x2="81.28" y2="302.26"/>
+<text class="pinnum" x="80.01" y="301.96" text-anchor="middle">2</text>
+<text class="pinname" x="81.98" y="302.71" text-anchor="start">K</text>
+<line class="pin" x1="99.06" y1="299.72" x2="96.52" y2="299.72"/>
+<text class="pinnum" x="97.79" y="299.42" text-anchor="middle">4</text>
+<text class="pinname" x="95.82" y="300.17" text-anchor="end">C</text>
+<line class="pin" x1="99.06" y1="302.26" x2="96.52" y2="302.26"/>
+<text class="pinnum" x="97.79" y="301.96" text-anchor="middle">3</text>
+<text class="pinname" x="95.82" y="302.71" text-anchor="end">E</text>
+<text class="ref" x="81.28" y="295.14">U6</text>
+<text class="value" x="81.28" y="309.11">LTV-817S</text>
+<rect class="line" x="222.504" y="322.58" width="2.032" height="5.08"/>
+<line class="pin" x1="223.52" y1="321.31" x2="223.52" y2="322.58"/>
+<line class="pin" x1="223.52" y1="328.93" x2="223.52" y2="327.66"/>
+<text class="ref" x="226.06" y="324.35">R14</text>
+<text class="value" x="226.06" y="326.89">470R</text>
+<rect class="body" x="271.78" y="321.31" width="5.08" height="7.62"/>
+<text class="caption" x="274.92" y="326.97" text-anchor="middle">NPN</text>
+<line class="pin" x1="269.24" y1="325.12" x2="271.78" y2="325.12"/>
+<text class="pinnum" x="270.51" y="324.82" text-anchor="middle">1</text>
+<text class="pinnum" x="272.08" y="324.62" text-anchor="start">B</text>
+<line class="pin" x1="274.32" y1="318.77" x2="274.32" y2="321.31"/>
+<text class="pinnum" x="274.62" y="320.34" text-anchor="start">3</text>
+<text class="pinnum" x="274.02" y="322.21" text-anchor="end">C</text>
+<line class="pin" x1="274.32" y1="331.47" x2="274.32" y2="328.93"/>
+<text class="pinnum" x="274.62" y="330.5" text-anchor="start">2</text>
+<text class="pinnum" x="274.02" y="328.63" text-anchor="end">E</text>
+<text class="ref" x="278.13" y="323.08">Q4</text>
+<text class="value" x="278.13" y="328.16">MMBTA06</text>
+<rect class="line" x="24.384" y="345.44" width="2.032" height="5.08"/>
+<line class="pin" x1="25.4" y1="344.17" x2="25.4" y2="345.44"/>
+<line class="pin" x1="25.4" y1="351.79" x2="25.4" y2="350.52"/>
+<text class="ref" x="27.94" y="347.21">R15</text>
+<text class="value" x="27.94" y="349.75">4.7k</text>
+<rect class="line" x="49.784" y="345.44" width="2.032" height="5.08"/>
+<line class="pin" x1="50.8" y1="344.17" x2="50.8" y2="345.44"/>
+<line class="pin" x1="50.8" y1="351.79" x2="50.8" y2="350.52"/>
+<text class="ref" x="53.34" y="347.21">R16</text>
+<text class="value" x="53.34" y="349.75">10k</text>
+<polyline class="line" points="74.93,349.25 77.47,349.25 76.2,346.71 74.93,349.25"/>
+<polyline class="line" points="74.93,347.218 74.93,346.71 77.47,346.71 77.47,346.202"/>
+<line class="pin" x1="76.2" y1="344.17" x2="76.2" y2="346.71"/>
+<line class="pin" x1="76.2" y1="351.79" x2="76.2" y2="349.25"/>
+<text class="ref" x="78.74" y="347.21">D9</text>
+<text class="value" x="78.74" y="349.75">SS16</text>
+<polyline class="line" points="100.33,349.25 102.87,349.25 101.6,346.71 100.33,349.25"/>
+<polyline class="line" points="100.33,346.71 102.87,346.71"/>
+<polyline class="line" points="99.822,348.234 98.552,346.964"/>
+<polyline class="line" points="99.314,346.964 98.552,346.964 98.552,347.726"/>
+<polyline class="line" points="99.822,349.504 98.552,348.234"/>
+<polyline class="line" points="99.314,348.234 98.552,348.234 98.552,348.996"/>
+<line class="pin" x1="101.6" y1="344.17" x2="101.6" y2="346.71"/>
+<line class="pin" x1="101.6" y1="351.79" x2="101.6" y2="349.25"/>
+<text class="ref" x="104.14" y="347.21">D10</text>
+<text class="value" x="104.14" y="349.75">OUT 1</text>
+<rect class="line" x="125.984" y="345.44" width="2.032" height="5.08"/>
+<line class="pin" x1="127" y1="344.17" x2="127" y2="345.44"/>
+<line class="pin" x1="127" y1="351.79" x2="127" y2="350.52"/>
+<text class="ref" x="129.54" y="347.21">R17</text>
+<text class="value" x="129.54" y="349.75">10k</text>
+<rect class="body" x="129.54" y="297.18" width="15.24" height="7.62"/>
+<line class="pin" x1="127" y1="299.72" x2="129.54" y2="299.72"/>
+<text class="pinnum" x="128.27" y="299.42" text-anchor="middle">1</text>
+<text class="pinname" x="130.24" y="300.17" text-anchor="start">A</text>
+<line class="pin" x1="127" y1="302.26" x2="129.54" y2="302.26"/>
+<text class="pinnum" x="128.27" y="301.96" text-anchor="middle">2</text>
+<text class="pinname" x="130.24" y="302.71" text-anchor="start">K</text>
+<line class="pin" x1="147.32" y1="299.72" x2="144.78" y2="299.72"/>
+<text class="pinnum" x="146.05" y="299.42" text-anchor="middle">4</text>
+<text class="pinname" x="144.08" y="300.17" text-anchor="end">C</text>
+<line class="pin" x1="147.32" y1="302.26" x2="144.78" y2="302.26"/>
+<text class="pinnum" x="146.05" y="301.96" text-anchor="middle">3</text>
+<text class="pinname" x="144.08" y="302.71" text-anchor="end">E</text>
+<text class="ref" x="129.54" y="295.14">U7</text>
+<text class="value" x="129.54" y="309.11">LTV-817S</text>
+<rect class="line" x="151.384" y="345.44" width="2.032" height="5.08"/>
+<line class="pin" x1="152.4" y1="344.17" x2="152.4" y2="345.44"/>
+<line class="pin" x1="152.4" y1="351.79" x2="152.4" y2="350.52"/>
+<text class="ref" x="154.94" y="347.21">R18</text>
+<text class="value" x="154.94" y="349.75">470R</text>
+<rect class="body" x="200.66" y="344.17" width="5.08" height="7.62"/>
+<text class="caption" x="203.8" y="349.83" text-anchor="middle">NPN</text>
+<line class="pin" x1="198.12" y1="347.98" x2="200.66" y2="347.98"/>
+<text class="pinnum" x="199.39" y="347.68" text-anchor="middle">1</text>
+<text class="pinnum" x="200.96" y="347.48" text-anchor="start">B</text>
+<line class="pin" x1="203.2" y1="341.63" x2="203.2" y2="344.17"/>
+<text class="pinnum" x="203.5" y="343.2" text-anchor="start">3</text>
+<text class="pinnum" x="202.9" y="345.07" text-anchor="end">C</text>
+<line class="pin" x1="203.2" y1="354.33" x2="203.2" y2="351.79"/>
+<text class="pinnum" x="203.5" y="353.36" text-anchor="start">2</text>
+<text class="pinnum" x="202.9" y="351.49" text-anchor="end">E</text>
+<text class="ref" x="207.01" y="345.94">Q5</text>
+<text class="value" x="207.01" y="351.02">MMBTA06</text>
+<rect class="line" x="222.504" y="345.44" width="2.032" height="5.08"/>
+<line class="pin" x1="223.52" y1="344.17" x2="223.52" y2="345.44"/>
+<line class="pin" x1="223.52" y1="351.79" x2="223.52" y2="350.52"/>
+<text class="ref" x="226.06" y="347.21">R19</text>
+<text class="value" x="226.06" y="349.75">4.7k</text>
+<rect class="line" x="247.904" y="345.44" width="2.032" height="5.08"/>
+<line class="pin" x1="248.92" y1="344.17" x2="248.92" y2="345.44"/>
+<line class="pin" x1="248.92" y1="351.79" x2="248.92" y2="350.52"/>
+<text class="ref" x="251.46" y="347.21">R20</text>
+<text class="value" x="251.46" y="349.75">10k</text>
+<polyline class="line" points="273.05,349.25 275.59,349.25 274.32,346.71 273.05,349.25"/>
+<polyline class="line" points="273.05,347.218 273.05,346.71 275.59,346.71 275.59,346.202"/>
+<line class="pin" x1="274.32" y1="344.17" x2="274.32" y2="346.71"/>
+<line class="pin" x1="274.32" y1="351.79" x2="274.32" y2="349.25"/>
+<text class="ref" x="276.86" y="347.21">D11</text>
+<text class="value" x="276.86" y="349.75">SS16</text>
+<polyline class="line" points="24.13,372.11 26.67,372.11 25.4,369.57 24.13,372.11"/>
+<polyline class="line" points="24.13,369.57 26.67,369.57"/>
+<polyline class="line" points="23.622,371.094 22.352,369.824"/>
+<polyline class="line" points="23.114,369.824 22.352,369.824 22.352,370.586"/>
+<polyline class="line" points="23.622,372.364 22.352,371.094"/>
+<polyline class="line" points="23.114,371.094 22.352,371.094 22.352,371.856"/>
+<line class="pin" x1="25.4" y1="367.03" x2="25.4" y2="369.57"/>
+<line class="pin" x1="25.4" y1="374.65" x2="25.4" y2="372.11"/>
+<text class="ref" x="27.94" y="370.07">D12</text>
+<text class="value" x="27.94" y="372.61">OUT 2</text>
+<rect class="line" x="49.784" y="368.3" width="2.032" height="5.08"/>
+<line class="pin" x1="50.8" y1="367.03" x2="50.8" y2="368.3"/>
+<line class="pin" x1="50.8" y1="374.65" x2="50.8" y2="373.38"/>
+<text class="ref" x="53.34" y="370.07">R21</text>
+<text class="value" x="53.34" y="372.61">10k</text>
+<rect class="body" x="177.8" y="297.18" width="15.24" height="7.62"/>
+<line class="pin" x1="175.26" y1="299.72" x2="177.8" y2="299.72"/>
+<text class="pinnum" x="176.53" y="299.42" text-anchor="middle">1</text>
+<text class="pinname" x="178.5" y="300.17" text-anchor="start">A</text>
+<line class="pin" x1="175.26" y1="302.26" x2="177.8" y2="302.26"/>
+<text class="pinnum" x="176.53" y="301.96" text-anchor="middle">2</text>
+<text class="pinname" x="178.5" y="302.71" text-anchor="start">K</text>
+<line class="pin" x1="195.58" y1="299.72" x2="193.04" y2="299.72"/>
+<text class="pinnum" x="194.31" y="299.42" text-anchor="middle">4</text>
+<text class="pinname" x="192.34" y="300.17" text-anchor="end">C</text>
+<line class="pin" x1="195.58" y1="302.26" x2="193.04" y2="302.26"/>
+<text class="pinnum" x="194.31" y="301.96" text-anchor="middle">3</text>
+<text class="pinname" x="192.34" y="302.71" text-anchor="end">E</text>
+<text class="ref" x="177.8" y="295.14">U8</text>
+<text class="value" x="177.8" y="309.11">LTV-817S</text>
+<rect class="line" x="75.184" y="368.3" width="2.032" height="5.08"/>
+<line class="pin" x1="76.2" y1="367.03" x2="76.2" y2="368.3"/>
+<line class="pin" x1="76.2" y1="374.65" x2="76.2" y2="373.38"/>
+<text class="ref" x="78.74" y="370.07">R22</text>
+<text class="value" x="78.74" y="372.61">470R</text>
+<rect class="body" x="124.46" y="367.03" width="5.08" height="7.62"/>
+<text class="caption" x="127.6" y="372.69" text-anchor="middle">NPN</text>
+<line class="pin" x1="121.92" y1="370.84" x2="124.46" y2="370.84"/>
+<text class="pinnum" x="123.19" y="370.54" text-anchor="middle">1</text>
+<text class="pinnum" x="124.76" y="370.34" text-anchor="start">B</text>
+<line class="pin" x1="127" y1="364.49" x2="127" y2="367.03"/>
+<text class="pinnum" x="127.3" y="366.06" text-anchor="start">3</text>
+<text class="pinnum" x="126.7" y="367.93" text-anchor="end">C</text>
+<line class="pin" x1="127" y1="377.19" x2="127" y2="374.65"/>
+<text class="pinnum" x="127.3" y="376.22" text-anchor="start">2</text>
+<text class="pinnum" x="126.7" y="374.35" text-anchor="end">E</text>
+<text class="ref" x="130.81" y="368.8">Q6</text>
+<text class="value" x="130.81" y="373.88">MMBTA06</text>
+<rect class="line" x="146.304" y="368.3" width="2.032" height="5.08"/>
+<line class="pin" x1="147.32" y1="367.03" x2="147.32" y2="368.3"/>
+<line class="pin" x1="147.32" y1="374.65" x2="147.32" y2="373.38"/>
+<text class="ref" x="149.86" y="370.07">R23</text>
+<text class="value" x="149.86" y="372.61">4.7k</text>
+<rect class="line" x="171.704" y="368.3" width="2.032" height="5.08"/>
+<line class="pin" x1="172.72" y1="367.03" x2="172.72" y2="368.3"/>
+<line class="pin" x1="172.72" y1="374.65" x2="172.72" y2="373.38"/>
+<text class="ref" x="175.26" y="370.07">R24</text>
+<text class="value" x="175.26" y="372.61">10k</text>
+<polyline class="line" points="196.85,372.11 199.39,372.11 198.12,369.57 196.85,372.11"/>
+<polyline class="line" points="196.85,370.078 196.85,369.57 199.39,369.57 199.39,369.062"/>
+<line class="pin" x1="198.12" y1="367.03" x2="198.12" y2="369.57"/>
+<line class="pin" x1="198.12" y1="374.65" x2="198.12" y2="372.11"/>
+<text class="ref" x="200.66" y="370.07">D13</text>
+<text class="value" x="200.66" y="372.61">SS16</text>
+<polyline class="line" points="222.25,372.11 224.79,372.11 223.52,369.57 222.25,372.11"/>
+<polyline class="line" points="222.25,369.57 224.79,369.57"/>
+<polyline class="line" points="221.742,371.094 220.472,369.824"/>
+<polyline class="line" points="221.234,369.824 220.472,369.824 220.472,370.586"/>
+<polyline class="line" points="221.742,372.364 220.472,371.094"/>
+<polyline class="line" points="221.234,371.094 220.472,371.094 220.472,371.856"/>
+<line class="pin" x1="223.52" y1="367.03" x2="223.52" y2="369.57"/>
+<line class="pin" x1="223.52" y1="374.65" x2="223.52" y2="372.11"/>
+<text class="ref" x="226.06" y="370.07">D14</text>
+<text class="value" x="226.06" y="372.61">OUT 3</text>
+<rect class="line" x="247.904" y="368.3" width="2.032" height="5.08"/>
+<line class="pin" x1="248.92" y1="367.03" x2="248.92" y2="368.3"/>
+<line class="pin" x1="248.92" y1="374.65" x2="248.92" y2="373.38"/>
+<text class="ref" x="251.46" y="370.07">R25</text>
+<text class="value" x="251.46" y="372.61">10k</text>
+<rect class="body" x="226.06" y="297.18" width="15.24" height="7.62"/>
+<line class="pin" x1="223.52" y1="299.72" x2="226.06" y2="299.72"/>
+<text class="pinnum" x="224.79" y="299.42" text-anchor="middle">1</text>
+<text class="pinname" x="226.76" y="300.17" text-anchor="start">A</text>
+<line class="pin" x1="223.52" y1="302.26" x2="226.06" y2="302.26"/>
+<text class="pinnum" x="224.79" y="301.96" text-anchor="middle">2</text>
+<text class="pinname" x="226.76" y="302.71" text-anchor="start">K</text>
+<line class="pin" x1="243.84" y1="299.72" x2="241.3" y2="299.72"/>
+<text class="pinnum" x="242.57" y="299.42" text-anchor="middle">4</text>
+<text class="pinname" x="240.6" y="300.17" text-anchor="end">C</text>
+<line class="pin" x1="243.84" y1="302.26" x2="241.3" y2="302.26"/>
+<text class="pinnum" x="242.57" y="301.96" text-anchor="middle">3</text>
+<text class="pinname" x="240.6" y="302.71" text-anchor="end">E</text>
+<text class="ref" x="226.06" y="295.14">U9</text>
+<text class="value" x="226.06" y="309.11">LTV-817S</text>
+<rect class="line" x="273.304" y="368.3" width="2.032" height="5.08"/>
+<line class="pin" x1="274.32" y1="367.03" x2="274.32" y2="368.3"/>
+<line class="pin" x1="274.32" y1="374.65" x2="274.32" y2="373.38"/>
+<text class="ref" x="276.86" y="370.07">R26</text>
+<text class="value" x="276.86" y="372.61">470R</text>
+<rect class="body" x="48.26" y="389.89" width="5.08" height="7.62"/>
+<text class="caption" x="51.4" y="395.55" text-anchor="middle">NPN</text>
+<line class="pin" x1="45.72" y1="393.7" x2="48.26" y2="393.7"/>
+<text class="pinnum" x="46.99" y="393.4" text-anchor="middle">1</text>
+<text class="pinnum" x="48.56" y="393.2" text-anchor="start">B</text>
+<line class="pin" x1="50.8" y1="387.35" x2="50.8" y2="389.89"/>
+<text class="pinnum" x="51.1" y="388.92" text-anchor="start">3</text>
+<text class="pinnum" x="50.5" y="390.79" text-anchor="end">C</text>
+<line class="pin" x1="50.8" y1="400.05" x2="50.8" y2="397.51"/>
+<text class="pinnum" x="51.1" y="399.08" text-anchor="start">2</text>
+<text class="pinnum" x="50.5" y="397.21" text-anchor="end">E</text>
+<text class="ref" x="54.61" y="391.66">Q7</text>
+<text class="value" x="54.61" y="396.74">MMBTA06</text>
+<rect class="line" x="70.104" y="391.16" width="2.032" height="5.08"/>
+<line class="pin" x1="71.12" y1="389.89" x2="71.12" y2="391.16"/>
+<line class="pin" x1="71.12" y1="397.51" x2="71.12" y2="396.24"/>
+<text class="ref" x="73.66" y="392.93">R27</text>
+<text class="value" x="73.66" y="395.47">4.7k</text>
+<rect class="line" x="95.504" y="391.16" width="2.032" height="5.08"/>
+<line class="pin" x1="96.52" y1="389.89" x2="96.52" y2="391.16"/>
+<line class="pin" x1="96.52" y1="397.51" x2="96.52" y2="396.24"/>
+<text class="ref" x="99.06" y="392.93">R28</text>
+<text class="value" x="99.06" y="395.47">10k</text>
+<polyline class="line" points="120.65,394.97 123.19,394.97 121.92,392.43 120.65,394.97"/>
+<polyline class="line" points="120.65,392.938 120.65,392.43 123.19,392.43 123.19,391.922"/>
+<line class="pin" x1="121.92" y1="389.89" x2="121.92" y2="392.43"/>
+<line class="pin" x1="121.92" y1="397.51" x2="121.92" y2="394.97"/>
+<text class="ref" x="124.46" y="392.93">D15</text>
+<text class="value" x="124.46" y="395.47">SS16</text>
+<polyline class="line" points="146.05,394.97 148.59,394.97 147.32,392.43 146.05,394.97"/>
+<polyline class="line" points="146.05,392.43 148.59,392.43"/>
+<polyline class="line" points="145.542,393.954 144.272,392.684"/>
+<polyline class="line" points="145.034,392.684 144.272,392.684 144.272,393.446"/>
+<polyline class="line" points="145.542,395.224 144.272,393.954"/>
+<polyline class="line" points="145.034,393.954 144.272,393.954 144.272,394.716"/>
+<line class="pin" x1="147.32" y1="389.89" x2="147.32" y2="392.43"/>
+<line class="pin" x1="147.32" y1="397.51" x2="147.32" y2="394.97"/>
+<text class="ref" x="149.86" y="392.93">D16</text>
+<text class="value" x="149.86" y="395.47">OUT 4</text>
+<rect class="line" x="171.704" y="391.16" width="2.032" height="5.08"/>
+<line class="pin" x1="172.72" y1="389.89" x2="172.72" y2="391.16"/>
+<line class="pin" x1="172.72" y1="397.51" x2="172.72" y2="396.24"/>
+<text class="ref" x="175.26" y="392.93">R29</text>
+<text class="value" x="175.26" y="395.47">10k</text>
+<rect class="body" x="274.32" y="297.18" width="15.24" height="7.62"/>
+<line class="pin" x1="271.78" y1="299.72" x2="274.32" y2="299.72"/>
+<text class="pinnum" x="273.05" y="299.42" text-anchor="middle">1</text>
+<text class="pinname" x="275.02" y="300.17" text-anchor="start">A</text>
+<line class="pin" x1="271.78" y1="302.26" x2="274.32" y2="302.26"/>
+<text class="pinnum" x="273.05" y="301.96" text-anchor="middle">2</text>
+<text class="pinname" x="275.02" y="302.71" text-anchor="start">K</text>
+<line class="pin" x1="292.1" y1="299.72" x2="289.56" y2="299.72"/>
+<text class="pinnum" x="290.83" y="299.42" text-anchor="middle">4</text>
+<text class="pinname" x="288.86" y="300.17" text-anchor="end">C</text>
+<line class="pin" x1="292.1" y1="302.26" x2="289.56" y2="302.26"/>
+<text class="pinnum" x="290.83" y="301.96" text-anchor="middle">3</text>
+<text class="pinname" x="288.86" y="302.71" text-anchor="end">E</text>
+<text class="ref" x="274.32" y="295.14">U10</text>
+<text class="value" x="274.32" y="309.11">LTV-817S</text>
+<rect class="line" x="197.104" y="391.16" width="2.032" height="5.08"/>
+<line class="pin" x1="198.12" y1="389.89" x2="198.12" y2="391.16"/>
+<line class="pin" x1="198.12" y1="397.51" x2="198.12" y2="396.24"/>
+<text class="ref" x="200.66" y="392.93">R30</text>
+<text class="value" x="200.66" y="395.47">470R</text>
+<rect class="body" x="246.38" y="389.89" width="5.08" height="7.62"/>
+<text class="caption" x="249.52" y="395.55" text-anchor="middle">NPN</text>
+<line class="pin" x1="243.84" y1="393.7" x2="246.38" y2="393.7"/>
+<text class="pinnum" x="245.11" y="393.4" text-anchor="middle">1</text>
+<text class="pinnum" x="246.68" y="393.2" text-anchor="start">B</text>
+<line class="pin" x1="248.92" y1="387.35" x2="248.92" y2="389.89"/>
+<text class="pinnum" x="249.22" y="388.92" text-anchor="start">3</text>
+<text class="pinnum" x="248.62" y="390.79" text-anchor="end">C</text>
+<line class="pin" x1="248.92" y1="400.05" x2="248.92" y2="397.51"/>
+<text class="pinnum" x="249.22" y="399.08" text-anchor="start">2</text>
+<text class="pinnum" x="248.62" y="397.21" text-anchor="end">E</text>
+<text class="ref" x="252.73" y="391.66">Q8</text>
+<text class="value" x="252.73" y="396.74">MMBTA06</text>
+<rect class="line" x="268.224" y="391.16" width="2.032" height="5.08"/>
+<line class="pin" x1="269.24" y1="389.89" x2="269.24" y2="391.16"/>
+<line class="pin" x1="269.24" y1="397.51" x2="269.24" y2="396.24"/>
+<text class="ref" x="271.78" y="392.93">R31</text>
+<text class="value" x="271.78" y="395.47">4.7k</text>
+<rect class="line" x="24.384" y="414.02" width="2.032" height="5.08"/>
+<line class="pin" x1="25.4" y1="412.75" x2="25.4" y2="414.02"/>
+<line class="pin" x1="25.4" y1="420.37" x2="25.4" y2="419.1"/>
+<text class="ref" x="27.94" y="415.79">R32</text>
+<text class="value" x="27.94" y="418.33">10k</text>
+<polyline class="line" points="49.53,417.83 52.07,417.83 50.8,415.29 49.53,417.83"/>
+<polyline class="line" points="49.53,415.798 49.53,415.29 52.07,415.29 52.07,414.782"/>
+<line class="pin" x1="50.8" y1="412.75" x2="50.8" y2="415.29"/>
+<line class="pin" x1="50.8" y1="420.37" x2="50.8" y2="417.83"/>
+<text class="ref" x="53.34" y="415.79">D17</text>
+<text class="value" x="53.34" y="418.33">SS16</text>
+<polyline class="line" points="74.93,417.83 77.47,417.83 76.2,415.29 74.93,417.83"/>
+<polyline class="line" points="74.93,415.29 77.47,415.29"/>
+<polyline class="line" points="74.422,416.814 73.152,415.544"/>
+<polyline class="line" points="73.914,415.544 73.152,415.544 73.152,416.306"/>
+<polyline class="line" points="74.422,418.084 73.152,416.814"/>
+<polyline class="line" points="73.914,416.814 73.152,416.814 73.152,417.576"/>
+<line class="pin" x1="76.2" y1="412.75" x2="76.2" y2="415.29"/>
+<line class="pin" x1="76.2" y1="420.37" x2="76.2" y2="417.83"/>
+<text class="ref" x="78.74" y="415.79">D18</text>
+<text class="value" x="78.74" y="418.33">OUT 5</text>
+<rect class="line" x="100.584" y="414.02" width="2.032" height="5.08"/>
+<line class="pin" x1="101.6" y1="412.75" x2="101.6" y2="414.02"/>
+<line class="pin" x1="101.6" y1="420.37" x2="101.6" y2="419.1"/>
+<text class="ref" x="104.14" y="415.79">R33</text>
+<text class="value" x="104.14" y="418.33">10k</text>
+<rect class="body" x="325.12" y="297.18" width="15.24" height="15.24"/>
+<line class="pin" x1="342.9" y1="299.72" x2="340.36" y2="299.72"/>
+<text class="pinnum" x="341.63" y="299.42" text-anchor="middle">1</text>
+<text class="pinname" x="339.66" y="300.17" text-anchor="end">1</text>
+<line class="pin" x1="342.9" y1="302.26" x2="340.36" y2="302.26"/>
+<text class="pinnum" x="341.63" y="301.96" text-anchor="middle">2</text>
+<text class="pinname" x="339.66" y="302.71" text-anchor="end">2</text>
+<line class="pin" x1="342.9" y1="304.8" x2="340.36" y2="304.8"/>
+<text class="pinnum" x="341.63" y="304.5" text-anchor="middle">3</text>
+<text class="pinname" x="339.66" y="305.25" text-anchor="end">3</text>
+<line class="pin" x1="342.9" y1="307.34" x2="340.36" y2="307.34"/>
+<text class="pinnum" x="341.63" y="307.04" text-anchor="middle">4</text>
+<text class="pinname" x="339.66" y="307.79" text-anchor="end">4</text>
+<line class="pin" x1="342.9" y1="309.88" x2="340.36" y2="309.88"/>
+<text class="pinnum" x="341.63" y="309.58" text-anchor="middle">5</text>
+<text class="pinname" x="339.66" y="310.33" text-anchor="end">5</text>
+<text class="ref" x="325.12" y="295.14">J8</text>
+<text class="value" x="325.12" y="316.73">INPUTS</text>
+<rect class="body" x="383.54" y="300.99" width="15.24" height="7.62"/>
+<line class="pin" x1="381" y1="303.53" x2="383.54" y2="303.53"/>
+<text class="pinnum" x="382.27" y="303.23" text-anchor="middle">1</text>
+<text class="pinname" x="384.24" y="303.98" text-anchor="start">A</text>
+<line class="pin" x1="381" y1="306.07" x2="383.54" y2="306.07"/>
+<text class="pinnum" x="382.27" y="305.77" text-anchor="middle">2</text>
+<text class="pinname" x="384.24" y="306.52" text-anchor="start">K</text>
+<line class="pin" x1="401.32" y1="303.53" x2="398.78" y2="303.53"/>
+<text class="pinnum" x="400.05" y="303.23" text-anchor="middle">4</text>
+<text class="pinname" x="398.08" y="303.98" text-anchor="end">C</text>
+<line class="pin" x1="401.32" y1="306.07" x2="398.78" y2="306.07"/>
+<text class="pinnum" x="400.05" y="305.77" text-anchor="middle">3</text>
+<text class="pinname" x="398.08" y="306.52" text-anchor="end">E</text>
+<text class="ref" x="383.54" y="298.95">U11</text>
+<text class="value" x="383.54" y="312.92">LTV-817S</text>
+<polyline class="line" points="328.93,334.01 331.47,334.01 330.2,331.47 328.93,334.01"/>
+<polyline class="line" points="328.93,331.47 331.47,331.47"/>
+<polyline class="line" points="328.422,332.994 327.152,331.724"/>
+<polyline class="line" points="327.914,331.724 327.152,331.724 327.152,332.486"/>
+<polyline class="line" points="328.422,334.264 327.152,332.994"/>
+<polyline class="line" points="327.914,332.994 327.152,332.994 327.152,333.756"/>
+<line class="pin" x1="330.2" y1="328.93" x2="330.2" y2="331.47"/>
+<line class="pin" x1="330.2" y1="336.55" x2="330.2" y2="334.01"/>
+<text class="ref" x="332.74" y="331.97">D19</text>
+<text class="value" x="332.74" y="334.51">IN 0</text>
+<rect class="line" x="354.584" y="330.2" width="2.032" height="5.08"/>
+<line class="pin" x1="355.6" y1="328.93" x2="355.6" y2="330.2"/>
+<line class="pin" x1="355.6" y1="336.55" x2="355.6" y2="335.28"/>
+<text class="ref" x="358.14" y="331.97">R34</text>
+<text class="value" x="358.14" y="334.51">4.7k</text>
+<polyline class="line" points="379.73,334.01 382.27,334.01 381,331.47 379.73,334.01"/>
+<polyline class="line" points="379.73,331.47 382.27,331.47"/>
+<line class="pin" x1="381" y1="328.93" x2="381" y2="331.47"/>
+<line class="pin" x1="381" y1="336.55" x2="381" y2="334.01"/>
+<text class="ref" x="383.54" y="331.97">D20</text>
+<text class="value" x="383.54" y="334.51">1N4148W</text>
+<rect class="line" x="405.384" y="330.2" width="2.032" height="5.08"/>
+<line class="pin" x1="406.4" y1="328.93" x2="406.4" y2="330.2"/>
+<line class="pin" x1="406.4" y1="336.55" x2="406.4" y2="335.28"/>
+<text class="ref" x="408.94" y="331.97">R35</text>
+<text class="value" x="408.94" y="334.51">4.7k</text>
+<rect class="body" x="436.88" y="300.99" width="15.24" height="7.62"/>
+<line class="pin" x1="434.34" y1="303.53" x2="436.88" y2="303.53"/>
+<text class="pinnum" x="435.61" y="303.23" text-anchor="middle">1</text>
+<text class="pinname" x="437.58" y="303.98" text-anchor="start">A</text>
+<line class="pin" x1="434.34" y1="306.07" x2="436.88" y2="306.07"/>
+<text class="pinnum" x="435.61" y="305.77" text-anchor="middle">2</text>
+<text class="pinname" x="437.58" y="306.52" text-anchor="start">K</text>
+<line class="pin" x1="454.66" y1="303.53" x2="452.12" y2="303.53"/>
+<text class="pinnum" x="453.39" y="303.23" text-anchor="middle">4</text>
+<text class="pinname" x="451.42" y="303.98" text-anchor="end">C</text>
+<line class="pin" x1="454.66" y1="306.07" x2="452.12" y2="306.07"/>
+<text class="pinnum" x="453.39" y="305.77" text-anchor="middle">3</text>
+<text class="pinname" x="451.42" y="306.52" text-anchor="end">E</text>
+<text class="ref" x="436.88" y="298.95">U12</text>
+<text class="value" x="436.88" y="312.92">LTV-817S</text>
+<polyline class="line" points="430.53,334.01 433.07,334.01 431.8,331.47 430.53,334.01"/>
+<polyline class="line" points="430.53,331.47 433.07,331.47"/>
+<polyline class="line" points="430.022,332.994 428.752,331.724"/>
+<polyline class="line" points="429.514,331.724 428.752,331.724 428.752,332.486"/>
+<polyline class="line" points="430.022,334.264 428.752,332.994"/>
+<polyline class="line" points="429.514,332.994 428.752,332.994 428.752,333.756"/>
+<line class="pin" x1="431.8" y1="328.93" x2="431.8" y2="331.47"/>
+<line class="pin" x1="431.8" y1="336.55" x2="431.8" y2="334.01"/>
+<text class="ref" x="434.34" y="331.97">D21</text>
+<text class="value" x="434.34" y="334.51">IN 1</text>
+<rect class="line" x="456.184" y="330.2" width="2.032" height="5.08"/>
+<line class="pin" x1="457.2" y1="328.93" x2="457.2" y2="330.2"/>
+<line class="pin" x1="457.2" y1="336.55" x2="457.2" y2="335.28"/>
+<text class="ref" x="459.74" y="331.97">R36</text>
+<text class="value" x="459.74" y="334.51">4.7k</text>
+<polyline class="line" points="481.33,334.01 483.87,334.01 482.6,331.47 481.33,334.01"/>
+<polyline class="line" points="481.33,331.47 483.87,331.47"/>
+<line class="pin" x1="482.6" y1="328.93" x2="482.6" y2="331.47"/>
+<line class="pin" x1="482.6" y1="336.55" x2="482.6" y2="334.01"/>
+<text class="ref" x="485.14" y="331.97">D22</text>
+<text class="value" x="485.14" y="334.51">1N4148W</text>
+<rect class="line" x="506.984" y="330.2" width="2.032" height="5.08"/>
+<line class="pin" x1="508" y1="328.93" x2="508" y2="330.2"/>
+<line class="pin" x1="508" y1="336.55" x2="508" y2="335.28"/>
+<text class="ref" x="510.54" y="331.97">R37</text>
+<text class="value" x="510.54" y="334.51">4.7k</text>
+<rect class="body" x="490.22" y="300.99" width="15.24" height="7.62"/>
+<line class="pin" x1="487.68" y1="303.53" x2="490.22" y2="303.53"/>
+<text class="pinnum" x="488.95" y="303.23" text-anchor="middle">1</text>
+<text class="pinname" x="490.92" y="303.98" text-anchor="start">A</text>
+<line class="pin" x1="487.68" y1="306.07" x2="490.22" y2="306.07"/>
+<text class="pinnum" x="488.95" y="305.77" text-anchor="middle">2</text>
+<text class="pinname" x="490.92" y="306.52" text-anchor="start">K</text>
+<line class="pin" x1="508" y1="303.53" x2="505.46" y2="303.53"/>
+<text class="pinnum" x="506.73" y="303.23" text-anchor="middle">4</text>
+<text class="pinname" x="504.76" y="303.98" text-anchor="end">C</text>
+<line class="pin" x1="508" y1="306.07" x2="505.46" y2="306.07"/>
+<text class="pinnum" x="506.73" y="305.77" text-anchor="middle">3</text>
+<text class="pinname" x="504.76" y="306.52" text-anchor="end">E</text>
+<text class="ref" x="490.22" y="298.95">U13</text>
+<text class="value" x="490.22" y="312.92">LTV-817S</text>
+<polyline class="line" points="532.13,334.01 534.67,334.01 533.4,331.47 532.13,334.01"/>
+<polyline class="line" points="532.13,331.47 534.67,331.47"/>
+<polyline class="line" points="531.622,332.994 530.352,331.724"/>
+<polyline class="line" points="531.114,331.724 530.352,331.724 530.352,332.486"/>
+<polyline class="line" points="531.622,334.264 530.352,332.994"/>
+<polyline class="line" points="531.114,332.994 530.352,332.994 530.352,333.756"/>
+<line class="pin" x1="533.4" y1="328.93" x2="533.4" y2="331.47"/>
+<line class="pin" x1="533.4" y1="336.55" x2="533.4" y2="334.01"/>
+<text class="ref" x="535.94" y="331.97">D23</text>
+<text class="value" x="535.94" y="334.51">IN 2</text>
+<rect class="line" x="329.184" y="353.06" width="2.032" height="5.08"/>
+<line class="pin" x1="330.2" y1="351.79" x2="330.2" y2="353.06"/>
+<line class="pin" x1="330.2" y1="359.41" x2="330.2" y2="358.14"/>
+<text class="ref" x="332.74" y="354.83">R38</text>
+<text class="value" x="332.74" y="357.37">4.7k</text>
+<polyline class="line" points="354.33,356.87 356.87,356.87 355.6,354.33 354.33,356.87"/>
+<polyline class="line" points="354.33,354.33 356.87,354.33"/>
+<line class="pin" x1="355.6" y1="351.79" x2="355.6" y2="354.33"/>
+<line class="pin" x1="355.6" y1="359.41" x2="355.6" y2="356.87"/>
+<text class="ref" x="358.14" y="354.83">D24</text>
+<text class="value" x="358.14" y="357.37">1N4148W</text>
+<rect class="line" x="379.984" y="353.06" width="2.032" height="5.08"/>
+<line class="pin" x1="381" y1="351.79" x2="381" y2="353.06"/>
+<line class="pin" x1="381" y1="359.41" x2="381" y2="358.14"/>
+<text class="ref" x="383.54" y="354.83">R39</text>
+<text class="value" x="383.54" y="357.37">4.7k</text>
+<rect class="body" x="543.56" y="300.99" width="15.24" height="7.62"/>
+<line class="pin" x1="541.02" y1="303.53" x2="543.56" y2="303.53"/>
+<text class="pinnum" x="542.29" y="303.23" text-anchor="middle">1</text>
+<text class="pinname" x="544.26" y="303.98" text-anchor="start">A</text>
+<line class="pin" x1="541.02" y1="306.07" x2="543.56" y2="306.07"/>
+<text class="pinnum" x="542.29" y="305.77" text-anchor="middle">2</text>
+<text class="pinname" x="544.26" y="306.52" text-anchor="start">K</text>
+<line class="pin" x1="561.34" y1="303.53" x2="558.8" y2="303.53"/>
+<text class="pinnum" x="560.07" y="303.23" text-anchor="middle">4</text>
+<text class="pinname" x="558.1" y="303.98" text-anchor="end">C</text>
+<line class="pin" x1="561.34" y1="306.07" x2="558.8" y2="306.07"/>
+<text class="pinnum" x="560.07" y="305.77" text-anchor="middle">3</text>
+<text class="pinname" x="558.1" y="306.52" text-anchor="end">E</text>
+<text class="ref" x="543.56" y="298.95">U14</text>
+<text class="value" x="543.56" y="312.92">LTV-817S</text>
+<polyline class="line" points="405.13,356.87 407.67,356.87 406.4,354.33 405.13,356.87"/>
+<polyline class="line" points="405.13,354.33 407.67,354.33"/>
+<polyline class="line" points="404.622,355.854 403.352,354.584"/>
+<polyline class="line" points="404.114,354.584 403.352,354.584 403.352,355.346"/>
+<polyline class="line" points="404.622,357.124 403.352,355.854"/>
+<polyline class="line" points="404.114,355.854 403.352,355.854 403.352,356.616"/>
+<line class="pin" x1="406.4" y1="351.79" x2="406.4" y2="354.33"/>
+<line class="pin" x1="406.4" y1="359.41" x2="406.4" y2="356.87"/>
+<text class="ref" x="408.94" y="354.83">D25</text>
+<text class="value" x="408.94" y="357.37">IN 3</text>
+<rect class="line" x="430.784" y="353.06" width="2.032" height="5.08"/>
+<line class="pin" x1="431.8" y1="351.79" x2="431.8" y2="353.06"/>
+<line class="pin" x1="431.8" y1="359.41" x2="431.8" y2="358.14"/>
+<text class="ref" x="434.34" y="354.83">R40</text>
+<text class="value" x="434.34" y="357.37">4.7k</text>
+<polyline class="line" points="455.93,356.87 458.47,356.87 457.2,354.33 455.93,356.87"/>
+<polyline class="line" points="455.93,354.33 458.47,354.33"/>
+<line class="pin" x1="457.2" y1="351.79" x2="457.2" y2="354.33"/>
+<line class="pin" x1="457.2" y1="359.41" x2="457.2" y2="356.87"/>
+<text class="ref" x="459.74" y="354.83">D26</text>
+<text class="value" x="459.74" y="357.37">1N4148W</text>
+<rect class="line" x="481.584" y="353.06" width="2.032" height="5.08"/>
+<line class="pin" x1="482.6" y1="351.79" x2="482.6" y2="353.06"/>
+<line class="pin" x1="482.6" y1="359.41" x2="482.6" y2="358.14"/>
+<text class="ref" x="485.14" y="354.83">R41</text>
+<text class="value" x="485.14" y="357.37">4.7k</text>
+<rect class="body" x="33.02" y="464.82" width="15.24" height="22.86"/>
+<line class="pin" x1="30.48" y1="467.36" x2="33.02" y2="467.36"/>
+<text class="pinnum" x="31.75" y="467.06" text-anchor="middle">1</text>
+<text class="pinname" x="33.72" y="467.81" text-anchor="start">CH0</text>
+<line class="pin" x1="30.48" y1="469.9" x2="33.02" y2="469.9"/>
+<text class="pinnum" x="31.75" y="469.6" text-anchor="middle">2</text>
+<text class="pinname" x="33.72" y="470.35" text-anchor="start">CH1</text>
+<line class="pin" x1="30.48" y1="472.44" x2="33.02" y2="472.44"/>
+<text class="pinnum" x="31.75" y="472.14" text-anchor="middle">3</text>
+<text class="pinname" x="33.72" y="472.89" text-anchor="start">CH2</text>
+<line class="pin" x1="30.48" y1="474.98" x2="33.02" y2="474.98"/>
+<text class="pinnum" x="31.75" y="474.68" text-anchor="middle">4</text>
+<text class="pinname" x="33.72" y="475.43" text-anchor="start">CH3</text>
+<line class="pin" x1="30.48" y1="477.52" x2="33.02" y2="477.52"/>
+<text class="pinnum" x="31.75" y="477.22" text-anchor="middle">5</text>
+<text class="pinname" x="33.72" y="477.97" text-anchor="start">CH4</text>
+<line class="pin" x1="30.48" y1="480.06" x2="33.02" y2="480.06"/>
+<text class="pinnum" x="31.75" y="479.76" text-anchor="middle">6</text>
+<text class="pinname" x="33.72" y="480.51" text-anchor="start">CH5</text>
+<line class="pin" x1="30.48" y1="482.6" x2="33.02" y2="482.6"/>
+<text class="pinnum" x="31.75" y="482.3" text-anchor="middle">7</text>
+<text class="pinname" x="33.72" y="483.05" text-anchor="start">CH6</text>
+<line class="pin" x1="30.48" y1="485.14" x2="33.02" y2="485.14"/>
+<text class="pinnum" x="31.75" y="484.84" text-anchor="middle">8</text>
+<text class="pinname" x="33.72" y="485.59" text-anchor="start">CH7</text>
+<line class="pin" x1="50.8" y1="467.36" x2="48.26" y2="467.36"/>
+<text class="pinnum" x="49.53" y="467.06" text-anchor="middle">16</text>
+<text class="pinname" x="47.56" y="467.81" text-anchor="end">VDD</text>
+<line class="pin" x1="50.8" y1="469.9" x2="48.26" y2="469.9"/>
+<text class="pinnum" x="49.53" y="469.6" text-anchor="middle">15</text>
+<text class="pinname" x="47.56" y="470.35" text-anchor="end">VREF</text>
+<line class="pin" x1="50.8" y1="472.44" x2="48.26" y2="472.44"/>
+<text class="pinnum" x="49.53" y="472.14" text-anchor="middle">14</text>
+<text class="pinname" x="47.56" y="472.89" text-anchor="end">AGND</text>
+<line class="pin" x1="50.8" y1="474.98" x2="48.26" y2="474.98"/>
+<text class="pinnum" x="49.53" y="474.68" text-anchor="middle">13</text>
+<text class="pinname" x="47.56" y="475.43" text-anchor="end">CLK</text>
+<line class="pin" x1="50.8" y1="477.52" x2="48.26" y2="477.52"/>
+<text class="pinnum" x="49.53" y="477.22" text-anchor="middle">12</text>
+<text class="pinname" x="47.56" y="477.97" text-anchor="end">DOUT</text>
+<line class="pin" x1="50.8" y1="480.06" x2="48.26" y2="480.06"/>
+<text class="pinnum" x="49.53" y="479.76" text-anchor="middle">11</text>
+<text class="pinname" x="47.56" y="480.51" text-anchor="end">DIN</text>
+<line class="pin" x1="50.8" y1="482.6" x2="48.26" y2="482.6"/>
+<text class="pinnum" x="49.53" y="482.3" text-anchor="middle">10</text>
+<text class="pinname" x="47.56" y="483.05" text-anchor="end">CS</text>
+<line class="pin" x1="50.8" y1="485.14" x2="48.26" y2="485.14"/>
+<text class="pinnum" x="49.53" y="484.84" text-anchor="middle">9</text>
+<text class="pinname" x="47.56" y="485.59" text-anchor="end">DGND</text>
+<text class="ref" x="33.02" y="462.78">U15</text>
+<text class="value" x="33.02" y="491.99">MCP3208</text>
+<polyline class="line" points="23.368,507.238 27.432,507.238"/>
+<polyline class="line" points="23.368,508.762 27.432,508.762"/>
+<line class="pin" x1="25.4" y1="504.19" x2="25.4" y2="507.238"/>
+<line class="pin" x1="25.4" y1="511.81" x2="25.4" y2="508.762"/>
+<text class="ref" x="27.94" y="507.23">C15</text>
+<text class="value" x="27.94" y="509.77">100nF</text>
+<rect class="line" x="49.784" y="505.46" width="2.032" height="5.08"/>
+<line class="pin" x1="50.8" y1="504.19" x2="50.8" y2="505.46"/>
+<line class="pin" x1="50.8" y1="511.81" x2="50.8" y2="510.54"/>
+<text class="ref" x="53.34" y="507.23">R42</text>
+<text class="value" x="53.34" y="509.77">10k</text>
+<rect class="body" x="83.82" y="472.44" width="15.24" height="7.62"/>
+<line class="pin" x1="81.28" y1="474.98" x2="83.82" y2="474.98"/>
+<text class="pinnum" x="82.55" y="474.68" text-anchor="middle">1</text>
+<text class="pinname" x="84.52" y="475.43" text-anchor="start">IN</text>
+<line class="pin" x1="81.28" y1="477.52" x2="83.82" y2="477.52"/>
+<text class="pinnum" x="82.55" y="477.22" text-anchor="middle">3</text>
+<text class="pinname" x="84.52" y="477.97" text-anchor="start">GND</text>
+<line class="pin" x1="101.6" y1="474.98" x2="99.06" y2="474.98"/>
+<text class="pinnum" x="100.33" y="474.68" text-anchor="middle">2</text>
+<text class="pinname" x="98.36" y="475.43" text-anchor="end">OUT</text>
+<text class="ref" x="83.82" y="470.4">U16</text>
+<text class="value" x="83.82" y="484.37">REF3030</text>
+<polyline class="line" points="74.168,507.238 78.232,507.238"/>
+<polyline class="line" points="74.168,508.762 78.232,508.762"/>
+<line class="pin" x1="76.2" y1="504.19" x2="76.2" y2="507.238"/>
+<line class="pin" x1="76.2" y1="511.81" x2="76.2" y2="508.762"/>
+<text class="ref" x="78.74" y="507.23">C16</text>
+<text class="value" x="78.74" y="509.77">100nF</text>
+<polyline class="line" points="99.568,507.238 103.632,507.238"/>
+<polyline class="line" points="99.568,508.762 103.632,508.762"/>
+<line class="pin" x1="101.6" y1="504.19" x2="101.6" y2="507.238"/>
+<line class="pin" x1="101.6" y1="511.81" x2="101.6" y2="508.762"/>
+<text class="ref" x="104.14" y="507.23">C17</text>
+<text class="value" x="104.14" y="509.77">1uF</text>
+<rect class="body" x="195.58" y="464.82" width="15.24" height="15.24"/>
+<line class="pin" x1="213.36" y1="467.36" x2="210.82" y2="467.36"/>
+<text class="pinnum" x="212.09" y="467.06" text-anchor="middle">1</text>
+<text class="pinname" x="210.12" y="467.81" text-anchor="end">1</text>
+<line class="pin" x1="213.36" y1="469.9" x2="210.82" y2="469.9"/>
+<text class="pinnum" x="212.09" y="469.6" text-anchor="middle">2</text>
+<text class="pinname" x="210.12" y="470.35" text-anchor="end">2</text>
+<line class="pin" x1="213.36" y1="472.44" x2="210.82" y2="472.44"/>
+<text class="pinnum" x="212.09" y="472.14" text-anchor="middle">3</text>
+<text class="pinname" x="210.12" y="472.89" text-anchor="end">3</text>
+<line class="pin" x1="213.36" y1="474.98" x2="210.82" y2="474.98"/>
+<text class="pinnum" x="212.09" y="474.68" text-anchor="middle">4</text>
+<text class="pinname" x="210.12" y="475.43" text-anchor="end">4</text>
+<line class="pin" x1="213.36" y1="477.52" x2="210.82" y2="477.52"/>
+<text class="pinnum" x="212.09" y="477.22" text-anchor="middle">5</text>
+<text class="pinname" x="210.12" y="477.97" text-anchor="end">5</text>
+<text class="ref" x="195.58" y="462.78">J9</text>
+<text class="value" x="195.58" y="484.37">LOOPS 1-4</text>
+<rect class="body" x="228.6" y="464.82" width="15.24" height="15.24"/>
+<line class="pin" x1="246.38" y1="467.36" x2="243.84" y2="467.36"/>
+<text class="pinnum" x="245.11" y="467.06" text-anchor="middle">1</text>
+<text class="pinname" x="243.14" y="467.81" text-anchor="end">1</text>
+<line class="pin" x1="246.38" y1="469.9" x2="243.84" y2="469.9"/>
+<text class="pinnum" x="245.11" y="469.6" text-anchor="middle">2</text>
+<text class="pinname" x="243.14" y="470.35" text-anchor="end">2</text>
+<line class="pin" x1="246.38" y1="472.44" x2="243.84" y2="472.44"/>
+<text class="pinnum" x="245.11" y="472.14" text-anchor="middle">3</text>
+<text class="pinname" x="243.14" y="472.89" text-anchor="end">3</text>
+<line class="pin" x1="246.38" y1="474.98" x2="243.84" y2="474.98"/>
+<text class="pinnum" x="245.11" y="474.68" text-anchor="middle">4</text>
+<text class="pinname" x="243.14" y="475.43" text-anchor="end">4</text>
+<line class="pin" x1="246.38" y1="477.52" x2="243.84" y2="477.52"/>
+<text class="pinnum" x="245.11" y="477.22" text-anchor="middle">5</text>
+<text class="pinname" x="243.14" y="477.97" text-anchor="end">5</text>
+<text class="ref" x="228.6" y="462.78">J10</text>
+<text class="value" x="228.6" y="484.37">LOOPS 5-8</text>
+<rect class="line" x="199.644" y="497.84" width="2.032" height="5.08"/>
+<line class="pin" x1="200.66" y1="496.57" x2="200.66" y2="497.84"/>
+<line class="pin" x1="200.66" y1="504.19" x2="200.66" y2="502.92"/>
+<text class="ref" x="203.2" y="499.61">R43</text>
+<text class="value" x="203.2" y="502.15">137R 0.1%</text>
+<rect class="body" x="276.86" y="468.63" width="15.24" height="7.62"/>
+<line class="pin" x1="274.32" y1="471.17" x2="276.86" y2="471.17"/>
+<text class="pinnum" x="275.59" y="470.87" text-anchor="middle">3</text>
+<text class="pinname" x="277.56" y="471.62" text-anchor="start">MID</text>
+<line class="pin" x1="294.64" y1="471.17" x2="292.1" y2="471.17"/>
+<text class="pinnum" x="293.37" y="470.87" text-anchor="middle">2</text>
+<text class="pinname" x="291.4" y="471.62" text-anchor="end">K</text>
+<line class="pin" x1="294.64" y1="473.71" x2="292.1" y2="473.71"/>
+<text class="pinnum" x="293.37" y="473.41" text-anchor="middle">1</text>
+<text class="pinname" x="291.4" y="474.16" text-anchor="end">A</text>
+<text class="ref" x="276.86" y="466.59">D27</text>
+<text class="value" x="276.86" y="480.56">BAV99</text>
+<rect class="line" x="225.044" y="497.84" width="2.032" height="5.08"/>
+<line class="pin" x1="226.06" y1="496.57" x2="226.06" y2="497.84"/>
+<line class="pin" x1="226.06" y1="504.19" x2="226.06" y2="502.92"/>
+<text class="ref" x="228.6" y="499.61">R44</text>
+<text class="value" x="228.6" y="502.15">1k</text>
+<polyline class="line" points="249.428,499.618 253.492,499.618"/>
+<polyline class="line" points="249.428,501.142 253.492,501.142"/>
+<line class="pin" x1="251.46" y1="496.57" x2="251.46" y2="499.618"/>
+<line class="pin" x1="251.46" y1="504.19" x2="251.46" y2="501.142"/>
+<text class="ref" x="254" y="499.61">C18</text>
+<text class="value" x="254" y="502.15">100nF</text>
+<rect class="line" x="275.844" y="497.84" width="2.032" height="5.08"/>
+<line class="pin" x1="276.86" y1="496.57" x2="276.86" y2="497.84"/>
+<line class="pin" x1="276.86" y1="504.19" x2="276.86" y2="502.92"/>
+<text class="ref" x="279.4" y="499.61">R45</text>
+<text class="value" x="279.4" y="502.15">137R 0.1%</text>
+<rect class="body" x="325.12" y="468.63" width="15.24" height="7.62"/>
+<line class="pin" x1="322.58" y1="471.17" x2="325.12" y2="471.17"/>
+<text class="pinnum" x="323.85" y="470.87" text-anchor="middle">3</text>
+<text class="pinname" x="325.82" y="471.62" text-anchor="start">MID</text>
+<line class="pin" x1="342.9" y1="471.17" x2="340.36" y2="471.17"/>
+<text class="pinnum" x="341.63" y="470.87" text-anchor="middle">2</text>
+<text class="pinname" x="339.66" y="471.62" text-anchor="end">K</text>
+<line class="pin" x1="342.9" y1="473.71" x2="340.36" y2="473.71"/>
+<text class="pinnum" x="341.63" y="473.41" text-anchor="middle">1</text>
+<text class="pinname" x="339.66" y="474.16" text-anchor="end">A</text>
+<text class="ref" x="325.12" y="466.59">D28</text>
+<text class="value" x="325.12" y="480.56">BAV99</text>
+<rect class="line" x="301.244" y="497.84" width="2.032" height="5.08"/>
+<line class="pin" x1="302.26" y1="496.57" x2="302.26" y2="497.84"/>
+<line class="pin" x1="302.26" y1="504.19" x2="302.26" y2="502.92"/>
+<text class="ref" x="304.8" y="499.61">R46</text>
+<text class="value" x="304.8" y="502.15">1k</text>
+<polyline class="line" points="325.628,499.618 329.692,499.618"/>
+<polyline class="line" points="325.628,501.142 329.692,501.142"/>
+<line class="pin" x1="327.66" y1="496.57" x2="327.66" y2="499.618"/>
+<line class="pin" x1="327.66" y1="504.19" x2="327.66" y2="501.142"/>
+<text class="ref" x="330.2" y="499.61">C19</text>
+<text class="value" x="330.2" y="502.15">100nF</text>
+<rect class="line" x="352.044" y="497.84" width="2.032" height="5.08"/>
+<line class="pin" x1="353.06" y1="496.57" x2="353.06" y2="497.84"/>
+<line class="pin" x1="353.06" y1="504.19" x2="353.06" y2="502.92"/>
+<text class="ref" x="355.6" y="499.61">R47</text>
+<text class="value" x="355.6" y="502.15">137R 0.1%</text>
+<rect class="body" x="373.38" y="468.63" width="15.24" height="7.62"/>
+<line class="pin" x1="370.84" y1="471.17" x2="373.38" y2="471.17"/>
+<text class="pinnum" x="372.11" y="470.87" text-anchor="middle">3</text>
+<text class="pinname" x="374.08" y="471.62" text-anchor="start">MID</text>
+<line class="pin" x1="391.16" y1="471.17" x2="388.62" y2="471.17"/>
+<text class="pinnum" x="389.89" y="470.87" text-anchor="middle">2</text>
+<text class="pinname" x="387.92" y="471.62" text-anchor="end">K</text>
+<line class="pin" x1="391.16" y1="473.71" x2="388.62" y2="473.71"/>
+<text class="pinnum" x="389.89" y="473.41" text-anchor="middle">1</text>
+<text class="pinname" x="387.92" y="474.16" text-anchor="end">A</text>
+<text class="ref" x="373.38" y="466.59">D29</text>
+<text class="value" x="373.38" y="480.56">BAV99</text>
+<rect class="line" x="377.444" y="497.84" width="2.032" height="5.08"/>
+<line class="pin" x1="378.46" y1="496.57" x2="378.46" y2="497.84"/>
+<line class="pin" x1="378.46" y1="504.19" x2="378.46" y2="502.92"/>
+<text class="ref" x="381" y="499.61">R48</text>
+<text class="value" x="381" y="502.15">1k</text>
+<polyline class="line" points="401.828,499.618 405.892,499.618"/>
+<polyline class="line" points="401.828,501.142 405.892,501.142"/>
+<line class="pin" x1="403.86" y1="496.57" x2="403.86" y2="499.618"/>
+<line class="pin" x1="403.86" y1="504.19" x2="403.86" y2="501.142"/>
+<text class="ref" x="406.4" y="499.61">C20</text>
+<text class="value" x="406.4" y="502.15">100nF</text>
+<rect class="line" x="428.244" y="497.84" width="2.032" height="5.08"/>
+<line class="pin" x1="429.26" y1="496.57" x2="429.26" y2="497.84"/>
+<line class="pin" x1="429.26" y1="504.19" x2="429.26" y2="502.92"/>
+<text class="ref" x="431.8" y="499.61">R49</text>
+<text class="value" x="431.8" y="502.15">137R 0.1%</text>
+<rect class="body" x="421.64" y="468.63" width="15.24" height="7.62"/>
+<line class="pin" x1="419.1" y1="471.17" x2="421.64" y2="471.17"/>
+<text class="pinnum" x="420.37" y="470.87" text-anchor="middle">3</text>
+<text class="pinname" x="422.34" y="471.62" text-anchor="start">MID</text>
+<line class="pin" x1="439.42" y1="471.17" x2="436.88" y2="471.17"/>
+<text class="pinnum" x="438.15" y="470.87" text-anchor="middle">2</text>
+<text class="pinname" x="436.18" y="471.62" text-anchor="end">K</text>
+<line class="pin" x1="439.42" y1="473.71" x2="436.88" y2="473.71"/>
+<text class="pinnum" x="438.15" y="473.41" text-anchor="middle">1</text>
+<text class="pinname" x="436.18" y="474.16" text-anchor="end">A</text>
+<text class="ref" x="421.64" y="466.59">D30</text>
+<text class="value" x="421.64" y="480.56">BAV99</text>
+<rect class="line" x="453.644" y="497.84" width="2.032" height="5.08"/>
+<line class="pin" x1="454.66" y1="496.57" x2="454.66" y2="497.84"/>
+<line class="pin" x1="454.66" y1="504.19" x2="454.66" y2="502.92"/>
+<text class="ref" x="457.2" y="499.61">R50</text>
+<text class="value" x="457.2" y="502.15">1k</text>
+<polyline class="line" points="478.028,499.618 482.092,499.618"/>
+<polyline class="line" points="478.028,501.142 482.092,501.142"/>
+<line class="pin" x1="480.06" y1="496.57" x2="480.06" y2="499.618"/>
+<line class="pin" x1="480.06" y1="504.19" x2="480.06" y2="501.142"/>
+<text class="ref" x="482.6" y="499.61">C21</text>
+<text class="value" x="482.6" y="502.15">100nF</text>
+<rect class="line" x="504.444" y="497.84" width="2.032" height="5.08"/>
+<line class="pin" x1="505.46" y1="496.57" x2="505.46" y2="497.84"/>
+<line class="pin" x1="505.46" y1="504.19" x2="505.46" y2="502.92"/>
+<text class="ref" x="508" y="499.61">R51</text>
+<text class="value" x="508" y="502.15">137R 0.1%</text>
+<rect class="body" x="469.9" y="468.63" width="15.24" height="7.62"/>
+<line class="pin" x1="467.36" y1="471.17" x2="469.9" y2="471.17"/>
+<text class="pinnum" x="468.63" y="470.87" text-anchor="middle">3</text>
+<text class="pinname" x="470.6" y="471.62" text-anchor="start">MID</text>
+<line class="pin" x1="487.68" y1="471.17" x2="485.14" y2="471.17"/>
+<text class="pinnum" x="486.41" y="470.87" text-anchor="middle">2</text>
+<text class="pinname" x="484.44" y="471.62" text-anchor="end">K</text>
+<line class="pin" x1="487.68" y1="473.71" x2="485.14" y2="473.71"/>
+<text class="pinnum" x="486.41" y="473.41" text-anchor="middle">1</text>
+<text class="pinname" x="484.44" y="474.16" text-anchor="end">A</text>
+<text class="ref" x="469.9" y="466.59">D31</text>
+<text class="value" x="469.9" y="480.56">BAV99</text>
+<rect class="line" x="529.844" y="497.84" width="2.032" height="5.08"/>
+<line class="pin" x1="530.86" y1="496.57" x2="530.86" y2="497.84"/>
+<line class="pin" x1="530.86" y1="504.19" x2="530.86" y2="502.92"/>
+<text class="ref" x="533.4" y="499.61">R52</text>
+<text class="value" x="533.4" y="502.15">1k</text>
+<polyline class="line" points="554.228,499.618 558.292,499.618"/>
+<polyline class="line" points="554.228,501.142 558.292,501.142"/>
+<line class="pin" x1="556.26" y1="496.57" x2="556.26" y2="499.618"/>
+<line class="pin" x1="556.26" y1="504.19" x2="556.26" y2="501.142"/>
+<text class="ref" x="558.8" y="499.61">C22</text>
+<text class="value" x="558.8" y="502.15">100nF</text>
+<rect class="line" x="580.644" y="497.84" width="2.032" height="5.08"/>
+<line class="pin" x1="581.66" y1="496.57" x2="581.66" y2="497.84"/>
+<line class="pin" x1="581.66" y1="504.19" x2="581.66" y2="502.92"/>
+<text class="ref" x="584.2" y="499.61">R53</text>
+<text class="value" x="584.2" y="502.15">137R 0.1%</text>
+<rect class="body" x="518.16" y="468.63" width="15.24" height="7.62"/>
+<line class="pin" x1="515.62" y1="471.17" x2="518.16" y2="471.17"/>
+<text class="pinnum" x="516.89" y="470.87" text-anchor="middle">3</text>
+<text class="pinname" x="518.86" y="471.62" text-anchor="start">MID</text>
+<line class="pin" x1="535.94" y1="471.17" x2="533.4" y2="471.17"/>
+<text class="pinnum" x="534.67" y="470.87" text-anchor="middle">2</text>
+<text class="pinname" x="532.7" y="471.62" text-anchor="end">K</text>
+<line class="pin" x1="535.94" y1="473.71" x2="533.4" y2="473.71"/>
+<text class="pinnum" x="534.67" y="473.41" text-anchor="middle">1</text>
+<text class="pinname" x="532.7" y="474.16" text-anchor="end">A</text>
+<text class="ref" x="518.16" y="466.59">D32</text>
+<text class="value" x="518.16" y="480.56">BAV99</text>
+<rect class="line" x="606.044" y="497.84" width="2.032" height="5.08"/>
+<line class="pin" x1="607.06" y1="496.57" x2="607.06" y2="497.84"/>
+<line class="pin" x1="607.06" y1="504.19" x2="607.06" y2="502.92"/>
+<text class="ref" x="609.6" y="499.61">R54</text>
+<text class="value" x="609.6" y="502.15">1k</text>
+<polyline class="line" points="198.628,522.478 202.692,522.478"/>
+<polyline class="line" points="198.628,524.002 202.692,524.002"/>
+<line class="pin" x1="200.66" y1="519.43" x2="200.66" y2="522.478"/>
+<line class="pin" x1="200.66" y1="527.05" x2="200.66" y2="524.002"/>
+<text class="ref" x="203.2" y="522.47">C23</text>
+<text class="value" x="203.2" y="525.01">100nF</text>
+<rect class="line" x="225.044" y="520.7" width="2.032" height="5.08"/>
+<line class="pin" x1="226.06" y1="519.43" x2="226.06" y2="520.7"/>
+<line class="pin" x1="226.06" y1="527.05" x2="226.06" y2="525.78"/>
+<text class="ref" x="228.6" y="522.47">R55</text>
+<text class="value" x="228.6" y="525.01">137R 0.1%</text>
+<rect class="body" x="566.42" y="468.63" width="15.24" height="7.62"/>
+<line class="pin" x1="563.88" y1="471.17" x2="566.42" y2="471.17"/>
+<text class="pinnum" x="565.15" y="470.87" text-anchor="middle">3</text>
+<text class="pinname" x="567.12" y="471.62" text-anchor="start">MID</text>
+<line class="pin" x1="584.2" y1="471.17" x2="581.66" y2="471.17"/>
+<text class="pinnum" x="582.93" y="470.87" text-anchor="middle">2</text>
+<text class="pinname" x="580.96" y="471.62" text-anchor="end">K</text>
+<line class="pin" x1="584.2" y1="473.71" x2="581.66" y2="473.71"/>
+<text class="pinnum" x="582.93" y="473.41" text-anchor="middle">1</text>
+<text class="pinname" x="580.96" y="474.16" text-anchor="end">A</text>
+<text class="ref" x="566.42" y="466.59">D33</text>
+<text class="value" x="566.42" y="480.56">BAV99</text>
+<rect class="line" x="250.444" y="520.7" width="2.032" height="5.08"/>
+<line class="pin" x1="251.46" y1="519.43" x2="251.46" y2="520.7"/>
+<line class="pin" x1="251.46" y1="527.05" x2="251.46" y2="525.78"/>
+<text class="ref" x="254" y="522.47">R56</text>
+<text class="value" x="254" y="525.01">1k</text>
+<polyline class="line" points="274.828,522.478 278.892,522.478"/>
+<polyline class="line" points="274.828,524.002 278.892,524.002"/>
+<line class="pin" x1="276.86" y1="519.43" x2="276.86" y2="522.478"/>
+<line class="pin" x1="276.86" y1="527.05" x2="276.86" y2="524.002"/>
+<text class="ref" x="279.4" y="522.47">C24</text>
+<text class="value" x="279.4" y="525.01">100nF</text>
+<rect class="line" x="301.244" y="520.7" width="2.032" height="5.08"/>
+<line class="pin" x1="302.26" y1="519.43" x2="302.26" y2="520.7"/>
+<line class="pin" x1="302.26" y1="527.05" x2="302.26" y2="525.78"/>
+<text class="ref" x="304.8" y="522.47">R57</text>
+<text class="value" x="304.8" y="525.01">137R 0.1%</text>
+<rect class="body" x="614.68" y="468.63" width="15.24" height="7.62"/>
+<line class="pin" x1="612.14" y1="471.17" x2="614.68" y2="471.17"/>
+<text class="pinnum" x="613.41" y="470.87" text-anchor="middle">3</text>
+<text class="pinname" x="615.38" y="471.62" text-anchor="start">MID</text>
+<line class="pin" x1="632.46" y1="471.17" x2="629.92" y2="471.17"/>
+<text class="pinnum" x="631.19" y="470.87" text-anchor="middle">2</text>
+<text class="pinname" x="629.22" y="471.62" text-anchor="end">K</text>
+<line class="pin" x1="632.46" y1="473.71" x2="629.92" y2="473.71"/>
+<text class="pinnum" x="631.19" y="473.41" text-anchor="middle">1</text>
+<text class="pinname" x="629.22" y="474.16" text-anchor="end">A</text>
+<text class="ref" x="614.68" y="466.59">D34</text>
+<text class="value" x="614.68" y="480.56">BAV99</text>
+<rect class="line" x="326.644" y="520.7" width="2.032" height="5.08"/>
+<line class="pin" x1="327.66" y1="519.43" x2="327.66" y2="520.7"/>
+<line class="pin" x1="327.66" y1="527.05" x2="327.66" y2="525.78"/>
+<text class="ref" x="330.2" y="522.47">R58</text>
+<text class="value" x="330.2" y="525.01">1k</text>
+<polyline class="line" points="351.028,522.478 355.092,522.478"/>
+<polyline class="line" points="351.028,524.002 355.092,524.002"/>
+<line class="pin" x1="353.06" y1="519.43" x2="353.06" y2="522.478"/>
+<line class="pin" x1="353.06" y1="527.05" x2="353.06" y2="524.002"/>
+<text class="ref" x="355.6" y="522.47">C25</text>
+<text class="value" x="355.6" y="525.01">100nF</text>
+<rect class="body" x="35.56" y="571.5" width="20.32" height="27.94"/>
+<line class="pin" x1="33.02" y1="574.04" x2="35.56" y2="574.04"/>
+<text class="pinnum" x="34.29" y="573.74" text-anchor="middle">1</text>
+<text class="pinname" x="36.26" y="574.49" text-anchor="start">GND1</text>
+<line class="pin" x1="33.02" y1="576.58" x2="35.56" y2="576.58"/>
+<text class="pinnum" x="34.29" y="576.28" text-anchor="middle">2</text>
+<text class="pinname" x="36.26" y="577.03" text-anchor="start">VCC</text>
+<line class="pin" x1="33.02" y1="579.12" x2="35.56" y2="579.12"/>
+<text class="pinnum" x="34.29" y="578.82" text-anchor="middle">3</text>
+<text class="pinname" x="36.26" y="579.57" text-anchor="start">GND1</text>
+<line class="pin" x1="33.02" y1="581.66" x2="35.56" y2="581.66"/>
+<text class="pinnum" x="34.29" y="581.36" text-anchor="middle">4</text>
+<text class="pinname" x="36.26" y="582.11" text-anchor="start">RXD</text>
+<line class="pin" x1="33.02" y1="584.2" x2="35.56" y2="584.2"/>
+<text class="pinnum" x="34.29" y="583.9" text-anchor="middle">5</text>
+<text class="pinname" x="36.26" y="584.65" text-anchor="start">RE</text>
+<line class="pin" x1="33.02" y1="586.74" x2="35.56" y2="586.74"/>
+<text class="pinnum" x="34.29" y="586.44" text-anchor="middle">6</text>
+<text class="pinname" x="36.26" y="587.19" text-anchor="start">DE</text>
+<line class="pin" x1="33.02" y1="589.28" x2="35.56" y2="589.28"/>
+<text class="pinnum" x="34.29" y="588.98" text-anchor="middle">7</text>
+<text class="pinname" x="36.26" y="589.73" text-anchor="start">TXD</text>
+<line class="pin" x1="33.02" y1="591.82" x2="35.56" y2="591.82"/>
+<text class="pinnum" x="34.29" y="591.52" text-anchor="middle">8</text>
+<text class="pinname" x="36.26" y="592.27" text-anchor="start">VCC</text>
+<line class="pin" x1="33.02" y1="594.36" x2="35.56" y2="594.36"/>
+<text class="pinnum" x="34.29" y="594.06" text-anchor="middle">9</text>
+<text class="pinname" x="36.26" y="594.81" text-anchor="start">GND1</text>
+<line class="pin" x1="33.02" y1="596.9" x2="35.56" y2="596.9"/>
+<text class="pinnum" x="34.29" y="596.6" text-anchor="middle">10</text>
+<text class="pinname" x="36.26" y="597.35" text-anchor="start">GND1</text>
+<line class="pin" x1="58.42" y1="574.04" x2="55.88" y2="574.04"/>
+<text class="pinnum" x="57.15" y="573.74" text-anchor="middle">20</text>
+<text class="pinname" x="55.18" y="574.49" text-anchor="end">GND2</text>
+<line class="pin" x1="58.42" y1="576.58" x2="55.88" y2="576.58"/>
+<text class="pinnum" x="57.15" y="576.28" text-anchor="middle">19</text>
+<text class="pinname" x="55.18" y="577.03" text-anchor="end">VISOIN</text>
+<line class="pin" x1="58.42" y1="579.12" x2="55.88" y2="579.12"/>
+<text class="pinnum" x="57.15" y="578.82" text-anchor="middle">18</text>
+<text class="pinname" x="55.18" y="579.57" text-anchor="end">A</text>
+<line class="pin" x1="58.42" y1="581.66" x2="55.88" y2="581.66"/>
+<text class="pinnum" x="57.15" y="581.36" text-anchor="middle">17</text>
+<text class="pinname" x="55.18" y="582.11" text-anchor="end">B</text>
+<line class="pin" x1="58.42" y1="584.2" x2="55.88" y2="584.2"/>
+<text class="pinnum" x="57.15" y="583.9" text-anchor="middle">16</text>
+<text class="pinname" x="55.18" y="584.65" text-anchor="end">GND2</text>
+<line class="pin" x1="58.42" y1="586.74" x2="55.88" y2="586.74"/>
+<text class="pinnum" x="57.15" y="586.44" text-anchor="middle">15</text>
+<text class="pinname" x="55.18" y="587.19" text-anchor="end">Z</text>
+<line class="pin" x1="58.42" y1="589.28" x2="55.88" y2="589.28"/>
+<text class="pinnum" x="57.15" y="588.98" text-anchor="middle">14</text>
+<text class="pinname" x="55.18" y="589.73" text-anchor="end">GND2</text>
+<line class="pin" x1="58.42" y1="591.82" x2="55.88" y2="591.82"/>
+<text class="pinnum" x="57.15" y="591.52" text-anchor="middle">13</text>
+<text class="pinname" x="55.18" y="592.27" text-anchor="end">Y</text>
+<line class="pin" x1="58.42" y1="594.36" x2="55.88" y2="594.36"/>
+<text class="pinnum" x="57.15" y="594.06" text-anchor="middle">12</text>
+<text class="pinname" x="55.18" y="594.81" text-anchor="end">VISOOUT</text>
+<line class="pin" x1="58.42" y1="596.9" x2="55.88" y2="596.9"/>
+<text class="pinnum" x="57.15" y="596.6" text-anchor="middle">11</text>
+<text class="pinname" x="55.18" y="597.35" text-anchor="end">GND2</text>
+<text class="ref" x="35.56" y="569.46">U17</text>
+<text class="value" x="35.56" y="603.75">ADM2587E</text>
+<polyline class="line" points="23.368,618.998 27.432,618.998"/>
+<polyline class="line" points="23.368,620.522 27.432,620.522"/>
+<line class="pin" x1="25.4" y1="615.95" x2="25.4" y2="618.998"/>
+<line class="pin" x1="25.4" y1="623.57" x2="25.4" y2="620.522"/>
+<text class="ref" x="27.94" y="618.99">C26</text>
+<text class="value" x="27.94" y="621.53">10uF</text>
+<polyline class="line" points="48.768,618.998 52.832,618.998"/>
+<polyline class="line" points="48.768,620.522 52.832,620.522"/>
+<line class="pin" x1="50.8" y1="615.95" x2="50.8" y2="618.998"/>
+<line class="pin" x1="50.8" y1="623.57" x2="50.8" y2="620.522"/>
+<text class="ref" x="53.34" y="618.99">C27</text>
+<text class="value" x="53.34" y="621.53">100nF</text>
+<polyline class="line" points="74.168,618.998 78.232,618.998"/>
+<polyline class="line" points="74.168,620.522 78.232,620.522"/>
+<line class="pin" x1="76.2" y1="615.95" x2="76.2" y2="618.998"/>
+<line class="pin" x1="76.2" y1="623.57" x2="76.2" y2="620.522"/>
+<text class="ref" x="78.74" y="618.99">C28</text>
+<text class="value" x="78.74" y="621.53">100nF</text>
+<rect class="line" x="100.584" y="617.22" width="2.032" height="5.08"/>
+<line class="pin" x1="101.6" y1="615.95" x2="101.6" y2="617.22"/>
+<line class="pin" x1="101.6" y1="623.57" x2="101.6" y2="622.3"/>
+<text class="ref" x="104.14" y="618.99">R59</text>
+<text class="value" x="104.14" y="621.53">10k</text>
+<rect class="line" x="125.984" y="617.22" width="2.032" height="5.08"/>
+<line class="pin" x1="127" y1="615.95" x2="127" y2="617.22"/>
+<line class="pin" x1="127" y1="623.57" x2="127" y2="622.3"/>
+<text class="ref" x="129.54" y="618.99">R60</text>
+<text class="value" x="129.54" y="621.53">10k</text>
+<polyline class="line" points="150.368,618.998 154.432,618.998"/>
+<polyline class="line" points="150.368,620.522 154.432,620.522"/>
+<line class="pin" x1="152.4" y1="615.95" x2="152.4" y2="618.998"/>
+<line class="pin" x1="152.4" y1="623.57" x2="152.4" y2="620.522"/>
+<text class="ref" x="154.94" y="618.99">C29</text>
+<text class="value" x="154.94" y="621.53">100nF</text>
+<polyline class="line" points="23.368,641.858 27.432,641.858"/>
+<polyline class="line" points="23.368,643.382 27.432,643.382"/>
+<line class="pin" x1="25.4" y1="638.81" x2="25.4" y2="641.858"/>
+<line class="pin" x1="25.4" y1="646.43" x2="25.4" y2="643.382"/>
+<text class="ref" x="27.94" y="641.85">C30</text>
+<text class="value" x="27.94" y="644.39">10uF</text>
+<rect class="solid" x="49.784" y="640.08" width="2.032" height="5.08"/>
+<line class="pin" x1="50.8" y1="638.81" x2="50.8" y2="640.08"/>
+<line class="pin" x1="50.8" y1="646.43" x2="50.8" y2="645.16"/>
+<text class="ref" x="53.34" y="641.85">L1</text>
+<text class="value" x="53.34" y="644.39">1.5k at 100 MHz</text>
+<polyline class="line" points="74.168,641.858 78.232,641.858"/>
+<polyline class="line" points="74.168,643.382 78.232,643.382"/>
+<line class="pin" x1="76.2" y1="638.81" x2="76.2" y2="641.858"/>
+<line class="pin" x1="76.2" y1="646.43" x2="76.2" y2="643.382"/>
+<text class="ref" x="78.74" y="641.85">C31</text>
+<text class="value" x="78.74" y="644.39">100nF</text>
+<polyline class="line" points="99.568,641.858 103.632,641.858"/>
+<polyline class="line" points="99.568,643.382 103.632,643.382"/>
+<line class="pin" x1="101.6" y1="638.81" x2="101.6" y2="641.858"/>
+<line class="pin" x1="101.6" y1="646.43" x2="101.6" y2="643.382"/>
+<text class="ref" x="104.14" y="641.85">C32</text>
+<text class="value" x="104.14" y="644.39">10nF</text>
+<rect class="body" x="78.74" y="580.39" width="15.24" height="10.16"/>
+<line class="pin" x1="96.52" y1="582.93" x2="93.98" y2="582.93"/>
+<text class="pinnum" x="95.25" y="582.63" text-anchor="middle">1</text>
+<text class="pinname" x="93.28" y="583.38" text-anchor="end">1</text>
+<line class="pin" x1="96.52" y1="585.47" x2="93.98" y2="585.47"/>
+<text class="pinnum" x="95.25" y="585.17" text-anchor="middle">2</text>
+<text class="pinname" x="93.28" y="585.92" text-anchor="end">2</text>
+<line class="pin" x1="96.52" y1="588.01" x2="93.98" y2="588.01"/>
+<text class="pinnum" x="95.25" y="587.71" text-anchor="middle">3</text>
+<text class="pinname" x="93.28" y="588.46" text-anchor="end">3</text>
+<text class="ref" x="78.74" y="578.35">J11</text>
+<text class="value" x="78.74" y="594.86">FIELD BUS</text>
+<rect class="body" x="149.86" y="638.81" width="5.08" height="7.62"/>
+<text class="caption" x="153" y="644.47" text-anchor="middle">TVS</text>
+<line class="pin" x1="147.32" y1="642.62" x2="149.86" y2="642.62"/>
+<text class="pinnum" x="148.59" y="642.32" text-anchor="middle">1</text>
+<text class="pinnum" x="150.16" y="642.12" text-anchor="start">IO1</text>
+<line class="pin" x1="152.4" y1="636.27" x2="152.4" y2="638.81"/>
+<text class="pinnum" x="152.7" y="637.84" text-anchor="start">2</text>
+<text class="pinnum" x="152.1" y="639.71" text-anchor="end">IO2</text>
+<line class="pin" x1="152.4" y1="648.97" x2="152.4" y2="646.43"/>
+<text class="pinnum" x="152.7" y="648" text-anchor="start">3</text>
+<text class="pinnum" x="152.1" y="646.13" text-anchor="end">GND</text>
+<text class="ref" x="156.21" y="640.58">D35</text>
+<text class="value" x="156.21" y="645.66">SM712</text>
+<circle class="line" cx="25.4" cy="663.702" r="0.762"/>
+<circle class="line" cx="25.4" cy="667.258" r="0.762"/>
+<polyline class="line" points="26.162,663.702 26.924,665.48 26.162,667.258"/>
+<line class="pin" x1="25.4" y1="661.67" x2="25.4" y2="662.94"/>
+<line class="pin" x1="25.4" y1="669.29" x2="25.4" y2="668.02"/>
+<text class="ref" x="27.94" y="664.71">JP1</text>
+<text class="value" x="27.94" y="667.25">TERMINATION</text>
+<rect class="line" x="49.784" y="662.94" width="2.032" height="5.08"/>
+<line class="pin" x1="50.8" y1="661.67" x2="50.8" y2="662.94"/>
+<line class="pin" x1="50.8" y1="669.29" x2="50.8" y2="668.02"/>
+<text class="ref" x="53.34" y="664.71">R61</text>
+<text class="value" x="53.34" y="667.25">120R</text>
+<circle class="line" cx="200.66" cy="574.04" r="0.9"/>
+<line class="pin" x1="200.66" y1="576.58" x2="200.66" y2="574.94"/>
+<text class="ref" x="203.2" y="573.27">TP1</text>
+<text class="value" x="203.2" y="575.81">24V</text>
+<circle class="line" cx="218.44" cy="574.04" r="0.9"/>
+<line class="pin" x1="218.44" y1="576.58" x2="218.44" y2="574.94"/>
+<text class="ref" x="220.98" y="573.27">TP2</text>
+<text class="value" x="220.98" y="575.81">5V</text>
+<circle class="line" cx="236.22" cy="574.04" r="0.9"/>
+<line class="pin" x1="236.22" y1="576.58" x2="236.22" y2="574.94"/>
+<text class="ref" x="238.76" y="573.27">TP3</text>
+<text class="value" x="238.76" y="575.81">5V M</text>
+<circle class="line" cx="254" cy="574.04" r="0.9"/>
+<line class="pin" x1="254" y1="576.58" x2="254" y2="574.94"/>
+<text class="ref" x="256.54" y="573.27">TP4</text>
+<text class="value" x="256.54" y="575.81">3V3</text>
+<circle class="line" cx="271.78" cy="574.04" r="0.9"/>
+<line class="pin" x1="271.78" y1="576.58" x2="271.78" y2="574.94"/>
+<text class="ref" x="274.32" y="573.27">TP5</text>
+<text class="value" x="274.32" y="575.81">VREF</text>
+<circle class="line" cx="289.56" cy="574.04" r="0.9"/>
+<line class="pin" x1="289.56" y1="576.58" x2="289.56" y2="574.94"/>
+<text class="ref" x="292.1" y="573.27">TP6</text>
+<text class="value" x="292.1" y="575.81">0V</text>
+<rect class="border" x="541.44" y="694.36" width="180" height="22"/>
+<text class="title" x="544.44" y="701.36">OBELISK-1: DIN-rail controller</text>
+<text class="block" x="544.44" y="706.36">Rev A   2027-01-01   lumidren</text>
+<text class="note" x="544.44" y="710.86">Design for review. Not built, not measured. Do not order yet.</text>
+<text class="note" x="544.44" y="714.16">Generated by board/tools/build.py. Connections are by net label: equal names are joined.</text>
+</svg>

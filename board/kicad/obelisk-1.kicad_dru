@@ -1,0 +1,17 @@
+(version 1)
+
+# The same limits the layout tools worked to.
+(rule "copper to copper"
+  (constraint clearance (min 0.15mm)))
+
+(rule "copper to board edge"
+  (constraint edge_clearance (min 0.3mm)))
+
+# The isolated circuits. An optocoupler, the relay and the transceiver reach across.
+(rule "FIELD to the rest"
+  (condition "A.NetClass == 'FIELD' && B.NetClass != 'FIELD'")
+  (constraint clearance (min 3mm)))
+
+(rule "BUS to the rest"
+  (condition "A.NetClass == 'BUS' && B.NetClass != 'BUS'")
+  (constraint clearance (min 3mm)))

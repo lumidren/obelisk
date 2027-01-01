@@ -1,0 +1,7 @@
+(footprint "R_0805" (version 20221018) (generator obelisk_tools) (layer "F.Cu") (attr smd)
+    (fp_text reference "REF**" (at 0 0) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))) (tstamp eddfda60-7085-5723-97ef-09843841f930))
+    (fp_text value "R_0805" (at 0 1.2) (layer "F.Fab") hide (effects (font (size 0.8 0.8) (thickness 0.12))) (tstamp 5c93ac66-fd5b-50d6-948d-5b910e140122))
+    (fp_rect (start -1.62 -1.025) (end 1.62 1.025) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") (tstamp aa7e9642-ff9b-5fb0-af60-c3d38af27a2d))
+    (pad "1" smd rect (at -0.845 0) (size 1.05 1.55) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp 3688cf37-2ddf-5c1e-84f3-536fec9a33c0))
+    (pad "2" smd rect (at 0.845 0) (size 1.05 1.55) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp d20b065f-ef5e-5a23-abf7-cb899a031510))
+)
