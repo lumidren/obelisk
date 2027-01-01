@@ -217,14 +217,16 @@ Machine mode passes unless an entry is locked. User mode needs a matching entry.
 ## 10. Boot chain
 
 1. Reset enters the boot ROM in machine mode.
-2. The ROM reads two copies of the boot control block from SPI flash. Each has a sequence number and a checksum. The newest valid copy wins.
+2. The ROM reads two copies of the boot control block from SPI flash. Each has a sequence number and a checksum. The newest valid copy wins. If the other copy is damaged or older it is rewritten from the winner before anything else happens, so that a version floor is never held by one copy alone while an image runs.
 3. The ROM picks the active slot, reads the image header, checks its version against the floor in the control block, copies the payload to RAM and verifies the LMS signature (RFC 8554, SHA-256) over header and payload there, against the public key built into the ROM.
 4. On failure it tries the other slot. If both fail it halts with outputs in the safe state. The halt code names the reason for each slot.
 5. On success it jumps to the kernel, which sets the tags and locks what must be locked.
 
-An update happens inside the ROM, only with the key switch on, over the console. No task can write the flash. The ROM writes the slot that is not in use (or the active one if that is damaged), verifies it from flash, then replaces the older copy of the boot control block. The new image must be newer than the active one. Its signed header may raise the version floor; nothing lowers it. Power loss at any single flash write leaves at least one valid block and one valid slot. That is tested by cutting power at every write of the update in simulation.
+An update happens inside the ROM, only with the key switch on, over the console. No task can write the flash. The ROM writes the slot that is not in use (or the active one if that is damaged), verifies it from flash, then replaces the older copy of the boot control block, and after it the other copy. Only then is the update accepted. The new image must be newer than the active one. Its signed header may raise the version floor; nothing lowers it. Power loss at any single flash write leaves at least one valid block and one valid slot. That is tested by cutting power at every write of the update in simulation.
 
-**Limit.** The version floor lives in SPI flash. It resists the update channel. It does not resist someone with a flash programmer and physical access, which is out of scope.
+**Limit.** If the power fails between the two control block writes and the copy just written is also damaged before the next start, the update is lost and the old floor still holds: the new version has not run yet at that point. If both copies are damaged nothing starts.
+
+The version floor lives in SPI flash. It resists the update channel. It does not resist someone with a flash programmer and physical access, which is out of scope.
 
 ---
 
@@ -349,8 +351,8 @@ Proofs abstract memories. RAM is modelled by one word at an arbitrary address, w
 | C8 | Every UNSAT result used in a proof is accepted by the separate certificate checker | own-check | own-check(<!--n:proofs.unsat_results_checked-->22<!--/n-->) | [properties](../crates/proofs/src/lib.rs), [prove.rs](../crates/proofs/tests/prove.rs), [proofs.json](../results/proofs.json) |
 | C9 | Compiled programs behave as the independent interpreter says; out-of-bounds access always traps | tested | tested(<!--n:basalt.diff_programs-->4000<!--/n--> Basalt, <!--n:st.diff_programs-->4000<!--/n--> Structured Text) | [differential.rs](../crates/basalt/tests/differential.rs), [interpreter](../ref/basalt_ref.py), [basalt.json](../results/basalt.json), [st_differential.rs](../crates/basalt/tests/st_differential.rs), [ST interpreter](../ref/st_ref.py), [st.json](../results/st.json) |
 | C10 | The boot ROM runs only images with a valid LMS signature under the ROM public key | tested | tested(<!--n:plinth.changed_images_refused-->405<!--/n--> changed images) | [boot.rs](../crates/firmware/tests/boot.rs), [plinth.bas](../fw/plinth.bas), [plinth.json](../results/plinth.json) |
-| C11 | An image older than the stored version floor is rejected | tested | tested(<!--n:plinth.old_images_refused-->5<!--/n-->) | [boot.rs](../crates/firmware/tests/boot.rs), [plinth.bas](../fw/plinth.bas), [plinth.json](../results/plinth.json) |
-| C12 | An update interrupted by power loss at any flash write still boots a valid image | tested | tested(<!--n:plinth.power_cuts-->266<!--/n--> power cuts) | [boot.rs](../crates/firmware/tests/boot.rs), [plinth.bas](../fw/plinth.bas), [plinth.json](../results/plinth.json) |
+| C11 | An image older than the stored version floor is rejected | tested | tested(<!--n:plinth.old_images_refused-->5<!--/n--> old images, <!--n:plinth.floor_damaged_copies-->72<!--/n--> damaged control blocks, <!--n:plinth.floor_power_cuts-->75<!--/n--> power cuts) | [boot.rs](../crates/firmware/tests/boot.rs), [plinth.bas](../fw/plinth.bas), [plinth.json](../results/plinth.json) |
+| C12 | An update interrupted by power loss at any flash write still boots a valid image | tested | tested(<!--n:plinth.power_cuts-->294<!--/n--> power cuts) | [boot.rs](../crates/firmware/tests/boot.rs), [plinth.bas](../fw/plinth.bas), [plinth.json](../results/plinth.json) |
 | C13 | A task cannot read or write another task's memory or devices | tested | tested(<!--n:strata.single_step_attacks-->23<!--/n--> directed attacks, <!--n:strata.random_guests-->400<!--/n--> random guests) | [kernel.rs](../crates/firmware/tests/kernel.rs), [strata.bas](../fw/strata.bas), [strata.json](../results/strata.json) |
 | C14 | A crashed or stuck non-control task does not delay the control task | measured | measured(<!--n:strata.jitter_worst_cycles-->0<!--/n--> cycles worst jitter over <!--n:strata.jitter_starts_measured-->1067<!--/n--> starts) | [kernel.rs](../crates/firmware/tests/kernel.rs), [strata.bas](../fw/strata.bas), [strata.json](../results/strata.json) |
 | C15 | Malformed Modbus RTU frames are rejected and never reach control logic | tested | planned | planned (M6) |

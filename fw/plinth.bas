@@ -21,7 +21,8 @@
 // Header:  magic, version, floor, entry, segments, payload bytes,
 //          four times (address, bytes), two words zero. Little endian.
 // Control: magic, sequence, active slot, floor, version of the active image,
-//          first four words of the SHA-256 of these five.
+//          first four words of the SHA-256 of these five. Both copies are
+//          the same except while an update is being finished.
 //
 // Console, in update mode. ROM: U = send, R = ready for the next page,
 // K = accepted, E and a digit = refused. Host: I, length (4 bytes), pages.
@@ -149,37 +150,50 @@ fn read_control(copy: u32, b: &mut [u32]) -> bool {
     return b[5] == sha_h[0] && b[6] == sha_h[1] && b[7] == sha_h[2] && b[8] == sha_h[3];
 }
 
-// Take the newer of the two valid copies.
+// Write the control block over one copy.
+fn write_control(copy: u32) {
+    var i: u32 = 0;
+    while i < 36 {
+        page[i] = (control[i / 4] >> (8 * (i % 4))) as u8;
+        i = i + 1;
+    }
+    flash_erase(copy << 12);
+    flash_program(copy << 12, page[0..36]);
+}
+
+// Take the newer of the two valid copies. If the other one is damaged or
+// older, bring it up to date before anything else happens: from here on
+// either copy alone is enough to know the version floor.
 fn find_control() -> bool {
     var other: [u32; 9];
     var first: bool = read_control(0, control);
+    var second: bool = read_control(1, other);
+    if !first && !second { return false; }
+    var same: bool = first && second;
+    var i: u32 = 0;
+    while i < 9 { if control[i] != other[i] { same = false; } i = i + 1; }
     newest = 0;
-    if read_control(1, other) {
-        if !first || (other[1] - control[1]) as i32 > 0 {
-            newest = 1;
-            var i: u32 = 0;
-            while i < 9 { control[i] = other[i]; i = i + 1; }
-        }
-        return true;
+    if second && (!first || (other[1] - control[1]) as i32 > 0) {
+        newest = 1;
+        i = 0;
+        while i < 9 { control[i] = other[i]; i = i + 1; }
     }
-    return first;
+    if !same { write_control(1 - newest); }
+    return true;
 }
 
-// Write the control block over the older copy. Until the last byte is in
-// place the newer copy stays in force.
+// Put a changed control block in force. The older copy goes first: until its
+// last byte is in place the newer one stays in force. Then the other copy
+// follows, so that no old version floor is left in the flash. If the power
+// fails in between, `find_control` finishes the job at the next start.
 fn commit_control() {
     control[1] = control[1] + 1;
     control_digest(control);
     var i: u32 = 0;
     while i < 4 { control[5 + i] = sha_h[i]; i = i + 1; }
-    i = 0;
-    while i < 36 {
-        page[i] = (control[i / 4] >> (8 * (i % 4))) as u8;
-        i = i + 1;
-    }
+    write_control(1 - newest);
+    write_control(newest);
     newest = 1 - newest;
-    flash_erase(newest << 12);
-    flash_program(newest << 12, page[0..36]);
 }
 
 // ---- signature ------------------------------------------------------------------

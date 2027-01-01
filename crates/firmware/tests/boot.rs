@@ -464,11 +464,101 @@ fn a_reset_may_catch_the_flash_busy() {
 
 #[test]
 fn damaged_control_blocks() {
-    let mut f = power_on(factory(7, 0), Some(&signed(8, 0))).flash;
-    // Copy 1 is newer and says version 8. Damage it: copy 0 still says 7.
-    f.mem[0x1000 + 5] ^= 0x20;
-    assert_eq!(power_on(f.clone(), None).outcome, Outcome::Runs(7));
-    f.mem[8] ^= 1;
-    assert_eq!(power_on(f, None).outcome, Outcome::Halts(0x50FF));
+    let f = power_on(factory(7, 0), Some(&signed(8, 0))).flash;
+    for at in CONTROL_AT {
+        let mut f = f.clone();
+        f.mem[at + 5] ^= 0x20;
+        let b = power_on(f, None);
+        assert_eq!(b.outcome, Outcome::Runs(8), "copy at {at:#x}");
+        // The start repaired it, and the next one has nothing left to do.
+        assert_eq!(b.flash.mem[..36], b.flash.mem[0x1000..0x1000 + 36]);
+        let again = power_on(b.flash.clone(), None);
+        assert_eq!((again.outcome, again.flash.writes), (Outcome::Runs(8), b.flash.writes));
+    }
+    let mut both = f;
+    both.mem[8] ^= 1;
+    both.mem[0x1000 + 8] ^= 1;
+    assert_eq!(power_on(both, None).outcome, Outcome::Halts(0x50FF));
     assert_eq!(power_on(Flash::new(FLASH_BYTES), None).outcome, Outcome::Halts(0x50FF), "blank flash");
+}
+
+/// Claim C11. Version 7 is still in slot 0. Version 8 raised the floor to 8
+/// and is made unusable, so that the ROM has every reason to start 7. One
+/// flipped bit in either control block must not let it.
+fn no_way_back(f: &Flash, step: usize) -> (usize, Vec<String>) {
+    let (mut tried, mut bad) = (0, Vec::new());
+    for copy in CONTROL_AT {
+        for at in (0..36).step_by(step) {
+            let mut f = f.clone();
+            f.mem[copy + at] ^= 1 << (at % 8);
+            f.mem[SLOT_AT[1] + PAYLOAD_AT] ^= 1;
+            let b = power_on(f, None);
+            tried += 1;
+            if b.outcome != Outcome::Halts(0x5023) {
+                bad.push(format!("bit at {:#x}: {:?}", copy + at, b.outcome));
+            }
+        }
+    }
+    (tried, bad)
+}
+
+#[test]
+fn a_raised_floor_survives_damage_to_either_copy() {
+    let done = power_on(factory(7, 0), Some(&signed(8, 8)));
+    assert!(done.heard.ends_with('K'));
+    let (tried, bad) = no_way_back(&done.flash, kit::sized(1, 5) as usize);
+    assert!(bad.is_empty(), "{bad:?}");
+    record(&[("floor_damaged_copies", Json::from(tried))]);
+}
+
+/// The same after the power was cut at any write of the update, and cut a
+/// second time at any write with which the next start finishes it. As soon as
+/// version 8 has run once, the floor holds.
+#[test]
+fn a_raised_floor_survives_power_cuts() {
+    let new = signed(8, 8);
+    let start = factory(7, 0);
+    let writes = power_on(start.clone(), Some(&new)).flash.writes;
+    let hows = [Cut::Before, Cut::During, Cut::After];
+    let (mut cuts, mut finished) = (0, 0);
+    // The last page of the image, then the control blocks: two erases and two
+    // programs.
+    for n in writes - 5..writes {
+        for how in hows {
+            let mut f = start.clone();
+            f.cut = Some((n, how));
+            let mut b = power_on(f, Some(&new));
+            assert_eq!(b.outcome, Outcome::PowerLost);
+            b.flash.power_cycle();
+            let repaired = power_on(b.flash.clone(), None);
+            let repairs = repaired.flash.writes - b.flash.writes;
+            let mut ends = vec![(format!("write {n} {how:?}"), repaired)];
+            for m in 0..repairs {
+                for again in hows {
+                    let mut f = b.flash.clone();
+                    f.cut = Some((f.writes + m, again));
+                    let mut c = power_on(f, None);
+                    assert_eq!(c.outcome, Outcome::PowerLost);
+                    c.flash.power_cycle();
+                    ends.push((format!("write {n} {how:?}, then repair write {m} {again:?}"), power_on(c.flash, None)));
+                }
+            }
+            for (what, end) in ends {
+                cuts += 1;
+                match end.outcome {
+                    // The update had not taken effect: the old floor is right.
+                    Outcome::Runs(7) => assert_eq!(end.flash.mem[12], 0, "{what}"),
+                    Outcome::Runs(8) => {
+                        finished += 1;
+                        let (_, bad) = no_way_back(&end.flash, 17);
+                        assert!(bad.is_empty(), "{what}: {bad:?}");
+                    }
+                    other => panic!("{what}: {other:?}"),
+                }
+            }
+        }
+    }
+    println!("{cuts} power cuts around the control blocks, {finished} with the new floor in force");
+    assert!(finished > 0 && finished < cuts);
+    record(&[("floor_power_cuts", Json::from(cuts as u64))]);
 }

@@ -266,3 +266,11 @@ It listens on the loopback address, refuses other host names, and takes commands
 
 **D-083. The README is pictures first, text in fold-outs.**
 `scripts/figures.py` draws the figures from `results/` and the milestone table, in a light and a dark version, and the document check fails if one is stale. The only picture that is not drawn from files is the recording of the live demo, `docs/img/microscope.gif`; it was captured from the running page with a browser.
+
+## After the review
+
+**D-084. Both control blocks carry the version floor before an update counts.**
+The first version replaced only the older copy. That survives a power cut, but the other copy kept the old floor, and one flipped bit in the newer one brought it back into force: with floor 8, version 7 ran. Now the update writes both copies, and each start repairs the copy that is damaged or behind. A start therefore writes the flash, but only when there is something to repair. The older copy is still written first, so a power cut at any write leaves a valid block.
+
+**D-085. The sensor test states what must be noticed, and when.**
+It used to print and publish its measurements without judging them, so a control program without a working level check passed. Each fault now has a time limit, and the four faults that are known to be missed are listed as missed. Noticing one of those fails the test too, so that the list stays true.

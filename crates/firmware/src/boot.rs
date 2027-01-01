@@ -10,6 +10,8 @@ use std::collections::VecDeque;
 pub const ROM_BAS: &str = include_str!("../../../fw/plinth.bas");
 pub const SHA_BAS: &str = include_str!("../../../fw/sha256.bas");
 
+/// The two copies of the boot control block.
+pub const CONTROL_AT: [usize; 2] = [0, 0x1000];
 pub const SLOT_AT: [usize; 2] = [0x1_0000, 0x3_0000];
 pub const PAYLOAD_AT: usize = 0xB00;
 pub const FLASH_BYTES: usize = 0x5_0000;
@@ -97,7 +99,9 @@ pub fn control_block(sequence: u32, active: u32, floor: u32, version: u32) -> Ve
 pub fn factory_flash(slot: &[u8], version: u32, floor: u32) -> Vec<u8> {
     let mut f = vec![0xFF; FLASH_BYTES];
     let c = control_block(1, 0, floor, version);
-    f[..c.len()].copy_from_slice(&c);
+    for at in CONTROL_AT {
+        f[at..at + c.len()].copy_from_slice(&c);
+    }
     f[SLOT_AT[0]..SLOT_AT[0] + slot.len()].copy_from_slice(slot);
     f
 }

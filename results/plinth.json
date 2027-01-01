@@ -1,8 +1,10 @@
 {
   "changed_images_refused": 405,
+  "floor_damaged_copies": 72,
+  "floor_power_cuts": 75,
   "old_images_refused": 5,
-  "power_cuts": 266,
-  "power_cuts_new_image": 8,
+  "power_cuts": 294,
+  "power_cuts_new_image": 36,
   "power_cuts_no_image": 0,
   "power_cuts_old_image": 258
 }
