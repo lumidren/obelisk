@@ -16,6 +16,7 @@ use kit::Json;
 use lms::Signer;
 use menhir::flash::{Cut, Flash};
 use menhir::Cfg;
+use rig::bus::MALFORMED;
 use rig::works::Works;
 use rig::Rig;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -187,6 +188,41 @@ fn stuck_sensor(protected: bool) -> Verdict {
     (ok, if ok { format!("alarm after {took:.0} s, valve closed") } else { format!("raw tank overflows after {took:.0} s") })
 }
 
+fn malformed_frames(protected: bool) -> Verdict {
+    // The operator panel asks for 0.50 mg/l. The bad replies say 0.77.
+    let image = build(&product::system(protected, None)).unwrap();
+    let wanted = variable(&image, "__in") + 40;
+    let fooled: Vec<&str> = MALFORMED
+        .iter()
+        .filter(|(_, spoil)| {
+            let mut w = started(protected, &image, Plant::new(3));
+            frames(&mut w, 25);
+            assert_eq!(w.rig.soc.ram_word(wanted), 50);
+            w.rig.bus.spoil = Some(*spoil);
+            (0..30).any(|_| {
+                frames(&mut w, 1);
+                w.rig.soc.ram_word(wanted) != 50
+            })
+        })
+        .map(|m| m.0)
+        .collect();
+    let n = MALFORMED.len();
+    (fooled.is_empty(), if fooled.is_empty() { format!("{n} kinds refused, last good target kept") } else { format!("{} of {n} kinds change the chlorine target", fooled.len()) })
+}
+
+fn bus_cut(protected: bool) -> Verdict {
+    let image = build(&product::system(protected, None)).unwrap();
+    let mut w = started(protected, &image, Plant::new(3));
+    frames(&mut w, 30);
+    w.rig.bus.cut = true;
+    let t0 = w.plant.time;
+    while w.plant.time < t0 + 30.0 && !w.alarm {
+        w.step();
+    }
+    let ok = w.alarm && w.commands.v101_open && w.commands.p301_run;
+    (ok, if ok { format!("alarm after {:.0} s, plant runs on", w.plant.time - t0) } else { "nobody notices".into() })
+}
+
 // ---- the boot chain ---------------------------------------------------------
 
 struct Keys {
@@ -338,6 +374,8 @@ fn defensive_suite() {
         ("Control task hangs with the pumps on", Box::new(control_hangs)),
         ("Level transmitter: broken wire", Box::new(broken_wire)),
         ("Level transmitter: stuck", Box::new(stuck_sensor)),
+        ("Malformed Modbus frames", Box::new(malformed_frames)),
+        ("Field bus cable cut", Box::new(bus_cut)),
     ];
     if kit::fast_mode() {
         // The boot cases and the slow plant cases are left to the full run.

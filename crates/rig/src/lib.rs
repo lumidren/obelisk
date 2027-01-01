@@ -4,7 +4,10 @@
 //! flash, the analog converter, the contacts and the host on the console.
 //! All of them see wires, one clock cycle at a time. [`works`] adds the plant.
 
+pub mod bus;
 pub mod works;
+
+use bus::Bus;
 
 use firmware::boot::Host;
 use menhir::adc::Adc;
@@ -30,6 +33,9 @@ struct Pins {
     miso: usize,
     key: usize,
     gpio: usize,
+    rs485_tx: usize,
+    rs485_de: usize,
+    rs485_rx: usize,
 }
 
 pub struct Rig {
@@ -37,6 +43,7 @@ pub struct Rig {
     pub flash: Flash,
     pub adc: Adc,
     pub host: Host,
+    pub bus: Bus,
     pins: Pins,
     from_soc: LineRx,
     to_soc: LineTx,
@@ -49,6 +56,7 @@ pub struct Saved {
     pub sim: Snapshot,
     adc: Adc,
     host: Host,
+    bus: Bus,
     from_soc: LineRx,
     to_soc: LineTx,
 }
@@ -70,12 +78,16 @@ impl Rig {
             miso: inp("spi_miso"),
             key: inp("key"),
             gpio: inp("gpio_in"),
+            rs485_tx: out("rs485_tx"),
+            rs485_de: out("rs485_de"),
+            rs485_rx: inp("rs485_rx"),
         };
         Rig {
             soc,
             flash,
             adc: Adc::default(),
             host: Host::default(),
+            bus: Bus::new(Vec::new()),
             pins,
             from_soc: LineRx::new(CONSOLE_BIT, Parity::None),
             to_soc: LineTx::new(CONSOLE_BIT, Parity::None),
@@ -87,6 +99,7 @@ impl Rig {
             sim: self.soc.sim.snapshot(),
             adc: self.adc.clone(),
             host: self.host.clone(),
+            bus: self.bus.clone(),
             from_soc: self.from_soc.clone(),
             to_soc: self.to_soc.clone(),
         }
@@ -96,6 +109,7 @@ impl Rig {
         self.soc.sim.restore(&s.sim);
         self.adc = s.adc.clone();
         self.host = s.host.clone();
+        self.bus = s.bus.clone();
         self.from_soc = s.from_soc.clone();
         self.to_soc = s.to_soc.clone();
     }
@@ -143,6 +157,9 @@ impl Rig {
         }
         let level = self.to_soc.level();
         self.soc.sim.set_input(self.pins.uart_rx, level as u64);
+        let (tx, drive) = (self.soc.last_out(self.pins.rs485_tx), self.soc.last_out(self.pins.rs485_de));
+        let level = self.bus.step(tx != 0, drive != 0);
+        self.soc.sim.set_input(self.pins.rs485_rx, level as u64);
         rt
     }
 }

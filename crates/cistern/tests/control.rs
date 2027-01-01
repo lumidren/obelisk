@@ -78,6 +78,10 @@ impl Loop {
         for (i, s) in self.plant.sensors.iter().enumerate() {
             self.m.ram[self.input + 1 + i] = s.microamps() as u32;
         }
+        // What the communication task would bring: both stations answer.
+        self.m.ram[self.input + 8] = 3;
+        self.m.ram[self.input + 9] = (1000.0 * self.plant.v101) as u32;
+        self.m.ram[self.input + 10] = 50;
         self.io.0.clear();
         while self.io.0.len() < 2 {
             let r = self.m.step(&mut self.io);

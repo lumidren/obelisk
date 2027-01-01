@@ -20,11 +20,13 @@ fn main() {
     var last: u32 = 0;
     while true {
         if receive(0, report) != 0 {
-            var now: u32 = (report[10] & 15) | ((info(3, 1) & 15) << 4);
+            var now: u32 = (report[10] & 0xFF) | ((info(3, 1) & 15) << 8);
             if now != last {
                 last = now;
-                put('t'); digit(now & 15);
-                put('f'); digit(now >> 4);
+                put('t');
+                if (now & 0xF0) != 0 { digit((now >> 4) & 15); }
+                digit(now & 15);
+                put('f'); digit(now >> 8);
                 put(10);
             }
         }

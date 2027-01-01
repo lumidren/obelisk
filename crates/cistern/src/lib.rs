@@ -17,6 +17,8 @@
 //! Units: metres, seconds, cubic metres, milligrams per litre (which equals
 //! grams per cubic metre).
 
+pub mod modbus;
+
 use kit::Rng;
 
 const G: f64 = 9.81;

@@ -1,14 +1,30 @@
 //! The controller connected to the simulated water plant by plain wires:
 //! loop currents on the analog converter, buttons on the digital inputs,
-//! valve and pumps on the digital outputs.
+//! valve and pumps on the digital outputs. Two Modbus stations hang on the
+//! field bus: the intake, which knows where V-101 stands, and the operator
+//! panel, which sets the chlorine target and shows what goes on.
 
+use crate::bus::Bus;
 use crate::{Rig, Saved};
+use cistern::modbus::Station;
 use cistern::{Commands, Plant};
 use firmware::product::{FRAME, SCAN_MS};
 use menhir::tb::Rt;
 
 pub const START: u32 = 1;
 pub const RESET: u32 = 2;
+
+/// Places in [`Bus::stations`], and registers of the panel.
+pub const INTAKE: usize = 0;
+pub const PANEL: usize = 1;
+pub const PANEL_TARGET: usize = 0;
+pub const PANEL_DISPLAY: usize = 16;
+
+fn stations() -> Bus {
+    let mut panel = Station::new(2, 0, 21);
+    panel.holding[PANEL_TARGET] = 50;
+    Bus::new(vec![Station::new(1, 2, 0), panel])
+}
 
 pub struct Works {
     pub rig: Rig,
@@ -42,7 +58,8 @@ pub fn commands(outputs: u32) -> Commands {
 }
 
 impl Works {
-    pub fn new(rig: Rig, plant: Plant) -> Works {
+    pub fn new(mut rig: Rig, plant: Plant) -> Works {
+        rig.bus = stations();
         let next = rig.cycle();
         Works { rig, plant, buttons: START, commands: Commands::default(), alarm: false, next }
     }
@@ -59,6 +76,7 @@ impl Works {
                 self.rig.adc.set_microamps(i, s.microamps());
             }
             self.rig.contacts(self.buttons);
+            self.rig.bus.stations[INTAKE].input = vec![(1000.0 * self.plant.v101) as u16, 2000];
         }
         self.rig.step()
     }
@@ -71,14 +89,5 @@ impl Works {
         self.rig.restore(&m.rig);
         self.plant = m.plant.clone();
         (self.buttons, self.commands, self.alarm, self.next) = (m.buttons, m.commands, m.alarm, m.next);
-    }
-
-    /// The cycle at which the plant advances next; part of the state of a run.
-    pub fn next_plant_step(&self) -> u64 {
-        self.next
-    }
-
-    pub fn set_next_plant_step(&mut self, cycle: u64) {
-        self.next = cycle;
     }
 }

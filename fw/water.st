@@ -6,7 +6,11 @@
      - over each minute, the level must change by what the flow meters say
        went in and out. A transmitter that is stuck or jumps fails this.
    If a level cannot be trusted, everything that depends on it stops and
-   stays stopped until an operator presses reset. *)
+   stays stopped until an operator presses reset.
+
+   Two things come over the field bus: the chlorine the operator asks for,
+   and the position of V-101. The bus is a convenience: without it the plant
+   runs on with the last good target, and the alarm says so. *)
 PROGRAM water
 VAR
     start    AT %IX0.0 : BOOL;
@@ -18,6 +22,10 @@ VAR
     ft301    AT %IW5 : INT;
     at201    AT %IW6 : INT;
     pt301    AT %IW7 : INT;
+    intake   AT %IX8.0 : BOOL;   (* the intake station answers *)
+    panel    AT %IX8.1 : BOOL;   (* the operator panel answers *)
+    position AT %IW9 : INT;      (* V-101, thousandths open *)
+    wanted   AT %IW10 : INT;     (* chlorine, hundredths of a milligram per litre *)
 
     v101     AT %QX0.0 : BOOL;
     p101     AT %QX0.1 : BOOL;
@@ -25,20 +33,23 @@ VAR
     p301     AT %QX0.3 : BOOL;
     alarm    AT %QX0.4 : BOOL;
     rate     AT %QW1 : INT;      (* dosing, thousandths, for display *)
-    trouble  AT %QW2 : INT;      (* 1 raw level, 2 clear level, 4 flow meters, 8 chlorine *)
+    trouble  AT %QW2 : INT;      (* 1 raw level, 2 clear level, 4 flow meters, 8 chlorine, 16 valve, 32 bus *)
 
     raw, clear : REAL;           (* metres *)
     q_in, q_tr, q_out : REAL;    (* litres per second *)
     cl : REAL;                   (* milligrams per litre *)
+    target : REAL := 0.5;        (* milligrams per litre *)
     dose : REAL;
     owed : INT;                  (* thousandths of a dosing pulse not given yet *)
 
     fill, transfer, running : BOOL;
-    raw_bad, clear_bad, flow_bad, cl_bad : BOOL;
+    raw_bad, clear_bad, flow_bad, cl_bad, valve_bad : BOOL;
     raw_wire   : TON;
     clear_wire : TON;
     flow_wire  : TON;
     cl_wire    : TON;
+    valve_late : TON;
+    bus_lost   : TON;
 
     minute : TON;
     first : BOOL := TRUE;
@@ -54,7 +65,7 @@ END_VAR
     cl    := INT_TO_REAL(at201 - 4000) / 8000.0;
 
     IF reset THEN
-        raw_bad := FALSE; clear_bad := FALSE; flow_bad := FALSE; cl_bad := FALSE;
+        raw_bad := FALSE; clear_bad := FALSE; flow_bad := FALSE; cl_bad := FALSE; valve_bad := FALSE;
         first := TRUE;
     END_IF;
 
@@ -85,6 +96,12 @@ END_VAR
         first := FALSE;
     END_IF;
 
+    (* V-101 takes 8 s from end to end. One that is not there after 20 s is
+       stuck, and then only somebody at the valve can help. *)
+    valve_late(IN := intake AND ((v101 AND position < 900) OR (NOT v101 AND position > 100)), PT := T#20s);
+    IF valve_late.Q THEN valve_bad := TRUE; END_IF;
+    bus_lost(IN := NOT intake OR NOT panel, PT := T#10s);
+
     IF start THEN running := TRUE; END_IF;
 
     (* Raw tank: fill between 1.2 and 2.2 m. *)
@@ -95,10 +112,12 @@ END_VAR
     IF clear < 1.4 THEN transfer := TRUE; ELSIF clear > 2.3 THEN transfer := FALSE; END_IF;
     p101 := running AND transfer AND raw > 0.4 AND NOT raw_bad AND NOT clear_bad AND NOT flow_bad;
 
-    (* Chlorine: 0.5 mg/l in the transfer flow, corrected by what is measured
-       in the clear well. Full rate is 10 mg per second. *)
-    dose := q_tr * 0.5;
-    IF NOT cl_bad THEN dose := dose + q_tr * (0.5 - cl); END_IF;
+    (* Chlorine: the target in the transfer flow, corrected by what is measured
+       in the clear well. Full rate is 10 mg per second. A target outside 0.2
+       to 0.8 mg/l is ignored, whoever it comes from. *)
+    IF panel AND wanted >= 20 AND wanted <= 80 THEN target := INT_TO_REAL(wanted) / 100.0; END_IF;
+    dose := q_tr * target;
+    IF NOT cl_bad THEN dose := dose + q_tr * (target - cl); END_IF;
     IF dose < 0.0 THEN dose := 0.0; END_IF;
     IF dose > 10.0 THEN dose := 10.0; END_IF;
     IF p101 AND q_tr > 0.5 AND NOT cl_bad THEN rate := REAL_TO_INT(dose * 100.0); ELSE rate := 0; END_IF;
@@ -116,5 +135,7 @@ END_VAR
     IF clear_bad THEN trouble := trouble + 2; END_IF;
     IF flow_bad THEN trouble := trouble + 4; END_IF;
     IF cl_bad THEN trouble := trouble + 8; END_IF;
+    IF valve_bad THEN trouble := trouble + 16; END_IF;
+    IF bus_lost.Q THEN trouble := trouble + 32; END_IF;
     alarm := trouble <> 0;
 END_PROGRAM

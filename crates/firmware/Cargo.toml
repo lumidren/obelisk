@@ -12,6 +12,7 @@ rvasm = { path = "../rvasm" }
 lms = { path = "../lms" }
 
 [dev-dependencies]
+cistern = { path = "../cistern" }
 kit = { path = "../kit" }
 iss = { path = "../iss" }
 menhir = { path = "../menhir" }

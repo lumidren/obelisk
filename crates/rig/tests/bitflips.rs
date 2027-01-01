@@ -23,8 +23,7 @@ use firmware::{build, product, Image};
 use kit::{Json, Rng};
 use menhir::flash::Flash;
 use menhir::Cfg;
-use quarry::Snapshot;
-use rig::works::Works;
+use rig::works::{Moment, Works};
 use rig::Rig;
 
 const FRAME: u64 = product::FRAME as u64;
@@ -52,9 +51,7 @@ const FATES: [(Fate, &str); 6] = [
 struct Bench {
     image: Image,
     works: Works,
-    start: Snapshot,
-    plant: Plant,
-    next: u64,
+    start: Moment,
     golden: Vec<u32>,
     /// Scans in the undisturbed run.
     scans: u64,
@@ -75,13 +72,12 @@ impl Bench {
         while works.rig.cycle() < 25 * FRAME {
             works.step();
         }
-        // The converter and the lines must be idle, so that the simulator's
-        // state is all there is to restore.
+        // Well after the scan, so that every run begins at the same point.
         while works.rig.cycle() % FRAME != 50_000 {
             works.step();
         }
         let faults_at = image.kernel.global("faults").unwrap().addr;
-        let mut b = Bench { start: works.rig.soc.sim.snapshot(), plant: works.plant.clone(), next: works.next_plant_step(), image, works, golden: vec![], scans: 0, faults_at };
+        let mut b = Bench { start: works.save(), image, works, golden: vec![], scans: 0, faults_at };
         (b.golden, _, _, b.scans) = b.run(None);
         b
     }
@@ -90,10 +86,8 @@ impl Bench {
     /// change, whether the machine stopped safely, whether a task was
     /// restarted, and the number of scans.
     fn run(&mut self, flip: Option<&Flip>) -> (Vec<u32>, bool, bool, u64) {
-        self.works.rig.soc.sim.restore(&self.start);
-        self.works.plant = self.plant.clone();
-        self.works.set_next_plant_step(self.next);
-        let begin = self.start.cycle;
+        self.works.restore(&self.start);
+        let begin = self.start.rig.sim.cycle;
         let at = flip.map_or(u64::MAX, |f| begin + f.after);
         let mut seen = Vec::new();
         let mut unhealthy = false;
