@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1630" width="1000" height="1630" role="img" aria-label="One recorded command followed down: V-101 is told to open, through the control program, kernel, pipeline and gates to the pin">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1974" width="1000" height="1974" role="img" aria-label="One recorded command followed down: V-101 is told to open, through the control program, kernel, pipeline and gates to the pin">
 <title>One recorded command followed down: V-101 is told to open, through the control program, kernel, pipeline and gates to the pin</title>
-<style>@keyframes fall{0%{transform:translateY(0);opacity:0}6%{opacity:1}94%{opacity:1}100%{transform:translateY(1334px);opacity:0}}.pulse{animation:fall 7s linear infinite}@media (prefers-reduced-motion: reduce){.pulse{display:none}}</style>
-<path d="M30 49 V1383" fill="none" stroke="#e0611f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M30 1383 V1533" fill="none" stroke="#59636e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 7"/>
+<style>@keyframes fall{0%{transform:translateY(0);opacity:0}6%{opacity:1}94%{opacity:1}100%{transform:translateY(1512px);opacity:0}}.pulse{animation:fall 7s linear infinite}@media (prefers-reduced-motion: reduce){.pulse{display:none}}</style>
+<path d="M30 49 V1411" fill="none" stroke="#e0611f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M30 1411 V1561" fill="none" stroke="#e0611f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 7"/>
 <circle cx="30" cy="49" r="7" fill="#e0611f" stroke="#ffffff" stroke-width="2"/>
 <circle cx="30" cy="283" r="7" fill="#e0611f" stroke="#ffffff" stroke-width="2"/>
 <circle cx="30" cy="531" r="7" fill="#e0611f" stroke="#ffffff" stroke-width="2"/>
-<circle cx="30" cy="727" r="7" fill="#e0611f" stroke="#ffffff" stroke-width="2"/>
-<circle cx="30" cy="1011" r="7" fill="#e0611f" stroke="#ffffff" stroke-width="2"/>
-<circle cx="30" cy="1383" r="7" fill="#e0611f" stroke="#ffffff" stroke-width="2"/>
-<circle cx="30" cy="1533" r="6" fill="#ffffff" stroke="#59636e" stroke-width="2"/>
+<circle cx="30" cy="755" r="7" fill="#e0611f" stroke="#ffffff" stroke-width="2"/>
+<circle cx="30" cy="1039" r="7" fill="#e0611f" stroke="#ffffff" stroke-width="2"/>
+<circle cx="30" cy="1411" r="7" fill="#e0611f" stroke="#ffffff" stroke-width="2"/>
+<circle cx="30" cy="1561" r="7" fill="#e0611f" stroke="#ffffff" stroke-width="2"/>
 <circle class="pulse" cx="30" cy="49" r="3.5" fill="#1f2328"/>
 <text x="64" y="54" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">01</text>
 <text x="94" y="55" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#1f2328" text-anchor="start" font-weight="700" xml:space="preserve">Plant</text>
-<text x="984" y="54" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">V-101 is told to open at plant time 00:00:16.9</text>
+<text x="984" y="54" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">V-101 is told to open at plant time 00:00:20.2</text>
 <text x="64" y="92" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">river</text>
 <path d="M64 104 H158 M202 104 H340 V126" fill="none" stroke="#c2c9d1" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M158 88 L202 120 V88 L158 120 Z" fill="#fdeee5" stroke="#e0611f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
@@ -29,7 +29,7 @@
 <text x="375" y="238" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">T-101 raw water</text>
 <path d="M620 109 H984" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="620" y="100" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">plant time</text>
-<text x="984" y="100" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="#1f2328" text-anchor="end" font-weight="600" xml:space="preserve">00:00:16.9</text>
+<text x="984" y="100" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="#1f2328" text-anchor="end" font-weight="600" xml:space="preserve">00:00:20.2</text>
 <path d="M620 139 H984" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="620" y="130" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">raw water, T-101</text>
 <text x="984" y="130" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="14" fill="#1f2328" text-anchor="end" font-weight="600" xml:space="preserve">1.00 m</text>
@@ -42,15 +42,15 @@
 <path d="M64 250 H984" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="64" y="288" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">02</text>
 <text x="94" y="289" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#1f2328" text-anchor="start" font-weight="700" xml:space="preserve">Control program</text>
-<text x="984" y="288" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">fw/water.st line 92 decided it</text>
+<text x="984" y="288" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">fw/water.st line 109 decided it</text>
 <rect x="64" y="312" width="920" height="88" rx="5" fill="#f6f8fa"/>
-<text x="108" y="337" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">90</text>
+<text x="108" y="337" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">107</text>
 <text x="124" y="337" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">(* Raw tank: fill between 1.2 and 2.2 m. *)</text>
-<text x="108" y="361" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">91</text>
+<text x="108" y="361" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">108</text>
 <text x="124" y="361" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">IF raw &lt; 1.2 THEN fill := TRUE; ELSIF raw &gt; 2.2 THEN fill := FALSE; END_IF;</text>
 <rect x="64" y="368" width="920" height="24" rx="0" fill="#fdeee5"/>
 <rect x="64" y="368" width="4" height="24" rx="0" fill="#e0611f"/>
-<text x="108" y="385" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">92</text>
+<text x="108" y="385" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">109</text>
 <text x="124" y="385" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600" xml:space="preserve">v101 := running AND fill AND NOT raw_bad AND NOT flow_bad;</text>
 <text x="64" y="435" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">it read</text>
 <rect x="128" y="418" width="114.8" height="26" rx="4" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
@@ -64,266 +64,859 @@
 <text x="623.2" y="436" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">and stored</text>
 <rect x="703.2" y="418" width="91.1" height="26" rx="4" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
 <text x="748.75" y="435.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="600" xml:space="preserve">v101 TRUE</text>
-<text x="64" y="474" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">compiled to   sw t0, 0(a2)   at 0x800095e8, executed in cycle 16 895 738</text>
+<text x="64" y="474" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">compiled to   sw t0, 0(a2)   at 0x80009a4c, executed in cycle 20 137 823</text>
 <path d="M64 498 H984" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="64" y="536" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">03</text>
 <text x="94" y="537" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#1f2328" text-anchor="start" font-weight="700" xml:space="preserve">Kernel</text>
-<text x="984" y="536" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">frame 1: 99 799 cycles, 51 827 instructions, replayed to digest 9142a14564767fa5</text>
+<text x="984" y="536" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">frame 1: 99 799 cycles, 53 048 instructions, replayed to digest 813cb20abbcd05f7</text>
 <text x="64" y="575" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">control</text>
 <rect x="190" y="569" width="794" height="2" rx="0" fill="#d1d9e0"/>
-<rect x="190" y="560" width="83.3549" height="20" rx="2" fill="#257de0"/>
-<rect x="285.448" y="560" width="1.5" height="20" rx="2" fill="#257de0"/>
+<rect x="190" y="560" width="27.2254" height="20" rx="2" fill="#257de0"/>
+<rect x="220.822" y="560" width="60.4098" height="20" rx="2" fill="#257de0"/>
+<rect x="293.324" y="560" width="1.5" height="20" rx="2" fill="#257de0"/>
+<rect x="305.799" y="560" width="1.5" height="20" rx="2" fill="#257de0"/>
 <text x="64" y="603" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">kernel</text>
 <rect x="190" y="597" width="794" height="2" rx="0" fill="#d1d9e0"/>
-<rect x="273.379" y="588" width="12.0454" height="20" rx="2" fill="#c2c9d1"/>
-<rect x="285.703" y="588" width="381.752" height="20" rx="2" fill="#c2c9d1"/>
-<rect x="668.72" y="588" width="5.96699" height="20" rx="2" fill="#c2c9d1"/>
-<rect x="675.212" y="588" width="3.50859" height="20" rx="2" fill="#c2c9d1"/>
-<rect x="679.158" y="588" width="304.842" height="20" rx="2" fill="#c2c9d1"/>
-<text x="64" y="631" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">diagnostics</text>
+<rect x="217.249" y="588" width="3.54837" height="20" rx="2" fill="#c2c9d1"/>
+<rect x="281.255" y="588" width="12.0454" height="20" rx="2" fill="#c2c9d1"/>
+<rect x="293.73" y="588" width="12.0454" height="20" rx="2" fill="#c2c9d1"/>
+<rect x="306.054" y="588" width="281.841" height="20" rx="2" fill="#c2c9d1"/>
+<rect x="610.052" y="588" width="3.10284" height="20" rx="2" fill="#c2c9d1"/>
+<rect x="613.975" y="588" width="6.38071" height="20" rx="2" fill="#c2c9d1"/>
+<rect x="620.634" y="588" width="166.161" height="20" rx="2" fill="#c2c9d1"/>
+<rect x="788.06" y="588" width="5.96699" height="20" rx="2" fill="#c2c9d1"/>
+<rect x="794.552" y="588" width="3.50859" height="20" rx="2" fill="#c2c9d1"/>
+<rect x="798.498" y="588" width="185.502" height="20" rx="2" fill="#c2c9d1"/>
+<text x="64" y="631" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">communication</text>
 <rect x="190" y="625" width="794" height="2" rx="0" fill="#d1d9e0"/>
-<rect x="667.479" y="616" width="1.5" height="20" rx="2" fill="#c2c9d1"/>
-<rect x="674.711" y="616" width="1.5" height="20" rx="2" fill="#c2c9d1"/>
-<rect x="678.745" y="616" width="1.5" height="20" rx="2" fill="#c2c9d1"/>
-<path d="M263.0 554 V644" fill="none" stroke="#e0611f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M270.0 554 V644" fill="none" stroke="#e0611f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="277.02" y="664" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">+9 178  the statement runs</text>
-<text x="277.02" y="682" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">+10 056  the output word is written</text>
-<text x="984" y="664" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">one frame, 99 799 cycles</text>
-<path d="M64 694 H984" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="64" y="732" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">04</text>
-<text x="94" y="733" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#1f2328" text-anchor="start" font-weight="700" xml:space="preserve">Processor</text>
-<text x="984" y="732" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">sw t0, 0(a0)  at 0x8000a2b0 writes 0x09 to the output device at 0x10000700</text>
-<text x="228.667" y="768" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 896 613</text>
-<text x="366" y="768" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 896 614</text>
-<text x="503.333" y="768" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 896 615</text>
-<text x="640.667" y="768" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="700" xml:space="preserve">16 896 616</text>
-<text x="778" y="768" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 896 617</text>
-<text x="915.333" y="768" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 896 618</text>
-<text x="64" y="799" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">Fetch</text>
-<rect x="163" y="780" width="131.333" height="28" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
-<text x="228.667" y="798.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="600" xml:space="preserve">0x8000a2b0</text>
-<rect x="300.333" y="780" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="366" y="798.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">0x8000a2b4</text>
-<rect x="437.667" y="780" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="503.333" y="798.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">0x8000a2b8</text>
-<rect x="575" y="780" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="640.667" y="798.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">0x8000a2bc</text>
-<rect x="712.333" y="780" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="778" y="798.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">0x8000a2c0</text>
-<rect x="849.667" y="780" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="915.333" y="798.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">0x8000a2c4</text>
-<text x="64" y="833" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">Decode</text>
-<rect x="163" y="814" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="228.667" y="832.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">li a0, 0x10000700</text>
-<rect x="300.333" y="814" width="131.333" height="28" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
-<text x="366" y="832.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="600" xml:space="preserve">sw t0, 0(a0)</text>
-<rect x="437.667" y="814" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="503.333" y="832.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">li t0, 0</text>
-<rect x="575" y="814" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="640.667" y="832.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">sw t0, -12(s0)</text>
-<rect x="712.333" y="814" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="778" y="832.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">lw t0, -12(s0)</text>
-<rect x="849.667" y="814" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="915.333" y="832.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">li t1, 8</text>
-<text x="64" y="867" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">Execute</text>
-<rect x="163" y="848" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="228.667" y="866.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">li a0, 0x10000700</text>
-<rect x="300.333" y="848" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="366" y="866.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">li a0, 0x10000700</text>
-<rect x="437.667" y="848" width="131.333" height="28" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
-<text x="503.333" y="866.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="600" xml:space="preserve">sw t0, 0(a0)</text>
-<rect x="575" y="848" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="640.667" y="866.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">li t0, 0</text>
-<rect x="712.333" y="848" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="778" y="866.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">sw t0, -12(s0)</text>
-<rect x="849.667" y="848" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="915.333" y="866.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">lw t0, -12(s0)</text>
-<text x="64" y="901" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">Memory</text>
-<rect x="163" y="882" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="228.667" y="900.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">lw t0, 0(a2)</text>
-<rect x="300.333" y="882" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="366" y="900.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">li a0, 0x10000700</text>
-<rect x="437.667" y="882" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="503.333" y="900.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">li a0, 0x10000700</text>
-<rect x="575" y="882" width="131.333" height="28" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
-<text x="640.667" y="900.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="600" xml:space="preserve">sw t0, 0(a0)</text>
-<rect x="712.333" y="882" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="778" y="900.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">li t0, 0</text>
-<rect x="849.667" y="882" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="915.333" y="900.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">sw t0, -12(s0)</text>
-<text x="64" y="935" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">Output pins</text>
-<rect x="163" y="916" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="228.667" y="934.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">0x00</text>
-<rect x="300.333" y="916" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="366" y="934.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">0x00</text>
-<rect x="437.667" y="916" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="503.333" y="934.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">0x00</text>
-<rect x="575" y="916" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="640.667" y="934.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">0x00</text>
-<rect x="712.333" y="916" width="131.333" height="28" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
-<text x="778" y="934.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="600" xml:space="preserve">0x09</text>
-<rect x="849.667" y="916" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
-<text x="915.333" y="934.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">0x09</text>
-<text x="64" y="964" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">Each column is one clock cycle, read back from the pipeline registers of the design.</text>
-<path d="M64 978 H984" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="64" y="1016" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">05</text>
-<text x="94" y="1017" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#1f2328" text-anchor="start" font-weight="700" xml:space="preserve">Gates</text>
-<text x="984" y="1016" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">31 nearest of 2 499 gates in front of flip-flop out.data[0], cycle 16 896 616</text>
-<path d="M866.0 1222.0 C880.0 1222.0 876.0 1188.0 890.0 1188.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M630.0 1154.0 C644.0 1154.0 640.0 1171.0 654.0 1171.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M512.0 1154.0 C526.0 1154.0 522.0 1154.0 536.0 1154.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M512.0 1188.0 C526.0 1188.0 522.0 1154.0 536.0 1154.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M512.0 1222.0 C526.0 1222.0 522.0 1188.0 536.0 1188.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M394.0 1103.0 C408.0 1103.0 404.0 1154.0 418.0 1154.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M394.0 1137.0 C408.0 1137.0 404.0 1154.0 418.0 1154.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M394.0 1171.0 C408.0 1171.0 404.0 1188.0 418.0 1188.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M394.0 1205.0 C408.0 1205.0 404.0 1188.0 418.0 1188.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M394.0 1239.0 C408.0 1239.0 404.0 1222.0 418.0 1222.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M394.0 1273.0 C408.0 1273.0 404.0 1222.0 418.0 1222.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M276.0 1064.4 C290.0 1064.4 286.0 1103.0 300.0 1103.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M276.0 1089.1 C290.0 1089.1 286.0 1103.0 300.0 1103.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M276.0 1113.8 C290.0 1113.8 286.0 1137.0 300.0 1137.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M276.0 1138.5 C290.0 1138.5 286.0 1137.0 300.0 1137.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M276.0 1163.3 C290.0 1163.3 286.0 1171.0 300.0 1171.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M276.0 1188.0 C290.0 1188.0 286.0 1171.0 300.0 1171.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M276.0 1212.7 C290.0 1212.7 286.0 1205.0 300.0 1205.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M276.0 1237.5 C290.0 1237.5 286.0 1205.0 300.0 1205.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M276.0 1286.9 C290.0 1286.9 286.0 1273.0 300.0 1273.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M276.0 1311.6 C290.0 1311.6 286.0 1273.0 300.0 1273.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M866.0 1154.0 C880.0 1154.0 876.0 1188.0 890.0 1188.0" fill="none" stroke="#e0611f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M866.0 1188.0 C880.0 1188.0 876.0 1188.0 890.0 1188.0" fill="none" stroke="#e0611f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M748.0 1171.0 C762.0 1171.0 758.0 1154.0 772.0 1154.0" fill="none" stroke="#e0611f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M748.0 1205.0 C762.0 1205.0 758.0 1154.0 772.0 1154.0" fill="none" stroke="#e0611f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M630.0 1188.0 C644.0 1188.0 640.0 1205.0 654.0 1205.0" fill="none" stroke="#e0611f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M630.0 1222.0 C644.0 1222.0 640.0 1205.0 654.0 1205.0" fill="none" stroke="#e0611f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M276.0 1262.2 C290.0 1262.2 286.0 1239.0 300.0 1239.0" fill="none" stroke="#e0611f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M158.0 1171.0 C172.0 1171.0 168.0 1286.9 182.0 1286.9" fill="none" stroke="#e0611f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M158.0 1205.0 C172.0 1205.0 168.0 1311.6 182.0 1311.6" fill="none" stroke="#e0611f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="890" y="1178" width="94" height="20" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
-<text x="896" y="1192" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">MUX</text>
-<text x="978" y="1192" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">1</text>
-<rect x="772" y="1144" width="94" height="20" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
-<text x="778" y="1158" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">AND</text>
-<text x="860" y="1158" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">1</text>
-<rect x="772" y="1178" width="94" height="20" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
-<text x="778" y="1192" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">mem.wdata[0]</text>
-<text x="860" y="1192" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">1</text>
-<rect x="772" y="1212" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
-<text x="778" y="1226" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">out.data[0]</text>
-<text x="860" y="1226" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
-<rect x="654" y="1161" width="94" height="20" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
-<text x="660" y="1175" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">NOT</text>
-<text x="742" y="1175" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">1</text>
-<rect x="654" y="1195" width="94" height="20" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
-<text x="660" y="1209" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">AND</text>
-<text x="742" y="1209" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">1</text>
-<rect x="536" y="1144" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
-<text x="542" y="1158" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">OR</text>
-<text x="624" y="1158" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
-<rect x="536" y="1178" width="94" height="20" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
-<text x="542" y="1192" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">NOT</text>
-<text x="624" y="1192" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">1</text>
-<path d="M524.0 1222.0 H536.0" fill="none" stroke="#59636e" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 3"/>
-<rect x="536" y="1212" width="94" height="20" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
-<text x="542" y="1226" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">mem.mmio_we</text>
-<text x="624" y="1226" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">1</text>
-<rect x="418" y="1144" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
-<text x="424" y="1158" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">OR</text>
-<text x="506" y="1158" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
-<rect x="418" y="1178" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
-<text x="424" y="1192" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">OR</text>
-<text x="506" y="1192" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
-<rect x="418" y="1212" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
-<text x="424" y="1226" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">OR</text>
-<text x="506" y="1226" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
-<rect x="300" y="1093" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
-<text x="306" y="1107" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">OR</text>
-<text x="388" y="1107" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
-<rect x="300" y="1127" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
-<text x="306" y="1141" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">OR</text>
-<text x="388" y="1141" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
-<rect x="300" y="1161" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
-<text x="306" y="1175" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">OR</text>
-<text x="388" y="1175" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
-<rect x="300" y="1195" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
-<text x="306" y="1209" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">OR</text>
-<text x="388" y="1209" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
-<rect x="300" y="1229" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
-<text x="306" y="1243" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">NOT</text>
-<text x="388" y="1243" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
-<rect x="300" y="1263" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
-<text x="306" y="1277" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">OR</text>
-<text x="388" y="1277" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
-<rect x="182" y="1054.36" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
-<text x="188" y="1068.36" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">m_result[0]</text>
-<text x="270" y="1068.36" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
-<rect x="182" y="1079.09" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
-<text x="188" y="1093.09" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">m_result[1]</text>
-<text x="270" y="1093.09" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
-<rect x="182" y="1103.82" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
-<text x="188" y="1117.82" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">m_result[2]</text>
-<text x="270" y="1117.82" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
-<rect x="182" y="1128.55" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
-<text x="188" y="1142.55" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">m_result[3]</text>
-<text x="270" y="1142.55" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
-<rect x="182" y="1153.27" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
-<text x="188" y="1167.27" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">m_result[4]</text>
-<text x="270" y="1167.27" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
-<rect x="182" y="1178" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
-<text x="188" y="1192" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">m_result[5]</text>
-<text x="270" y="1192" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
-<rect x="182" y="1202.73" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
-<text x="188" y="1216.73" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">m_result[6]</text>
-<text x="270" y="1216.73" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
-<rect x="182" y="1227.45" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
-<text x="188" y="1241.45" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">m_result[7]</text>
-<text x="270" y="1241.45" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
-<rect x="182" y="1252.18" width="94" height="20" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
-<text x="188" y="1266.18" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">m_result[8]</text>
-<text x="270" y="1266.18" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">1</text>
-<rect x="182" y="1276.91" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
-<text x="188" y="1290.91" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">NOT</text>
-<text x="270" y="1290.91" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
-<rect x="182" y="1301.64" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
-<text x="188" y="1315.64" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">NOT</text>
-<text x="270" y="1315.64" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
-<rect x="64" y="1161" width="94" height="20" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
-<text x="70" y="1175" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">m_result[9]</text>
-<text x="152" y="1175" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">1</text>
-<rect x="64" y="1195" width="94" height="20" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
-<text x="70" y="1209" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">m_result[10]</text>
-<text x="152" y="1209" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">1</text>
-<path d="M937.0 1198.0 V1232.0" fill="none" stroke="#e0611f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="864" y="1232" width="120" height="42" rx="3" fill="#ffffff" stroke="#e0611f" stroke-width="2"/>
-<text x="924" y="1250" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">flip-flop</text>
-<text x="924" y="1266" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="700" xml:space="preserve">out.data[0]</text>
-<rect x="64" y="1326" width="14" height="14" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
-<text x="86" y="1338" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">carries 1</text>
-<rect x="164" y="1326" width="14" height="14" rx="3" fill="#ffffff" stroke="#c2c9d1"/>
-<text x="186" y="1338" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">carries 0</text>
-<text x="984" y="1338" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">root gate described at crates/menhir/src/periph.rs:156</text>
-<path d="M64 1350 H984" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="64" y="1388" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">06</text>
-<text x="94" y="1389" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#1f2328" text-anchor="start" font-weight="700" xml:space="preserve">Pin</text>
-<text x="984" y="1388" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">out_pins[0] changes one cycle after the store</text>
-<text x="64" y="1450" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">V-101</text>
-<text x="228.667" y="1486" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 896 613</text>
-<text x="366" y="1486" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 896 614</text>
-<path d="M297.3 1422 V1468" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="503.333" y="1486" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 896 615</text>
-<path d="M434.7 1422 V1468" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="640.667" y="1486" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 896 616</text>
-<path d="M572.0 1422 V1468" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="778" y="1486" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 896 617</text>
-<path d="M709.3 1422 V1468" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="915.333" y="1486" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">16 896 618</text>
-<path d="M846.7 1422 V1468" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M160.0 1462 H297.3 V1462 H434.7 V1462 H572.0 V1462 H709.3 V1428 H846.7 V1428 H984.0" fill="none" stroke="#e0611f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M64 1500 H984" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="64" y="1538" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">07</text>
-<text x="94" y="1539" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#59636e" text-anchor="start" font-weight="700" xml:space="preserve">Copper</text>
-<text x="984" y="1538" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">not built yet</text>
-<text x="94" y="1566" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">The board is the next milestone. Until it exists the trail ends at the pin.</text>
-<text x="64" y="1614" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">Drawn by scripts/figures.py from results/journey.json: one command of a recorded run (seed 5). Nothing in it is typed in.</text>
+<rect x="587.919" y="616" width="22.1097" height="20" rx="2" fill="#c2c9d1"/>
+<rect x="613.179" y="616" width="1.5" height="20" rx="2" fill="#c2c9d1"/>
+<rect x="620.379" y="616" width="1.5" height="20" rx="2" fill="#c2c9d1"/>
+<text x="64" y="659" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">diagnostics</text>
+<rect x="190" y="653" width="794" height="2" rx="0" fill="#d1d9e0"/>
+<rect x="786.819" y="644" width="1.5" height="20" rx="2" fill="#c2c9d1"/>
+<rect x="794.051" y="644" width="1.5" height="20" rx="2" fill="#c2c9d1"/>
+<rect x="798.084" y="644" width="1.5" height="20" rx="2" fill="#c2c9d1"/>
+<path d="M270.5 554 V672" fill="none" stroke="#e0611f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M277.9 554 V672" fill="none" stroke="#e0611f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="284.523" y="692" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">+10 121  the statement runs</text>
+<text x="284.523" y="710" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">+11 046  the output word is written</text>
+<text x="984" y="692" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">one frame, 99 799 cycles</text>
+<path d="M64 722 H984" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="64" y="760" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">04</text>
+<text x="94" y="761" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#1f2328" text-anchor="start" font-weight="700" xml:space="preserve">Processor</text>
+<text x="984" y="760" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">sw t0, 0(a0)  at 0x8000ab2c writes 0x09 to the output device at 0x10000700</text>
+<text x="228.667" y="796" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">20 138 745</text>
+<text x="366" y="796" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">20 138 746</text>
+<text x="503.333" y="796" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">20 138 747</text>
+<text x="640.667" y="796" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="700" xml:space="preserve">20 138 748</text>
+<text x="778" y="796" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">20 138 749</text>
+<text x="915.333" y="796" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">20 138 750</text>
+<text x="64" y="827" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">Fetch</text>
+<rect x="163" y="808" width="131.333" height="28" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
+<text x="228.667" y="826.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="600" xml:space="preserve">0x8000ab2c</text>
+<rect x="300.333" y="808" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="366" y="826.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">0x8000ab30</text>
+<rect x="437.667" y="808" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="503.333" y="826.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">0x8000ab34</text>
+<rect x="575" y="808" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="640.667" y="826.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">0x8000ab38</text>
+<rect x="712.333" y="808" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="778" y="826.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">0x8000ab3c</text>
+<rect x="849.667" y="808" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="915.333" y="826.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">0x8000ab40</text>
+<text x="64" y="861" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">Decode</text>
+<rect x="163" y="842" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="228.667" y="860.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">li a0, 0x10000700</text>
+<rect x="300.333" y="842" width="131.333" height="28" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
+<text x="366" y="860.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="600" xml:space="preserve">sw t0, 0(a0)</text>
+<rect x="437.667" y="842" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="503.333" y="860.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">li t0, 0</text>
+<rect x="575" y="842" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="640.667" y="860.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">sw t0, -12(s0)</text>
+<rect x="712.333" y="842" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="778" y="860.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">lw t0, -12(s0)</text>
+<rect x="849.667" y="842" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="915.333" y="860.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">li t1, 8</text>
+<text x="64" y="895" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">Execute</text>
+<rect x="163" y="876" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="228.667" y="894.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">li a0, 0x10000700</text>
+<rect x="300.333" y="876" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="366" y="894.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">li a0, 0x10000700</text>
+<rect x="437.667" y="876" width="131.333" height="28" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
+<text x="503.333" y="894.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="600" xml:space="preserve">sw t0, 0(a0)</text>
+<rect x="575" y="876" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="640.667" y="894.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">li t0, 0</text>
+<rect x="712.333" y="876" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="778" y="894.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">sw t0, -12(s0)</text>
+<rect x="849.667" y="876" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="915.333" y="894.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">lw t0, -12(s0)</text>
+<text x="64" y="929" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">Memory</text>
+<rect x="163" y="910" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="228.667" y="928.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">lw t0, 0(a2)</text>
+<rect x="300.333" y="910" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="366" y="928.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">li a0, 0x10000700</text>
+<rect x="437.667" y="910" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="503.333" y="928.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">li a0, 0x10000700</text>
+<rect x="575" y="910" width="131.333" height="28" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
+<text x="640.667" y="928.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="600" xml:space="preserve">sw t0, 0(a0)</text>
+<rect x="712.333" y="910" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="778" y="928.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">li t0, 0</text>
+<rect x="849.667" y="910" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="915.333" y="928.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">sw t0, -12(s0)</text>
+<text x="64" y="963" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">Output pins</text>
+<rect x="163" y="944" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="228.667" y="962.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">0x00</text>
+<rect x="300.333" y="944" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="366" y="962.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">0x00</text>
+<rect x="437.667" y="944" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="503.333" y="962.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">0x00</text>
+<rect x="575" y="944" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="640.667" y="962.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">0x00</text>
+<rect x="712.333" y="944" width="131.333" height="28" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
+<text x="778" y="962.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="600" xml:space="preserve">0x09</text>
+<rect x="849.667" y="944" width="131.333" height="28" rx="3" fill="#f6f8fa"/>
+<text x="915.333" y="962.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">0x09</text>
+<text x="64" y="992" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">Each column is one clock cycle, read back from the pipeline registers of the design.</text>
+<path d="M64 1006 H984" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="64" y="1044" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">05</text>
+<text x="94" y="1045" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#1f2328" text-anchor="start" font-weight="700" xml:space="preserve">Gates</text>
+<text x="984" y="1044" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">31 nearest of 2 499 gates in front of flip-flop out.data[0], cycle 20 138 748</text>
+<path d="M866.0 1250.0 C880.0 1250.0 876.0 1216.0 890.0 1216.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M630.0 1182.0 C644.0 1182.0 640.0 1199.0 654.0 1199.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M512.0 1182.0 C526.0 1182.0 522.0 1182.0 536.0 1182.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M512.0 1216.0 C526.0 1216.0 522.0 1182.0 536.0 1182.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M512.0 1250.0 C526.0 1250.0 522.0 1216.0 536.0 1216.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M394.0 1131.0 C408.0 1131.0 404.0 1182.0 418.0 1182.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M394.0 1165.0 C408.0 1165.0 404.0 1182.0 418.0 1182.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M394.0 1199.0 C408.0 1199.0 404.0 1216.0 418.0 1216.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M394.0 1233.0 C408.0 1233.0 404.0 1216.0 418.0 1216.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M394.0 1267.0 C408.0 1267.0 404.0 1250.0 418.0 1250.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M394.0 1301.0 C408.0 1301.0 404.0 1250.0 418.0 1250.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M276.0 1092.4 C290.0 1092.4 286.0 1131.0 300.0 1131.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M276.0 1117.1 C290.0 1117.1 286.0 1131.0 300.0 1131.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M276.0 1141.8 C290.0 1141.8 286.0 1165.0 300.0 1165.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M276.0 1166.5 C290.0 1166.5 286.0 1165.0 300.0 1165.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M276.0 1191.3 C290.0 1191.3 286.0 1199.0 300.0 1199.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M276.0 1216.0 C290.0 1216.0 286.0 1199.0 300.0 1199.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M276.0 1240.7 C290.0 1240.7 286.0 1233.0 300.0 1233.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M276.0 1265.5 C290.0 1265.5 286.0 1233.0 300.0 1233.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M276.0 1314.9 C290.0 1314.9 286.0 1301.0 300.0 1301.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M276.0 1339.6 C290.0 1339.6 286.0 1301.0 300.0 1301.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M866.0 1182.0 C880.0 1182.0 876.0 1216.0 890.0 1216.0" fill="none" stroke="#e0611f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M866.0 1216.0 C880.0 1216.0 876.0 1216.0 890.0 1216.0" fill="none" stroke="#e0611f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M748.0 1199.0 C762.0 1199.0 758.0 1182.0 772.0 1182.0" fill="none" stroke="#e0611f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M748.0 1233.0 C762.0 1233.0 758.0 1182.0 772.0 1182.0" fill="none" stroke="#e0611f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M630.0 1216.0 C644.0 1216.0 640.0 1233.0 654.0 1233.0" fill="none" stroke="#e0611f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M630.0 1250.0 C644.0 1250.0 640.0 1233.0 654.0 1233.0" fill="none" stroke="#e0611f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M276.0 1290.2 C290.0 1290.2 286.0 1267.0 300.0 1267.0" fill="none" stroke="#e0611f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M158.0 1199.0 C172.0 1199.0 168.0 1314.9 182.0 1314.9" fill="none" stroke="#e0611f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M158.0 1233.0 C172.0 1233.0 168.0 1339.6 182.0 1339.6" fill="none" stroke="#e0611f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="890" y="1206" width="94" height="20" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
+<text x="896" y="1220" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">MUX</text>
+<text x="978" y="1220" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">1</text>
+<rect x="772" y="1172" width="94" height="20" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
+<text x="778" y="1186" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">AND</text>
+<text x="860" y="1186" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">1</text>
+<rect x="772" y="1206" width="94" height="20" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
+<text x="778" y="1220" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">mem.wdata[0]</text>
+<text x="860" y="1220" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">1</text>
+<rect x="772" y="1240" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
+<text x="778" y="1254" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">out.data[0]</text>
+<text x="860" y="1254" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
+<rect x="654" y="1189" width="94" height="20" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
+<text x="660" y="1203" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">NOT</text>
+<text x="742" y="1203" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">1</text>
+<rect x="654" y="1223" width="94" height="20" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
+<text x="660" y="1237" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">AND</text>
+<text x="742" y="1237" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">1</text>
+<rect x="536" y="1172" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
+<text x="542" y="1186" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">OR</text>
+<text x="624" y="1186" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
+<rect x="536" y="1206" width="94" height="20" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
+<text x="542" y="1220" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">NOT</text>
+<text x="624" y="1220" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">1</text>
+<path d="M524.0 1250.0 H536.0" fill="none" stroke="#59636e" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 3"/>
+<rect x="536" y="1240" width="94" height="20" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
+<text x="542" y="1254" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">mem.mmio_we</text>
+<text x="624" y="1254" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">1</text>
+<rect x="418" y="1172" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
+<text x="424" y="1186" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">OR</text>
+<text x="506" y="1186" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
+<rect x="418" y="1206" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
+<text x="424" y="1220" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">OR</text>
+<text x="506" y="1220" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
+<rect x="418" y="1240" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
+<text x="424" y="1254" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">OR</text>
+<text x="506" y="1254" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
+<rect x="300" y="1121" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
+<text x="306" y="1135" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">OR</text>
+<text x="388" y="1135" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
+<rect x="300" y="1155" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
+<text x="306" y="1169" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">OR</text>
+<text x="388" y="1169" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
+<rect x="300" y="1189" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
+<text x="306" y="1203" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">OR</text>
+<text x="388" y="1203" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
+<rect x="300" y="1223" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
+<text x="306" y="1237" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">OR</text>
+<text x="388" y="1237" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
+<rect x="300" y="1257" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
+<text x="306" y="1271" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">NOT</text>
+<text x="388" y="1271" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
+<rect x="300" y="1291" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
+<text x="306" y="1305" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">OR</text>
+<text x="388" y="1305" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
+<rect x="182" y="1082.36" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
+<text x="188" y="1096.36" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">m_result[0]</text>
+<text x="270" y="1096.36" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
+<rect x="182" y="1107.09" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
+<text x="188" y="1121.09" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">m_result[1]</text>
+<text x="270" y="1121.09" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
+<rect x="182" y="1131.82" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
+<text x="188" y="1145.82" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">m_result[2]</text>
+<text x="270" y="1145.82" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
+<rect x="182" y="1156.55" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
+<text x="188" y="1170.55" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">m_result[3]</text>
+<text x="270" y="1170.55" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
+<rect x="182" y="1181.27" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
+<text x="188" y="1195.27" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">m_result[4]</text>
+<text x="270" y="1195.27" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
+<rect x="182" y="1206" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
+<text x="188" y="1220" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">m_result[5]</text>
+<text x="270" y="1220" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
+<rect x="182" y="1230.73" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
+<text x="188" y="1244.73" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">m_result[6]</text>
+<text x="270" y="1244.73" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
+<rect x="182" y="1255.45" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
+<text x="188" y="1269.45" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">m_result[7]</text>
+<text x="270" y="1269.45" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
+<rect x="182" y="1280.18" width="94" height="20" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
+<text x="188" y="1294.18" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">m_result[8]</text>
+<text x="270" y="1294.18" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">1</text>
+<rect x="182" y="1304.91" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
+<text x="188" y="1318.91" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">NOT</text>
+<text x="270" y="1318.91" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
+<rect x="182" y="1329.64" width="94" height="20" rx="3" fill="#ffffff" stroke="#c2c9d1" stroke-width="1"/>
+<text x="188" y="1343.64" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">NOT</text>
+<text x="270" y="1343.64" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#59636e" text-anchor="end" font-weight="700" xml:space="preserve">0</text>
+<rect x="64" y="1189" width="94" height="20" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
+<text x="70" y="1203" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">m_result[9]</text>
+<text x="152" y="1203" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">1</text>
+<rect x="64" y="1223" width="94" height="20" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
+<text x="70" y="1237" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">m_result[10]</text>
+<text x="152" y="1237" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="11" fill="#1f2328" text-anchor="end" font-weight="700" xml:space="preserve">1</text>
+<path d="M937.0 1226.0 V1260.0" fill="none" stroke="#e0611f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="864" y="1260" width="120" height="42" rx="3" fill="#ffffff" stroke="#e0611f" stroke-width="2"/>
+<text x="924" y="1278" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">flip-flop</text>
+<text x="924" y="1294" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="700" xml:space="preserve">out.data[0]</text>
+<rect x="64" y="1354" width="14" height="14" rx="3" fill="#fdeee5" stroke="#e0611f" stroke-width="1.5"/>
+<text x="86" y="1366" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">carries 1</text>
+<rect x="164" y="1354" width="14" height="14" rx="3" fill="#ffffff" stroke="#c2c9d1"/>
+<text x="186" y="1366" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">carries 0</text>
+<text x="984" y="1366" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">root gate described at crates/menhir/src/periph.rs:156</text>
+<path d="M64 1378 H984" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="64" y="1416" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">06</text>
+<text x="94" y="1417" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#1f2328" text-anchor="start" font-weight="700" xml:space="preserve">Pin</text>
+<text x="984" y="1416" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">out_pins[0] changes one cycle after the store</text>
+<text x="64" y="1478" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">V-101</text>
+<text x="228.667" y="1514" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">20 138 745</text>
+<text x="366" y="1514" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">20 138 746</text>
+<path d="M297.3 1450 V1496" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="503.333" y="1514" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">20 138 747</text>
+<path d="M434.7 1450 V1496" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="640.667" y="1514" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">20 138 748</text>
+<path d="M572.0 1450 V1496" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="778" y="1514" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">20 138 749</text>
+<path d="M709.3 1450 V1496" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="915.333" y="1514" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400" xml:space="preserve">20 138 750</text>
+<path d="M846.7 1450 V1496" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M160.0 1490 H297.3 V1490 H434.7 V1490 H572.0 V1490 H709.3 V1456 H846.7 V1456 H984.0" fill="none" stroke="#e0611f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64 1528 H984" fill="none" stroke="#d1d9e0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="64" y="1566" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">07</text>
+<text x="94" y="1567" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#1f2328" text-anchor="start" font-weight="700" xml:space="preserve">Copper</text>
+<text x="984" y="1566" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">FPGA ball U2 to terminal OUTPUTS 0, on the routed board OBELISK-1, which is not built</text>
+<clipPath id="board"><rect x="64" y="1584" width="920" height="290" rx="5"/></clipPath>
+<rect x="64" y="1584" width="920" height="290" rx="5" fill="#f6f8fa"/>
+<g clip-path="url(#board)">
+<rect x="64" y="1543.04" width="920" height="255.99" rx="0" fill="#fdeee5" opacity="0.5"/>
+<text x="972" y="1789.03" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">field side, 24 V</text>
+<text x="972" y="1829.03" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">logic side, 3.3 V</text>
+<path d="M367.5 1888.3 L371.9 1888.3" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M294.3 1888.3 L298.7 1888.3" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M629.3 1832.7 L636.6 1832.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M790.2 1832.7 L797.5 1832.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M856.1 1832.7 L863.4 1832.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M921.9 1832.7 L929.2 1832.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M987.7 1832.7 L995.0 1832.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M322.1 1832.7 L329.4 1832.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M383.6 1832.7 L390.9 1832.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M445.0 1832.7 L452.3 1832.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M506.4 1832.7 L513.8 1832.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M567.9 1832.7 L575.2 1832.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M686.4 1840.0 L686.4 1834.1" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M332.4 1902.9 L339.7 1902.9" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M285.6 1910.2 L292.9 1902.9" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M740.5 1831.2 L747.8 1831.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M885.3 1821.0 L885.3 1813.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M951.1 1821.0 L951.1 1813.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M421.6 1663.0 L424.5 1663.0 L426.0 1661.5 L431.1 1657.6 L436.2 1657.1" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M420.1 1664.5 L421.6 1663.0" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M431.8 1689.3 L420.1 1677.6 L420.1 1664.5" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M431.8 1689.3 L440.5 1692.2 L433.3 1699.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M386.5 1699.6 L390.9 1699.6 L396.7 1705.4 L427.5 1705.4 L433.3 1699.6" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M370.4 1689.3 L379.0 1692.2 L386.5 1699.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M360.2 1663.0 L363.1 1663.0 L364.6 1661.5 L369.7 1657.6 L367.5 1654.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M358.7 1664.5 L360.2 1663.0" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M370.4 1689.3 L358.7 1677.6 L358.7 1664.5" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M338.2 1625.0 L367.5 1654.2" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M333.8 1625.0 L334.1 1617.6 L338.2 1625.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M313.4 1654.2 L333.8 1633.7 L333.8 1625.0" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M303.1 1658.6 L308.2 1657.6 L313.4 1654.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M297.3 1664.5 L297.3 1677.6 L298.7 1679.1 L301.7 1679.1 L309.0 1686.4" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M297.3 1664.5 L301.7 1660.1" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M301.7 1660.1 L303.1 1658.6" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M309.0 1686.4 L317.6 1692.2 L309.0 1693.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M266.5 1693.7 L309.0 1693.7" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M260.8 1696.7 L266.5 1693.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M436.2 1657.1 L487.4 1657.1" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M487.4 1657.1 L492.5 1657.6 L487.4 1658.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M481.6 1664.5 L481.6 1677.6 L483.0 1679.1 L488.9 1679.1 L494.7 1684.9" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M481.6 1664.5 L486.0 1660.1" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M486.0 1660.1 L487.4 1658.6" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M494.7 1684.9 L501.9 1692.2 L509.4 1684.9" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M607.4 1661.5 L610.3 1661.5" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M604.5 1663.0 L605.9 1661.5 L607.4 1661.5" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M509.4 1684.9 L515.2 1679.1 L592.8 1679.1 L595.7 1676.2 L595.7 1671.8 L604.5 1663.0" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M610.3 1661.5 L615.4 1657.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M604.5 1664.5 L604.5 1677.6 L605.9 1679.1 L608.8 1679.1 L616.2 1686.4" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M604.5 1664.5 L607.4 1661.5" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M616.2 1686.4 L624.8 1692.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M178.8 1736.1 L189.0 1746.4 L212.4 1746.4 L215.3 1743.4 L230.0 1743.4 L254.8 1768.3" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M254.8 1768.3 L260.8 1771.0 L266.5 1771.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M180.2 1731.7 L174.4 1732.0 L178.8 1736.1" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M266.5 1771.2 L306.0 1771.2" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M306.0 1771.2 L311.4 1766.1 L314.8 1771.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M314.8 1771.2 L320.7 1777.1 L339.7 1777.1 L347.0 1769.8 L367.5 1769.8" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M367.5 1769.8 L372.8 1766.1 L376.3 1771.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M376.3 1771.2 L382.1 1777.1 L401.1 1777.1 L408.4 1769.8 L428.9 1769.8" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M428.9 1769.8 L434.3 1766.1 L437.7 1771.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M437.7 1771.2 L443.5 1777.1 L462.6 1777.1 L469.9 1769.8 L490.4 1769.8" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M490.4 1769.8 L495.7 1766.1 L499.1 1771.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M499.1 1771.2 L505.0 1777.1 L524.0 1777.1 L531.3 1769.8 L551.8 1769.8" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M551.8 1769.8 L557.1 1766.1" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M560.6 1771.2 L566.4 1777.1 L585.4 1777.1 L592.8 1769.8 L613.2 1769.8" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M613.2 1769.8 L618.6 1766.1" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M557.1 1766.1 L560.6 1771.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M557.6 1734.7 L557.6 1699.6" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M557.6 1756.6 L557.6 1734.7" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M557.6 1758.1 L557.6 1756.6" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M557.6 1761.0 L557.6 1758.1" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M557.6 1699.6 L563.3 1692.2 L556.2 1689.3" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M557.1 1766.1 L557.6 1761.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M545.9 1661.5 L548.9 1661.5" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M553.3 1686.4 L545.9 1679.1 L545.9 1661.5" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M553.3 1686.4 L554.7 1687.9" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M554.7 1687.9 L556.2 1689.3" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M548.9 1661.5 L554.0 1657.6 L557.6 1654.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M557.6 1654.2 L586.9 1625.0" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M586.9 1625.0 L591.3 1617.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M186.1 1725.9 L186.1 1711.3 L184.6 1709.8 L184.6 1698.1 L257.8 1625.0" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M183.2 1728.8 L186.1 1725.9" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M180.2 1731.7 L183.2 1728.8" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M257.8 1625.0 L266.1 1617.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M686.4 2292.0 L686.4 1897.0 L706.8 1876.6" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M706.8 1876.6 L708.5 1870.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M708.3 1864.9 L708.3 1857.5" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M708.3 1857.5 L708.5 1852.1" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M708.3 1864.9 L708.5 1870.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M693.7 1864.9 L699.5 1870.7 L702.5 1870.7" fill="none" stroke="#d1d9e0" stroke-width="5.8512" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M686.4 1861.6 L693.7 1864.9" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M702.5 1870.7 L708.5 1870.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M401.1 1684.9 L401.1 1671.8" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M401.1 1684.9 L408.6 1692.2 L401.1 1692.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M401.1 1671.8 L401.9 1667.4 L404.1 1663.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M389.4 1711.3 L389.4 1709.8 L388.0 1708.3" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M388.0 1708.3 L388.0 1705.4 L398.2 1695.2" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M398.2 1695.2 L401.1 1692.2" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M389.4 1711.3 L390.9 1714.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M404.1 1663.0 L442.1 1625.0" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M442.1 1625.0 L445.6 1617.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M467.0 1671.8 L469.9 1674.7 L469.9 1684.9" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M459.6 1667.4 L463.3 1667.4 L467.0 1671.8" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M469.9 1684.9 L470.0 1692.2 L465.5 1699.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M453.8 1711.3 L465.5 1699.6" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M452.3 1714.6 L453.8 1711.3" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M414.3 1623.5 L455.2 1664.5" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M455.2 1664.5 L458.2 1667.4 L459.6 1667.4" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M408.4 1617.6 L414.3 1623.5" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M651.3 1671.8 L654.2 1674.7 L654.2 1684.9" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M643.9 1664.5 L647.6 1667.4 L651.3 1671.8" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M654.2 1684.9 L654.3 1692.2 L649.8 1699.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M638.1 1711.3 L649.8 1699.6" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M636.6 1714.6 L638.1 1711.3" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M562.0 1620.6 L584.0 1642.5" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M584.0 1642.5 L594.2 1652.8 L604.5 1652.8 L607.4 1649.8 L629.3 1649.8 L643.9 1664.5" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M554.1 1617.6 L562.0 1620.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M518.1 1671.8 L521.1 1671.8" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M521.1 1686.4 L518.1 1683.5 L518.1 1671.8 L430.4 1671.8 L379.2 1620.6" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M521.1 1686.4 L524.0 1689.3" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M521.1 1671.8 L524.7 1667.4" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M524.0 1689.3 L531.5 1692.2 L526.9 1699.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M515.2 1711.3 L526.9 1699.6" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M513.8 1714.6 L515.2 1711.3" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M371.3 1617.6 L379.2 1620.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M579.6 1671.8 L582.5 1671.8" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M582.5 1686.4 L579.6 1683.5 L579.6 1671.8" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M582.5 1686.4 L585.4 1689.3" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M582.5 1671.8 L586.2 1667.4 L586.9 1663.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M585.4 1689.3 L592.9 1692.2 L588.4 1699.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M576.7 1711.3 L588.4 1699.6" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M573.7 1715.7 L575.2 1714.6 L576.7 1711.3" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M588.4 1657.1 L620.5 1625.0" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M586.9 1663.0 L586.9 1658.6 L588.4 1657.1" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M620.5 1625.0 L628.4 1617.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M211.0 1731.7 L228.5 1714.2 L316.3 1714.2 L325.1 1723.0 L341.2 1723.0 L349.9 1714.2 L377.7 1714.2 L386.5 1723.0 L402.6 1723.0 L409.9 1715.7 L440.6 1715.7 L447.9 1723.0 L464.0 1723.0 L467.0 1720.0 L506.4 1720.0 L509.4 1723.0 L525.5 1723.0 L532.8 1715.7 L550.3 1715.7" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M550.3 1715.7 L565.0 1715.7" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M565.0 1715.7 L573.7 1715.7" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M205.0 1733.9 L211.0 1731.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M187.6 1837.1 L250.5 1837.1 L254.8 1832.7" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M184.6 1850.2 L183.9 1843.3 L187.6 1837.1" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M254.8 1832.7 L260.8 1826.8" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M184.6 1850.2 L184.6 1898.5 L189.0 1902.9 L191.9 1902.9 L194.9 1905.8" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M194.9 1905.8 L199.3 1911.3 L199.3 1917.5" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M164.2 1728.8 L164.2 1739.1 L165.6 1740.5 L171.5 1740.5 L199.3 1768.3" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M164.2 1728.8 L168.5 1724.4" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M168.5 1724.4 L170.0 1723.0" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M199.3 1768.3 L205.0 1771.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M170.0 1723.0 L174.4 1719.7 L174.4 1715.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M174.4 1715.7 L174.4 1676.2 L225.6 1625.0" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M225.6 1625.0 L229.0 1617.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M329.4 1753.7 L330.9 1752.2" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M326.5 1756.6 L329.4 1753.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M254.8 1756.6 L326.5 1756.6" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M209.5 1766.8 L219.7 1756.6 L254.8 1756.6" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M330.9 1752.2 L334.1 1746.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M205.0 1771.0 L209.5 1766.8" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M333.8 1740.5 L333.8 1734.7" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M333.8 1734.7 L336.4 1731.4" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M333.8 1740.5 L334.1 1746.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M364.6 1742.0 L368.9 1742.0" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M360.2 1740.5 L361.6 1742.0 L364.6 1742.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M338.2 1743.4 L341.2 1740.5 L360.2 1740.5" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M368.9 1742.0 L372.2 1746.7 L376.3 1752.2 L380.6 1756.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M334.1 1746.7 L338.2 1743.4" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M380.6 1756.6 L390.9 1756.6 L392.3 1755.1 L392.3 1737.6 L395.3 1734.7" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M395.3 1734.7 L397.8 1731.4 L399.7 1733.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M452.3 1752.2 L453.8 1752.2" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M447.9 1756.6 L452.3 1752.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M399.7 1733.2 L402.6 1736.1 L420.1 1736.1 L427.5 1743.4 L427.5 1747.8 L436.2 1756.6 L447.9 1756.6" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M453.8 1752.2 L457.1 1746.7 L456.7 1740.5" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M456.7 1740.5 L456.7 1734.7" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M456.7 1734.7 L459.3 1731.4 L461.1 1733.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M513.8 1752.2 L515.2 1752.2" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M509.4 1756.6 L513.8 1752.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M461.1 1733.2 L464.0 1736.1 L481.6 1736.1 L487.4 1742.0 L487.4 1746.4 L497.7 1756.6 L509.4 1756.6" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M515.2 1752.2 L518.5 1746.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M518.1 1740.5 L518.1 1734.7" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M518.1 1734.7 L520.7 1731.4" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M518.1 1740.5 L518.5 1746.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M551.8 1742.0 L553.3 1742.0" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M548.9 1742.0 L551.8 1742.0" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M544.5 1740.5 L545.9 1742.0 L548.9 1742.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M522.5 1743.4 L525.5 1740.5 L544.5 1740.5" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M553.3 1742.0 L556.6 1746.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M518.5 1746.7 L522.5 1743.4" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M575.2 1727.4 L579.6 1727.4" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M550.3 1730.3 L553.3 1727.4 L575.2 1727.4" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M551.8 1742.0 L550.3 1740.5 L550.3 1730.3" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M579.6 1727.4 L582.1 1731.4 L584.0 1733.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M636.6 1752.2 L638.1 1752.2" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M632.2 1756.6 L636.6 1752.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M584.0 1733.2 L586.9 1736.1 L604.5 1736.1 L611.8 1743.4 L611.8 1747.8 L620.5 1756.6 L632.2 1756.6" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M638.1 1752.2 L641.3 1746.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M641.0 1740.5 L641.0 1734.7" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M641.0 1734.7 L643.6 1731.4" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M641.0 1740.5 L641.3 1746.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M645.4 1743.4 L668.8 1743.4 L671.7 1746.4 L759.5 1746.4 L774.1 1761.0" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M774.1 1761.0 L779.5 1766.1" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M641.3 1746.7 L645.4 1743.4" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M784.4 1771.2 L788.8 1775.6 L806.3 1775.6 L815.1 1766.8 L840.0 1766.8" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M840.0 1766.8 L845.3 1766.1 L850.2 1771.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M779.5 1766.1 L784.4 1771.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M850.2 1771.2 L854.6 1775.6 L872.1 1775.6 L880.9 1766.8 L905.8 1766.8" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M905.8 1766.8 L911.1 1766.1 L916.0 1771.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M916.0 1771.2 L920.4 1775.6 L938.0 1775.6 L946.7 1766.8 L971.6 1766.8" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M971.6 1766.8 L977.0 1766.1" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M780.0 1761.0 L780.0 1689.3" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M781.5 1680.5 L777.4 1684.6 L780.0 1689.3" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M779.5 1766.1 L780.0 1761.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M781.5 1680.5 L785.8 1676.2 L807.8 1676.2 L809.2 1677.6 L831.2 1677.6 L834.1 1680.5 L837.0 1680.5" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M837.0 1680.5 L843.3 1684.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M847.3 1680.5 L851.7 1676.2 L873.6 1676.2 L875.1 1677.6 L897.0 1677.6 L899.9 1680.5 L902.9 1680.5" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M902.9 1680.5 L909.1 1684.6 L913.1 1680.5" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M843.3 1684.6 L847.3 1680.5" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M816.6 1625.0 L842.9 1651.3 L842.9 1680.5" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M813.2 1617.6 L816.6 1625.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M842.9 1680.5 L843.3 1684.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M913.1 1680.5 L917.5 1676.2 L926.3 1676.2 L927.7 1674.7 L927.7 1660.1 L929.2 1658.6 L935.0 1658.6 L954.1 1639.6 L1011.1 1639.6 L1015.5 1644.0" fill="none" stroke="#d1d9e0" stroke-width="3.51072" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M379.2 1871.1 L379.2 1861.9 L379.8 1855.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M431.1 1669.9 L436.2 1667.4 L447.2 1667.4" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M308.2 1669.9 L313.4 1667.4 L324.3 1667.4" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M369.7 1669.9 L374.8 1667.4 L385.8 1667.4" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M492.5 1669.9 L497.7 1667.4 L508.6 1667.4" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M554.0 1669.9 L559.1 1667.4 L570.1 1667.4" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M615.4 1669.9 L620.5 1667.4 L631.5 1667.4" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M211.7 1911.3 L212.4 1905.8 L212.4 1898.5 L211.7 1894.1" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M621.9 1849.9 L619.1 1844.4 L619.1 1837.1 L618.6 1831.9" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M499.1 1849.9 L496.2 1844.4 L496.2 1837.1 L495.7 1831.9" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M560.6 1849.9 L557.6 1844.4 L557.6 1837.1 L557.1 1831.9" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M437.6 1849.9 L434.8 1844.4 L434.8 1837.1 L434.3 1831.9" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M351.8 1831.9 L357.2 1832.7 L367.5 1832.7 L372.8 1831.9" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M637.1 1766.1 L642.5 1766.8 L648.3 1766.8 L651.3 1769.8 L658.9 1773.0" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M514.3 1766.1 L519.6 1765.4 L531.3 1753.7 L538.3 1749.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M391.4 1766.1 L396.7 1765.4 L408.4 1753.7 L415.4 1749.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M452.8 1766.1 L458.2 1765.4 L469.9 1753.7 L476.8 1749.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M575.7 1766.1 L581.0 1765.4 L592.8 1753.7 L599.7 1749.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M807.8 1667.4 L813.6 1667.4 L820.9 1664.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M804.1 1667.4 L807.8 1667.4" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M797.9 1684.6 L804.9 1683.5 L807.8 1683.5" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M807.8 1683.5 L810.7 1680.5 L810.7 1670.3" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M807.8 1667.4 L810.7 1670.3" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M873.6 1667.4 L879.5 1667.4 L886.8 1664.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M870.0 1667.4 L873.6 1667.4" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M863.7 1684.6 L870.7 1683.5 L873.6 1683.5" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M873.6 1683.5 L876.5 1680.5 L876.5 1670.3" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M873.6 1667.4 L876.5 1670.3" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M929.6 1684.6 L935.0 1680.5 L935.0 1671.8 L935.8 1667.4 L945.3 1667.4 L952.6 1664.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1001.6 1648.0 L1000.9 1652.8 L1000.9 1663.0 L1001.6 1667.4 L1011.1 1667.4 L1018.4 1664.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M629.0 1746.7 L629.3 1740.5 L629.3 1734.7 L629.7 1731.4" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M648.3 1756.6 L649.8 1755.1 L651.3 1755.1 L658.9 1751.9" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M629.3 1737.6 L648.3 1756.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M384.6 1746.7 L383.6 1740.5 L383.6 1734.7 L383.9 1731.4 L386.5 1728.8 L390.9 1728.8" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M405.5 1728.8 L408.4 1728.8 L415.4 1728.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M390.9 1728.8 L405.5 1728.8" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M506.1 1746.7 L506.4 1740.5 L506.4 1734.7 L506.8 1731.4 L509.4 1731.7 L512.3 1731.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M526.9 1731.7 L531.3 1731.7 L538.3 1728.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M512.3 1731.7 L526.9 1731.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M569.0 1746.7 L567.9 1740.5 L567.9 1734.7 L568.2 1731.4 L567.9 1727.4 L572.3 1723.0 L582.5 1723.0 L584.0 1724.4 L592.8 1724.4 L599.7 1728.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M444.6 1746.7 L445.0 1740.5 L445.0 1734.7 L445.4 1731.4 L447.9 1728.8 L452.3 1728.8" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M467.0 1728.8 L469.9 1728.8 L476.8 1728.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M452.3 1728.8 L467.0 1728.8" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M287.0 1871.1 L288.5 1875.1 L294.3 1880.9 L328.0 1880.9 L334.9 1887.9" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M911.1 1831.9 L916.0 1837.1 L927.7 1848.8 L931.4 1852.1 L935.0 1847.3 L945.3 1837.1 L951.1 1832.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M977.0 1831.9 L981.9 1837.1 L986.2 1841.5 L986.2 1845.8 L987.1 1852.1 L990.6 1848.8 L996.5 1842.9 L1005.3 1842.9 L1011.1 1837.1 L1017.0 1832.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M845.3 1831.9 L850.2 1837.1 L854.6 1837.1 L857.5 1840.0 L878.0 1840.0 L880.9 1837.1 L885.3 1832.6 L891.2 1837.1 L898.5 1844.4 L904.3 1844.4 L908.7 1848.8 L912.8 1852.1" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M886.8 1685.2 L894.1 1686.4 L897.0 1686.4" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M897.0 1686.4 L920.4 1663.0 L920.4 1625.0 L924.7 1617.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M952.6 1685.2 L945.3 1682.0 L945.3 1673.2 L943.8 1671.8" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M924.8 1652.8 L943.8 1671.8" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M887.5 1617.6 L894.1 1622.0 L924.8 1652.8" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M304.6 1903.3 L309.0 1902.9 L316.3 1902.9 L320.3 1903.3 L320.7 1897.0 L320.7 1891.2 L321.0 1887.9 L323.6 1891.2 L328.0 1891.2 L330.9 1894.1 L379.2 1894.1 L383.6 1889.7 L386.1 1887.9" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M798.1 1766.1 L794.6 1761.0 L794.6 1693.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M794.6 1693.7 L794.6 1670.3" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M788.0 1667.4 L791.7 1667.4 L794.6 1670.3" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M863.9 1766.1 L860.4 1761.0 L860.4 1693.7" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M860.4 1693.7 L860.4 1670.3" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M853.9 1667.4 L857.5 1667.4 L860.4 1670.3" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M892.6 1693.7 L892.6 1728.8 L924.8 1761.0 L929.7 1766.1" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M892.6 1693.7 L892.6 1683.5 L902.9 1673.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M902.9 1673.2 L908.7 1667.4 L919.7 1667.4" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M985.5 1667.4 L986.2 1671.8 L986.2 1756.6 L990.6 1761.0 L995.5 1766.1" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M760.2 1830.8 L763.9 1832.7 L774.1 1832.7 L779.5 1831.9 L784.4 1837.1 L790.2 1842.9 L885.3 1842.9 L891.2 1848.8 L894.2 1852.1" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M820.9 1685.2 L828.3 1686.4 L832.7 1686.4" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M832.7 1686.4 L837.0 1686.4 L916.0 1607.4 L943.8 1607.4 L954.1 1617.6 L961.8 1617.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M952.6 1651.3 L981.9 1651.3 L992.1 1661.5 L992.1 1670.3 L996.5 1674.7 L1003.8 1674.7 L1011.1 1682.0 L1018.4 1685.2" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M932.1 1651.3 L952.6 1651.3" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M850.4 1617.6 L856.1 1611.8 L860.4 1607.4 L892.6 1607.4 L898.5 1613.3 L898.5 1619.1 L930.7 1651.3 L932.1 1651.3" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M202.2 1882.4 L202.2 1832.7 L205.0 1826.8 L221.2 1842.9" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M195.6 1894.1 L199.3 1889.7 L202.2 1886.8 L202.2 1882.4" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M183.9 1822.8 L187.6 1826.8 L199.3 1826.8 L205.0 1826.8" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M221.2 1842.9 L237.3 1859.0 L316.3 1859.0 L325.1 1867.8 L328.0 1871.1" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M609.6 1849.9 L613.2 1856.1 L614.7 1856.1 L617.6 1859.0 L673.2 1859.0 L683.4 1848.8 L699.5 1848.8 L705.4 1842.9 L768.3 1842.9 L774.1 1848.8 L774.1 1856.1 L778.5 1860.5 L829.7 1860.5 L834.1 1856.1 L838.5 1852.1" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M548.1 1849.9 L551.8 1856.1 L553.3 1856.1 L556.2 1859.0 L613.2 1859.0 L617.6 1863.4 L674.7 1863.4" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M674.7 1863.4 L703.9 1863.4 L706.8 1860.5 L806.3 1860.5 L813.6 1853.2 L819.9 1852.1" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M425.3 1849.9 L428.9 1856.1 L430.4 1856.1 L433.3 1859.0 L490.4 1859.0 L497.7 1866.3 L608.8 1866.3" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M608.8 1866.3 L620.5 1866.3 L632.2 1854.6" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M632.2 1854.6 L646.9 1840.0 L671.7 1840.0 L682.0 1829.8 L731.7 1829.8 L742.0 1840.0 L771.2 1840.0 L778.5 1847.3 L782.8 1852.1" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M351.8 1844.3 L357.2 1847.3 L408.4 1847.3 L421.6 1860.5 L430.4 1860.5 L431.8 1861.9 L488.9 1861.9 L496.2 1869.2 L604.5 1869.2 L614.7 1879.5 L692.2 1879.5" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M692.2 1879.5 L714.2 1879.5" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M714.2 1879.5 L731.7 1879.5 L737.6 1873.6 L737.6 1866.3 L743.4 1860.5 L755.1 1860.5 L759.5 1856.1 L764.2 1852.1" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M367.6 1855.7 L370.4 1861.9 L374.8 1866.3 L374.8 1876.6 L376.3 1878.0 L608.8 1878.0 L614.7 1883.9 L686.4 1883.9" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M686.4 1883.9 L819.5 1883.9 L829.7 1873.6 L829.7 1866.3 L835.6 1860.5 L845.8 1860.5 L851.7 1854.6 L857.1 1852.1" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M276.8 1901.4 L279.7 1897.0 L279.7 1891.2 L280.1 1887.9 L281.2 1883.9 L281.2 1866.3 L282.6 1864.9 L311.9 1864.9 L325.1 1878.0 L371.9 1878.0 L374.8 1880.9 L607.4 1880.9 L614.7 1888.3 L680.5 1888.3" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M680.5 1888.3 L834.1 1888.3 L848.7 1873.6 L848.7 1866.3 L854.6 1860.5 L866.3 1860.5 L870.7 1856.1 L875.7 1852.1" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M486.7 1849.9 L490.4 1856.1 L491.8 1856.1 L497.7 1861.9 L611.8 1861.9 L617.6 1867.8 L663.0 1867.8" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M663.0 1867.8 L709.8 1821.0 L768.3 1821.0 L796.1 1848.8 L801.3 1852.1" fill="none" stroke="#d1d9e0" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="168.7" y="1728.2" width="11.3" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="168.7" y="1715.9" width="11.3" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="397.8" y="1662.8" width="8" height="9.1" rx="1" fill="#d1d9e0"/>
+<rect x="381.7" y="1662.8" width="8" height="9.1" rx="1" fill="#d1d9e0"/>
+<rect x="432.6" y="1685.4" width="15.8" height="13.7" rx="1" fill="#d1d9e0"/>
+<rect x="462.1" y="1685.4" width="15.8" height="13.7" rx="1" fill="#d1d9e0"/>
+<rect x="459.3" y="1662.8" width="8" height="9.1" rx="1" fill="#d1d9e0"/>
+<rect x="443.2" y="1662.8" width="8" height="9.1" rx="1" fill="#d1d9e0"/>
+<rect x="494" y="1685.4" width="15.8" height="13.7" rx="1" fill="#d1d9e0"/>
+<rect x="523.6" y="1685.4" width="15.8" height="13.7" rx="1" fill="#d1d9e0"/>
+<rect x="520.7" y="1662.8" width="8" height="9.1" rx="1" fill="#d1d9e0"/>
+<rect x="504.6" y="1662.8" width="8" height="9.1" rx="1" fill="#d1d9e0"/>
+<rect x="555.5" y="1685.4" width="15.8" height="13.7" rx="1" fill="#d1d9e0"/>
+<rect x="585" y="1685.4" width="15.8" height="13.7" rx="1" fill="#d1d9e0"/>
+<rect x="582.1" y="1662.8" width="8" height="9.1" rx="1" fill="#d1d9e0"/>
+<rect x="566.1" y="1662.8" width="8" height="9.1" rx="1" fill="#d1d9e0"/>
+<rect x="616.9" y="1685.4" width="15.8" height="13.7" rx="1" fill="#d1d9e0"/>
+<rect x="646.4" y="1685.4" width="15.8" height="13.7" rx="1" fill="#d1d9e0"/>
+<rect x="643.6" y="1662.8" width="8" height="9.1" rx="1" fill="#d1d9e0"/>
+<rect x="627.5" y="1662.8" width="8" height="9.1" rx="1" fill="#d1d9e0"/>
+<rect x="784" y="1662.8" width="8" height="9.1" rx="1" fill="#d1d9e0"/>
+<rect x="800.1" y="1662.8" width="8" height="9.1" rx="1" fill="#d1d9e0"/>
+<rect x="849.8" y="1662.8" width="8" height="9.1" rx="1" fill="#d1d9e0"/>
+<rect x="865.9" y="1662.8" width="8" height="9.1" rx="1" fill="#d1d9e0"/>
+<rect x="915.7" y="1662.8" width="8" height="9.1" rx="1" fill="#d1d9e0"/>
+<rect x="931.8" y="1662.8" width="8" height="9.1" rx="1" fill="#d1d9e0"/>
+<rect x="981.5" y="1662.8" width="8" height="9.1" rx="1" fill="#d1d9e0"/>
+<rect x="997.6" y="1662.8" width="8" height="9.1" rx="1" fill="#d1d9e0"/>
+<rect x="370" y="1884.2" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="383.9" y="1884.2" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="377" y="1867.4" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="191.6" y="1889.5" width="8" height="9.1" rx="1" fill="#d1d9e0"/>
+<rect x="207.7" y="1889.5" width="8" height="9.1" rx="1" fill="#d1d9e0"/>
+<rect x="309.7" y="1685.4" width="15.8" height="13.7" rx="1" fill="#d1d9e0"/>
+<rect x="339.2" y="1685.4" width="15.8" height="13.7" rx="1" fill="#c2c9d1"/>
+<rect x="336.4" y="1662.8" width="8" height="9.1" rx="1" fill="#c2c9d1"/>
+<rect x="320.3" y="1662.8" width="8" height="9.1" rx="1" fill="#d1d9e0"/>
+<rect x="371.1" y="1685.4" width="15.8" height="13.7" rx="1" fill="#d1d9e0"/>
+<rect x="400.7" y="1685.4" width="15.8" height="13.7" rx="1" fill="#d1d9e0"/>
+<rect x="999.8" y="1846.2" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="999.8" y="1864.8" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="981.3" y="1846.2" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="981.3" y="1864.8" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="962.7" y="1846.2" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="962.7" y="1864.8" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="944.1" y="1846.2" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="944.1" y="1864.8" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="925.5" y="1846.2" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="925.5" y="1864.8" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="907" y="1846.2" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="907" y="1864.8" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="888.4" y="1846.2" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="888.4" y="1864.8" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="869.8" y="1846.2" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="869.8" y="1864.8" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="851.2" y="1846.2" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="851.2" y="1864.8" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="832.7" y="1846.2" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="832.7" y="1864.8" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="814.1" y="1846.2" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="814.1" y="1864.8" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="795.5" y="1846.2" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="795.5" y="1864.8" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="776.9" y="1846.2" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="776.9" y="1864.8" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="758.3" y="1846.2" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="758.3" y="1864.8" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="739.8" y="1846.2" width="11.7" height="11.7" rx="5.9" fill="#e0611f"/>
+<rect x="739.8" y="1864.8" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="721.2" y="1846.2" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="721.2" y="1864.8" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="702.6" y="1846.2" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="702.6" y="1864.8" width="11.7" height="11.7" rx="5.9" fill="#d1d9e0"/>
+<rect x="258.1" y="1609.6" width="16.1" height="16.1" rx="8" fill="#d1d9e0"/>
+<rect x="220.9" y="1609.6" width="16.1" height="16.1" rx="8" fill="#d1d9e0"/>
+<rect x="474.7" y="1609.6" width="16.1" height="16.1" rx="8" fill="#e0611f"/>
+<rect x="437.5" y="1609.6" width="16.1" height="16.1" rx="8" fill="#d1d9e0"/>
+<rect x="400.4" y="1609.6" width="16.1" height="16.1" rx="8" fill="#d1d9e0"/>
+<rect x="363.2" y="1609.6" width="16.1" height="16.1" rx="8" fill="#d1d9e0"/>
+<rect x="326.1" y="1609.6" width="16.1" height="16.1" rx="8" fill="#d1d9e0"/>
+<rect x="620.4" y="1609.6" width="16.1" height="16.1" rx="8" fill="#d1d9e0"/>
+<rect x="583.2" y="1609.6" width="16.1" height="16.1" rx="8" fill="#d1d9e0"/>
+<rect x="546.1" y="1609.6" width="16.1" height="16.1" rx="8" fill="#d1d9e0"/>
+<rect x="953.8" y="1609.6" width="16.1" height="16.1" rx="8" fill="#d1d9e0"/>
+<rect x="916.6" y="1609.6" width="16.1" height="16.1" rx="8" fill="#d1d9e0"/>
+<rect x="879.5" y="1609.6" width="16.1" height="16.1" rx="8" fill="#d1d9e0"/>
+<rect x="842.3" y="1609.6" width="16.1" height="16.1" rx="8" fill="#d1d9e0"/>
+<rect x="805.2" y="1609.6" width="16.1" height="16.1" rx="8" fill="#d1d9e0"/>
+<rect x="254.6" y="1820.5" width="12.4" height="12.4" rx="6.2" fill="#d1d9e0"/>
+<rect x="254.6" y="1764.8" width="12.4" height="12.4" rx="6.2" fill="#d1d9e0"/>
+<rect x="254.6" y="1727.6" width="12.4" height="12.4" rx="6.2" fill="#d1d9e0"/>
+<rect x="254.6" y="1690.5" width="12.4" height="12.4" rx="6.2" fill="#d1d9e0"/>
+<rect x="198.8" y="1690.5" width="12.4" height="12.4" rx="6.2" fill="#d1d9e0"/>
+<rect x="198.8" y="1727.6" width="12.4" height="12.4" rx="6.2" fill="#d1d9e0"/>
+<rect x="198.8" y="1764.8" width="12.4" height="12.4" rx="6.2" fill="#d1d9e0"/>
+<rect x="198.8" y="1820.5" width="12.4" height="12.4" rx="6.2" fill="#d1d9e0"/>
+<rect x="318.8" y="1884.2" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="332.7" y="1884.2" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="325.8" y="1867.4" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="277.9" y="1884.2" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="291.8" y="1884.2" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="284.8" y="1867.4" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="320.3" y="1727.7" width="4.4" height="7.3" rx="1" fill="#e0611f"/>
+<rect x="334.2" y="1727.7" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="327.3" y="1710.9" width="4.4" height="7.3" rx="1" fill="#e0611f"/>
+<rect x="381.7" y="1727.7" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="395.6" y="1727.7" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="388.7" y="1710.9" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="443.2" y="1727.7" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="457.1" y="1727.7" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="450.1" y="1710.9" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="504.6" y="1727.7" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="518.5" y="1727.7" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="511.6" y="1710.9" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="566.1" y="1727.7" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="580" y="1727.7" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="573" y="1710.9" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="627.5" y="1727.7" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="641.4" y="1727.7" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="634.4" y="1710.9" width="4.4" height="7.3" rx="1" fill="#d1d9e0"/>
+<rect x="613.1" y="1827.2" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="631.7" y="1827.2" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="631.7" y="1761.4" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="613.1" y="1761.4" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="792.6" y="1761.4" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="774" y="1761.4" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="774" y="1827.2" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="792.6" y="1827.2" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="858.4" y="1761.4" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="839.8" y="1761.4" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="839.8" y="1827.2" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="858.4" y="1827.2" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="924.2" y="1761.4" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="905.6" y="1761.4" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="905.6" y="1827.2" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="924.2" y="1827.2" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="990" y="1761.4" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="971.5" y="1761.4" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="971.5" y="1827.2" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="990" y="1827.2" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="305.9" y="1827.2" width="11" height="9.5" rx="1" fill="#e0611f"/>
+<rect x="324.5" y="1827.2" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="324.5" y="1761.4" width="11" height="9.5" rx="1" fill="#e0611f"/>
+<rect x="305.9" y="1761.4" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="367.3" y="1827.2" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="385.9" y="1827.2" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="385.9" y="1761.4" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="367.3" y="1761.4" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="428.8" y="1827.2" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="447.3" y="1827.2" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="447.3" y="1761.4" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="428.8" y="1761.4" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="490.2" y="1827.2" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="508.8" y="1827.2" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="508.8" y="1761.4" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="490.2" y="1761.4" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="551.6" y="1827.2" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="570.2" y="1827.2" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="570.2" y="1761.4" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="551.6" y="1761.4" width="11" height="9.5" rx="1" fill="#d1d9e0"/>
+<rect x="679.4" y="1857.7" width="13.9" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="679.4" y="1836.6" width="13.9" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="363.7" y="1850.1" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="376" y="1850.1" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="316.5" y="1897.6" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="328.9" y="1897.6" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="300.7" y="1897.6" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="288.3" y="1897.6" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="271.2" y="1897.6" width="11.3" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="179.7" y="1836.7" width="8.4" height="13.2" rx="1" fill="#d1d9e0"/>
+<rect x="179.7" y="1816.2" width="8.4" height="13.2" rx="1" fill="#d1d9e0"/>
+<rect x="298.6" y="1844.2" width="7.7" height="11.3" rx="1" fill="#e0611f"/>
+<rect x="310.9" y="1844.2" width="7.7" height="11.3" rx="1" fill="#e0611f"/>
+<rect x="347" y="1745.4" width="13.9" height="7.7" rx="1" fill="#e0611f"/>
+<rect x="347" y="1724.3" width="13.9" height="7.7" rx="1" fill="#e0611f"/>
+<rect x="318" y="1741" width="7.7" height="11.3" rx="1" fill="#c2c9d1"/>
+<rect x="330.3" y="1741" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="302.6" y="1653.7" width="11.3" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="302.6" y="1666.1" width="11.3" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="346.1" y="1840.5" width="11.3" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="346.1" y="1828.1" width="11.3" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="408.4" y="1745.4" width="13.9" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="408.4" y="1724.3" width="13.9" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="380.8" y="1741" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="368.4" y="1741" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="364" y="1653.7" width="11.3" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="364" y="1666.1" width="11.3" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="421.5" y="1844.2" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="433.8" y="1844.2" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="469.9" y="1745.4" width="13.9" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="469.9" y="1724.3" width="13.9" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="440.8" y="1741" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="453.2" y="1741" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="425.5" y="1653.7" width="11.3" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="425.5" y="1666.1" width="11.3" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="482.9" y="1844.2" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="495.3" y="1844.2" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="531.3" y="1745.4" width="13.9" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="531.3" y="1724.3" width="13.9" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="502.3" y="1741" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="514.6" y="1741" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="486.9" y="1653.7" width="11.3" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="486.9" y="1666.1" width="11.3" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="544.3" y="1844.2" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="556.7" y="1844.2" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="592.8" y="1745.4" width="13.9" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="592.8" y="1724.3" width="13.9" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="565.1" y="1741" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="552.7" y="1741" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="548.4" y="1653.7" width="11.3" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="548.4" y="1666.1" width="11.3" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="605.8" y="1844.2" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="618.1" y="1844.2" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="652" y="1769.2" width="13.9" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="652" y="1748.1" width="13.9" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="625.2" y="1741" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="637.5" y="1741" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="609.7" y="1653.7" width="11.3" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="609.7" y="1666.1" width="11.3" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="814" y="1681.4" width="13.9" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="814" y="1660.3" width="13.9" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="791.3" y="1680.4" width="13.2" height="8.4" rx="1" fill="#d1d9e0"/>
+<rect x="770.8" y="1680.4" width="13.2" height="8.4" rx="1" fill="#d1d9e0"/>
+<rect x="756.4" y="1825.1" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="744" y="1825.1" width="7.7" height="11.3" rx="1" fill="#d1d9e0"/>
+<rect x="879.8" y="1681.4" width="13.9" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="879.8" y="1660.3" width="13.9" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="857.2" y="1680.4" width="13.2" height="8.4" rx="1" fill="#d1d9e0"/>
+<rect x="836.7" y="1680.4" width="13.2" height="8.4" rx="1" fill="#d1d9e0"/>
+<rect x="879.6" y="1828.8" width="11.3" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="879.6" y="1816.4" width="11.3" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="945.7" y="1681.4" width="13.9" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="945.7" y="1660.3" width="13.9" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="923" y="1680.4" width="13.2" height="8.4" rx="1" fill="#d1d9e0"/>
+<rect x="902.5" y="1680.4" width="13.2" height="8.4" rx="1" fill="#d1d9e0"/>
+<rect x="945.4" y="1828.8" width="11.3" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="945.4" y="1816.4" width="11.3" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="1011.5" y="1681.4" width="13.9" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="1011.5" y="1660.3" width="13.9" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="995" y="1643.8" width="13.2" height="8.4" rx="1" fill="#d1d9e0"/>
+<rect x="1011.3" y="1828.8" width="11.3" height="7.7" rx="1" fill="#d1d9e0"/>
+<rect x="1011.3" y="1816.4" width="11.3" height="7.7" rx="1" fill="#d1d9e0"/>
+<path d="M344.1 1671.8 L347.0 1674.7 L347.0 1684.9" fill="none" stroke="#e0611f" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M344.1 1664.5 L340.4 1667.4 L344.1 1671.8" fill="none" stroke="#e0611f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M347.0 1684.9 L347.1 1692.2 L342.6 1699.6" fill="none" stroke="#e0611f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M330.9 1711.3 L342.6 1699.6" fill="none" stroke="#e0611f" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M329.4 1714.6 L330.9 1711.3" fill="none" stroke="#e0611f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M379.2 1658.6 L386.5 1658.6 L439.2 1605.9 L452.3 1605.9 L458.2 1611.8 L474.3 1611.8" fill="none" stroke="#e0611f" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M351.4 1658.6 L379.2 1658.6" fill="none" stroke="#e0611f" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M344.1 1664.5 L349.9 1658.6 L351.4 1658.6" fill="none" stroke="#e0611f" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M474.3 1611.8 L482.7 1617.6" fill="none" stroke="#e0611f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M314.8 1849.9 L311.9 1844.4 L311.9 1837.1 L311.4 1831.9" fill="none" stroke="#e0611f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M330.0 1766.1 L335.3 1765.4 L347.0 1753.7 L353.9 1749.2" fill="none" stroke="#e0611f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M321.8 1746.7 L322.1 1740.5 L322.1 1734.7 L322.5 1731.4 L325.1 1731.7 L328.0 1731.7" fill="none" stroke="#e0611f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M342.6 1731.7 L347.0 1731.7 L353.9 1728.2" fill="none" stroke="#e0611f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M328.0 1731.7 L342.6 1731.7" fill="none" stroke="#e0611f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M302.4 1849.9 L303.1 1844.4 L303.1 1825.4 L304.6 1823.9 L717.1 1823.9 L718.6 1825.4" fill="none" stroke="#e0611f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M718.6 1825.4 L742.0 1848.8 L745.6 1852.1" fill="none" stroke="#e0611f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<circle cx="379.2" cy="1658.6" r="2.2" fill="#e0611f"/>
+<circle cx="351.4" cy="1658.6" r="2.2" fill="#e0611f"/>
+<circle cx="342.6" cy="1731.7" r="2.2" fill="#e0611f"/>
+<circle cx="328" cy="1731.7" r="2.2" fill="#e0611f"/>
+<circle cx="718.6" cy="1825.4" r="2.2" fill="#e0611f"/>
+</g>
+<text x="308.6" y="1854.3" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="700" xml:space="preserve">R10</text>
+<text x="320.7" y="1803.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="700" xml:space="preserve">U5</text>
+<text x="353.9" y="1743.2" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="700" xml:space="preserve">R11</text>
+<text x="329.4" y="1727.5" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="700" xml:space="preserve">Q3</text>
+<text x="64" y="1896" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">U4.59 &gt; R10 &gt; U5 &gt; R11 &gt; Q3 &gt; J6.1</text>
+<text x="984" y="1896" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#59636e" text-anchor="end" font-weight="400" xml:space="preserve">dashed: on the back of the board</text>
+<text x="64" y="1958" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">Drawn by scripts/figures.py from results/journey.json, one command of a recorded run (seed 5), and board/scope.json. Nothing in it is typed in.</text>
 </svg>

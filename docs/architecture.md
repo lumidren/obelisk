@@ -278,13 +278,24 @@ The analog converter is modelled as an MCP3208 on SPI, 21.9 mA at full scale: th
 
 ---
 
-## 14. Board requirements
+## 14. Board
 
-- DIN-rail format. 24 V DC input with reverse-polarity, over-voltage and over-current protection.
-- An FPGA module that is commercially available, plugs in or is castellated, and needs no fine-pitch routing. Minimum: logic for the SoC with margin, 36-bit-wide block RAM to hold tags, and enough 3.3 V I/O. Chosen in milestone 7 from the manufacturer datasheet.
-- Isolated digital inputs and outputs, 4-20 mA inputs, isolated RS-485.
-- Hardware watchdog and safe-state relay. Key switch for update mode. Status LEDs.
-- Every pinout is checked against the manufacturer datasheet and the source is recorded next to the part.
+OBELISK-1, 164 x 142 mm, four layers, on a carrier for DIN rail. Designed and routed, not built. One source: `board/tools/design.py`.
+
+| Part of it | How |
+|------------|-----|
+| Chip | QMTECH XC7A100T core board, plugged in on two 2 x 32 strips. 50 MHz oscillator, 3.3 V pins. Chosen from its manual and schematic, decision D-099 |
+| Block RAM | <!--n:fit.blocks_used-->80<!--/n--> of <!--n:fit.blocks_there-->135<!--/n--> blocks: two copies of the tagged memory, one for instructions and one for data, and the ROM |
+| Supply | 24 V, fuse, surge clamp, series diode; one 5 V converter for the module, one for the rest; 3.3 V for the peripherals |
+| Outputs | six, isolated, 100 mA to 0 V. `out_pins[0..3]` valve and pumps, `[4]` alarm, `[5]` spare |
+| Inputs | four, isolated, 24 V. `gpio_in[0]` start, `[1]` reset |
+| Loops | eight, 4 to 20 mA across 137 ohm, not isolated, MCP3208 against 3.000 V |
+| Field bus | RS-485, isolated, termination by jumper, receiver off while sending |
+| Safe state | relay in the supply of the outputs, held by the edges of `wdt_heartbeat` and by `healthy`; its resting contact switches the alarm on |
+| Flash, key, console | SPI flash, key switch on `key`, 3.3 V serial header |
+
+Three circuits share no copper: LOGIC, FIELD and BUS. The gap is at least 3 mm.
+For every part the source of its pinout is in `board/bom.csv`, with what is still open.
 
 ---
 
@@ -367,8 +378,8 @@ Proofs abstract memories. RAM is modelled by one word at an arbitrary address, w
 | C15 | Malformed Modbus RTU frames are rejected and never reach control logic | tested | tested(<!--n:modbus.replies_refused-->34955<!--/n--> replies judged, <!--n:modbus_wire.malformed_replies-->908<!--/n--> on the wire) | [modbus.rs](../crates/firmware/tests/modbus.rs), [on the wire](../crates/rig/tests/modbus.rs), [modbus.bas](../fw/modbus.bas), [modbus.json](../results/modbus.json), [modbus_wire.json](../results/modbus_wire.json) |
 | C16 | A level transmitter that breaks, sticks or jumps stops the pumps and valves that depend on it | tested | tested(<!--n:sensors.tested-->19<!--/n--> sensor faults, <!--n:sensors.missed-->4<!--/n--> missed: slow drift and chlorine meter) | [control.rs](../crates/cistern/tests/control.rs), [defence.rs](../crates/rig/tests/defence.rs), [sensors.json](../results/sensors.json) |
 | C17 | Random bit flips: outcome distribution is published, including silent corruption | measured | measured(<!--n:bitflips.flips_each-->600<!--/n--> flips each in memory and registers, both builds) | [bitflips.rs](../crates/rig/tests/bitflips.rs), [bitflips.json](../results/bitflips.json) |
-| C18 | Every hop of the valve-to-copper trace is re-derived from recorded run data | tested | built(plant to pin: <!--n:microscope.events_traced-->66<!--/n--> commands traced, <!--n:microscope.events_failed-->0<!--/n--> failed; the copper hop waits for the board) | [trace.rs](../crates/microscope/tests/trace.rs), [microscope.json](../results/microscope.json), [journey.json](../results/journey.json) |
-| C19 | The board is 100% routed and clean in the repo's own checker | own-check | planned | planned (M7) |
+| C18 | Every hop of the valve-to-copper trace is re-derived from recorded run data | tested | tested(<!--n:microscope.events_traced-->66<!--/n--> commands from plant to pin, <!--n:microscope.events_failed-->0<!--/n--> failed; <!--n:copper.nets_walked-->25<!--/n--> nets of copper walked from pin to terminal, <!--n:copper.nets_broken-->0<!--/n--> broken) | [trace.rs](../crates/microscope/tests/trace.rs), [board.rs](../crates/microscope/tests/board.rs), [microscope.json](../results/microscope.json), [copper.json](../results/copper.json), [journey.json](../results/journey.json) |
+| C19 | The board is 100% routed and clean in the repo's own checker | own-check | own-check(<!--n:board.routed-->355<!--/n--> of <!--n:board.connections-->355<!--/n--> connections, <!--n:board.copper_errors-->0<!--/n--> errors) | [pcb_check.py](../board/tools/pcb_check.py), [REPORT.md](../board/REPORT.md), [board.json](../results/board.json), [kicad.json](../results/kicad.json) |
 | C20 | User mode gains machine privilege only through a trap, which continues at the handler address | proven | proven | [properties](../crates/proofs/src/lib.rs), [prove.rs](../crates/proofs/tests/prove.rs), [proofs.json](../results/proofs.json) |
 | C21 | Once the boot ROM has locked it, nothing can select the flash before the next reset | proven | proven | [properties](../crates/proofs/src/lib.rs), [prove.rs](../crates/proofs/tests/prove.rs), [proofs.json](../results/proofs.json), [defence.rs](../crates/rig/tests/defence.rs), [plinth.bas](../fw/plinth.bas) |
 
@@ -378,10 +389,9 @@ This table and the one in the README are the same table. `scripts/check.sh` fail
 
 ## 18. Pending by design
 
-These cannot be done on the development machine and stay marked pending until someone does them elsewhere:
+These stay marked pending until someone does them:
 
 - FPGA synthesis, place and route, timing and the real clock speed.
 - A manufactured, assembled and measured board.
-- KiCad ERC and DRC on the generated files.
 - The official RISC-V architectural compliance suite.
 - Any independent review.

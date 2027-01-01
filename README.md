@@ -7,20 +7,20 @@
 
 An industrial controller is a stack of other people's black boxes: a licensed processor core, a vendor compiler, a closed boot loader, a kernel nobody on site has read.
 
-**OBELISK has none.** The hardware language, the RISC-V processor, the SAT solver that proves it, the compiler, the boot ROM, the kernel and the control language were all written here: <!--n:size.lines_total-->29309<!--/n--> lines, <!--n:size.external_crates-->0<!--/n--> external crates. Then it was attacked, and the results are published with the protections on and with them compiled out.
+**OBELISK has none.** The hardware language, the RISC-V processor, the SAT solver that proves it, the compiler, the boot ROM, the kernel and the control language were all written here: <!--n:size.lines_total-->37234<!--/n--> lines, <!--n:size.external_crates-->0<!--/n--> external crates. Then it was attacked, and the results are published with the protections on and with them compiled out.
 
-It runs a simulated water plant. There is no physical board yet, and the [limits](#honest-limits) are part of the result.
+It runs a simulated water plant. The circuit board is designed and fully routed, but not built, and the [limits](#honest-limits) are part of the result.
 
-## One command, from the valve to the pin
+## One command, from the valve to the copper
 
-A valve opened. This is why, at every level, down to the logic gates that made it happen.
+A valve opened. This is why, at every level: down to the logic gates that made it happen, and out again through the copper of the board.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/journey-dark.svg">
-  <img alt="One recorded valve command followed down through the layers: the plant, the line of the control program that decided it, the kernel's time slot, the store instruction moving through the pipeline, the gates in front of the output flip-flop with their values, and the pin changing one cycle later. The copper layer is not built yet." src="docs/img/journey-light.svg" width="100%">
+  <img alt="One recorded valve command followed down through the layers: the plant, the line of the control program that decided it, the kernel's time slot, the store instruction moving through the pipeline, the gates in front of the output flip-flop with their values, the pin changing one cycle later, and the copper of the board from the FPGA to the screw terminal." src="docs/img/journey-light.svg" width="100%">
 </picture>
 
-Nothing in that picture is drawn by hand. A test replays one frame of a real run, writes what it finds to [results/journey.json](results/journey.json), and a script draws the file. The line of code, the instruction, the cycle numbers and every gate value are the ones from that run.
+Nothing in that picture is drawn by hand. A test replays one frame of a real run, writes what it finds to [results/journey.json](results/journey.json), and a script draws the file. The line of code, the instruction, the cycle numbers and every gate value are the ones from that run. The copper comes from the layout files of the board.
 
 <details>
 <summary><b>The same journey as text</b></summary>
@@ -28,20 +28,20 @@ Nothing in that picture is drawn by hand. A test replays one frame of a real run
 <!--t:journey-->
 | Layer | What the recording shows |
 |---|---|
-| Plant | V-101 is told to open at plant time 00:16.9. Raw water stands at 1.00 m. |
-| Control program | `fw/water.st` line 92 read `running` TRUE, `fill` TRUE, `raw_bad` FALSE, `flow_bad` FALSE and stored `v101` TRUE. |
-| Kernel | Frame 1, in the control task's slot: the statement ran 9 178 cycles into a frame of 99 799. Replay digest `9142a14564767fa5`. |
-| Processor | `sw t0, 0(a0)` at `0x8000a2b0` wrote `0x09` to the output device. It was in the memory stage in cycle 16 896 616. |
+| Plant | V-101 is told to open at plant time 00:20.2. Raw water stands at 1.00 m. |
+| Control program | `fw/water.st` line 109 read `running` TRUE, `fill` TRUE, `raw_bad` FALSE, `flow_bad` FALSE and stored `v101` TRUE. |
+| Kernel | Frame 1, in the control task's slot: the statement ran 10 121 cycles into a frame of 99 799. Replay digest `813cb20abbcd05f7`. |
+| Processor | `sw t0, 0(a0)` at `0x8000ab2c` wrote `0x09` to the output device. It was in the memory stage in cycle 20 138 748. |
 | Gates | 31 nearest of 2 499 gates in front of flip-flop `out.data[0]`. Its input is 1 in that cycle. |
-| Pin | `out_pins[0]` changes in cycle 16 896 617, one cycle after the store. |
-| Copper | Not built. The board is the next milestone. |
+| Pin | `out_pins[0]` changes in cycle 20 138 749, one cycle after the store. |
+| Copper | FPGA ball U2, module pin U4.59, then R10, U5, R11, Q3, to terminal J6 (OUTPUTS 0): 110 mm of track in 5 nets. Designed and routed, not built. |
 <!--/t-->
 
 </details>
 
 The same thing, live, on any command you click:
 
-![Recording of the live demo: a valve command is followed from the plant through the control program, the pipeline and the gates; then a task tries to drive the outputs and the memory tag check stops it](docs/img/microscope.gif)
+![Recording of the live demo: a valve command is followed from the plant through the control program, the pipeline and the gates to the pin, and over the copper of the board to its screw terminal; then the field bus carries malformed Modbus replies and the alarm comes on](docs/img/microscope.gif)
 
 *A recording of the live demo.* Start it yourself: `scripts/demo.sh`
 
@@ -52,7 +52,7 @@ The same thing, live, on any command you click:
 - **Every hop is checked against something found another way.** On <!--n:microscope.events_traced-->66<!--/n--> output changes: the statement assigns that output, the store carries that bit, the pipeline holds that instruction in that cycle, the flip-flop is about to take that value, the pin changes in the next cycle. Failures: <!--n:microscope.events_failed-->0<!--/n-->.
 - **Step a cycle, forward or back.** Pipeline, gates and pin follow.
 - **Cause trouble.** A task that writes where it should not, a stuck sensor, a stolen timer. You see the gate-level check that says no. Then restart with the protections compiled out and watch the same thing succeed.
-- **The trail ends at the pin.** The copper hop needs the board, which is not designed yet.
+- **The copper is walked, not assumed.** For each output a test reads the KiCad board file and follows tracks and vias from the module pin to the screw terminal: <!--n:copper.nets_walked-->25<!--/n--> nets, <!--n:copper.nets_broken-->0<!--/n--> broken. Take one track away and it fails. Up to the pin it is a recorded run; beyond it, a layout that nobody has built.
 
 </details>
 
@@ -60,7 +60,7 @@ The same thing, live, on any command you click:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/stack-dark.svg">
-  <img alt="The layers of OBELISK with the size of each in lines and one measured number: microscope, plant and attacks, kernel, secure boot, compiler, prover, processor, hardware language. The board is not designed yet." src="docs/img/stack-light.svg" width="100%">
+  <img alt="The layers of OBELISK with the size of each in lines and one measured number: microscope, plant and attacks, kernel, secure boot, compiler, prover, processor, hardware language, board." src="docs/img/stack-light.svg" width="100%">
 </picture>
 
 | Layer | Name | What it is |
@@ -73,8 +73,42 @@ The same thing, live, on any command you click:
 | Kernel | `strata` | A separation kernel: fixed time slots, isolated tasks, no dynamic memory. |
 | Plant | `cistern`, `rig` | A water works with tanks, pumps, a valve, dosing and lying sensors, driven by the real firmware through the pins, and two Modbus RTU stations on the RS-485 pins. |
 | Microscope | `microscope` | The live demo: a local web page in plain JavaScript, no external requests. |
+| Board | `board/` | OBELISK-1, a DIN-rail controller around a plug-in FPGA module. Netlist, placement, router, copper checker, KiCad files and renders, from one Python source. The router, the checker and the renderer began in an earlier board project of mine. |
 
-Not built: the board with its schematic, layout and renders. It is listed under [limits](#honest-limits).
+## The board
+
+<img alt="OBELISK-1 on a DIN rail: green screw terminals along two edges, the watchdog relay and ten optocouplers, the FPGA module on its sockets, and the update key." src="docs/img/board-hero.jpg" width="100%">
+
+*A render, path-traced from the routed layout files. No board has been made.*
+
+**<!--n:board.routed-->355<!--/n--> of <!--n:board.connections-->355<!--/n--> connections routed.** <!--n:board.parts-->175<!--/n--> parts on <!--n:board.width_mm-->164<!--/n--> x <!--n:board.height_mm-->142<!--/n--> mm, four layers. The repo's own checker finds <!--n:board.copper_errors-->0<!--/n--> errors. KiCad <!--n:kicad.version-->9.0.8<!--/n--> opened the same files: <!--n:kicad.erc_errors-->0<!--/n--> electrical rule errors, <!--n:kicad.drc_errors-->0<!--/n--> design rule errors, <!--n:kicad.drc_warnings-->0<!--/n--> warnings.
+
+<details>
+<summary><b>More pictures: front, back, taken apart, close</b></summary>
+
+<img alt="What is where on the board, numbered: module, relay, couplers, terminals, field bus, converter, key, supplies, flash." src="docs/img/board-callouts.jpg" width="100%">
+<img alt="The front of the board, straight down." src="docs/img/board-front.jpg" width="100%">
+<img alt="The back of the board. The gaps without copper between the three circuits are visible." src="docs/img/board-back.jpg" width="100%">
+<img alt="The module lifted off its pin strips, the board, the carrier plate and the rail." src="docs/img/board-exploded.jpg" width="100%">
+<img alt="The line between the chip and the field: relay, optocouplers, transistors and output terminals." src="docs/img/board-outputs.jpg" width="100%">
+<img alt="The eight loop inputs, each with its own column of parts, and the converter." src="docs/img/board-loops.jpg" width="100%">
+
+</details>
+
+<details>
+<summary><b>How it is made, what was checked, and what is open</b></summary>
+
+- **Three circuits that share no copper.** Controller, 24 V field side, field bus. Only optocouplers, the relay and the RS-485 transceiver reach across. Smallest gap: <!--n:board.smallest_isolation_gap_mm-->3.20<!--/n--> mm.
+- **A second way to the safe state.** A relay cuts the supply of the outputs. It holds only while the heartbeat of the watchdog keeps toggling and the chip reports healthy. A heartbeat that is stuck, high or low, lets it drop, and its resting contact switches the alarm on. The heartbeat passes through a capacitor, so there is nothing for software to hold.
+- **The module was chosen by what can be read.** The manual of the first choice cannot be downloaded. The QMTECH XC7A100T core board plugs in on 2.54 mm strips, has 108 pins at 3.3 V, and its manual and schematic are on [GitHub](https://github.com/ChinaQMTECH/QMTECH_XC7A75T-100T-200T_Core_Board). A script reads the pin names out of the schematic.
+- **It would not have fitted the first choice.** Counted from the finished design, the chip needs <!--n:fit.blocks_used-->80<!--/n--> block RAMs: the processor reads instructions and data at the same moment while it writes, so the tagged memory exists twice. The module has <!--n:fit.blocks_there-->135<!--/n-->. The first choice has 50.
+- **What the checks found.** The repo's checker found two mistakes of mine: a regulator inside the isolation gap, and two overlapping parts. KiCad then found four more: two parts too close, and copper in the openings of the three alignment marks. All are fixed. KiCad's first clean run was worth nothing, because a misnamed file kept it from reading this board's rules. Now the script repeats the run with 4 mm asked for between the circuits and wants errors: <!--n:kicad.errors_with_4mm_rule-->22<!--/n-->.
+- **Statements about the netlist are tests.** <!--n:board.netlist_statements-->8<!--/n--> of them, such as "coil current has one way to ground, through both transistors". The list is in [board/REPORT.md](board/REPORT.md).
+- **Open.** How much current the module draws is not in its manual. The pin list has been through no synthesis tool. Of <!--n:board.bom_lines-->41<!--/n--> lines in the parts list, <!--n:board.lines_confirmed-->18<!--/n--> were checked against the maker's datasheet, <!--n:board.lines_second_source-->2<!--/n--> only against the KiCad library, <!--n:board.lines_partly-->5<!--/n--> have something open, and <!--n:board.lines_generic-->16<!--/n--> are ordinary parts. **Do not order it yet.**
+
+Files: [KiCad project](board/kicad), [schematic](board/schematic.svg), [layout drawing](board/layout.svg), [parts list](board/bom.csv), [pin constraints](board/obelisk-1.xdc).
+
+</details>
 
 ## Then it was attacked
 
@@ -98,7 +132,7 @@ The suite only ever targets the simulation in this repo.
 | Genuine but withdrawn old image | held: refused, safe state | FAILED: a withdrawn version runs again |
 | Update from somebody without the key | held: refused, old image runs on | FAILED: somebody else's program installed |
 | Power cut in the middle of an update | held: old image starts | held: old image starts |
-| Control task erases the flash | held: flash untouched, starts again | FAILED: flash erased, controller never starts again |
+| Control task erases the flash | held: flash untouched, starts again | FAILED: flash changed |
 | Task writes the control program's memory | held: stopped, plant runs on | FAILED: control program's memory overwritten |
 | Task drives the outputs itself | held: stopped, outputs untouched | FAILED: valve and pumps driven past the control program |
 | Task switches off the timer that ends its slot | held: stopped, plant runs on | FAILED: control program never runs again, outputs frozen at 0x09 |
@@ -106,7 +140,9 @@ The suite only ever targets the simulation in this repo.
 | Control task writes past an array | held: caught at the first bad index, safe state | FAILED: memory behind the array overwritten, runs on |
 | Control task hangs with the pumps on | held: watchdog, safe state | FAILED: outputs frozen at 0x09, pumps run on |
 | Level transmitter: broken wire | held: alarm, pump off | FAILED: clear well overflows |
-| Level transmitter: stuck | held: alarm after 16 s, valve closed | FAILED: raw tank overflows after 765 s |
+| Level transmitter: stuck | held: alarm after 16 s, valve closed | FAILED: raw tank overflows after 764 s |
+| Malformed Modbus frames | held: 16 kinds refused, last good target kept | FAILED: 16 of 16 kinds change the chlorine target |
+| Field bus cable cut | held: alarm after 15 s, plant runs on | held: alarm after 15 s, plant runs on |
 <!--/t-->
 
 The words after "held" name the mechanism that is expected to act. What the test asserts is the outcome: the state of the plant, the pins, the flash, or which image starts.
@@ -129,10 +165,10 @@ One bit of memory in use, or of a register, is flipped at a random moment while 
 <!--t:bitflips-->
 | Build and place | No effect seen | Task restarted | Safe state | Alarm | Frozen, unnoticed | Wrong output, unnoticed |
 |---|---|---|---|---|---|---|
-| Protected, memory | 385 | 12 | 186 | 6 | 1 | 10 |
-| Protected, registers | 501 | 13 | 80 | 1 | 0 | 5 |
-| Baseline, memory | 438 | 4 | 0 | 1 | 139 | 18 |
-| Baseline, registers | 567 | 0 | 0 | 0 | 32 | 1 |
+| Protected, memory | 453 | 6 | 134 | 3 | 0 | 4 |
+| Protected, registers | 516 | 7 | 75 | 2 | 0 | 0 |
+| Baseline, memory | 467 | 7 | 0 | 6 | 114 | 6 |
+| Baseline, registers | 562 | 0 | 0 | 0 | 38 | 0 |
 <!--/t-->
 
 The last two columns are the dangerous ones. The memory has no parity or error correction, so some flips do end in a wrong output that nobody notices. Most of the difference between the builds is the watchdog and the halt logic: on the baseline a crashed control program leaves the pumps running.
@@ -292,7 +328,7 @@ let d = build("counter", || {
 - **The round trip is checked.** The emitted Verilog is parsed back by a separate recursive-descent parser and simulated against the original. Every signal the file declares is compared in every cycle, not only the ports.
 - **Source lines survive every step.** Waveforms, gates and the re-parsed Verilog all point at the Rust line that created the signal.
 - **The checks have teeth.** <!--n:quarry.gate_mutants-->300<!--/n--> single-gate bugs were injected into the netlists: <!--n:quarry.gate_mutants_caught-->279<!--/n--> caught, <!--n:quarry.gate_mutants_escaped-->21<!--/n--> escaped. <!--n:quarry.verilog_mutants-->300<!--/n--> operator swaps were injected into the Verilog text: <!--n:quarry.verilog_mutants_caught-->291<!--/n--> caught, <!--n:quarry.verilog_mutants_escaped-->9<!--/n--> escaped. Some escapes are provably harmless (an OR swapped for an XOR in a carry chain whose inputs are never both 1). They are not yet separated from real misses: that needs an equivalence check of two netlists, which the prover does not do yet.
-- **A fourth reading for speed.** `flint` turns the same design into Rust source at build time and compiles it. The whole SoC then runs at about <!--n:speed.compiled_cycles_per_second-->4400000<!--/n--> clock cycles per second, against <!--n:speed.interpreted_cycles_per_second-->200000<!--/n--> interpreted. Both were compared on <!--n:flint.outputs_compared-->44550000<!--/n--> output values: <!--n:flint.mismatches-->0<!--/n--> mismatches. The speed depends on the machine.
+- **A fourth reading for speed.** `flint` turns the same design into Rust source at build time and compiles it. The whole SoC then runs at about <!--n:speed.compiled_cycles_per_second-->4300000<!--/n--> clock cycles per second, against <!--n:speed.interpreted_cycles_per_second-->190000<!--/n--> interpreted. Both were compared on <!--n:flint.outputs_compared-->44550000<!--/n--> output values: <!--n:flint.mismatches-->0<!--/n--> mismatches. The speed depends on the machine.
 - **Limit.** The Verilog has only ever been read by this repo's own parser. No external simulator or synthesis tool has seen it.
 
 Try it: `cargo run --offline -p quarry -- list` and `cargo run --offline -p quarry -- emit uart_tx out/`.
@@ -303,9 +339,9 @@ Try it: `cargo run --offline -p quarry -- list` and `cargo run --offline -p quar
 <summary><b>Processor: two implementations, compared instruction by instruction</b></summary>
 
 - **One commit point.** Stores, device accesses, CSR writes, traps and interrupts all take effect in the memory stage, which never stalls. Every side effect happens exactly once. The checks that gate a write sit in the same stage as the write.
-- **Two implementations.** The pipeline is <!--n:menhir.soc_gates-->13302<!--/n--> gates and <!--n:menhir.soc_flip_flops-->1606<!--/n--> flip-flops of hardware description. The reference model is plain Rust written from the specification, sharing no code with it. They were compared instruction by instruction on <!--n:menhir.lockstep_programs-->3400<!--/n--> random programs: <!--n:menhir.lockstep_instructions-->10000635<!--/n--> instructions, <!--n:menhir.lockstep_traps-->486144<!--/n--> exceptions, <!--n:menhir.lockstep_interrupts-->82565<!--/n--> interrupts, <!--n:menhir.lockstep_user_instructions-->1281675<!--/n--> instructions in user mode, <!--n:menhir.lockstep_tag_faults-->327887<!--/n--> tag faults, <!--n:menhir.lockstep_access_faults-->50686<!--/n--> access faults. Mismatches: <!--n:menhir.lockstep_mismatches-->0<!--/n-->. The baseline build with protections compiled out was compared the same way on <!--n:menhir.lockstep_baseline_instructions-->402531<!--/n--> instructions.
+- **Two implementations.** The pipeline is <!--n:menhir.soc_gates-->13334<!--/n--> gates and <!--n:menhir.soc_flip_flops-->1608<!--/n--> flip-flops of hardware description. The reference model is plain Rust written from the specification, sharing no code with it. They were compared instruction by instruction on <!--n:menhir.lockstep_programs-->3400<!--/n--> random programs: <!--n:menhir.lockstep_instructions-->10000635<!--/n--> instructions, <!--n:menhir.lockstep_traps-->486144<!--/n--> exceptions, <!--n:menhir.lockstep_interrupts-->82565<!--/n--> interrupts, <!--n:menhir.lockstep_user_instructions-->1281675<!--/n--> instructions in user mode, <!--n:menhir.lockstep_tag_faults-->327887<!--/n--> tag faults, <!--n:menhir.lockstep_access_faults-->50686<!--/n--> access faults. Mismatches: <!--n:menhir.lockstep_mismatches-->0<!--/n-->. The baseline build with protections compiled out was compared the same way on <!--n:menhir.lockstep_baseline_instructions-->402531<!--/n--> instructions.
 - **The comparison is checked for coverage.** The first random campaign agreed everywhere and never raised a tag fault on fetch. The test now fails unless every exception the processor can raise has been compared.
-- **Through all three back ends.** The whole SoC was run at gate level against the fast simulation (<!--n:menhir.soc_gate_sim_comparisons-->6542500<!--/n--> node comparisons while executing a user-mode program) and its <!--n:menhir.soc_verilog_lines-->4475<!--/n--> lines of Verilog were read back and simulated against the original (<!--n:menhir.soc_verilog_signals_compared-->2098<!--/n--> signals per cycle).
+- **Through all three back ends.** The whole SoC was run at gate level against the fast simulation (<!--n:menhir.soc_gate_sim_comparisons-->6592500<!--/n--> node comparisons while executing a user-mode program) and its <!--n:menhir.soc_verilog_lines-->4513<!--/n--> lines of Verilog were read back and simulated against the original (<!--n:menhir.soc_verilog_signals_compared-->2116<!--/n--> signals per cycle).
 - **Devices are tested at the pins** by models that only see wire levels: a serial receiver and transmitter, an SPI slave. The watchdog test measures the timeout to the exact cycle and checks that a locked watchdog cannot be switched off or slowed.
 - **Limits.** The random program generator, the pipeline and the model have one author. The official RISC-V compliance suite has not been run. No synthesis: clock speed is unknown. Deviations from the privileged specification are listed in [decisions.md](docs/decisions.md) under D-036.
 
@@ -329,7 +365,7 @@ fn fill(t: &mut [u32]) {
 - **The comparison improved the language.** It first failed on `(~2) != x`: only a bare literal took its type from the other operand, not a constant expression. The rule was fixed in the compiler and restated in the interpreter.
 - **A real workload.** SHA-256 of "abc", written in Basalt, compiled and run, gives the digest in FIPS 180-4.
 - **Structured Text** is a second front end onto the same tree: `PROGRAM`, `VAR`, `BOOL`, `INT`, `DINT`, `TIME`, fixed-point `REAL`, `IF`, `CASE`, `FOR`, `WHILE`, direct addresses `%IX`, `%IW`, `%QX`, `%QW`, and the function blocks `TON`, `TOF`, `R_TRIG`, `F_TRIG`, `SR`, `RS`, `CTU`.
-- **Structured Text has its own second implementation.** `ref/st_ref.py` runs the control program's tree directly, without going through Basalt. <!--n:st.diff_programs-->4000<!--/n--> generated programs ran for <!--n:st.diff_scans-->36408<!--/n--> scans with random inputs. After every scan the outputs, every variable and every function block field were compared: <!--n:st.diff_values-->821015<!--/n--> values, <!--n:st.diff_mismatches-->0<!--/n--> mismatches. <!--n:st.diff_trapping_programs-->1115<!--/n--> programs divide by zero, and both sides stop at the same scan and the same source line.
+- **Structured Text has its own second implementation.** `ref/st_ref.py` runs the control program's tree directly, without going through Basalt. <!--n:st.diff_programs-->4000<!--/n--> generated programs ran for <!--n:st.diff_scans-->36369<!--/n--> scans with random inputs. After every scan the outputs, every variable and every function block field were compared: <!--n:st.diff_values-->1111309<!--/n--> values, <!--n:st.diff_mismatches-->0<!--/n--> mismatches. <!--n:st.diff_trapping_programs-->1117<!--/n--> programs divide by zero, and both sides stop at the same scan and the same source line.
 - **It found a bug on its first run.** A `REAL` division by zero stopped the program but blamed line 0, because the check sits in a helper function. It now names the line of the control program.
 - **The way out is explicit.** Kernel calls, CSRs, raw memory and assembly functions exist only when the boot ROM or kernel is compiled at machine level. In a control program they are a compile error.
 - **Limits.** `INT` is 32 bits, not 16. `REAL` is fixed point with 16 fractional bits. The interpreters and the compiler have one author. Nothing here is proven.
@@ -369,8 +405,8 @@ fn fill(t: &mut [u32]) {
 The controller is master on the RS-485 pins: 19200 baud, even parity. Two stations answer, bit by bit. The intake says where valve V-101 stands. The operator panel says how much chlorine is wanted, and shows levels and alarms.
 
 - **Written from the two Modbus documents.** The request and reply examples and the CRC tables were copied out of the PDFs by a script, and the code is tested against them.
-- **One right reply, and nothing else.** <!--n:modbus.replies_refused-->0<!--/n--> damaged, cut, stretched, misaddressed and invented replies were refused, <!--n:modbus.replies_accepted-->0<!--/n--> right ones accepted, <!--n:modbus.wrongly_accepted-->0<!--/n--> mistakes. The test rebuilds the one frame that would be right and compares bytes. With any single check taken out of the code, the test fails.
-- **On the wire.** <!--n:modbus_wire.kinds-->0<!--/n--> kinds of malformed reply, <!--n:modbus_wire.malformed_replies-->0<!--/n--> in all, each carrying a tempting value. Values that reached the control program: <!--n:modbus_wire.reached_control-->0<!--/n-->.
+- **One right reply, and nothing else.** <!--n:modbus.replies_refused-->34955<!--/n--> damaged, cut, stretched, misaddressed and invented replies were refused, <!--n:modbus.replies_accepted-->5045<!--/n--> right ones accepted, <!--n:modbus.wrongly_accepted-->0<!--/n--> mistakes. The test rebuilds the one frame that would be right and compares bytes. With any single check taken out of the code, the test fails.
+- **On the wire.** <!--n:modbus_wire.kinds-->16<!--/n--> kinds of malformed reply, <!--n:modbus_wire.malformed_replies-->908<!--/n--> in all, each carrying a tempting value. Values that reached the control program: <!--n:modbus_wire.reached_control-->0<!--/n-->.
 - **Silence inside a frame.** The standard wants a frame with a pause of more than 1.5 characters thrown away. Only the receiver can see that pause, so the UART marks the character behind it.
 - **If the bus is lost** the alarm comes on and the plant runs on with the last good target.
 
@@ -403,11 +439,11 @@ Strength is stated in one of five words and they are never mixed:
 | C12 | An update interrupted by power loss at any flash write still boots a valid image | tested | tested(<!--n:plinth.power_cuts-->294<!--/n--> power cuts) | [boot.rs](crates/firmware/tests/boot.rs), [plinth.bas](fw/plinth.bas), [plinth.json](results/plinth.json) |
 | C13 | A task cannot read or write another task's memory or devices | tested | tested(<!--n:strata.single_step_attacks-->23<!--/n--> directed attacks, <!--n:strata.random_guests-->400<!--/n--> random guests) | [kernel.rs](crates/firmware/tests/kernel.rs), [strata.bas](fw/strata.bas), [strata.json](results/strata.json) |
 | C14 | A crashed or stuck non-control task does not delay the control task | measured | measured(<!--n:strata.jitter_worst_cycles-->0<!--/n--> cycles worst jitter over <!--n:strata.jitter_starts_measured-->1067<!--/n--> starts) | [kernel.rs](crates/firmware/tests/kernel.rs), [strata.bas](fw/strata.bas), [strata.json](results/strata.json) |
-| C15 | Malformed Modbus RTU frames are rejected and never reach control logic | tested | tested(<!--n:modbus.replies_refused-->0<!--/n--> replies judged, <!--n:modbus_wire.malformed_replies-->0<!--/n--> on the wire) | [modbus.rs](crates/firmware/tests/modbus.rs), [on the wire](crates/rig/tests/modbus.rs), [modbus.bas](fw/modbus.bas), [modbus.json](results/modbus.json), [modbus_wire.json](results/modbus_wire.json) |
+| C15 | Malformed Modbus RTU frames are rejected and never reach control logic | tested | tested(<!--n:modbus.replies_refused-->34955<!--/n--> replies judged, <!--n:modbus_wire.malformed_replies-->908<!--/n--> on the wire) | [modbus.rs](crates/firmware/tests/modbus.rs), [on the wire](crates/rig/tests/modbus.rs), [modbus.bas](fw/modbus.bas), [modbus.json](results/modbus.json), [modbus_wire.json](results/modbus_wire.json) |
 | C16 | A level transmitter that breaks, sticks or jumps stops the pumps and valves that depend on it | tested | tested(<!--n:sensors.tested-->19<!--/n--> sensor faults, <!--n:sensors.missed-->4<!--/n--> missed: slow drift and chlorine meter) | [control.rs](crates/cistern/tests/control.rs), [defence.rs](crates/rig/tests/defence.rs), [sensors.json](results/sensors.json) |
 | C17 | Random bit flips: outcome distribution is published, including silent corruption | measured | measured(<!--n:bitflips.flips_each-->600<!--/n--> flips each in memory and registers, both builds) | [bitflips.rs](crates/rig/tests/bitflips.rs), [bitflips.json](results/bitflips.json) |
-| C18 | Every hop of the valve-to-copper trace is re-derived from recorded run data | tested | built(plant to pin: <!--n:microscope.events_traced-->66<!--/n--> commands traced, <!--n:microscope.events_failed-->0<!--/n--> failed; the copper hop waits for the board) | [trace.rs](crates/microscope/tests/trace.rs), [microscope.json](results/microscope.json), [journey.json](results/journey.json) |
-| C19 | The board is 100% routed and clean in the repo's own checker | own-check | planned | planned (M7) |
+| C18 | Every hop of the valve-to-copper trace is re-derived from recorded run data | tested | tested(<!--n:microscope.events_traced-->66<!--/n--> commands from plant to pin, <!--n:microscope.events_failed-->0<!--/n--> failed; <!--n:copper.nets_walked-->25<!--/n--> nets of copper walked from pin to terminal, <!--n:copper.nets_broken-->0<!--/n--> broken) | [trace.rs](crates/microscope/tests/trace.rs), [board.rs](crates/microscope/tests/board.rs), [microscope.json](results/microscope.json), [copper.json](results/copper.json), [journey.json](results/journey.json) |
+| C19 | The board is 100% routed and clean in the repo's own checker | own-check | own-check(<!--n:board.routed-->355<!--/n--> of <!--n:board.connections-->355<!--/n--> connections, <!--n:board.copper_errors-->0<!--/n--> errors) | [pcb_check.py](board/tools/pcb_check.py), [REPORT.md](board/REPORT.md), [board.json](results/board.json), [kicad.json](results/kicad.json) |
 | C20 | User mode gains machine privilege only through a trap, which continues at the handler address | proven | proven | [properties](crates/proofs/src/lib.rs), [prove.rs](crates/proofs/tests/prove.rs), [proofs.json](results/proofs.json) |
 | C21 | Once the boot ROM has locked it, nothing can select the flash before the next reset | proven | proven | [properties](crates/proofs/src/lib.rs), [prove.rs](crates/proofs/tests/prove.rs), [proofs.json](results/proofs.json), [defence.rs](crates/rig/tests/defence.rs), [plinth.bas](fw/plinth.bas) |
 
@@ -419,16 +455,16 @@ scripts/check.sh --fast   # every test at a small size, a few minutes
 scripts/check.sh          # every test at full size; rewrites results/, the numbers here and the figures
 ```
 
-`check.sh` tests the hardware language, compares the processor with its reference model, proves the security properties, runs the mutation campaign, compares the compiler with its interpreters, attacks the kernel, cuts the power during updates, runs the defensive suite and traces valve commands. Then it checks this document: every claim, link, number and figure.
+`check.sh` tests the hardware language, compares the processor with its reference model, proves the security properties, runs the mutation campaign, compares the compiler with its interpreters, attacks the kernel, cuts the power during updates, runs the defensive suite, traces valve commands and rebuilds the board files. Then it checks this document: every claim, link, number and figure.
 
-Requirements: Rust (stable, host target only), Python 3.12, bash. Nothing else. No RISC-V toolchain, no Yosys, no Verilator, no KiCad.
+Requirements: Rust (stable, host target only), Python 3.12, bash. Nothing else. No RISC-V toolchain, no Yosys, no Verilator, no KiCad. (KiCad is needed only to repeat its own checks: `board/tools/kicad_check.py`. The renders also need Node and a Chromium.)
 That is the point: the tools are in the repo.
 
 ## Honest limits
 
-- **Own tools checking own work.** The simulator, the solver and the checker were all written here, by one author. That is weaker than independent verification. The mitigations are separation (a second implementation for each critical tool) and published escape rates. They reduce the risk. They do not remove it.
-- **Everything is simulated.** Every number above was measured on this repo's own simulator. No FPGA synthesis, no timing closure, no clock speed, no physical board, no KiCad checks, no official RISC-V compliance suite. None of these can be run on the machine this was built on. Each stays pending until someone runs it.
-- **Not finished.** No board (C19), so no board renders, and the trace ends at the pin, not at the copper (C18).
+- **Own tools checking own work.** The simulator, the solver, the proof checker and the copper checker were all written here, by one author. That is weaker than independent verification. The mitigations are separation (a second implementation for each critical tool) and published escape rates. They reduce the risk. They do not remove it.
+- **Everything is simulated.** Every number above was measured on this repo's own simulator. No FPGA synthesis, no timing closure, no clock speed, no physical board, no official RISC-V compliance suite. Each stays pending until someone runs it.
+- **The board is a design.** It is routed and passes KiCad's checks. It has not been made, powered or measured, and nobody else has reviewed it. Its relay is a second way to switch off, not a certified safety function.
 - **Not a product.** OBELISK is not certified for anything, has had no independent security review and is not ready for a real plant.
 - **Threat model is finite.** Physical attacks, side channels, fault injection by glitching and a stolen signing key are out of scope. One consequence: the version floor is stored with a hash, not a signature, so someone who can write the flash chip itself can lower it. The list is in [docs/architecture.md](docs/architecture.md#16-threat-model).
 - **Modbus has no locks.** The protocol has no passwords and no signatures. Somebody on the cable who sends a perfect frame at the right moment is believed. The control program limits the damage: a chlorine target outside 0.2 to 0.8 mg/l is ignored.
@@ -460,6 +496,7 @@ That is the point: the tools are in the repo.
 | `crates/kit` | Shared random numbers and JSON |
 | `fw/` | Boot ROM, kernel and task runtimes in Basalt; the plant's control program in Structured Text |
 | `web/` | Microscope front end, plain JavaScript |
+| `board/` | The board: one source in `board/tools/design.py`, and everything made from it |
 | `crates/microscope` | Live run, replay and trace, local web server |
 | `results/` | Machine-written result files. The only source of the numbers and figures in this README |
 | `scripts/` | `check.sh`, the number and table fillers, the figure drawer, the size counter |

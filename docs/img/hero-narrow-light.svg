@@ -5,7 +5,7 @@
 <text x="2" y="134" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">Every layer. No black boxes.</text>
 <text x="2" y="168" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.5" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">An industrial controller designed from the logic gates up.</text>
 <path d="M2 206 V268" fill="none" stroke="#d1d9e0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="16" y="236" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" fill="#1f2328" text-anchor="start" font-weight="750" xml:space="preserve">29 309</text>
+<text x="16" y="236" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" fill="#1f2328" text-anchor="start" font-weight="750" xml:space="preserve">37 234</text>
 <text x="16" y="260" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">lines, 0 external crates</text>
 <path d="M242 206 V268" fill="none" stroke="#d1d9e0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="256" y="236" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" fill="#1f2328" text-anchor="start" font-weight="750" xml:space="preserve">19 of 19</text>
@@ -14,6 +14,6 @@
 <text x="16" y="320" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" fill="#1f2328" text-anchor="start" font-weight="750" xml:space="preserve">10 000 635</text>
 <text x="16" y="344" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">instructions in lockstep</text>
 <path d="M242 290 V352" fill="none" stroke="#d1d9e0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="256" y="320" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" fill="#1f2328" text-anchor="start" font-weight="750" xml:space="preserve">13 of 13</text>
+<text x="256" y="320" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" fill="#1f2328" text-anchor="start" font-weight="750" xml:space="preserve">15 of 15</text>
 <text x="256" y="344" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">attacks held, simulated</text>
 </svg>

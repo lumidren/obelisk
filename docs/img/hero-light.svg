@@ -7,20 +7,20 @@
 <path d="M60.57142857142857 165.42857142857144 H131.42857142857144 L134.57142857142856 196.57142857142858 H57.42857142857143 Z" fill="#f6f8fa" stroke="#59636e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M57.42857142857143 198.57142857142858 H134.57142857142856 L137.71428571428572 229.71428571428572 H54.285714285714285 Z" fill="#f6f8fa" stroke="#59636e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M54.285714285714285 231.71428571428572 H137.71428571428572 L140.85714285714286 262.8571428571429 H51.14285714285714 Z" fill="#f6f8fa" stroke="#59636e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M51.14285714285714 264.8571428571429 H140.85714285714286 L144.0 296.0 H48.0 Z" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
-<path d="M96 74 V256.8571428571429" fill="none" stroke="#e0611f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M96 268.8571428571429 V288" fill="none" stroke="#59636e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 6"/>
+<path d="M51.14285714285714 264.8571428571429 H140.85714285714286 L144.0 296.0 H48.0 Z" fill="#f6f8fa" stroke="#59636e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M96 74 V282" fill="none" stroke="#e0611f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="96" cy="80.5714" r="4.5" fill="#e0611f"/>
 <circle cx="96" cy="113.714" r="4.5" fill="#e0611f"/>
 <circle cx="96" cy="146.857" r="4.5" fill="#e0611f"/>
 <circle cx="96" cy="180" r="4.5" fill="#e0611f"/>
 <circle cx="96" cy="213.143" r="4.5" fill="#e0611f"/>
 <circle cx="96" cy="246.286" r="4.5" fill="#e0611f"/>
+<circle cx="96" cy="279.429" r="4.5" fill="#e0611f"/>
 <text x="226" y="116" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="92" fill="#1f2328" text-anchor="start" font-weight="800" letter-spacing="3" xml:space="preserve">OBELISK</text>
 <text x="230" y="156" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">Every layer. No black boxes.</text>
 <text x="230" y="192" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">An industrial controller designed from the logic gates up.</text>
 <path d="M230 232 V296" fill="none" stroke="#d1d9e0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="244" y="262" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" fill="#1f2328" text-anchor="start" font-weight="750" xml:space="preserve">29 309</text>
+<text x="244" y="262" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" fill="#1f2328" text-anchor="start" font-weight="750" xml:space="preserve">37 234</text>
 <text x="244" y="286" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">lines, 0 external crates</text>
 <path d="M422 232 V296" fill="none" stroke="#d1d9e0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="436" y="262" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" fill="#1f2328" text-anchor="start" font-weight="750" xml:space="preserve">19 of 19</text>
@@ -29,6 +29,6 @@
 <text x="628" y="262" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" fill="#1f2328" text-anchor="start" font-weight="750" xml:space="preserve">10 000 635</text>
 <text x="628" y="286" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">instructions in lockstep</text>
 <path d="M806 232 V296" fill="none" stroke="#d1d9e0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="820" y="262" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" fill="#1f2328" text-anchor="start" font-weight="750" xml:space="preserve">13 of 13</text>
+<text x="820" y="262" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" fill="#1f2328" text-anchor="start" font-weight="750" xml:space="preserve">15 of 15</text>
 <text x="820" y="286" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">attacks held, simulated</text>
 </svg>

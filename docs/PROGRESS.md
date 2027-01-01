@@ -15,8 +15,8 @@ Last updated: 2027-01-01
 | 4 | Compiler (`basalt`, `st`) | done, pushed |
 | 5 | Secure boot and kernel (`plinth`, `strata`) | done, pushed |
 | 6 | Plant and safety tests (`cistern`) | done, pushed |
-| 7 | Board (`OBELISK-1`) | not started |
-| 8 | Microscope | built from the plant to the pin; the copper hop waits for milestone 7 |
+| 7 | Board (`OBELISK-1`) | designed, routed and checked, pushed; not built |
+| 8 | Microscope | done from the plant to the copper, pushed |
 
 ## Done
 
@@ -77,22 +77,26 @@ Last updated: 2027-01-01
 
 - **Review fixes.** The raised version floor is kept in both control blocks (D-084). The sensor test asserts (D-085). The busy-flash test damages a byte that matters.
 
-- **M8, without the board.**
+- **M7.** Everything in `board/`, made from `board/tools/design.py`.
+  - `design.py` netlist, module pins and statements about them; `parts.py` parts and how far each was checked; `packages.py` footprints and bodies; `boards.py` placement and legend; `module_pins.py` written by `read_module.py` from the module's schematic.
+  - `pcb_route.py` (with `route_kernel.rs`) routes and stores `board/layout/obelisk-1.route.json`; `pcb_check.py` rebuilds the copper and checks it; `silk_check.py`; `build.py` writes KiCad files, lists, `obelisk-1.xdc`, `pinmap.json`, `scope.json`, `REPORT.md` and `results/board.json`.
+  - `kicad_check.py` runs KiCad's own ERC and DRC (`results/kicad.json`). `render3d.py` path-traces the pictures in `docs/img/board-*.jpg` (Node and a Chromium).
+  - `crates/menhir/tests/fit.rs` counts block RAM. Claim C19.
+
+- **M8.**
+  - The copper hop: `crates/microscope/src/board.rs`, `tests/board.rs`. Claim C18.
   - `crates/microscope`: `machine.rs` (address to program, line, variable), `live.rs` (run, events, a checkpoint per frame, troubles), `trace.rs` (replay, dataflow, pipeline, gate cone), `server.rs`. Page in `web/`, compiled in. `tests/trace.rs` checks every hop and writes one whole command to `results/journey.json`, which the README's journey picture is drawn from.
   - `crates/rvasm/src/dis.rs`: disassembler.
   - Looked at in Chromium at 1440 and 390 pixels: no console errors.
 
 ## Next
 
-### Milestone 7: board
+All eight milestones are done. What would come next needs something that is not here: an FPGA tool, money for a board, or another person.
 
-- DIN-rail controller around a plug-in or castellated FPGA module, picked from its datasheet (needs 36-bit block RAM).
-- 24 V input with protection, isolated digital I/O, 4-20 mA inputs, isolated RS-485, hardware watchdog and safe-state relay, key switch, LEDs.
-- Schematic, layout, BOM and KiCad files from one source. Fully routed and clean in the repo's checker. Path-traced renders: front, back, hero, close-ups, exploded.
-
-### Milestone 8: what is missing
-
-- The copper hop: net, module pin and segments of the selected output, from the board's layout. Claim C18 stays planned until then.
+- Synthesis of the emitted Verilog for the XC7A100T, with a wrapper that turns the module's 50 MHz into 10 MHz. Block RAM is counted (D-100), logic and timing are not.
+- The current of the FPGA module, measured.
+- The datasheets of the MCP3208 and the W25Q16JV, read against `board/tools/parts.py`. Their sites were not reachable.
+- A second person who reads the board.
 
 ### Notes for the next step
 
@@ -101,10 +105,6 @@ Last updated: 2027-01-01
 
 ## Broken or blocked
 
-- Board (milestone 7): one document is missing, the reference manual of the FPGA module (Digilent Cmod A7). digilent.com refuses automated downloads. Needed from it: power pins, row spacing and outline, block RAM of the 35T version.
-  - The FPGA pin behind each module pin is known from Digilent's own constraint file, https://github.com/Digilent/digilent-xdc, `Cmod-A7-Master.xdc`. It has no entries for module pins 24 and 25.
-  - The other parts can come from the catalogues of the two earlier board projects, which record the datasheet and what was compared: 24 V input (fuse 0451001, SMBJ33A, SS16, R-78HB5.0-0.5, AP2114H-3.3), isolated RS-485 (ADM2587E, SM712), optocouplers (LTV-817S), converter (MCP3208), relay (G5V-2-H1), key switch (SK12BG13), terminals (MSTBA), drivers (MMBTA06).
-  - Idea for the external watchdog without a new part: couple the heartbeat pin through a capacitor into a rectifier (BAV99) that holds the relay driver. A steady level of either kind lets the relay drop.
 - The RFC 8554 errata page (errata.rfc-editor.org) was not reachable. All test vectors verify.
 
 ## Review of 2027-01-01
@@ -165,6 +165,10 @@ cargo test --offline -j 2 -p firmware --test boot -- --nocapture           # boo
 cargo test --offline -j 2 -p rig -- --nocapture                            # whole chain, plant, defensive suite, bit flips; about seven minutes
 cargo test --offline -j 2 -p microscope -- --nocapture                     # every hop of the trace
 scripts/demo.sh                                                            # the live demo
+python3 board/tools/pcb_route.py && python3 board/tools/build.py           # route the board again and write all its files
+python3 board/tools/build.py --check                                       # the same without routing, compared with the repo
+python3 board/tools/kicad_check.py --root DIR                              # ERC and DRC; KiCad 8 or newer, DIR if it is not in the system
+python3 board/tools/render3d.py --draft                                    # quick renders; without --draft the final ones, minutes each
 OBELISK_CASE=flash cargo test --offline -j 2 -p rig --test defence -- --nocapture   # one case of the defensive suite
 cargo test --offline -j 2 -p menhir --test directed -- --nocapture
 OBELISK_FAST=1 cargo test --offline -j 2 -p menhir --test random -- --nocapture   # short campaign

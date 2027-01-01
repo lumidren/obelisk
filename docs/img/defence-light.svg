@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 694" width="1000" height="694" role="img" aria-label="What was tried against the controller, with and without its protections">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 786" width="1000" height="786" role="img" aria-label="What was tried against the controller, with and without its protections">
 <title>What was tried against the controller, with and without its protections</title>
 <text x="418" y="28" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="start" font-weight="700" xml:space="preserve">Protected</text>
-<text x="418" y="52" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">13 of 13 held</text>
+<text x="418" y="52" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">15 of 15 held</text>
 <text x="644" y="28" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="start" font-weight="700" xml:space="preserve">Protections compiled out</text>
-<text x="644" y="52" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">2 of 13 held</text>
+<text x="644" y="52" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">3 of 15 held</text>
 <rect x="0" y="70" width="1000" height="46" rx="0" fill="#f6f8fa"/>
 <text x="16" y="99" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">Image from somebody without the key</text>
 <path d="M393 93 l5 5.5 l9.5 -11" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
@@ -31,7 +31,7 @@
 <path d="M393 277 l5 5.5 l9.5 -11" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="418" y="283" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">flash untouched</text>
 <path d="M620 271 l12 12 M632 271 l-12 12" fill="none" stroke="#dc3c3d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="644" y="283" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">flash erased</text>
+<text x="644" y="283" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">flash changed</text>
 <text x="16" y="329" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">Task writes the control program&#x27;s memory</text>
 <path d="M393 323 l5 5.5 l9.5 -11" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="418" y="329" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">stopped</text>
@@ -75,5 +75,16 @@
 <path d="M393 645 l5 5.5 l9.5 -11" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="418" y="651" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">alarm after 16 s</text>
 <path d="M620 639 l12 12 M632 639 l-12 12" fill="none" stroke="#dc3c3d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="644" y="651" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">raw tank overflows after 765 s</text>
+<text x="644" y="651" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">raw tank overflows after 764 s</text>
+<text x="16" y="697" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">Malformed Modbus frames</text>
+<path d="M393 691 l5 5.5 l9.5 -11" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="418" y="697" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">16 kinds refused</text>
+<path d="M620 685 l12 12 M632 685 l-12 12" fill="none" stroke="#dc3c3d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="644" y="697" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">16 of 16 kinds change the chlorine target</text>
+<rect x="0" y="714" width="1000" height="46" rx="0" fill="#f6f8fa"/>
+<text x="16" y="743" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328" text-anchor="start" font-weight="400" xml:space="preserve">Field bus cable cut</text>
+<path d="M393 737 l5 5.5 l9.5 -11" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="418" y="743" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">alarm after 15 s</text>
+<path d="M619 737 l5 5.5 l9.5 -11" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="644" y="743" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#59636e" text-anchor="start" font-weight="400" xml:space="preserve">alarm after 15 s</text>
 </svg>

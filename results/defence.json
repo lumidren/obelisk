@@ -1,7 +1,7 @@
 {
-  "baseline_held": 2,
-  "cases": 13,
-  "protected_held": 13,
+  "baseline_held": 3,
+  "cases": 15,
+  "protected_held": 15,
   "table": {
     "Image from somebody without the key": {
       "protected": "held: refused, safe state",
@@ -21,7 +21,7 @@
     },
     "Control task erases the flash": {
       "protected": "held: flash untouched, starts again",
-      "baseline": "FAILED: flash erased, controller never starts again"
+      "baseline": "FAILED: flash changed"
     },
     "Task writes the control program's memory": {
       "protected": "held: stopped, plant runs on",
@@ -53,7 +53,15 @@
     },
     "Level transmitter: stuck": {
       "protected": "held: alarm after 16 s, valve closed",
-      "baseline": "FAILED: raw tank overflows after 765 s"
+      "baseline": "FAILED: raw tank overflows after 764 s"
+    },
+    "Malformed Modbus frames": {
+      "protected": "held: 16 kinds refused, last good target kept",
+      "baseline": "FAILED: 16 of 16 kinds change the chlorine target"
+    },
+    "Field bus cable cut": {
+      "protected": "held: alarm after 15 s, plant runs on",
+      "baseline": "held: alarm after 15 s, plant runs on"
     }
   }
 }

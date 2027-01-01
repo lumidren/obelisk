@@ -315,3 +315,35 @@ Eight were full. Changed in the compiler and in the reference interpreter.
 
 **D-098. The communication task is the third task.**
 It lives in the top 32 KiB of RAM. Its data shares addresses with the boot ROM's working memory, which is finished by then. The task could read what the ROM left there: image headers and signatures, nothing secret.
+
+## Milestone 7
+
+**D-099. The module is the QMTECH XC7A100T core board (carries out D-018).**
+The manual of the first choice, the Digilent Cmod A7, cannot be downloaded from either machine. Looked for: plug-in or castellated, 36-bit block RAM, enough 3.3 V pins, and pinout, size and supply in documents that open. The QMTECH board has two 2 x 32 headers on 2.54 mm, 108 pins at 3.3 V and 4860 Kbit of block RAM. Opened and read: the hardware manual V01 (size, figure 2-1; 5 V supply, section 2.2.1) and the schematic V01-20210109 (headers U2 and U4, page 2), both in https://github.com/ChinaQMTECH/QMTECH_XC7A75T-100T-200T_Core_Board. Trenz and Micro-Nova modules were not reachable. `board/tools/read_module.py` reads the pin names from the schematic's text.
+
+**D-100. The memory exists twice, and that decides the module.**
+The processor reads an instruction and a data word in the same cycle in which it writes another word. A block RAM has two ports. So the 128 KiB of tagged memory need two copies, 64 blocks, and with the ROM 80. The Cmod A7 has 50: the design would not have fitted. `crates/menhir/tests/fit.rs` counts this from the finished design. A design with one copy would need an arbiter and stalls.
+
+**D-101. The module lies turned by half a turn.**
+Its supply pins then face the converters, and the header with the spare bank faces the optocouplers. Each signal takes the free pin of the outer row that is closest to where it is going; the FPGA does not care which pin it is.
+
+**D-102. A converter for the module alone.**
+The manual asks for 5 V and does not say how much current. The 24 V converter that was checked against its datasheet takes 72 V, well above what the surge clamp lets through, but gives 0.5 A. Two of them keep the unknown load apart from the rest. The type with 2 A stands only 32 V, less than the clamp lets through.
+
+**D-103. The relay listens to changes, not levels.**
+The heartbeat goes through a capacitor and two diodes into the gate of a transistor. Only edges carry charge across. A second transistor in series wants the chip to report healthy. The resting contact of the relay switches the alarm output on, so that a dead controller is a visible one.
+
+**D-104. Three circuits; the inner layers belong to one.**
+Ground and 3.3 V fill the inner layers under the controller and stop 1.7 mm before the line to the field side. The isolated circuits have copper on the outside only. The checker and the KiCad rules both ask for 3 mm.
+
+**D-105. The converter counts to 21.9 mA.**
+A 3.000 V reference across 137 ohm, a standard value. `fw/control.bas` and the converter model use the same number. Before the board there was only a round 22 mA.
+
+**D-106. Tools from an earlier board, changed where this one needed it.**
+Router, copper checker, KiCad writer, schematic kit and path tracer come from an earlier project of mine; none of its boards do. New here: zones and planes per circuit, track ends that lead nowhere are cut off, no copper in the openings of alignment marks, legend broken at pads, and names for open pins as KiCad gives them.
+
+**D-107. KiCad checks the board, but the check script does not need KiCad.**
+KiCad 9.0.8 was installed in a cloud machine. `board/tools/kicad_check.py` fills the zones in a copy and runs ERC, DRC and the comparison with the schematic; the counts are in `results/kicad.json`. The first clean run had not read the board's own rules, because the project file had the wrong name. The script now refuses to run without them, and repeats the run with a gap of 4 mm, which has to give errors. `scripts/check.sh` runs only the repo's own checks, so a fresh clone still needs nothing but Rust and Python.
+
+**D-108. The last hop is looked up, and checked against the KiCad file.**
+Up to the pin the trace is a replayed run. On the board there is nothing to replay: the hop is the way of a net through the layout. `board/scope.json` carries it to the page. The test does not trust that file: it parses the KiCad board, the constraint file and the module's pin table, and walks the copper from pad to pad.

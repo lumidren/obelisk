@@ -1,33 +1,33 @@
 {
   "gates": {
     "title": "out.data[0]",
-    "cycle": 16896616,
+    "cycle": 20138748,
     "cone": 2499,
     "gates": [
       {
-        "id": 14684,
+        "id": 14718,
         "kind": "mux",
         "depth": 0,
         "value": true,
         "name": null,
         "source": "crates/menhir/src/periph.rs:156:14",
         "from": [
-          12539,
+          12541,
           942,
           1200
         ],
         "cut": false
       },
       {
-        "id": 12539,
+        "id": 12541,
         "kind": "and",
         "depth": 1,
         "value": true,
         "name": null,
         "source": "crates/menhir/src/periph.rs:156:23",
         "from": [
-          1775,
-          12537
+          1777,
+          12539
         ],
         "cut": false
       },
@@ -52,57 +52,57 @@
         "cut": false
       },
       {
-        "id": 1775,
+        "id": 1777,
         "kind": "not",
         "depth": 2,
         "value": true,
         "name": null,
         "source": "crates/menhir/src/periph.rs:33:74",
         "from": [
-          1774
+          1776
         ],
         "cut": false
       },
       {
-        "id": 12537,
+        "id": 12539,
         "kind": "and",
         "depth": 2,
         "value": true,
         "name": null,
         "source": "crates/menhir/src/lib.rs:100:17",
         "from": [
-          2501,
-          11018
+          2503,
+          11020
         ],
         "cut": false
       },
       {
-        "id": 1774,
+        "id": 1776,
         "kind": "or",
         "depth": 3,
         "value": false,
         "name": null,
         "source": "crates/menhir/src/periph.rs:33:74",
         "from": [
-          1770,
-          1773
+          1772,
+          1775
         ],
         "cut": false
       },
       {
-        "id": 2501,
+        "id": 2503,
         "kind": "not",
         "depth": 3,
         "value": true,
         "name": null,
         "source": "crates/menhir/src/lib.rs:131:27",
         "from": [
-          2500
+          2502
         ],
         "cut": false
       },
       {
-        "id": 11018,
+        "id": 11020,
         "kind": "and",
         "depth": 3,
         "value": true,
@@ -112,46 +112,46 @@
         "cut": true
       },
       {
-        "id": 1770,
+        "id": 1772,
         "kind": "or",
         "depth": 4,
         "value": false,
         "name": null,
         "source": "crates/menhir/src/periph.rs:33:74",
         "from": [
-          1768,
-          1769
+          1770,
+          1771
         ],
         "cut": false
       },
       {
-        "id": 1773,
+        "id": 1775,
         "kind": "or",
         "depth": 4,
         "value": false,
         "name": null,
         "source": "crates/menhir/src/periph.rs:33:74",
         "from": [
-          1771,
-          1772
+          1773,
+          1774
         ],
         "cut": false
       },
       {
-        "id": 2500,
+        "id": 2502,
         "kind": "or",
         "depth": 4,
         "value": false,
         "name": null,
         "source": "crates/menhir/src/lib.rs:131:27",
         "from": [
-          1926,
-          2364
+          1928,
+          2366
         ],
         "cut": false
       },
       {
-        "id": 1768,
+        "id": 1770,
         "kind": "or",
         "depth": 5,
         "value": false,
@@ -164,7 +164,7 @@
         "cut": false
       },
       {
-        "id": 1769,
+        "id": 1771,
         "kind": "or",
         "depth": 5,
         "value": false,
@@ -177,7 +177,7 @@
         "cut": false
       },
       {
-        "id": 1771,
+        "id": 1773,
         "kind": "or",
         "depth": 5,
         "value": false,
@@ -190,7 +190,7 @@
         "cut": false
       },
       {
-        "id": 1772,
+        "id": 1774,
         "kind": "or",
         "depth": 5,
         "value": false,
@@ -203,7 +203,7 @@
         "cut": false
       },
       {
-        "id": 1926,
+        "id": 1928,
         "kind": "not",
         "depth": 5,
         "value": false,
@@ -215,15 +215,15 @@
         "cut": false
       },
       {
-        "id": 2364,
+        "id": 2366,
         "kind": "or",
         "depth": 5,
         "value": false,
         "name": null,
         "source": "crates/menhir/src/lib.rs:130:27",
         "from": [
-          2044,
-          2306
+          2046,
+          2308
         ],
         "cut": false
       },
@@ -318,7 +318,7 @@
         "cut": false
       },
       {
-        "id": 2044,
+        "id": 2046,
         "kind": "not",
         "depth": 6,
         "value": false,
@@ -330,7 +330,7 @@
         "cut": false
       },
       {
-        "id": 2306,
+        "id": 2308,
         "kind": "not",
         "depth": 6,
         "value": false,
@@ -364,24 +364,24 @@
     ]
   },
   "pipeline": {
-    "cycle": 16896616,
+    "cycle": 20138748,
     "columns": [
       {
-        "cycle": 16896612,
+        "cycle": 20138744,
         "stages": [
           {
-            "pc": "8000a2ac"
+            "pc": "8000ab28"
           },
           {
-            "pc": "8000a2a8",
+            "pc": "8000ab24",
             "text": "li a0, 0x10000700"
           },
           {
-            "pc": "8000a2a4",
+            "pc": "8000ab20",
             "text": "lw t0, 0(a2)"
           },
           {
-            "pc": "8000a2a0",
+            "pc": "8000ab1c",
             "text": "add a2, a2, a1"
           }
         ],
@@ -399,27 +399,27 @@
         "out": 0
       },
       {
-        "cycle": 16896613,
+        "cycle": 20138745,
         "stages": [
           {
-            "pc": "8000a2b0"
+            "pc": "8000ab2c"
           },
           {
-            "pc": "8000a2ac",
+            "pc": "8000ab28",
             "text": "li a0, 0x10000700"
           },
           {
-            "pc": "8000a2a8",
+            "pc": "8000ab24",
             "text": "li a0, 0x10000700"
           },
           {
-            "pc": "8000a2a4",
+            "pc": "8000ab20",
             "text": "lw t0, 0(a2)"
           }
         ],
         "write": [
           "a2",
-          2147532832
+          2147532864
         ],
         "stall": false,
         "flush": false,
@@ -431,21 +431,21 @@
         "out": 0
       },
       {
-        "cycle": 16896614,
+        "cycle": 20138746,
         "stages": [
           {
-            "pc": "8000a2b4"
+            "pc": "8000ab30"
           },
           {
-            "pc": "8000a2b0",
+            "pc": "8000ab2c",
             "text": "sw t0, 0(a0)"
           },
           {
-            "pc": "8000a2ac",
+            "pc": "8000ab28",
             "text": "li a0, 0x10000700"
           },
           {
-            "pc": "8000a2a8",
+            "pc": "8000ab24",
             "text": "li a0, 0x10000700"
           }
         ],
@@ -463,21 +463,21 @@
         "out": 0
       },
       {
-        "cycle": 16896615,
+        "cycle": 20138747,
         "stages": [
           {
-            "pc": "8000a2b8"
+            "pc": "8000ab34"
           },
           {
-            "pc": "8000a2b4",
+            "pc": "8000ab30",
             "text": "li t0, 0"
           },
           {
-            "pc": "8000a2b0",
+            "pc": "8000ab2c",
             "text": "sw t0, 0(a0)"
           },
           {
-            "pc": "8000a2ac",
+            "pc": "8000ab28",
             "text": "li a0, 0x10000700"
           }
         ],
@@ -495,21 +495,21 @@
         "out": 0
       },
       {
-        "cycle": 16896616,
+        "cycle": 20138748,
         "stages": [
           {
-            "pc": "8000a2bc"
+            "pc": "8000ab38"
           },
           {
-            "pc": "8000a2b8",
+            "pc": "8000ab34",
             "text": "sw t0, -12(s0)"
           },
           {
-            "pc": "8000a2b4",
+            "pc": "8000ab30",
             "text": "li t0, 0"
           },
           {
-            "pc": "8000a2b0",
+            "pc": "8000ab2c",
             "text": "sw t0, 0(a0)"
           }
         ],
@@ -527,21 +527,21 @@
         "out": 0
       },
       {
-        "cycle": 16896617,
+        "cycle": 20138749,
         "stages": [
           {
-            "pc": "8000a2c0"
+            "pc": "8000ab3c"
           },
           {
-            "pc": "8000a2bc",
+            "pc": "8000ab38",
             "text": "lw t0, -12(s0)"
           },
           {
-            "pc": "8000a2b8",
+            "pc": "8000ab34",
             "text": "sw t0, -12(s0)"
           },
           {
-            "pc": "8000a2b4",
+            "pc": "8000ab30",
             "text": "li t0, 0"
           }
         ],
@@ -556,21 +556,21 @@
         "out": 9
       },
       {
-        "cycle": 16896618,
+        "cycle": 20138750,
         "stages": [
           {
-            "pc": "8000a2c4"
+            "pc": "8000ab40"
           },
           {
-            "pc": "8000a2c0",
+            "pc": "8000ab3c",
             "text": "li t1, 8"
           },
           {
-            "pc": "8000a2bc",
+            "pc": "8000ab38",
             "text": "lw t0, -12(s0)"
           },
           {
-            "pc": "8000a2b8",
+            "pc": "8000ab34",
             "text": "sw t0, -12(s0)"
           }
         ],
@@ -588,21 +588,21 @@
         "out": 9
       },
       {
-        "cycle": 16896619,
+        "cycle": 20138751,
         "stages": [
           {
-            "pc": "8000a2c8"
+            "pc": "8000ab44"
           },
           {
-            "pc": "8000a2c4",
+            "pc": "8000ab40",
             "text": "sltu t0, t0, t1"
           },
           {
-            "pc": "8000a2c0",
+            "pc": "8000ab3c",
             "text": "li t1, 8"
           },
           {
-            "pc": "8000a2bc",
+            "pc": "8000ab38",
             "text": "lw t0, -12(s0)"
           }
         ],
@@ -619,7 +619,7 @@
     ]
   },
   "plant": {
-    "time": 16.9,
+    "time": 20.2,
     "raw": 1.0,
     "clear": 1.5,
     "demand": 0.4
@@ -627,15 +627,94 @@
   "seed": 5,
   "trace": {
     "id": 1,
-    "cycle": 16896617,
-    "time": 16.89999999999997,
-    "replay": "9142a14564767fa5",
-    "instructions": 51827,
+    "cycle": 20138749,
+    "time": 20.200000000000017,
+    "replay": "813cb20abbcd05f7",
+    "instructions": 53048,
     "bit": 0,
     "on": true,
     "name": "V-101",
+    "copper": {
+      "bit": 0,
+      "port": "out_pins[0]",
+      "ball": "U2",
+      "header": "U4",
+      "pin": 59,
+      "part": "J3",
+      "nets": [
+        "DO0",
+        "DO0_A",
+        "DO0_E",
+        "DO0_B",
+        "OUT0"
+      ],
+      "through": [
+        {
+          "part": "R10",
+          "in": "1",
+          "out": "2",
+          "value": "470R"
+        },
+        {
+          "part": "U5",
+          "in": "1",
+          "out": "3",
+          "value": "LTV-817S"
+        },
+        {
+          "part": "R11",
+          "in": "1",
+          "out": "2",
+          "value": "4.7k"
+        },
+        {
+          "part": "Q3",
+          "in": "1",
+          "out": "3",
+          "value": "MMBTA06"
+        }
+      ],
+      "terminal": {
+        "part": "J6",
+        "pin": "1",
+        "title": "OUTPUTS",
+        "label": "0"
+      },
+      "copper": [
+        {
+          "net": "DO0",
+          "segments": 7,
+          "vias": 1,
+          "mm": 65.5
+        },
+        {
+          "net": "DO0_A",
+          "segments": 3,
+          "vias": 0,
+          "mm": 2.6
+        },
+        {
+          "net": "DO0_E",
+          "segments": 3,
+          "vias": 0,
+          "mm": 4.1
+        },
+        {
+          "net": "DO0_B",
+          "segments": 8,
+          "vias": 2,
+          "mm": 6.5
+        },
+        {
+          "net": "OUT0",
+          "segments": 17,
+          "vias": 2,
+          "mm": 31.2
+        }
+      ]
+    },
     "kind": "output",
-    "line": 92,
+    "line": 109,
     "variables": [
       {
         "name": "v101",
@@ -665,132 +744,188 @@
     ],
     "roots": [
       {
-        "name": "0x8000a498",
+        "name": "0x8000ad98",
         "kind": "WORD",
         "value": 0
       },
       {
-        "name": "0x8000a440",
+        "name": "0x8000ad1c",
         "kind": "WORD",
         "value": 0
       }
     ],
     "origin": {
-      "cycle": 16895738,
-      "pc": "800095e8",
+      "cycle": 20137823,
+      "pc": "80009a4c",
       "text": "sw t0, 0(a2)",
       "value": 1,
-      "address": "8000c020",
-      "line": 92
+      "address": "8000c040",
+      "line": 109
     },
     "device": {
-      "cycle": 16896616,
-      "pc": "8000a2b0",
+      "cycle": 20138748,
+      "pc": "8000ab2c",
       "text": "sw t0, 0(a0)",
       "value": 9,
       "address": "10000700"
     },
-    "focus": 16896616,
+    "focus": 20138748,
     "frame": {
       "index": 1,
-      "start": 16886560,
+      "start": 20127702,
       "length": 99799,
       "spans": [
         [
           "control",
-          16886560,
-          16897037
+          20127702,
+          20131124
         ],
         [
           "kernel",
-          16897040,
-          16898554
+          20131127,
+          20131573
         ],
         [
           "control",
-          16898557,
-          16898586
+          20131576,
+          20139169
         ],
         [
           "kernel",
-          16898589,
-          16946572
+          20139172,
+          20140686
+        ],
+        [
+          "control",
+          20140689,
+          20140737
+        ],
+        [
+          "kernel",
+          20140740,
+          20142254
+        ],
+        [
+          "control",
+          20142257,
+          20142286
+        ],
+        [
+          "kernel",
+          20142289,
+          20177714
+        ],
+        [
+          "communication",
+          20177717,
+          20180496
+        ],
+        [
+          "kernel",
+          20180499,
+          20180889
+        ],
+        [
+          "communication",
+          20180892,
+          20180989
+        ],
+        [
+          "kernel",
+          20180992,
+          20181794
+        ],
+        [
+          "communication",
+          20181797,
+          20181826
+        ],
+        [
+          "kernel",
+          20181829,
+          20202714
         ],
         [
           "diagnostics",
-          16946575,
-          16946728
+          20202717,
+          20202870
         ],
         [
           "kernel",
-          16946731,
-          16947481
+          20202873,
+          20203623
         ],
         [
           "diagnostics",
-          16947484,
-          16947544
+          20203626,
+          20203686
         ],
         [
           "kernel",
-          16947547,
-          16947988
+          20203689,
+          20204130
         ],
         [
           "diagnostics",
-          16947991,
-          16948040
+          20204133,
+          20204182
         ],
         [
           "kernel",
-          16948043,
-          16986359
+          20204185,
+          20227501
         ]
       ],
       "lines": [
-        49,
-        50,
-        51,
-        52,
-        53,
-        54,
-        56,
+        60,
+        61,
         62,
         63,
         64,
-        66,
+        65,
         67,
-        68,
-        69,
-        70,
         73,
         74,
         75,
-        76,
         77,
-        83,
+        78,
+        79,
+        80,
+        81,
         84,
         85,
+        86,
+        87,
         88,
-        91,
-        92,
+        94,
         95,
         96,
-        100,
         101,
         102,
         103,
-        104,
-        107,
+        105,
         108,
         109,
         112,
-        114,
-        115,
-        116,
-        117,
+        113,
         118,
-        119
+        119,
+        120,
+        121,
+        122,
+        123,
+        126,
+        127,
+        128,
+        131,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140
       ]
     }
   }

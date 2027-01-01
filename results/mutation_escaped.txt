@@ -9,7 +9,7 @@ _n104 at crates/menhir/src/core.rs:202:35: or -> xor
 _n223 at crates/menhir/src/core.rs:224:30: const -> const
 _n1620 at crates/menhir/src/periph.rs:121:46: eq -> ltu
 _n208 at crates/menhir/src/core.rs:224:30: eq -> ltu
-rs485.irq at crates/menhir/src/periph.rs:357:19: or -> and
+rs485.irq at crates/menhir/src/periph.rs:372:19: or -> and
 
 [whole core]
 _n1665 at crates/menhir/src/periph.rs:33:83: zext -> sext
@@ -21,6 +21,6 @@ _n1181 at crates/menhir/src/core.rs:643:27: shr -> sra
 _n271 at crates/menhir/src/core.rs:236:26: or -> xor
 _n1307 at crates/menhir/src/core.rs:714:43: cat -> cat
 _n1443 at crates/menhir/src/core.rs:775:45: slice -> slice
-_n2424 at crates/menhir/src/lib.rs:121:31: mux -> mux
+_n2442 at crates/menhir/src/lib.rs:121:31: mux -> mux
 _n1833 at crates/menhir/src/lib.rs:100:39: eq -> ltu
 _n1789 at crates/menhir/src/periph.rs:158:44: slice -> slice
