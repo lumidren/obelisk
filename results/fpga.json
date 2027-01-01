@@ -1,0 +1,10 @@
+{
+  "block_rams": 79,
+  "flip_flops": 1609,
+  "icarus_cycles": 100038,
+  "luts": 3909,
+  "replay_changes": 597488,
+  "replay_cycles": 22000000,
+  "routed_mhz_lowest": "46",
+  "routed_runs": 3
+}

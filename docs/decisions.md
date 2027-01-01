@@ -347,3 +347,14 @@ KiCad 9.0.8 was installed in a cloud machine. `board/tools/kicad_check.py` fills
 
 **D-108. The last hop is looked up, and checked against the KiCad file.**
 Up to the pin the trace is a replayed run. On the board there is nothing to replay: the hop is the way of a net through the layout. `board/scope.json` carries it to the page. The test does not trust that file: it parses the KiCad board, the constraint file and the module's pin table, and walks the copper from pad to pad.
+
+## The way to an FPGA
+
+**D-109. Other tools read the Verilog, and the check script does not need them.**
+Verilator, Icarus Verilog, Yosys and nextpnr-xilinx were installed in a cloud machine; `scripts/fpga.py` uses those it finds and writes `results/fpga.json`. `scripts/check.sh` writes the files at a small size, compares the ports with the constraints, and replays only if Icarus Verilog is there. Yosys needs 79 block RAMs where our own count says 80.
+
+**D-110. The recording is taken at the pins of the board.**
+Not inside the chip: then the same file serves another simulator, a netlist and a logic analyser. A line is written only when a pin changes. An empty or short recording is a failure; the first version of the testbench called it a pass.
+
+**D-111. The generated Verilog is not in the repository.**
+It is made by one command from the source. A copy would be edited by somebody one day, or be old.

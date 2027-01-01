@@ -7,7 +7,7 @@
 
 An industrial controller is a stack of other people's black boxes: a licensed processor core, a vendor compiler, a closed boot loader, a kernel nobody on site has read.
 
-**OBELISK has none.** The hardware language, the RISC-V processor, the SAT solver that proves it, the compiler, the boot ROM, the kernel and the control language were all written here: <!--n:size.lines_total-->37280<!--/n--> lines, <!--n:size.external_crates-->0<!--/n--> external crates. Then it was attacked, and the results are published with the protections on and with them compiled out.
+**OBELISK has none.** The hardware language, the RISC-V processor, the SAT solver that proves it, the compiler, the boot ROM, the kernel and the control language were all written here: <!--n:size.lines_total-->37646<!--/n--> lines, <!--n:size.external_crates-->0<!--/n--> external crates. Then it was attacked, and the results are published with the protections on and with them compiled out.
 
 It runs a simulated water plant. The circuit board is designed and fully routed, but not built, and the [limits](#honest-limits) are part of the result.
 
@@ -104,7 +104,7 @@ The same thing, live, on any command you click:
 - **It would not have fitted the first choice.** Counted from the finished design, the chip needs <!--n:fit.blocks_used-->80<!--/n--> block RAMs: the processor reads instructions and data at the same moment while it writes, so the tagged memory exists twice. The module has <!--n:fit.blocks_there-->135<!--/n-->. The first choice has 50.
 - **What the checks found.** The repo's checker found two mistakes of mine: a regulator inside the isolation gap, and two overlapping parts. KiCad then found four more: two parts too close, and copper in the openings of the three alignment marks. All are fixed. KiCad's first clean run was worth nothing, because a misnamed file kept it from reading this board's rules. Now the script repeats the run with 4 mm asked for between the circuits and wants errors: <!--n:kicad.errors_with_4mm_rule-->22<!--/n-->.
 - **Statements about the netlist are tests.** <!--n:board.netlist_statements-->8<!--/n--> of them, such as "coil current has one way to ground, through both transistors". The list is in [board/REPORT.md](board/REPORT.md).
-- **Open.** How much current the module draws is not in its manual. The pin list has been through no synthesis tool. Of <!--n:board.bom_lines-->41<!--/n--> lines in the parts list, <!--n:board.lines_confirmed-->18<!--/n--> were checked against the maker's datasheet in two earlier board projects, <!--n:board.lines_second_source-->2<!--/n--> only against the KiCad library, <!--n:board.lines_partly-->5<!--/n--> have something open, and <!--n:board.lines_generic-->16<!--/n--> are ordinary parts. **Do not order it yet.**
+- **Open.** How much current the module draws is not in its manual. The pin list has been through open FPGA tools, not through Vivado. Of <!--n:board.bom_lines-->41<!--/n--> lines in the parts list, <!--n:board.lines_confirmed-->18<!--/n--> were checked against the maker's datasheet in two earlier board projects, <!--n:board.lines_second_source-->2<!--/n--> only against the KiCad library, <!--n:board.lines_partly-->5<!--/n--> have something open, and <!--n:board.lines_generic-->16<!--/n--> are ordinary parts. **Do not order it yet.**
 
 Files: [KiCad project](board/kicad), [schematic](board/schematic.svg), [layout drawing](board/layout.svg), [parts list](board/bom.csv), [pin constraints](board/obelisk-1.xdc).
 
@@ -329,7 +329,8 @@ let d = build("counter", || {
 - **Source lines survive every step.** Waveforms, gates and the re-parsed Verilog all point at the Rust line that created the signal.
 - **The checks have teeth.** <!--n:quarry.gate_mutants-->300<!--/n--> single-gate bugs were injected into the netlists: <!--n:quarry.gate_mutants_caught-->279<!--/n--> caught, <!--n:quarry.gate_mutants_escaped-->21<!--/n--> escaped. <!--n:quarry.verilog_mutants-->300<!--/n--> operator swaps were injected into the Verilog text: <!--n:quarry.verilog_mutants_caught-->291<!--/n--> caught, <!--n:quarry.verilog_mutants_escaped-->9<!--/n--> escaped. Some escapes are provably harmless (an OR swapped for an XOR in a carry chain whose inputs are never both 1). They are not yet separated from real misses: that needs an equivalence check of two netlists, which the prover does not do yet.
 - **A fourth reading for speed.** `flint` turns the same design into Rust source at build time and compiles it. The whole SoC then runs at about <!--n:speed.compiled_cycles_per_second-->4500000<!--/n--> clock cycles per second, against <!--n:speed.interpreted_cycles_per_second-->190000<!--/n--> interpreted. Both were compared on <!--n:flint.outputs_compared-->44550000<!--/n--> output values: <!--n:flint.mismatches-->0<!--/n--> mismatches. The speed depends on the machine.
-- **Limit.** The Verilog has only ever been read by this repo's own parser. No external simulator or synthesis tool has seen it.
+- **Other people's tools agree.** Verilator played a recorded run into the Verilog, from power-on until the valve opens: <!--n:fpga.replay_cycles-->22000000<!--/n--> cycles, every output pin the same. Icarus Verilog did the first <!--n:fpga.icarus_cycles-->100038<!--/n-->. It is one normal run, not a full test. Yosys builds it for the XC7A100T with <!--n:fpga.luts-->3909<!--/n--> LUTs, <!--n:fpga.flip_flops-->1609<!--/n--> flip-flops and <!--n:fpga.block_rams-->79<!--/n--> block RAMs.
+- **Limit.** Vivado has not read it, and no FPGA has run it.
 
 Try it: `cargo run --offline -p quarry -- list` and `cargo run --offline -p quarry -- emit uart_tx out/`.
 
@@ -343,7 +344,7 @@ Try it: `cargo run --offline -p quarry -- list` and `cargo run --offline -p quar
 - **The comparison is checked for coverage.** The first random campaign agreed everywhere and never raised a tag fault on fetch. The test now fails unless every exception the processor can raise has been compared.
 - **Through all three back ends.** The whole SoC was run at gate level against the fast simulation (<!--n:menhir.soc_gate_sim_comparisons-->6592500<!--/n--> node comparisons while executing a user-mode program) and its <!--n:menhir.soc_verilog_lines-->4513<!--/n--> lines of Verilog were read back and simulated against the original (<!--n:menhir.soc_verilog_signals_compared-->2116<!--/n--> signals per cycle).
 - **Devices are tested at the pins** by models that only see wire levels: a serial receiver and transmitter, an SPI slave. The watchdog test measures the timeout to the exact cycle and checks that a locked watchdog cannot be switched off or slowed.
-- **Limits.** The random program generator, the pipeline and the model have one author. The official RISC-V compliance suite has not been run. No synthesis: clock speed is unknown. Deviations from the privileged specification are listed in [decisions.md](docs/decisions.md) under D-036.
+- **Limits.** The random program generator, the pipeline and the model have one author. The official RISC-V compliance suite has not been run. Clock speed is an estimate: nextpnr-xilinx placed and routed the chip <!--n:fpga.routed_runs-->3<!--/n--> times with the board's pins, and the slowest result was <!--n:fpga.routed_mhz_lowest-->46<!--/n--> MHz. The design needs 10. That tool's timing model is not the maker's. Deviations from the privileged specification are listed in [decisions.md](docs/decisions.md) under D-036.
 
 </details>
 
@@ -457,13 +458,13 @@ scripts/check.sh          # every test at full size; rewrites results/, the numb
 
 `check.sh` tests the hardware language, compares the processor with its reference model, proves the security properties, runs the mutation campaign, compares the compiler with its interpreters, attacks the kernel, cuts the power during updates, runs the defensive suite, traces valve commands and rebuilds the board files. Then it checks this document: every claim, link, number and figure.
 
-Requirements: Rust (stable, host target only), Python 3.12, bash. Nothing else. No RISC-V toolchain, no Yosys, no Verilator, no KiCad. (KiCad is needed only to repeat its own checks: `board/tools/kicad_check.py`. The renders also need Node and a Chromium.)
+Requirements: Rust (stable, host target only), Python 3.12, bash. Nothing else. No RISC-V toolchain, no Yosys, no Verilator, no KiCad. (KiCad is needed only to repeat its own checks: `board/tools/kicad_check.py`. `scripts/fpga.py` uses Yosys, Verilator, Icarus Verilog and nextpnr-xilinx if they are installed. The renders also need Node and a Chromium.)
 That is the point: the tools are in the repo.
 
 ## Honest limits
 
 - **Own tools checking own work.** The simulator, the solver, the proof checker and the copper checker were all written here, by one author. That is weaker than independent verification. The mitigations are separation (a second implementation for each critical tool) and published escape rates. They reduce the risk. They do not remove it.
-- **Everything is simulated.** Every number about the running controller was measured on this repo's own simulator. No FPGA synthesis, no timing closure, no clock speed, no physical board, no official RISC-V compliance suite. Each stays pending until someone runs it.
+- **Everything is simulated.** Every number about the running controller was measured on this repo's own simulator. Open FPGA tools have placed and routed the chip, but no FPGA has run it. No Vivado, no timing closure, no physical board, no official RISC-V compliance suite. Each stays pending until someone runs it. If you can: [fpga/README.md](fpga/README.md).
 - **The board is a design.** It is routed and passes KiCad's checks. It has not been made, powered or measured, and nobody else has reviewed it. Its relay is a second way to switch off, not a certified safety function.
 - **Not a product.** OBELISK is not certified for anything, has had no independent security review and is not ready for a real plant.
 - **Threat model is finite.** Physical attacks, side channels, fault injection by glitching and a stolen signing key are out of scope. One consequence: the version floor is stored with a hash, not a signature, so someone who can write the flash chip itself can lower it. The list is in [docs/architecture.md](docs/architecture.md#16-threat-model).
@@ -492,6 +493,7 @@ That is the point: the tools are in the repo.
 | `crates/firmware` | Builds the boot ROM and signed system images; boot and kernel tests |
 | `crates/cistern` | The simulated water plant |
 | `crates/rig` | The SoC with flash, console, converter and plant on its pins; defensive suite, bit flips |
+| [fpga/](fpga/README.md) | The way to a real FPGA: top module, testbench, Vivado script, and what is asked of an FPGA engineer |
 | `ref/` | The independent Basalt and Structured Text interpreters and program generators, in Python |
 | `crates/kit` | Shared random numbers and JSON |
 | `fw/` | Boot ROM, kernel and task runtimes in Basalt; the plant's control program in Structured Text |

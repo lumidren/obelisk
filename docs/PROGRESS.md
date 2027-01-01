@@ -92,9 +92,9 @@ Last updated: 2027-01-01
 
 ## Next
 
-All eight milestones are done. What would come next needs something that is not here: an FPGA tool, money for a board, or another person.
+All eight milestones are done. What would come next needs something that is not here: Vivado, money for a board, or another person.
 
-- Synthesis of the emitted Verilog for the XC7A100T, with a wrapper that turns the module's 50 MHz into 10 MHz. Block RAM is counted (D-100), logic and timing are not.
+- Vivado and a real FPGA. `fpga/README.md` is the list of tasks for the person who does it. Open tools have done the same in software: `scripts/fpga.py`, D-109 to D-111.
 - The current of the FPGA module, measured.
 - The datasheets of the MCP3208 and the W25Q16JV, read against `board/tools/parts.py`. Their sites were not reachable.
 - A second person who reads the board.
@@ -134,14 +134,15 @@ Found and left, see the gaps below.
 - Escaped mutants (quarry back-end tests and the SoC mutation campaign) are not classified as equivalent or missed. It needs a miter of two netlists in `plumb`; not built yet (D-029).
 - Fetch consistency (the word decode sees is the word memory holds at that address) is tested, not proven. A proof needs the one-word abstraction on the fetch port plus the fact that tags do not change while user-mode instructions are in flight.
 - C4's time bound is a hand argument on top of the proven `C4-countdown`.
-- The emitted Verilog has never been read by an external tool.
+- The replay of the pins in other simulators is one normal run. Of 20 random bugs in the Verilog its first 40,000 cycles found 5.
+- `fpga/vivado.tcl` has never been run.
 - The lockstep teeth check is shallow: it only shows that a model built without tags or PMP is caught. Real mutation testing of the pipeline is milestone 3.
 - Instruction fetch has no bypass from a store in flight: code that writes code must execute `FENCE.I` (D-034). The random programs never write to code.
 - SPI MISO is sampled without a synchroniser.
 
 ## Pending by design
 
-FPGA synthesis and clock speed, a physical board, KiCad ERC/DRC, the official RISC-V compliance suite. See architecture section 18.
+Vivado, a run on a real FPGA, a physical board, the official RISC-V compliance suite. See architecture section 18.
 
 ## Commands
 

@@ -1,17 +1,17 @@
 {
   "crates": 16,
   "external_crates": 0,
-  "files": 138,
-  "lines_board": 6266,
+  "files": 144,
+  "lines_board": 6426,
   "lines_boot": 2701,
   "lines_compiler": 6731,
-  "lines_hdl": 6176,
+  "lines_hdl": 6180,
   "lines_kernel": 709,
   "lines_microscope": 2523,
-  "lines_plant": 2303,
+  "lines_plant": 2391,
   "lines_processor": 5359,
   "lines_prover": 3033,
-  "lines_tooling": 1479,
-  "lines_total": 37280,
+  "lines_tooling": 1593,
+  "lines_total": 37646,
   "rust_tests": 185
 }

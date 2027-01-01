@@ -218,6 +218,11 @@ impl Sim {
         }
     }
 
+    /// What input number `idx` is driven to.
+    pub fn input(&self, idx: usize) -> u64 {
+        self.vals[self.d.inputs[idx].node as usize]
+    }
+
     /// Drive an input by name. Panics if there is no such input.
     pub fn set(&mut self, name: &str, v: u64) {
         let idx = self.d.input(name).unwrap_or_else(|| panic!("no input named '{name}'"));

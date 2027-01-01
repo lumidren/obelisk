@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 514" width="1000" height="514" role="img" aria-label="Every layer of OBELISK with its size in lines and one measured number">
 <title>Every layer of OBELISK with its size in lines and one measured number</title>
-<text x="0" y="26" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#f0f6fc" text-anchor="start" font-weight="700" xml:space="preserve">37 280 lines, 16 crates, 0 of them from outside.</text>
+<text x="0" y="26" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#f0f6fc" text-anchor="start" font-weight="700" xml:space="preserve">37 646 lines, 16 crates, 0 of them from outside.</text>
 <rect x="0" y="54" width="1000" height="50" rx="0" fill="#151b23"/>
 <text x="14" y="76" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#f0f6fc" text-anchor="start" font-weight="700" xml:space="preserve">Microscope</text>
 <text x="14" y="94" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400" xml:space="preserve">microscope, web</text>
@@ -10,8 +10,8 @@
 <text x="986" y="94" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198a1" text-anchor="end" font-weight="400" xml:space="preserve">commands traced, 0 failed</text>
 <text x="14" y="126" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#f0f6fc" text-anchor="start" font-weight="700" xml:space="preserve">Plant and attacks</text>
 <text x="14" y="144" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400" xml:space="preserve">cistern, rig</text>
-<path d="M236 121 H344.9 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H236 Z" fill="#338ced" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="356.909" y="134" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1" text-anchor="start" font-weight="400" xml:space="preserve">2 303 lines</text>
+<path d="M236 121 H349.2 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H236 Z" fill="#338ced" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="361.223" y="134" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1" text-anchor="start" font-weight="400" xml:space="preserve">2 391 lines</text>
 <text x="986" y="126" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#f0f6fc" text-anchor="end" font-weight="700" xml:space="preserve">15 of 15</text>
 <text x="986" y="144" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198a1" text-anchor="end" font-weight="400" xml:space="preserve">attacks held in simulation</text>
 <rect x="0" y="154" width="1000" height="50" rx="0" fill="#151b23"/>
@@ -49,15 +49,15 @@
 <text x="986" y="394" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198a1" text-anchor="end" font-weight="400" xml:space="preserve">instructions, 0 mismatches</text>
 <text x="14" y="426" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#f0f6fc" text-anchor="start" font-weight="700" xml:space="preserve">Hardware language</text>
 <text x="14" y="444" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400" xml:space="preserve">quarry, flint</text>
-<path d="M236 421 H534.8 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H236 Z" fill="#338ced" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="546.79" y="434" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1" text-anchor="start" font-weight="400" xml:space="preserve">6 176 lines</text>
+<path d="M236 421 H535.0 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H236 Z" fill="#338ced" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="546.986" y="434" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1" text-anchor="start" font-weight="400" xml:space="preserve">6 180 lines</text>
 <text x="986" y="426" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#f0f6fc" text-anchor="end" font-weight="700" xml:space="preserve">238 513 522</text>
 <text x="986" y="444" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198a1" text-anchor="end" font-weight="400" xml:space="preserve">comparisons, 0 mismatches</text>
 <rect x="0" y="454" width="1000" height="50" rx="0" fill="#151b23"/>
 <text x="14" y="476" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#f0f6fc" text-anchor="start" font-weight="700" xml:space="preserve">Board</text>
 <text x="14" y="494" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400" xml:space="preserve">board/tools</text>
-<path d="M236 471 H539.2 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H236 Z" fill="#338ced" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="551.202" y="484" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1" text-anchor="start" font-weight="400" xml:space="preserve">6 266 lines</text>
+<path d="M236 471 H547.0 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H236 Z" fill="#338ced" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="559.047" y="484" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1" text-anchor="start" font-weight="400" xml:space="preserve">6 426 lines</text>
 <text x="986" y="476" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#f0f6fc" text-anchor="end" font-weight="700" xml:space="preserve">355 of 355</text>
 <text x="986" y="494" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198a1" text-anchor="end" font-weight="400" xml:space="preserve">connections routed, 0 errors; not built</text>
 </svg>

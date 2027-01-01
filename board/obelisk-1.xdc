@@ -1,5 +1,5 @@
 # Pins of the OBELISK-1 board for the XC7A100T-1FGG676C on its module.
-# Written by board/tools/build.py from the netlist. No synthesis tool has read it.
+# Written by board/tools/build.py from the netlist. Yosys and nextpnr have read it, Vivado has not.
 
 set_property -dict { PACKAGE_PIN U22 IOSTANDARD LVCMOS33 } [get_ports clk50]
 create_clock -period 20.000 [get_ports clk50]

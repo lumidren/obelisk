@@ -66,6 +66,12 @@ impl Works {
 
     /// One clock cycle. The plant advances once per frame length.
     pub fn step(&mut self) -> Option<Rt> {
+        self.before_edge();
+        self.rig.step()
+    }
+
+    /// The plant's part of a cycle: what the pins see when the clock edge comes.
+    pub fn before_edge(&mut self) {
         if self.rig.cycle() >= self.next {
             self.next += FRAME as u64;
             let out = self.rig.outputs();
@@ -78,7 +84,6 @@ impl Works {
             self.rig.contacts(self.buttons);
             self.rig.bus.stations[INTAKE].input = vec![(1000.0 * self.plant.v101) as u16, 2000];
         }
-        self.rig.step()
     }
 
     pub fn save(&self) -> Moment {

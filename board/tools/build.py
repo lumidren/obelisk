@@ -113,7 +113,7 @@ def scope(board, route):
 
 
 def constraints(board):
-    o = ['# Pins of the OBELISK-1 board for the XC7A100T-1FGG676C on its module.', '# Written by board/tools/build.py from the netlist. No synthesis tool has read it.', '',
+    o = ['# Pins of the OBELISK-1 board for the XC7A100T-1FGG676C on its module.', '# Written by board/tools/build.py from the netlist. Yosys and nextpnr have read it, Vivado has not.', '',
          'set_property -dict { PACKAGE_PIN %s IOSTANDARD LVCMOS33 } [get_ports clk50]' % CLOCK_BALL, 'create_clock -period 20.000 [get_ports clk50]', '']
     for port, (_header, _n, ball, net) in board.design.pinmap.items():
         o.append('set_property -dict { PACKAGE_PIN %-4s IOSTANDARD LVCMOS33 } [get_ports {%s}]   ;# %s' % (ball, port, net))
@@ -182,7 +182,7 @@ def main():
     lines += ['', '## Open before anybody orders this', '',
               '- **Current of the module.** Its manual asks for 5 V and shows a 5 V supply; it does not say how much it draws. The converter gives 0.5 A. Measure it first.',
               '- **Pins while the chip loads.** The module leaves PUDC_B (ball P15) open in its schematic, so the pins may be pulled up weakly during loading. The loads stay off, because the relay needs a heartbeat, and the bus driver is held off by 4.7 kohm. The alarm lamp may glow.',
-              '- **No synthesis.** The pin list has not been through an FPGA tool, and the 50 MHz of the module still have to become the 10 MHz the design counts on.']
+              '- **No Vivado.** Open tools placed and routed the chip with this pin list (`results/fpga.json`). The maker\'s own tool has not seen it, and no FPGA has run it. What is asked of an FPGA engineer is in `fpga/README.md`.']
     lines += ['- **%s** (%s): %s.' % (parts.CATALOGUE[k]['mpn'], parts.CATALOGUE[k]['status'], parts.CATALOGUE[k]['note']) for k in dict.fromkeys(g[0] for g in groups) if parts.CATALOGUE[k]['status'] in ('second', 'partly')]
     lines += ['- Problem: ' + p for p in problems]
     write(os.path.join(out, 'REPORT.md'), '\n'.join(lines) + '\n')

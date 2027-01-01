@@ -45,7 +45,7 @@ Each interface is a data format with one writer. Formats are plain and versioned
 |-----------|--------|---------|---------|
 | Design IR | `quarry` | simulators, netlist builder, Verilog emitter | Typed word-level nodes, registers, memories, ports. Every node has a name, a module path and a source location (file, line, column) |
 | Gate netlist | `quarry` | gate simulator, `plumb`, microscope | AND, OR, XOR, NOT, MUX, constant, flip-flop, memory port. Every gate links back to the IR node it came from |
-| Verilog | `quarry` | `quarry` parser (round trip), future synthesis | Synthesizable Verilog-2001 subset, one flat module, one operator per `assign`, explicit widths |
+| Verilog | `quarry` | `quarry` parser (round trip), Verilator, Icarus Verilog, Yosys | Synthesizable Verilog-2001 subset, one flat module, one operator per `assign`, explicit widths |
 | Waveform | simulators | microscope, tests | Per cycle values for selected signals, with source locations |
 | Retire trace | `menhir` simulation and `iss` | lockstep comparer, microscope | Per retired instruction: cycle, pc, instruction word, register write, memory access, trap |
 | Image | `basalt` linker | boot ROM, simulators, signing tool | Header, code, data, entry point |
@@ -96,7 +96,7 @@ Any other address raises an access fault. Device registers are 32 bits wide and 
 ### 4.2 Clock
 
 One clock, one synchronous reset. `CLK_HZ` is a build parameter. Simulation uses 10 MHz as a placeholder.
-The real frequency depends on synthesis, which is **pending**: it cannot be run on this machine.
+The module has 50 MHz; `fpga/obelisk_top.v` makes 10 MHz of them and releases the reset cleanly. nextpnr-xilinx estimates <!--n:fpga.routed_mhz_lowest-->46<!--/n--> MHz at least. Vivado's answer is **pending**.
 
 ---
 
@@ -391,7 +391,7 @@ This table and the one in the README are the same table. `scripts/check.sh` fail
 
 These stay marked pending until someone does them:
 
-- FPGA synthesis, place and route, timing and the real clock speed.
+- Synthesis and timing with the FPGA maker's own tool, and a run on a real FPGA.
 - A manufactured, assembled and measured board.
 - The official RISC-V architectural compliance suite.
 - Any independent review.
