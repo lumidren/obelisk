@@ -6,10 +6,10 @@
   "baseline_memory_silent_corruption": 18,
   "baseline_memory_task_restarted": 4,
   "baseline_registers_alarm": 0,
-  "baseline_registers_frozen_unnoticed": 34,
-  "baseline_registers_no_effect": 566,
+  "baseline_registers_frozen_unnoticed": 32,
+  "baseline_registers_no_effect": 567,
   "baseline_registers_safe_state": 0,
-  "baseline_registers_silent_corruption": 0,
+  "baseline_registers_silent_corruption": 1,
   "baseline_registers_task_restarted": 0,
   "flips_each": 600,
   "protected_memory_alarm": 6,
@@ -18,10 +18,10 @@
   "protected_memory_safe_state": 186,
   "protected_memory_silent_corruption": 10,
   "protected_memory_task_restarted": 12,
-  "protected_registers_alarm": 0,
+  "protected_registers_alarm": 1,
   "protected_registers_frozen_unnoticed": 0,
-  "protected_registers_no_effect": 504,
-  "protected_registers_safe_state": 79,
+  "protected_registers_no_effect": 501,
+  "protected_registers_safe_state": 80,
   "protected_registers_silent_corruption": 5,
-  "protected_registers_task_restarted": 12
+  "protected_registers_task_restarted": 13
 }

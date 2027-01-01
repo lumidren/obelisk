@@ -1,0 +1,797 @@
+{
+  "gates": {
+    "title": "out.data[0]",
+    "cycle": 16879908,
+    "cone": 2499,
+    "gates": [
+      {
+        "id": 14684,
+        "kind": "mux",
+        "depth": 0,
+        "value": true,
+        "name": null,
+        "source": "crates/menhir/src/periph.rs:156:14",
+        "from": [
+          12539,
+          942,
+          1200
+        ],
+        "cut": false
+      },
+      {
+        "id": 12539,
+        "kind": "and",
+        "depth": 1,
+        "value": true,
+        "name": null,
+        "source": "crates/menhir/src/periph.rs:156:23",
+        "from": [
+          1775,
+          12537
+        ],
+        "cut": false
+      },
+      {
+        "id": 942,
+        "kind": "dff",
+        "depth": 1,
+        "value": true,
+        "name": "mem.wdata[0]",
+        "source": "crates/menhir/src/core.rs:571:21",
+        "from": [],
+        "cut": false
+      },
+      {
+        "id": 1200,
+        "kind": "dff",
+        "depth": 1,
+        "value": false,
+        "name": "out.data[0]",
+        "source": "crates/menhir/src/periph.rs:153:20",
+        "from": [],
+        "cut": false
+      },
+      {
+        "id": 1775,
+        "kind": "not",
+        "depth": 2,
+        "value": true,
+        "name": null,
+        "source": "crates/menhir/src/periph.rs:33:74",
+        "from": [
+          1774
+        ],
+        "cut": false
+      },
+      {
+        "id": 12537,
+        "kind": "and",
+        "depth": 2,
+        "value": true,
+        "name": null,
+        "source": "crates/menhir/src/lib.rs:100:17",
+        "from": [
+          2501,
+          11018
+        ],
+        "cut": false
+      },
+      {
+        "id": 1774,
+        "kind": "or",
+        "depth": 3,
+        "value": false,
+        "name": null,
+        "source": "crates/menhir/src/periph.rs:33:74",
+        "from": [
+          1770,
+          1773
+        ],
+        "cut": false
+      },
+      {
+        "id": 2501,
+        "kind": "not",
+        "depth": 3,
+        "value": true,
+        "name": null,
+        "source": "crates/menhir/src/lib.rs:131:27",
+        "from": [
+          2500
+        ],
+        "cut": false
+      },
+      {
+        "id": 11018,
+        "kind": "and",
+        "depth": 3,
+        "value": true,
+        "name": "mem.mmio_we",
+        "source": "crates/menhir/src/core.rs:676:23",
+        "from": [],
+        "cut": true
+      },
+      {
+        "id": 1770,
+        "kind": "or",
+        "depth": 4,
+        "value": false,
+        "name": null,
+        "source": "crates/menhir/src/periph.rs:33:74",
+        "from": [
+          1768,
+          1769
+        ],
+        "cut": false
+      },
+      {
+        "id": 1773,
+        "kind": "or",
+        "depth": 4,
+        "value": false,
+        "name": null,
+        "source": "crates/menhir/src/periph.rs:33:74",
+        "from": [
+          1771,
+          1772
+        ],
+        "cut": false
+      },
+      {
+        "id": 2500,
+        "kind": "or",
+        "depth": 4,
+        "value": false,
+        "name": null,
+        "source": "crates/menhir/src/lib.rs:131:27",
+        "from": [
+          1926,
+          2364
+        ],
+        "cut": false
+      },
+      {
+        "id": 1768,
+        "kind": "or",
+        "depth": 5,
+        "value": false,
+        "name": null,
+        "source": "crates/menhir/src/periph.rs:33:74",
+        "from": [
+          586,
+          587
+        ],
+        "cut": false
+      },
+      {
+        "id": 1769,
+        "kind": "or",
+        "depth": 5,
+        "value": false,
+        "name": null,
+        "source": "crates/menhir/src/periph.rs:33:74",
+        "from": [
+          588,
+          589
+        ],
+        "cut": false
+      },
+      {
+        "id": 1771,
+        "kind": "or",
+        "depth": 5,
+        "value": false,
+        "name": null,
+        "source": "crates/menhir/src/periph.rs:33:74",
+        "from": [
+          590,
+          591
+        ],
+        "cut": false
+      },
+      {
+        "id": 1772,
+        "kind": "or",
+        "depth": 5,
+        "value": false,
+        "name": null,
+        "source": "crates/menhir/src/periph.rs:33:74",
+        "from": [
+          592,
+          593
+        ],
+        "cut": false
+      },
+      {
+        "id": 1926,
+        "kind": "not",
+        "depth": 5,
+        "value": false,
+        "name": null,
+        "source": "crates/menhir/src/lib.rs:125:27",
+        "from": [
+          594
+        ],
+        "cut": false
+      },
+      {
+        "id": 2364,
+        "kind": "or",
+        "depth": 5,
+        "value": false,
+        "name": null,
+        "source": "crates/menhir/src/lib.rs:130:27",
+        "from": [
+          2044,
+          2306
+        ],
+        "cut": false
+      },
+      {
+        "id": 586,
+        "kind": "dff",
+        "depth": 6,
+        "value": false,
+        "name": "m_result[0]",
+        "source": "crates/menhir/src/core.rs:333:20",
+        "from": [],
+        "cut": false
+      },
+      {
+        "id": 587,
+        "kind": "dff",
+        "depth": 6,
+        "value": false,
+        "name": "m_result[1]",
+        "source": "crates/menhir/src/core.rs:333:20",
+        "from": [],
+        "cut": false
+      },
+      {
+        "id": 588,
+        "kind": "dff",
+        "depth": 6,
+        "value": false,
+        "name": "m_result[2]",
+        "source": "crates/menhir/src/core.rs:333:20",
+        "from": [],
+        "cut": false
+      },
+      {
+        "id": 589,
+        "kind": "dff",
+        "depth": 6,
+        "value": false,
+        "name": "m_result[3]",
+        "source": "crates/menhir/src/core.rs:333:20",
+        "from": [],
+        "cut": false
+      },
+      {
+        "id": 590,
+        "kind": "dff",
+        "depth": 6,
+        "value": false,
+        "name": "m_result[4]",
+        "source": "crates/menhir/src/core.rs:333:20",
+        "from": [],
+        "cut": false
+      },
+      {
+        "id": 591,
+        "kind": "dff",
+        "depth": 6,
+        "value": false,
+        "name": "m_result[5]",
+        "source": "crates/menhir/src/core.rs:333:20",
+        "from": [],
+        "cut": false
+      },
+      {
+        "id": 592,
+        "kind": "dff",
+        "depth": 6,
+        "value": false,
+        "name": "m_result[6]",
+        "source": "crates/menhir/src/core.rs:333:20",
+        "from": [],
+        "cut": false
+      },
+      {
+        "id": 593,
+        "kind": "dff",
+        "depth": 6,
+        "value": false,
+        "name": "m_result[7]",
+        "source": "crates/menhir/src/core.rs:333:20",
+        "from": [],
+        "cut": false
+      },
+      {
+        "id": 594,
+        "kind": "dff",
+        "depth": 6,
+        "value": true,
+        "name": "m_result[8]",
+        "source": "crates/menhir/src/core.rs:333:20",
+        "from": [],
+        "cut": false
+      },
+      {
+        "id": 2044,
+        "kind": "not",
+        "depth": 6,
+        "value": false,
+        "name": null,
+        "source": "crates/menhir/src/lib.rs:126:27",
+        "from": [
+          595
+        ],
+        "cut": false
+      },
+      {
+        "id": 2306,
+        "kind": "not",
+        "depth": 6,
+        "value": false,
+        "name": null,
+        "source": "crates/menhir/src/lib.rs:128:27",
+        "from": [
+          596
+        ],
+        "cut": false
+      },
+      {
+        "id": 595,
+        "kind": "dff",
+        "depth": 7,
+        "value": true,
+        "name": "m_result[9]",
+        "source": "crates/menhir/src/core.rs:333:20",
+        "from": [],
+        "cut": false
+      },
+      {
+        "id": 596,
+        "kind": "dff",
+        "depth": 7,
+        "value": true,
+        "name": "m_result[10]",
+        "source": "crates/menhir/src/core.rs:333:20",
+        "from": [],
+        "cut": false
+      }
+    ]
+  },
+  "pipeline": {
+    "cycle": 16879908,
+    "columns": [
+      {
+        "cycle": 16879904,
+        "stages": [
+          {
+            "pc": "8000a2ac"
+          },
+          {
+            "pc": "8000a2a8",
+            "text": "li a0, 0x10000700"
+          },
+          {
+            "pc": "8000a2a4",
+            "text": "lw t0, 0(a2)"
+          },
+          {
+            "pc": "8000a2a0",
+            "text": "add a2, a2, a1"
+          }
+        ],
+        "write": [
+          "a1",
+          0
+        ],
+        "stall": false,
+        "flush": false,
+        "redirect": false,
+        "trap": false,
+        "commit": true,
+        "pmp": true,
+        "tag": true,
+        "out": 0
+      },
+      {
+        "cycle": 16879905,
+        "stages": [
+          {
+            "pc": "8000a2b0"
+          },
+          {
+            "pc": "8000a2ac",
+            "text": "li a0, 0x10000700"
+          },
+          {
+            "pc": "8000a2a8",
+            "text": "li a0, 0x10000700"
+          },
+          {
+            "pc": "8000a2a4",
+            "text": "lw t0, 0(a2)"
+          }
+        ],
+        "write": [
+          "a2",
+          2147532832
+        ],
+        "stall": false,
+        "flush": false,
+        "redirect": false,
+        "trap": false,
+        "commit": true,
+        "pmp": true,
+        "tag": true,
+        "out": 0
+      },
+      {
+        "cycle": 16879906,
+        "stages": [
+          {
+            "pc": "8000a2b4"
+          },
+          {
+            "pc": "8000a2b0",
+            "text": "sw t0, 0(a0)"
+          },
+          {
+            "pc": "8000a2ac",
+            "text": "li a0, 0x10000700"
+          },
+          {
+            "pc": "8000a2a8",
+            "text": "li a0, 0x10000700"
+          }
+        ],
+        "write": [
+          "t0",
+          9
+        ],
+        "stall": false,
+        "flush": false,
+        "redirect": false,
+        "trap": false,
+        "commit": true,
+        "pmp": true,
+        "tag": false,
+        "out": 0
+      },
+      {
+        "cycle": 16879907,
+        "stages": [
+          {
+            "pc": "8000a2b8"
+          },
+          {
+            "pc": "8000a2b4",
+            "text": "li t0, 0"
+          },
+          {
+            "pc": "8000a2b0",
+            "text": "sw t0, 0(a0)"
+          },
+          {
+            "pc": "8000a2ac",
+            "text": "li a0, 0x10000700"
+          }
+        ],
+        "write": [
+          "a0",
+          268435456
+        ],
+        "stall": false,
+        "flush": false,
+        "redirect": false,
+        "trap": false,
+        "commit": true,
+        "pmp": true,
+        "tag": true,
+        "out": 0
+      },
+      {
+        "cycle": 16879908,
+        "stages": [
+          {
+            "pc": "8000a2bc"
+          },
+          {
+            "pc": "8000a2b8",
+            "text": "sw t0, -12(s0)"
+          },
+          {
+            "pc": "8000a2b4",
+            "text": "li t0, 0"
+          },
+          {
+            "pc": "8000a2b0",
+            "text": "sw t0, 0(a0)"
+          }
+        ],
+        "write": [
+          "a0",
+          268437248
+        ],
+        "stall": false,
+        "flush": false,
+        "redirect": false,
+        "trap": false,
+        "commit": true,
+        "pmp": true,
+        "tag": true,
+        "out": 0
+      },
+      {
+        "cycle": 16879909,
+        "stages": [
+          {
+            "pc": "8000a2c0"
+          },
+          {
+            "pc": "8000a2bc",
+            "text": "lw t0, -12(s0)"
+          },
+          {
+            "pc": "8000a2b8",
+            "text": "sw t0, -12(s0)"
+          },
+          {
+            "pc": "8000a2b4",
+            "text": "li t0, 0"
+          }
+        ],
+        "write": null,
+        "stall": false,
+        "flush": false,
+        "redirect": false,
+        "trap": false,
+        "commit": true,
+        "pmp": false,
+        "tag": false,
+        "out": 9
+      },
+      {
+        "cycle": 16879910,
+        "stages": [
+          {
+            "pc": "8000a2c4"
+          },
+          {
+            "pc": "8000a2c0",
+            "text": "li t1, 8"
+          },
+          {
+            "pc": "8000a2bc",
+            "text": "lw t0, -12(s0)"
+          },
+          {
+            "pc": "8000a2b8",
+            "text": "sw t0, -12(s0)"
+          }
+        ],
+        "write": [
+          "t0",
+          0
+        ],
+        "stall": false,
+        "flush": false,
+        "redirect": false,
+        "trap": false,
+        "commit": true,
+        "pmp": true,
+        "tag": true,
+        "out": 9
+      },
+      {
+        "cycle": 16879911,
+        "stages": [
+          {
+            "pc": "8000a2c8"
+          },
+          {
+            "pc": "8000a2c4",
+            "text": "sltu t0, t0, t1"
+          },
+          {
+            "pc": "8000a2c0",
+            "text": "li t1, 8"
+          },
+          {
+            "pc": "8000a2bc",
+            "text": "lw t0, -12(s0)"
+          }
+        ],
+        "write": null,
+        "stall": false,
+        "flush": false,
+        "redirect": false,
+        "trap": false,
+        "commit": true,
+        "pmp": true,
+        "tag": true,
+        "out": 9
+      }
+    ]
+  },
+  "plant": {
+    "time": 16.9,
+    "raw": 1.0,
+    "clear": 1.5,
+    "demand": 0.4
+  },
+  "seed": 5,
+  "trace": {
+    "id": 1,
+    "cycle": 16879909,
+    "time": 16.89999999999997,
+    "replay": "766916cd1208b94a",
+    "instructions": 51827,
+    "bit": 0,
+    "on": true,
+    "name": "V-101",
+    "kind": "output",
+    "line": 92,
+    "variables": [
+      {
+        "name": "v101",
+        "kind": "BOOL",
+        "value": 1
+      },
+      {
+        "name": "running",
+        "kind": "BOOL",
+        "value": 1
+      },
+      {
+        "name": "fill",
+        "kind": "BOOL",
+        "value": 1
+      },
+      {
+        "name": "raw_bad",
+        "kind": "BOOL",
+        "value": 0
+      },
+      {
+        "name": "flow_bad",
+        "kind": "BOOL",
+        "value": 0
+      }
+    ],
+    "roots": [
+      {
+        "name": "0x8000a498",
+        "kind": "WORD",
+        "value": 0
+      },
+      {
+        "name": "0x8000a440",
+        "kind": "WORD",
+        "value": 0
+      }
+    ],
+    "origin": {
+      "cycle": 16879030,
+      "pc": "800095e8",
+      "text": "sw t0, 0(a2)",
+      "value": 1,
+      "address": "8000c020",
+      "line": 92
+    },
+    "device": {
+      "cycle": 16879908,
+      "pc": "8000a2b0",
+      "text": "sw t0, 0(a0)",
+      "value": 9,
+      "address": "10000700"
+    },
+    "focus": 16879908,
+    "frame": {
+      "index": 1,
+      "start": 16869852,
+      "length": 99799,
+      "spans": [
+        [
+          "control",
+          16869852,
+          16880329
+        ],
+        [
+          "kernel",
+          16880332,
+          16881846
+        ],
+        [
+          "control",
+          16881849,
+          16881878
+        ],
+        [
+          "kernel",
+          16881881,
+          16929864
+        ],
+        [
+          "diagnostics",
+          16929867,
+          16930020
+        ],
+        [
+          "kernel",
+          16930023,
+          16930773
+        ],
+        [
+          "diagnostics",
+          16930776,
+          16930836
+        ],
+        [
+          "kernel",
+          16930839,
+          16931280
+        ],
+        [
+          "diagnostics",
+          16931283,
+          16931332
+        ],
+        [
+          "kernel",
+          16931335,
+          16969651
+        ]
+      ],
+      "lines": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        56,
+        62,
+        63,
+        64,
+        66,
+        67,
+        68,
+        69,
+        70,
+        73,
+        74,
+        75,
+        76,
+        77,
+        83,
+        84,
+        85,
+        88,
+        91,
+        92,
+        95,
+        96,
+        100,
+        101,
+        102,
+        103,
+        104,
+        107,
+        108,
+        109,
+        112,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ]
+    }
+  }
+}

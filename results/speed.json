@@ -1,4 +1,4 @@
 {
-  "compiled_cycles_per_second": 4500000,
-  "interpreted_cycles_per_second": 190000
+  "compiled_cycles_per_second": 3900000,
+  "interpreted_cycles_per_second": 120000
 }

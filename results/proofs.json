@@ -7,6 +7,8 @@
   "C1_store_verdict": "proven (induction depth 0)",
   "C20_privilege_depth": 0,
   "C20_privilege_verdict": "proven (induction depth 0)",
+  "C21_lock_depth": 0,
+  "C21_lock_verdict": "proven (induction depth 0)",
   "C2_carry_depth": 0,
   "C2_carry_verdict": "proven (induction depth 0)",
   "C2_device_depth": 0,
@@ -35,11 +37,11 @@
   "INV_control_verdict": "proven (induction depth 1)",
   "T_mcycle_depth": 0,
   "T_mcycle_verdict": "proven (induction depth 0)",
-  "formula_clauses": 194793,
-  "proof_bytes": 351753,
-  "proof_hints": 45009,
-  "proof_lemmas": 5482,
-  "properties": 18,
-  "properties_proven": 18,
-  "unsat_results_checked": 22
+  "formula_clauses": 199842,
+  "proof_bytes": 351978,
+  "proof_hints": 45033,
+  "proof_lemmas": 5490,
+  "properties": 19,
+  "properties_proven": 19,
+  "unsat_results_checked": 23
 }
