@@ -454,7 +454,10 @@ fn a_reset_may_catch_the_flash_busy() {
     b.flash.dead = false;
     b.flash.cut = None;
     b.flash.mem[SLOT_AT[1]..SLOT_AT[1] + 4096].fill(0xFF);
-    b.flash.mem[SLOT_AT[1] + 10] = 0;
+    // Whatever is programmed before the next erase lands on this byte. It is
+    // part of the magic number, so it must not be lost.
+    assert_ne!(new[0], 0);
+    b.flash.mem[SLOT_AT[1]] = 0;
     let b = power_on(b.flash, Some(&new));
     assert_eq!(b.outcome, Outcome::Runs(8), "{}", b.heard);
 }
