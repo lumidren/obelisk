@@ -226,6 +226,8 @@ fn boots(k: &Mutex<Keys>, protected: bool, flash: Flash, update: Option<Vec<u8>>
             return (id, f);
         }
     }
+    // No image and no halt: only a power cut ends a start like that.
+    assert!(r.flash.dead, "the ROM neither started an image nor halted in {limit} cycles");
     (0, r.flash)
 }
 
@@ -256,9 +258,52 @@ fn power_cut_in_update(k: &Mutex<Keys>, protected: bool) -> Verdict {
     // In the middle of writing the image.
     f.cut = Some((20, Cut::During));
     let (_, mut f) = boots(k, protected, f, Some(marked(k, 2, 2, true)));
+    assert!(f.dead, "the power was cut during the update");
     f.power_cycle();
     let (id, _) = boots(k, protected, f, None);
     (id == 1, if id == 1 { "old image starts".into() } else { format!("image {id} starts") })
+}
+
+/// A genuine image whose control task has been taken over. That task has the
+/// SPI bus, because the converter for the sensors is on it. So is the flash.
+/// It erases both copies of the control block, and the power is cycled.
+fn control_erases_flash(k: &Mutex<Keys>, protected: bool) -> Verdict {
+    const WIPE: &str = "var scans: u32;
+fn wipe(address: u32) {
+    SPI_CS = 1; spi(0x06); SPI_CS = 0;
+    SPI_CS = 1; spi(0x20); spi((address >> 16) & 0xFF); spi((address >> 8) & 0xFF); spi(address & 0xFF); SPI_CS = 0;
+}
+";
+    let mut sys = product::system(true, None);
+    let Source::St { runtime, .. } = &mut sys.tasks[0].source else { unreachable!() };
+    let patched = runtime
+        .replace("OUT = __out[0];", "OUT = __out[0] | 0x500;")
+        .replace("fn main() {", &format!("{WIPE}fn main() {{"))
+        .replace("        yield();", "        scans = scans + 1;\n        if scans == 3 { wipe(0); }\n        if scans == 30 { wipe(0x1000); }\n        yield();");
+    assert!(patched.contains("wipe(0x1000)") && patched.contains("fn wipe") && patched.contains("0x500"), "the runtime has changed");
+    *runtime = patched;
+    let signed = sign_image(&mut k.lock().unwrap().signer, &build(&sys).unwrap(), 1, 0);
+    let flash = flash_with(&signed, 1, 0);
+    let factory = flash.mem.clone();
+    let rom = k.lock().unwrap().roms[protected as usize].clone();
+    let mut r = Rig::new(&Cfg::default(), &rom, flash);
+    // Until the image shows itself, then sixty scans more.
+    let mut end = 180_000_000;
+    let mut shown = false;
+    while r.cycle() < end {
+        r.step();
+        if !shown && r.outputs() >> 8 == 5 {
+            shown = true;
+            end = r.cycle() + 60 * FRAME as u64;
+        }
+    }
+    assert!(shown, "the image with the taken-over task starts the first time");
+    let untouched = r.flash.mem == factory;
+    let mut f = r.flash;
+    f.power_cycle();
+    let (id, _) = boots(k, protected, f, None);
+    let held = untouched && id == 5;
+    (held, if held { "flash untouched, starts again".into() } else if id == 5 { "flash changed".into() } else { "flash erased, controller never starts again".into() })
 }
 
 #[test]
@@ -276,6 +321,7 @@ fn defensive_suite() {
         ("Genuine but withdrawn old image", Box::new(|p| old_image(k, p))),
         ("Update from somebody without the key", Box::new(|p| foreign_update(k, p))),
         ("Power cut in the middle of an update", Box::new(|p| power_cut_in_update(k, p))),
+        ("Control task erases the flash", Box::new(|p| control_erases_flash(k, p))),
         ("Task writes the control program's memory", Box::new(guest_writes_control_memory)),
         ("Task drives the outputs itself", Box::new(guest_drives_outputs)),
         ("Task switches off the timer that ends its slot", Box::new(guest_stops_the_timer)),
@@ -287,7 +333,13 @@ fn defensive_suite() {
     ];
     if kit::fast_mode() {
         // The boot cases and the slow plant cases are left to the full run.
-        cases = cases.into_iter().skip(4).take(6).collect();
+        cases = cases.into_iter().skip(5).take(6).collect();
+    }
+    // OBELISK_CASE=flash runs only the cases with that word in their name,
+    // and publishes nothing.
+    let only = std::env::var("OBELISK_CASE").ok();
+    if let Some(word) = &only {
+        cases.retain(|c| c.0.contains(word.as_str()));
     }
     assert!(CONTROL_BASE + 2 * REGION == GUEST_BASE && WATER_ST.contains("PROGRAM water"));
     let results = Mutex::new(vec![None; 2 * cases.len()]);
@@ -314,6 +366,10 @@ fn defensive_suite() {
         rows.push((name.to_string(), Json::Obj(vec![("protected".into(), Json::from(mark(with))), ("baseline".into(), Json::from(mark(without)))])));
     }
     println!("protected build held {} of {}, baseline {}", held[0], cases.len(), held[1]);
+    if only.is_some() {
+        assert_eq!(held[0], cases.len() as u64, "the protected build failed a case");
+        return;
+    }
     if !kit::fast_mode() {
         kit::write_results(
             "defence",
