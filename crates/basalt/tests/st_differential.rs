@@ -94,6 +94,9 @@ fn generate(seed: u64, count: u64, file: &str) -> Vec<Case> {
         .collect()
 }
 
+/// Words in each process image.
+const WORDS: usize = basalt::st::IMAGE_WORDS as usize;
+
 /// Compile and run `src` with the inputs of `case`. Returns the number of
 /// instructions, or the first difference from the interpreter.
 fn compare(case: &Case, src: &str) -> Result<u64, String> {
@@ -101,7 +104,7 @@ fn compare(case: &Case, src: &str) -> Result<u64, String> {
     let c = compile_st(src, case.dt, scans as u32, &Options::default()).map_err(|e| format!("rejected: {e}"))?;
     let at = |name: &str| ((c.global(name).unwrap_or_else(|| panic!("no global {name}")).addr - 0x8000_0000) / 4) as usize;
     let (input, output) = (at("__in"), at("__out"));
-    let places: Vec<usize> = (0..8).map(|w| output + w).chain(case.names.iter().map(|n| at(n))).collect();
+    let places: Vec<usize> = (0..WORDS).map(|w| output + w).chain(case.names.iter().map(|n| at(n))).collect();
 
     let mut m = Machine::new(Config::default());
     m.load_rom(&c.program.words);
@@ -113,7 +116,7 @@ fn compare(case: &Case, src: &str) -> Result<u64, String> {
     }
     let mut n = 0u64;
     for (k, (inputs, want)) in case.inputs.iter().zip(&case.states).enumerate() {
-        m.ram[input..input + 8].copy_from_slice(inputs);
+        m.ram[input..input + WORDS].copy_from_slice(inputs);
         let done = io.traced + 2;
         while io.traced < done && io.halted.is_none() {
             n += 1;
@@ -132,7 +135,7 @@ fn compare(case: &Case, src: &str) -> Result<u64, String> {
         }
         for (i, (&place, &w)) in places.iter().zip(want).enumerate() {
             if m.ram[place] != w {
-                let name = if i < 8 { format!("output word {i}") } else { case.names[i - 8].clone() };
+                let name = if i < WORDS { format!("output word {i}") } else { case.names[i - WORDS].clone() };
                 return Err(format!("scan {k}: {name} is {:#x}, interpreter {w:#x}", m.ram[place]));
             }
         }

@@ -30,7 +30,7 @@ import random
 import re
 import sys
 
-WORDS = 8
+WORDS = 16
 M32 = 0xFFFFFFFF
 
 

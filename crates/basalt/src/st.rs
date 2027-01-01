@@ -28,7 +28,7 @@
 use crate::ast::*;
 use std::collections::HashMap;
 
-pub const IMAGE_WORDS: u32 = 8;
+pub const IMAGE_WORDS: u32 = 16;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum StType {

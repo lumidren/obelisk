@@ -263,7 +263,7 @@ fn errors_are_reported_in_structured_text_terms() {
         ("x : INT;", "y := 1;", "unknown name 'y'"),
         ("s AT %IX0.0 : BOOL;", "s := TRUE;", "is an input"),
         ("s AT %IW1 : BOOL;", "", "a bit address holds a BOOL"),
-        ("s AT %QX9.0 : BOOL;", "", "outside the process image"),
+        ("s AT %QX16.0 : BOOL;", "", "outside the process image"),
         ("t : TON;", "t(IN := TRUE, XX := 1);", "TON has no input XX"),
         ("t : TON; b : BOOL;", "b := t.CV;", "TON has no output CV"),
         ("x : INT;", "IF x THEN x := 1; END_IF;", "expected BOOL, found INT"),
