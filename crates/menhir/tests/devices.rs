@@ -286,6 +286,58 @@ txwait:
     assert!((264..=268).contains(&de_cycles), "driver enabled for {de_cycles} cycles");
 }
 
+/// CTRL bit 4: a silence inside a frame marks the character behind it.
+#[test]
+fn rs485_marks_torn_frames() {
+    // (silence in bit times before the third character, is it marked?)
+    let cases = [(0, false), (10, false), (16, false), (18, true), (30, true), (38, true), (45, true)];
+    for ((bits, marked), on) in cases.into_iter().flat_map(|c| [(c, true), (c, false)]) {
+        let mut s = soc(
+            &Cfg::default(),
+            &format!(
+                "
+    li   s0, 0x10000600
+    li   t0, 7
+    sw   t0, 8(s0)
+    li   t0, {}
+    sw   t0, 12(s0)
+    li   t1, 2000
+delay:
+    addi t1, t1, -1
+    bnez t1, delay
+    lw   a0, 0(s0)
+    lw   a1, 0(s0)
+    lw   a2, 0(s0)
+    lw   a3, 0(s0)
+    li   s3, 0x80000000
+    sw   a0, 0(s3)
+    sw   a1, 4(s3)
+    sw   a2, 8(s3)
+    sw   a3, 12(s3)
+    li   a0, 3
+",
+                0x2701 | (on as u32) << 4
+            ),
+        );
+        let mut tx = LineTx::new(8, Parity::Even);
+        for (silence, text) in [(50, [0x11, 0x22]), (bits, [0x33, 0x44])] {
+            tx.pause(8 * silence);
+            tx.send(&text);
+            while !tx.idle() {
+                let level = tx.level();
+                s.sim.set("rs485_rx", level as u64);
+                s.sim.tick();
+            }
+        }
+        s.sim.set("rs485_rx", 1);
+        s.run(20_000);
+        assert_eq!(s.halted(), Some(3));
+        let got: Vec<u32> = (0..4).map(|i| s.ram_word(0x8000_0000 + 4 * i) & 0x1FF).collect();
+        assert_eq!(got, vec![0x11, 0x22, 0x33 | ((marked && on) as u32) << 8, got[3]], "{bits} bits of silence, marking {on}");
+        assert_eq!(got[3] & 0xFF, 0x44);
+    }
+}
+
 #[test]
 fn spi_transfers_bytes_both_ways() {
     let mut s = soc(

@@ -216,6 +216,9 @@ pub fn spi(bus: &Bus, miso: Sig) -> Spi {
     })
 }
 
+/// A count of silent bits that means more than 1.5 characters of silence.
+pub const TORN_BITS: u64 = 18;
+
 pub struct Uart {
     pub rdata: Sig,
     pub tx: Sig,
@@ -229,6 +232,14 @@ pub struct Uart {
 /// The FIFOs are as deep as the longest frame the port must carry, so a task
 /// can hand over or collect a whole frame inside its own time slot and the
 /// port never needs an interrupt that could disturb another task.
+///
+/// CTRL: bit 0 parity on, bit 1 odd, bit 2 interrupt on data, bit 3 interrupt
+/// on a frame gap, bit 4 mark torn frames, bits 15:8 the frame gap in bits.
+/// A torn frame has a silence inside it that is longer than 1.5 characters
+/// but too short to end it. Modbus RTU wants such a frame thrown away, and
+/// only the receiver sees the silence. A character that arrives behind a frame
+/// which software has not collected yet is marked too, so that two halves
+/// never look like one frame.
 pub fn uart(name: &str, bus: &Bus, rx_pin: Sig, depth: u32, reset_div: u64) -> Uart {
     scope(name, || {
         let aw = depth.trailing_zeros();
@@ -309,8 +320,11 @@ pub fn uart(name: &str, bus: &Bus, rx_pin: Sig, depth: u32, reset_div: u64) -> U
             data.when(tick & is_data, cat(&[line, data.bits(7, 1)]));
             par.when(tick & idx.eq(9), line);
             let done = (tick & last & !idx.is_zero()).named("done");
+            // 1.5 characters of 11 bits are 16.5 bits; the count starts half a
+            // bit early, in the middle of the stop bit, and rounds down.
+            let torn = reg("torn", 1, 0);
             let parity_bad = parity_en & (data.parity() ^ *par ^ parity_odd);
-            let bad = (!line | parity_bad).named("bad");
+            let bad = (!line | parity_bad | *torn).named("bad");
             let push = (done & !full).named("push");
             let pop = (bus.rd(0x00) & !empty).named("pop");
             fifo.write(push, *wp, cat(&[bad, *data]));
@@ -334,6 +348,7 @@ pub fn uart(name: &str, bus: &Bus, rx_pin: Sig, depth: u32, reset_div: u64) -> U
             gap_cnt.when(gap_tick & !gap_cnt.eq(255), *gap_cnt + 1);
             gap_cnt.when(!quiet, 0);
             let reached = (*armed & gap_cnt.eq(ctrl.bits(15, 8))).named("gap_reached");
+            torn.when(begin, ctrl.bit(4) & ((*armed & gap_cnt.geu(TORN_BITS)) | *gap));
             armed.when(reached, 0);
             armed.when(done, 1);
             gap.when(bus.wr(0x10) & bus.wdata.bit(5), 0);
