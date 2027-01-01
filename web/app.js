@@ -370,8 +370,9 @@ function verdict(s) {
   if (!s.booted) text = ["The boot ROM is ", el("b", {}, s.protected ? "checking the signature" : "loading the image without a check"), "."];
   else if (!s.healthy) text = ["The machine has stopped. ", el("b", {}, "All outputs show the safe word."), " Restart it to go on."];
   else if (name === "task" && s.trouble !== "hog") {
-    if (s.protected) text = [el("b", {}, `Stopped ${group(s.faults)} times.`), " The plant does not notice. Pick a red line above to see the check that said no."];
-    else { bad = true; text = [el("b", {}, "Nothing stops it."), " This build has no tags and no PMP."]; }
+    // Counted by the kernel of the running machine, not assumed from the build.
+    if (s.faults > 0) text = [el("b", {}, `Stopped ${group(s.faults)} times.`), " Pick a red line above to see the check that said no."];
+    else { bad = true; text = [el("b", {}, "Stopped 0 times so far."), s.protected ? "" : " This build has no tags and no PMP."]; }
   } else if (s.trouble === "hog") text = [el("b", {}, `${s.late} slots began late.`), " The timer ends the slot whether the task is done or not."];
   else if (says.length) text = ["The control program no longer trusts the ", el("b", {}, says.join(" and the ")), ". What depends on it is stopped until the operator resets it."];
   else if (name === "sensor") { bad = true; text = [el("b", {}, "Not noticed yet."), s.protected ? " The balance check runs once a minute of plant time." : " This build believes every sensor."]; }
@@ -386,6 +387,8 @@ function onState(s) {
     events = [];
     picked = pickedEvent = cursor = null;
     clearViews();
+    // Another build runs another control program.
+    ask("/api/setup").then((setup) => drawSource(setup.source));
   }
   live = s;
   events.push(...s.events);

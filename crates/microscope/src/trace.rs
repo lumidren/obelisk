@@ -7,7 +7,6 @@
 
 use crate::live::{mix, Event, Frame, What};
 use crate::machine::{Machine, Who, OUTPUTS};
-use firmware::product::WATER_ST;
 use kit::Json;
 use menhir::tb::Rt;
 use quarry::gate::{Gate, Lit};
@@ -162,7 +161,7 @@ impl Lab {
 
     /// The variables named on a line, with their values at a cycle.
     fn line_variables(&self, r: &Replay, line: u32, cycle: u64) -> Json {
-        let text = WATER_ST.lines().nth(line as usize - 1).unwrap_or("");
+        let text = self.machine.source.lines().nth(line as usize - 1).unwrap_or("");
         let mut out = Vec::new();
         let mut seen = HashSet::new();
         for word in text.split(|c: char| !(c.is_alphanumeric() || c == '_' || c == '.')) {

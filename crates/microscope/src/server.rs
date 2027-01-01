@@ -7,7 +7,7 @@
 use crate::live::{Event, Live, Trouble, What, TROUBLES};
 use crate::machine::{Machine, OUTPUTS};
 use crate::trace::Lab;
-use firmware::product::{FRAME, SCAN_MS, WATER_ST};
+use firmware::product::{FRAME, SCAN_MS};
 use kit::Json;
 use std::collections::HashMap;
 use std::io::{BufRead, BufReader, Read, Write};
@@ -203,9 +203,10 @@ fn state(s: &Shared, since: &mut u64, run: &mut u64) -> Json {
     ])
 }
 
-fn setup() -> Json {
+fn setup(s: &Shared) -> Json {
     Json::obj(vec![
-        ("source", Json::from(WATER_ST)),
+        // The program that runs now: the comparison build has another one.
+        ("source", Json::from(s.running().live.machine.source.clone())),
         ("frame", number(FRAME as u64)),
         ("scan_ms", number(SCAN_MS as u64)),
         ("troubles", Json::Arr(TROUBLES.iter().map(|t| Json::Arr(vec![Json::from(t.1), Json::from(t.2)])).collect())),
@@ -233,7 +234,7 @@ fn find(s: &Shared, q: &HashMap<String, String>) -> Result<(crate::live::Frame, 
 fn ask(s: &Shared, path: &str, q: &HashMap<String, String>) -> Result<Json, String> {
     let num = |k: &str, or: u64| q.get(k).and_then(|v| v.parse().ok()).unwrap_or(or);
     match path {
-        "/api/setup" => Ok(setup()),
+        "/api/setup" => Ok(setup(s)),
         "/api/event" => {
             let (f, e) = find(s, q)?;
             s.lab.lock().unwrap().trace(&f, &e)

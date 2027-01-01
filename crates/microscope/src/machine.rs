@@ -39,6 +39,9 @@ pub struct Machine {
     flash: Vec<u8>,
     /// Structured Text type of each variable of the control program.
     pub types: HashMap<String, String>,
+    /// The control program this machine runs, as text. The comparison build
+    /// runs one without plausibility checks.
+    pub source: String,
 }
 
 /// A variable, or an element of an array.
@@ -55,7 +58,8 @@ impl Machine {
         let rom = if protected { boot::rom(&public) } else { boot::rom_without_checks(&public) }.expect("the boot ROM compiles");
         let image = build(&product::system(protected, None)).unwrap_or_else(|e| panic!("{e}"));
         let flash = factory_flash(&sign_image(&mut signer, &image, 1, 0), 1, 0);
-        Machine { protected, image, rom, flash, types: types_of(WATER_ST) }
+        let source = if protected { WATER_ST.to_string() } else { product::trusting() };
+        Machine { protected, image, rom, flash, types: types_of(&source), source }
     }
 
     pub fn cfg(&self) -> Cfg {
