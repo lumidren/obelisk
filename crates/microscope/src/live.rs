@@ -13,6 +13,10 @@ pub const HISTORY: usize = 240;
 /// A frame record begins this many cycles before the control slot.
 const LEAD: u64 = 200;
 const EVENTS: usize = 400;
+/// Frames in which a valve, a pump or the alarm changed, a task was stopped or
+/// the outputs went safe are kept this much longer, so that an event in the
+/// list can still be followed after the plant has been quiet for a while.
+pub const KEPT: usize = 64;
 
 #[derive(Clone)]
 pub struct Frame {
@@ -23,6 +27,8 @@ pub struct Frame {
     /// A hash of everything retired during the frame, to prove a replay right.
     pub digest: u64,
     pub complete: bool,
+    /// Something other than a dosing stroke happened in it.
+    pub notable: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -77,6 +83,10 @@ pub struct Live {
     pub machine: Arc<Machine>,
     pub works: Works,
     pub frames: VecDeque<Frame>,
+    /// Older frames with something notable in them, oldest first.
+    pub kept: VecDeque<Frame>,
+    /// How many frames `frames` holds.
+    pub history: usize,
     pub events: VecDeque<Event>,
     pub trouble: Trouble,
     /// False until the kernel has started the control program.
@@ -97,6 +107,8 @@ impl Live {
             machine,
             works,
             frames: VecDeque::new(),
+            kept: VecDeque::new(),
+            history: HISTORY,
             events: VecDeque::new(),
             trouble: Trouble::None,
             booted: false,
@@ -113,6 +125,12 @@ impl Live {
     fn event(&mut self, cycle: u64, what: What) {
         let e = Event { id: self.next_event, cycle, frame: self.frame_count, time: self.works.plant.time, what };
         self.next_event += 1;
+        // The dosing pump strokes all the time; its frames are not kept.
+        if !matches!(what, What::Output { bit: 2, .. }) {
+            if let Some(f) = self.frames.back_mut() {
+                f.notable = true;
+            }
+        }
         self.events.push_back(e);
         if self.events.len() > EVENTS {
             self.events.pop_front();
@@ -174,15 +192,21 @@ impl Live {
             f.complete = true;
         }
         self.frame_count += 1;
-        self.frames.push_back(Frame { index: self.frame_count, start: Arc::new(self.works.save()), end: self.boundary, digest: 0, complete: false });
-        if self.frames.len() > HISTORY {
-            self.frames.pop_front();
+        self.frames.push_back(Frame { index: self.frame_count, start: Arc::new(self.works.save()), end: self.boundary, digest: 0, complete: false, notable: false });
+        while self.frames.len() > self.history {
+            let old = self.frames.pop_front().unwrap();
+            if old.notable {
+                self.kept.push_back(old);
+                if self.kept.len() > KEPT {
+                    self.kept.pop_front();
+                }
+            }
         }
     }
 
     /// The complete frame that contains a cycle, if it is still remembered.
     pub fn frame_at(&self, cycle: u64) -> Option<&Frame> {
-        self.frames.iter().rev().find(|f| f.start.rig.sim.cycle <= cycle && f.complete && cycle < f.end)
+        self.frames.iter().rev().chain(self.kept.iter().rev()).find(|f| f.start.rig.sim.cycle <= cycle && f.complete && cycle < f.end)
     }
 
     /// Something from outside changed the run, so the open frame can no longer

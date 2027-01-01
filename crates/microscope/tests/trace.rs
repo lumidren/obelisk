@@ -149,3 +149,32 @@ fn trouble_shows_the_layer_that_stops_it() {
         .collect();
     assert!(kinds.iter().any(|k| k == "intruder"), "{kinds:?}");
 }
+
+/// A valve or pump event can still be followed after the rolling history has
+/// moved on, because its frame is kept.
+#[test]
+fn an_old_event_is_still_followed() {
+    let (mut live, mut lab) = running(true, 1);
+    live.history = 4;
+    live.works.plant.clear.level = 1.41;
+    live.demand(0.9);
+    let seen = live.events.back().map_or(0, |e| e.id);
+    let moved = |live: &Live| live.events.iter().find(|e| e.id > seen && matches!(e.what, What::Output { bit, .. } if bit != 2)).cloned();
+    let mut e = None;
+    for _ in 0..200 {
+        live.run(100_000);
+        e = moved(&live);
+        if e.is_some() {
+            break;
+        }
+    }
+    let e = e.expect("a pump or the valve moves");
+    // Long after: the frame has left the rolling history.
+    live.run(20 * 100_000);
+    assert!(live.frames.front().unwrap().start.rig.sim.cycle > e.cycle, "the history has moved on");
+    let frame = live.frame_at(e.cycle).expect("the frame of the event is kept").clone();
+    lab.trace(&frame, &e).unwrap();
+    // A frame with nothing in it is not kept.
+    assert!(live.kept.iter().all(|f| f.notable));
+    assert!(live.kept.len() < 20);
+}
