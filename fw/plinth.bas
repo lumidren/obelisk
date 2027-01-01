@@ -3,8 +3,8 @@
 // It starts the newest firmware image that carries a valid signature under
 // the public key built into this ROM and is not older than the version floor.
 // With the key switch on it first offers to take a new image over the
-// console. Nothing else in the system can write the flash, so an update can
-// only get in through the checks below.
+// console. Before it starts an image it locks the flash's chip select, so
+// nothing else can write the flash: an update only gets in through the checks.
 //
 // The signature is LMS (RFC 8554), type LMS_SHA256_M32_H10 with
 // LMOTS_SHA256_N32_W4. The names in `verified` follow algorithms 4b and 6a.

@@ -207,7 +207,7 @@ Raw memory and CSRs could have been an `unsafe` block. A level given to the comp
 `crates/lms/tests/extract.py` pulls the test cases out of the RFC text and records the hash of the file it read. The errata page of the RFC could not be opened from the build machine. All vectors verify, and test case 2 is reproduced from its private keys.
 
 **D-065. Updates run in the boot ROM, not in a task.**
-The first plan had an update task that owned the flash. A task that can write the flash can also write an old control block, which defeats the version floor. In the ROM there is nothing to attack: a task never sees the flash. The cost is that the plant stands still during an update, which it should.
+The first plan had an update task that owned the flash. A task that can write the flash can also write an old control block, which defeats the version floor. In the ROM there is nothing to attack: a task never sees the flash. (That last sentence was wrong until D-086.) The cost is that the plant stands still during an update, which it should.
 
 **D-066. The version floor is a signed field of the image, separate from the version.**
 Raising the floor to every new version would forbid falling back to the previous image when the new one is damaged. The vendor decides per release how far the floor moves.
@@ -274,3 +274,21 @@ The first version replaced only the older copy. That survives a power cut, but t
 
 **D-085. The sensor test states what must be noticed, and when.**
 It used to print and publish its measurements without judging them, so a control program without a working level check passed. Each fault now has a time limit, and the four faults that are known to be missed are listed as missed. Noticing one of those fails the test too, so that the list stays true.
+
+**D-086. The flash chip select is locked by the ROM, in hardware, until reset.**
+A review of the finished boot chain found that D-065 was not true. The control task owns the SPI bus, because the converter for the sensors is on it, and the flash is on the same bus with its own chip select. A control task that was taken over could erase the flash or write an old control block. The SPI block now has a lock register: a chip select that is locked stays off until the next reset. The ROM locks the flash before it starts an image. The lock is property `C21-lock`, proven on the netlist, and "Control task erases the flash" is a case of the defensive suite: on the baseline the controller never starts again. Other ways considered: a second SPI block for the flash (more gates, and the same lock would still be wanted), or the kernel keeping the bus and reading the converter for the task (a kernel call in every scan, and the kernel would then hold the right that is dangerous).
+
+**D-087. Frames in which something notable happened are kept longer.**
+The live demo kept the last 240 frames, about six seconds of real time. A valve command in the list could no longer be followed after that, and a plant at rest issues no new ones. A frame in which a valve, a pump or the alarm changed, a task was stopped or the outputs went safe now moves to a second store of 64 frames when it leaves the first. Dosing strokes do not count: there are too many.
+
+**D-088. The journey picture is drawn from one recorded command.**
+A test replays the first valve command of a run with a fixed seed and writes the whole trace to `results/journey.json`: the statement and its variables, the instruction, who ran when in the frame, the pipeline around the store, the nearest gates with their values, the pin. `scripts/figures.py` draws that file and nothing else. The hero no longer tries to be this picture; it is the name, the tagline and four numbers.
+
+**D-089. Sizes are measured by a script.**
+`scripts/size.py` counts the non-blank lines of the files git tracks, layer by layer, and the packages in `Cargo.lock` that come from outside. The README's size figures come from `results/size.json`. The full check rewrites it; the fast check does not compare it, because it changes with every edit.
+
+**D-090. Figure colours are checked, not chosen by eye.**
+Blue and orange as the two series colours, red only with a cross beside it. The pair was run through a colour-blindness and contrast check on both backgrounds. Figure text is never in a series colour.
+
+**D-091. The demo shows the program that runs, and counts what it says.**
+The comparison build runs a control program without plausibility checks; the page showed the protected one. The server now sends the text of the program of the machine that is running. The line under the trouble buttons said "Nothing stops it" whenever the comparison build was chosen; it now shows the kernel's own count of stopped tasks, whatever the build.
