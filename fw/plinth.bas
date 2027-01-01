@@ -34,6 +34,7 @@ reg SPI_DATA: u32 @ 0x10000500;
 reg SPI_BUSY: u32 @ 0x10000504;
 reg SPI_DIV: u32 @ 0x10000508;
 reg SPI_CS: u32 @ 0x1000050C;
+reg SPI_LOCK: u32 @ 0x10000510;
 
 const IMAGE_MAGIC: u32 = 0x4B4C424F;    // OBLK
 const CONTROL_MAGIC: u32 = 0x4B434242;  // BBCK
@@ -437,6 +438,9 @@ fn main() {
             halt(HALT_NO_IMAGE | (second << 4) | first);
         }
     }
+    // From here to the next reset nothing can select the flash: not the
+    // kernel, and not the task that gets this bus for the converter.
+    if CHECKED { SPI_LOCK = 1; }
     fence_i();
     jump(header[3]);
 }

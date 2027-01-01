@@ -206,8 +206,13 @@ pub fn spi(bus: &Bus, miso: Sig) -> Spi {
         busy.when(start, 1);
         div.when(bus.wr(0x08), bus.wdata.bits(7, 0));
         cs.when(bus.wr(0x0C), bus.wdata.bits(1, 0));
-        let rdata = bus.mux(&[(0x00, *shift), (0x04, *busy), (0x08, *div), (0x0C, *cs)]);
-        Spi { rdata, sclk: (*busy & phase.bit(0)).named("sclk"), mosi: shift.bit(7).named("mosi"), cs: *cs }
+        // A chip select that has been locked stays off until the next reset.
+        // The boot ROM locks the flash before it starts the image, so the
+        // task that owns this bus for the converter cannot reach the flash.
+        let lock = reg("lock", 2, 0);
+        lock.when(bus.wr(0x10), *lock | bus.wdata.bits(1, 0));
+        let rdata = bus.mux(&[(0x00, *shift), (0x04, *busy), (0x08, *div), (0x0C, *cs), (0x10, *lock)]);
+        Spi { rdata, sclk: (*busy & phase.bit(0)).named("sclk"), mosi: shift.bit(7).named("mosi"), cs: (*cs & !*lock).named("select") }
     })
 }
 
